@@ -31,6 +31,8 @@ namespace QuantConnect.Orders.Fees
         /// </summary>
         private const decimal _optionFeeOpen = 1m;
 
+        private const decimal _optionFeeMaxPerLeg = 10m;
+
         /// <summary>
         /// The fee associated with an option exercise or assignment (per transaction).
         /// </summary>
@@ -79,7 +81,14 @@ namespace QuantConnect.Orders.Fees
                     break;
             }
 
-            return new OrderFee(new CashAmount(parameters.Order.AbsoluteQuantity * feeRate, Currencies.USD));
+            var fee = parameters.Order.AbsoluteQuantity * feeRate;
+            if (parameters.Security.Type == SecurityType.Option)
+            {
+                // stock and ETF options are capped per leg, broad-based index options are not
+                fee = Math.Min(fee, _optionFeeMaxPerLeg);
+            }
+
+            return new OrderFee(new CashAmount(fee, Currencies.USD));
         }
 
         /// <summary>
