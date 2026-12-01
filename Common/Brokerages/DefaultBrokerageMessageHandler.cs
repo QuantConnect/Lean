@@ -99,12 +99,15 @@ namespace QuantConnect.Brokerages
                     _connected = false;
                     Log.Trace(Messages.DefaultBrokerageMessageHandler.Disconnected);
 
+                    // the check below waits in wall time, the algorithm time can lag behind it, during warm up by far
+                    var utcNow = DateTime.UtcNow;
+
                     // check to see if any non-custom security exchanges are open within the next x minutes
                     var open = (from kvp in _algorithm.Securities
                                 let security = kvp.Value
                                 where security.Type != SecurityType.Base
                                 let exchange = security.Exchange
-                                let localTime = _algorithm.UtcTime.ConvertFromUtc(exchange.TimeZone)
+                                let localTime = utcNow.ConvertFromUtc(exchange.TimeZone)
                                 where exchange.IsOpenDuringBar(
                                     localTime,
                                     localTime + _openThreshold,
@@ -133,7 +136,7 @@ namespace QuantConnect.Brokerages
                                                  let security = kvp.Value
                                                  where security.Type != SecurityType.Base
                                                  let exchange = security.Exchange
-                                                 let localTime = _algorithm.UtcTime.ConvertFromUtc(exchange.TimeZone)
+                                                 let localTime = utcNow.ConvertFromUtc(exchange.TimeZone)
                                                  let marketOpen = exchange.Hours.GetNextMarketOpen(localTime,
                                                      _algorithm.SubscriptionManager.SubscriptionDataConfigService
                                                          .GetSubscriptionDataConfigs(security.Symbol)
@@ -144,10 +147,11 @@ namespace QuantConnect.Brokerages
                         else
                         {
                             // if we have no securities just make next market open an hour from now
-                            nextMarketOpenUtc = DateTime.UtcNow.AddHours(1);
+                            nextMarketOpenUtc = utcNow.AddHours(1);
                         }
 
-                        var timeUntilNextMarketOpen = nextMarketOpenUtc - DateTime.UtcNow - _openThreshold;
+                        // a negative delay throws, a due check still runs
+                        var timeUntilNextMarketOpen = Time.Max(nextMarketOpenUtc - utcNow - _openThreshold, TimeSpan.Zero);
                         Log.Trace(Messages.DefaultBrokerageMessageHandler.TimeUntilNextMarketOpen(timeUntilNextMarketOpen));
 
                         // wake up 5 minutes before market open and check if we've reconnected
@@ -201,7 +205,7 @@ namespace QuantConnect.Brokerages
 
                 CheckReconnected(message);
 
-            }, _cancellationTokenSource.Token);
+            });
         }
 
         private void CheckReconnected(BrokerageMessageEvent message)

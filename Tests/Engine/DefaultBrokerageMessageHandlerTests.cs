@@ -83,5 +83,50 @@ namespace QuantConnect.Tests.Engine
 
             results.Exit();
         }
+
+        [Test]
+        public void DoesNotThrowOnDisconnectDuringWarmUpWhenAlgorithmTimeIsInThePast()
+        {
+            // during a live warm up the algorithm time lags the wall time by the warm up period
+            var algorithm = new AlgorithmStub();
+            algorithm.SubscriptionManager.SetDataManager(new DataManagerStub(algorithm));
+            algorithm.AddSecurities(equities: new List<string> { "SPY" });
+            algorithm.SetWarmUp(TimeSpan.FromDays(400));
+            var referenceTime = DateTime.UtcNow.AddDays(-400);
+            algorithm.SetDateTime(referenceTime);
+            algorithm.Securities[Symbols.SPY].Exchange.SetMarketHours(Enumerable.Empty<MarketHoursSegment>(), referenceTime.ConvertFromUtc(TimeZones.NewYork).DayOfWeek);
+            using var api = new Api.Api();
+            var handler = new DefaultBrokerageMessageHandler(algorithm, new LiveNodePacket(), api, TimeSpan.FromSeconds(2));
+
+            Assert.IsTrue(algorithm.IsWarmingUp);
+            Assert.DoesNotThrow(() => handler.HandleMessage(BrokerageMessageEvent.Disconnected("Disconnection!")));
+            Assert.IsNull(algorithm.RunTimeError);
+
+            handler.HandleMessage(BrokerageMessageEvent.Reconnected("Reconnected!"));
+        }
+
+        [Test]
+        public void DoesNotThrowOnDisconnectWhenTheAlgorithmTimeLagsBehindThePreOpenCutoff()
+        {
+            // the algorithm time is two seconds before the pre open cutoff, the wall time is two seconds after it
+            var openThreshold = TimeSpan.FromMinutes(5);
+            var wallTime = DateTime.UtcNow;
+            var algorithm = new AlgorithmStub();
+            algorithm.SubscriptionManager.SetDataManager(new DataManagerStub(algorithm));
+            algorithm.AddSecurities(equities: new List<string> { "SPY" });
+            algorithm.SetDateTime(wallTime.AddSeconds(-4));
+            var localWallTime = wallTime.ConvertFromUtc(TimeZones.NewYork);
+            var open = (localWallTime + openThreshold).AddSeconds(-2);
+            Assume.That(open.Date, Is.EqualTo(localWallTime.Date), "The test needs the market open on the same day");
+            var marketHours = new MarketHoursSegment(MarketHoursState.Market, open.TimeOfDay, TimeSpan.FromDays(1));
+            algorithm.Securities[Symbols.SPY].Exchange.SetMarketHours(new[] { marketHours }, localWallTime.DayOfWeek);
+            using var api = new Api.Api();
+            var handler = new DefaultBrokerageMessageHandler(algorithm, new LiveNodePacket(), api, TimeSpan.FromSeconds(2), openThreshold);
+
+            Assert.DoesNotThrow(() => handler.HandleMessage(BrokerageMessageEvent.Disconnected("Disconnection!")));
+            Assert.IsNull(algorithm.RunTimeError);
+
+            handler.HandleMessage(BrokerageMessageEvent.Reconnected("Reconnected!"));
+        }
     }
 }
