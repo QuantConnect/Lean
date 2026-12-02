@@ -276,6 +276,13 @@ namespace QuantConnect.Python
                 sys.prefix = PathToVirtualEnv;
                 sys.exec_prefix = PathToVirtualEnv;
 
+                // libraries like joblib and multiprocessing start their worker processes with this interpreter, so they run in our venv too
+                var interpreter = Path.GetFullPath(Path.Combine(PathToVirtualEnv, OS.IsWindows ? "Scripts/python.exe" : "bin/python"));
+                if (File.Exists(interpreter))
+                {
+                    sys.executable = interpreter;
+                }
+
                 using dynamic site = Py.Import("site");
                 // This has to be overwritten because site module may already have been loaded by the interpreter (but not run yet)
                 site.PREFIXES = new List<PyObject> { sys.prefix, sys.exec_prefix };
