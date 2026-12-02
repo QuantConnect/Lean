@@ -104,7 +104,8 @@ namespace QuantConnect.Tests.Common.Securities.Options
             }
 
             var csvString = stringBuilder.ToString();
-            Assert.AreEqual(TestOptionUniverseFile, csvString);
+            // the expected text has the line endings of this file, which depend on how the repository was checked out
+            Assert.AreEqual(TestOptionUniverseFile.ReplaceLineEndings(), csvString.ReplaceLineEndings());
         }
     }
 }
