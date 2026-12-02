@@ -357,7 +357,8 @@ RUN conda install -c conda-forge -y ipopt==3.14.19 coincbc==2.10.12 openmpi=5.0.
 RUN python -m spacy download en_core_web_md && python -m spacy download en_core_web_sm
 
 # Install PyTorch Geometric
-RUN TORCH=$(python -c "import torch; print(torch.__version__)") && \
+# torch reports its version with the cuda suffix, the page of the wheels is named without repeating it
+RUN TORCH=$(python -c "import torch; print(torch.__version__.split('+')[0])") && \
     CUDA=$(python -c "import torch; print('cu' + torch.version.cuda.replace('.', ''))") && \
     pip install --no-cache-dir -f https://pytorch-geometric.com/whl/torch-${TORCH}+${CUDA}.html \
     torch-scatter==2.1.2 torch-sparse==0.6.18 torch-cluster==1.6.3 torch-spline-conv==1.2.2 torch-geometric==2.6.1
