@@ -546,6 +546,17 @@ namespace QuantConnect
         }
 
         /// <summary>
+        /// Provides user-facing messages for the <see cref="Brokerages.KrakenBrokerageModel"/> class and its consumers or related classes
+        /// </summary>
+        public static class KrakenBrokerageModel
+        {
+            /// <summary>
+            /// Unsupported conditional order of the market type string message
+            /// </summary>
+            public static string UnsupportedConditionalMarketOrder = "A conditional order of the Market type is not supported. Use a Limit, StopMarket, StopLimit or LimitIfTouched order.";
+        }
+
+        /// <summary>
         /// Provides user-facing messages for the <see cref="Brokerages.TradierBrokerageModel"/> class and its consumers or related classes
         /// </summary>
         public static class TradierBrokerageModel

@@ -117,6 +117,14 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
+            if (order.Properties is KrakenOrderProperties { ConditionalOrder: MarketOrder })
+            {
+                message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
+                    Messages.KrakenBrokerageModel.UnsupportedConditionalMarketOrder);
+
+                return false;
+            }
+
             return base.CanSubmitOrder(security, order, out message);
         }
 
