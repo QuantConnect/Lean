@@ -217,7 +217,8 @@ RUN pip install --no-cache-dir      \
 RUN dwave install --all -y
 
 # Install 'ipopt' solver for 'Pyomo'
-RUN conda install -c conda-forge ipopt==3.14.19 \
+# openmpi is installed in the same command: once ipopt is installed the default conda solver stops loading, and the classic one can take hours to install it
+RUN conda install -y -c conda-forge ipopt==3.14.19 openmpi=5.0.8 \
     && conda clean -y --all
 
 # We install need to install separately else fails to find numpy
@@ -225,10 +226,6 @@ RUN pip install --no-cache-dir iisignature==0.24
 
 # Install spacy models
 RUN python -m spacy download en_core_web_md && python -m spacy download en_core_web_sm
-
-RUN conda config --set solver classic && conda install -y -c conda-forge \
-    openmpi=5.0.8                   \
-    && conda clean -y --all
 
 # Install nltk data
 RUN python -m nltk.downloader -d /usr/share/nltk_data punkt && \
