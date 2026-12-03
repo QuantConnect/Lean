@@ -67,6 +67,16 @@ namespace QuantConnect.Tests.Brokerages.Paper
         [TestCase(new[] { "BZ,nymex,20261230,0", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,2" })]
         // a BZ expiry this fix didn't change is kept, even one the rule gets wrong (2029-03-30 is Good Friday, #10260)
         [TestCase(new[] { "BZ,nymex,20290329,2" }, new[] { "BZ,nymex,20290329,2" })]
+        // a short position moves like a long one
+        [TestCase(new[] { "BZ,nymex,20261231,-2" }, new[] { "BZ,nymex,20261230,-2" })]
+        // two contracts this fix changed move in the same restart, next to holdings that stay
+        [TestCase(new[] { "ES,cme,20261218,1", "BZ,nymex,20261231,2", "BZ,nymex,20260831,-1" }, new[] { "ES,cme,20261218,1", "BZ,nymex,20261230,2", "BZ,nymex,20260828,-1" })]
+        // the same old identifier saved twice is left as it is, as on master
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261231,1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261231,1" })]
+        // a flat row on the old identifier doesn't touch a position already on the corrected one
+        [TestCase(new[] { "BZ,nymex,20261231,0", "BZ,nymex,20261230,2" }, new[] { "BZ,nymex,20261231,0", "BZ,nymex,20261230,2" })]
+        // a flat row is only dropped when the move happens: here another position blocks it, so all rows stay
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,0", "BZ,nymex,20261230,-1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,0", "BZ,nymex,20261230,-1" })]
         public void RestoresSavedFutureHoldingsWithTheCurrentExpiry(string[] saved, string[] expected)
         {
             static (Symbol Symbol, decimal Quantity) Parse(string holding)

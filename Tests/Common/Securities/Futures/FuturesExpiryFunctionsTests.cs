@@ -149,6 +149,8 @@ namespace QuantConnect.Tests.Common.Securities.Futures
         [TestCase("20240201", "20231228")]
         [TestCase("20250201", "20241230")]
         [TestCase("20260201", "20251230")]
+        // 12/31/2027 is in the calendar (US New Year observed) but is a London business day: 12/30 is still the second last
+        [TestCase("20280201", "20271230")]
         public void BrentLastDayFinancialFebruaryFuturesExpireOnTheSecondLastLondonBusinessDay(string input, string expectedStr)
         {
             var date = Time.ParseDate(input);

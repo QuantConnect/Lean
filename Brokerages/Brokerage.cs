@@ -463,37 +463,47 @@ namespace QuantConnect.Brokerages
         /// Moves saved future holdings whose identifier an expiry fix changed to the corrected contract.
         /// A holding keeps its saved identifier when the algorithm already requested that security, or when another
         /// saved holding with a quantity already is, or also moves to, the corrected contract: the setup would set the
-        /// same security's holdings twice and lose one of them. A flat saved row that would block a move is dropped
+        /// same security's holdings twice and lose one of them. When a holding with a quantity moves, flat saved rows
+        /// of the corrected contract are dropped, so they can't overwrite it
         /// </summary>
         private static List<Holding> MoveToCorrectedExpiries(List<Holding> holdings, IEnumerable<Security> securities)
         {
             var requested = securities?.Select(security => security.Symbol).ToHashSet() ?? new HashSet<Symbol>();
-            var targets = holdings.Select(holding => requested.Contains(holding.Symbol)
-                ? holding.Symbol
-                : FuturesExpiryUtilityFunctions.WithCorrectedExpiry(holding.Symbol)).ToList();
+            var saved = holdings.Select(holding => holding.Symbol).ToList();
+            var corrected = saved.Select(symbol => requested.Contains(symbol)
+                ? symbol
+                : FuturesExpiryUtilityFunctions.WithCorrectedExpiry(symbol)).ToList();
 
-            var moveTargets = Enumerable.Range(0, holdings.Count)
-                .Where(i => targets[i] != holdings[i].Symbol && holdings[i].Quantity != 0)
-                .Select(i => targets[i]).ToHashSet();
-            var kept = holdings.Where(holding => holding.Quantity != 0 || !moveTargets.Contains(holding.Symbol)).ToList();
-            foreach (var flat in holdings.Except(kept))
+            var dropped = new HashSet<Holding>();
+            for (var i = 0; i < holdings.Count; i++)
             {
-                Log.Trace($"Brokerage.GetAccountHoldings(): dropping flat saved holding {flat.Symbol.Value} ({flat.Symbol.ID}), another saved holding moves to it");
-            }
-
-            var keptSymbols = kept.Select(holding => holding.Symbol).ToHashSet();
-            var keptTargets = kept.Select(holding => targets[holdings.IndexOf(holding)]).ToList();
-            for (var i = 0; i < kept.Count; i++)
-            {
-                var holding = kept[i];
-                var target = keptTargets[i];
-                if (target != holding.Symbol && !keptSymbols.Contains(target) && keptTargets.Count(other => other == target) == 1)
+                var target = corrected[i];
+                if (target == saved[i]
+                    // another saved holding moves to the same contract
+                    || Enumerable.Range(0, holdings.Count).Any(j => j != i && saved[j] != target && corrected[j] == target))
                 {
-                    Log.Trace($"Brokerage.GetAccountHoldings(): saved future {holding.Symbol.Value} ({holding.Symbol.ID}) has an outdated expiry, using {target.Value} ({target.ID})");
-                    holding.Symbol = target;
+                    continue;
                 }
+
+                var onTarget = Enumerable.Range(0, holdings.Count).Where(j => saved[j] == target).ToList();
+                var moves = holdings[i].Quantity != 0
+                    // flat rows of the corrected contract don't block a position
+                    ? onTarget.All(j => holdings[j].Quantity == 0)
+                    : onTarget.Count == 0;
+                if (!moves)
+                {
+                    continue;
+                }
+
+                foreach (var j in onTarget)
+                {
+                    Log.Trace($"Brokerage.GetAccountHoldings(): dropping flat saved holding {saved[j].Value} ({saved[j].ID}), {saved[i].Value} moves to it");
+                    dropped.Add(holdings[j]);
+                }
+                Log.Trace($"Brokerage.GetAccountHoldings(): saved future {saved[i].Value} ({saved[i].ID}) has an outdated expiry, using {target.Value} ({target.ID})");
+                holdings[i].Symbol = target;
             }
-            return kept;
+            return holdings.Where(holding => !dropped.Contains(holding)).ToList();
         }
 
         /// <summary>

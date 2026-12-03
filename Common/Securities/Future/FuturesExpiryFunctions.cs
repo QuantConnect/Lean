@@ -2294,7 +2294,15 @@ namespace QuantConnect.Securities.Future
                     var twoMonthsPriorToContractMonth = time.AddMonths(-2);
 
                     // The current rule starts with the March 2016 contract, so the February exception starts with February 2017
-                    var n = time.Month == 2 && time.Year >= 2017 ? 2 : 1;
+                    var n = 1;
+                    if (time.Month == 2 && time.Year >= 2017)
+                    {
+                        n = 2;
+                        // December 31 is a London business day: the calendar lists it when the US observes New Year's Day on it
+                        // (2021, 2027), and BZ trades that day. Not counting it as a holiday keeps the February expiry the same
+                        // whether or not the calendar has those dates
+                        holidays = holidays.Where(x => x.Month != 12 || x.Day != 31).ToHashSet();
+                    }
                     var lastBusinessDay = FuturesExpiryUtilityFunctions.NthLastBusinessDay(twoMonthsPriorToContractMonth, n, holidays);
 
                     lastBusinessDay = FuturesExpiryUtilityFunctions.AddBusinessDaysIfHoliday(lastBusinessDay, -1, holidays);
