@@ -606,11 +606,16 @@ namespace QuantConnect.Tests.Engine.Setup
             Assert.AreEqual(currentGoog.ID, algorithm.AddEquity("GOOG").Symbol.ID);
         }
 
-        [TestCase(null)]
+        [TestCase(null, false)]
         // a custom alias saved with the holding still resolves to the position
-        [TestCase("MY-BRENT")]
-        public void PaperTradingRestartRestoresASavedBZG27PositionUnderItsCurrentIdentifier(string alias)
+        [TestCase("MY-BRENT", false)]
+        // also when the algorithm already added the corrected contract, which keeps its own name
+        [TestCase(null, true)]
+        [TestCase("MY-BRENT", true)]
+        public void PaperTradingRestartRestoresASavedBZG27PositionUnderItsCurrentIdentifier(string alias, bool correctedContractRequested)
         {
+            // the cache is static: a name another case registered must not resolve here
+            SymbolCache.Clear();
             // a BZG27 position saved before the February expiry fix, with the identifier of the old expiry
             var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31));
             if (alias != null)
@@ -623,6 +628,10 @@ namespace QuantConnect.Tests.Engine.Setup
             var algorithm = new TestAlgorithm();
             algorithm.SetBrokerageModel(BrokerageName.Default);
             algorithm.SetHistoryProvider(new BrokerageTransactionHandlerTests.BrokerageTransactionHandlerTests.EmptyHistoryProvider());
+            if (correctedContractRequested)
+            {
+                algorithm.AddFutureContract(current);
+            }
             var job = GetJob();
             job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(saved)},\"q\":2,\"a\":60}}]";
 
@@ -646,7 +655,7 @@ namespace QuantConnect.Tests.Engine.Setup
             var futures = algorithm.Securities.Keys.Where(x => x.SecurityType == SecurityType.Future && !x.IsCanonical()).ToList();
             CollectionAssert.AreEqual(new[] { current }, futures);
             Assert.AreEqual(2, algorithm.Portfolio[current].Quantity);
-            Assert.AreEqual(alias ?? "BZ30G27", algorithm.Securities[current].Symbol.Value);
+            Assert.AreEqual(correctedContractRequested ? "BZ30G27" : alias ?? "BZ30G27", algorithm.Securities[current].Symbol.Value);
             Assert.AreEqual(2, algorithm.Portfolio[alias ?? "BZ30G27"].Quantity);
         }
 

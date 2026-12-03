@@ -371,7 +371,8 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// The Brent Last Day Financial (BZ) expiries the UK bank holiday and February fixes changed, from the old expiry to the new one.
+        /// The Brent Last Day Financial (BZ) expiries the UK bank holiday and February fixes changed, from the old expiry to the new one,
+        /// and the expiry BZG28 had before a calendar update.
         /// Only these identifiers are stale: any other BZ expiry, even one the current rule doesn't give, is kept as stored
         /// </summary>
         internal static readonly Dictionary<DateTime, DateTime> BrentLastDayFinancialCorrectedExpiries = new()
@@ -388,6 +389,8 @@ namespace QuantConnect.Securities.Future
             { new DateTime(2025, 12, 31), new DateTime(2025, 12, 30) },
             { new DateTime(2026, 8, 31), new DateTime(2026, 8, 28) },
             { new DateTime(2026, 12, 31), new DateTime(2026, 12, 30) },
+            // BZG28: its identifier until the 2027 holidays were added to the calendar, which made December 31, 2027 a holiday
+            { new DateTime(2027, 12, 31), new DateTime(2027, 12, 30) },
             { new DateTime(2028, 12, 29), new DateTime(2028, 12, 28) },
             { new DateTime(2029, 12, 31), new DateTime(2029, 12, 28) },
             { new DateTime(2030, 12, 31), new DateTime(2030, 12, 30) },

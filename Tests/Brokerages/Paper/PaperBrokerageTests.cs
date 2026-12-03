@@ -67,6 +67,9 @@ namespace QuantConnect.Tests.Brokerages.Paper
         [TestCase(new[] { "BZ,nymex,20261230,0", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,2" })]
         // a BZ expiry this fix didn't change is kept, even one the rule gets wrong (2029-03-30 is Good Friday, #10260)
         [TestCase(new[] { "BZ,nymex,20290329,2" }, new[] { "BZ,nymex,20290329,2" })]
+        // BZG28 saved before the 2027 holidays were added to the calendar, and saved after: both end on 2027-12-30
+        [TestCase(new[] { "BZ,nymex,20271231,2" }, new[] { "BZ,nymex,20271230,2" })]
+        [TestCase(new[] { "BZ,nymex,20271230,2" }, new[] { "BZ,nymex,20271230,2" })]
         // a short position moves like a long one
         [TestCase(new[] { "BZ,nymex,20261231,-2" }, new[] { "BZ,nymex,20261230,-2" })]
         // two contracts this fix changed move in the same restart, next to holdings that stay

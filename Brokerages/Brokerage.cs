@@ -464,7 +464,8 @@ namespace QuantConnect.Brokerages
         /// A holding keeps its saved identifier when the algorithm already requested that security, or when another
         /// saved holding with a quantity already is, or also moves to, the corrected contract: the setup would set the
         /// same security's holdings twice and lose one of them. When a holding with a quantity moves, flat saved rows
-        /// of the corrected contract are dropped, so they can't overwrite it
+        /// of the corrected contract are dropped, so they can't overwrite it. A custom name saved with a moved holding keeps
+        /// resolving to its security
         /// </summary>
         private static List<Holding> MoveToCorrectedExpiries(List<Holding> holdings, IEnumerable<Security> securities)
         {
@@ -502,6 +503,13 @@ namespace QuantConnect.Brokerages
                 }
                 Log.Trace($"Brokerage.GetAccountHoldings(): saved future {saved[i].Value} ({saved[i].ID}) has an outdated expiry, using {target.Value} ({target.ID})");
                 holdings[i].Symbol = target;
+                if (requested.TryGetValue(target, out var existing) && existing.Value != target.Value)
+                {
+                    // the algorithm already has the corrected contract, so the setup won't add it under the saved custom name:
+                    // let that name resolve to the existing security, which keeps its own
+                    SymbolCache.Set(target.Value, existing);
+                    SymbolCache.Set(existing.Value, existing);
+                }
             }
             return holdings.Where(holding => !dropped.Contains(holding)).ToList();
         }
