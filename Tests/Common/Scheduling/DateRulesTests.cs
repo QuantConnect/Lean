@@ -863,6 +863,33 @@ namespace QuantConnect.Tests.Common.Scheduling
             }
         }
 
+        [Test]
+        public void SymbolRulesUseTheTradingDayOfSessionsThatStartTheEveningBefore()
+        {
+            // from December 2026 US equities open Sunday at 21:00, which is the start of Monday's session: Sunday isn't a trading day
+            var rules = GetDateRules();
+            var start = new DateTime(2027, 1, 11);
+            var end = new DateTime(2027, 1, 31);
+
+            // Martin Luther King day is Monday the 18th and trading resumes that evening, the week starts with Tuesday's session
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 11), new DateTime(2027, 1, 19), new DateTime(2027, 1, 25) },
+                rules.WeekStart(Symbols.SPY).GetDates(start, end));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 12), new DateTime(2027, 1, 20), new DateTime(2027, 1, 26) },
+                rules.WeekStart(Symbols.SPY, 1).GetDates(start, end));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 15), new DateTime(2027, 1, 22), new DateTime(2027, 1, 29) },
+                rules.WeekEnd(Symbols.SPY).GetDates(start, end));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 15), new DateTime(2027, 1, 19), new DateTime(2027, 1, 20) },
+                rules.EveryDay(Symbols.SPY, extendedMarketHours: true).GetDates(new DateTime(2027, 1, 15), new DateTime(2027, 1, 20)));
+
+            // August starts on a Sunday, January ends on one and May ends on Memorial day
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 8, 2) },
+                rules.MonthStart(Symbols.SPY).GetDates(new DateTime(2027, 8, 1), new DateTime(2027, 8, 31)));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 29) },
+                rules.MonthEnd(Symbols.SPY).GetDates(new DateTime(2027, 1, 1), new DateTime(2027, 1, 31)));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 5, 28) },
+                rules.MonthEnd(Symbols.SPY).GetDates(new DateTime(2027, 5, 1), new DateTime(2027, 5, 31)));
+        }
+
         [TestCase(5)] // Monday + 5 = Saturday
         [TestCase(6)] // Monday + 6 = Sunday
         public void StartOfWeekWithSymbolOffsetToNonTradableDay(int offset)

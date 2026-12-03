@@ -39,14 +39,16 @@ namespace QuantConnect.Securities
         private IReadOnlyDictionary<DateTime, TimeSpan> _earlyCloses;
         private IReadOnlyDictionary<DateTime, TimeSpan> _lateOpens;
 
-        // these are listed individually for speed
-        private LocalMarketHours _sunday;
-        private LocalMarketHours _monday;
-        private LocalMarketHours _tuesday;
-        private LocalMarketHours _wednesday;
-        private LocalMarketHours _thursday;
-        private LocalMarketHours _friday;
-        private LocalMarketHours _saturday;
+        // the schedules sorted by start date, the last one is the current one
+        private MarketHoursSchedule[] _schedules;
+        // the dates whose session is given explicitly or is the one of a named kind of day
+        private Dictionary<long, IReadOnlyList<MarketHoursSegment>> _dateSessions;
+        // the days whose hours aren't the regular ones of their day of the week.
+        // Null if every session stays within its own date, those days are the dates of the collections above then
+        private HashSet<long> _irregularDates;
+        // the number of days a session can start before, and end after, its own date
+        private int _daysBefore;
+        private int _daysAfter;
         private Dictionary<DayOfWeek, LocalMarketHours> _openHoursByDay;
         private static List<DayOfWeek> daysOfWeek = new List<DayOfWeek>() {
                 DayOfWeek.Sunday,
@@ -86,10 +88,15 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <remarks>
         /// This returns the regular schedule for each day, without taking into account special cases
-        /// such as holidays, early closes, or late opens.
+        /// such as holidays, early closes, or late opens. If the schedule changed through time this is the current one.
         /// In order to get the actual market hours for a specific date, use <see cref="GetMarketHours(DateTime)"/>
         /// </remarks>
         public IReadOnlyDictionary<DayOfWeek, LocalMarketHours> MarketHours => _openHoursByDay;
+
+        /// <summary>
+        /// Gets the schedules of this exchange sorted by the date they start to apply, the last one is the current one
+        /// </summary>
+        internal IReadOnlyList<MarketHoursSchedule> Schedules => _schedules;
 
         /// <summary>
         /// Gets the early closes for this exchange
@@ -151,21 +158,216 @@ namespace QuantConnect.Securities
             _lateOpens = lateOpens;
             _openHoursByDay = marketHoursForEachDayOfWeek;
 
-            SetMarketHoursForDay(DayOfWeek.Sunday, out _sunday);
-            SetMarketHoursForDay(DayOfWeek.Monday, out _monday);
-            SetMarketHoursForDay(DayOfWeek.Tuesday, out _tuesday);
-            SetMarketHoursForDay(DayOfWeek.Wednesday, out _wednesday);
-            SetMarketHoursForDay(DayOfWeek.Thursday, out _thursday);
-            SetMarketHoursForDay(DayOfWeek.Friday, out _friday);
-            SetMarketHoursForDay(DayOfWeek.Saturday, out _saturday);
+            for (var i = 0; i < daysOfWeek.Count; i++)
+            {
+                if (!_openHoursByDay.ContainsKey(daysOfWeek[i]))
+                {
+                    // assign to our dictionary that we're closed this day
+                    _openHoursByDay[daysOfWeek[i]] = LocalMarketHours.ClosedAllDay(daysOfWeek[i]);
+                }
+            }
 
-            // pick the most common market hours duration, if there's a tie, pick the larger duration
-            RegularMarketDuration = _openHoursByDay.Values.GroupBy(lmh => lmh.MarketDuration)
-                .OrderByDescending(grp => grp.Count())
-                .ThenByDescending(grp => grp.Key)
-                .First().Key;
+            // each day of the week is its own session, the same for every date
+            _schedules = new[] { new MarketHoursSchedule(_openHoursByDay) };
 
-            IsMarketAlwaysOpen = CheckIsMarketAlwaysOpen();
+            Initialize();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SecurityExchangeHours"/> class
+        /// </summary>
+        /// <param name="timeZone">The time zone the dates and hours are represented in</param>
+        /// <param name="schedules">The schedules of the exchange, each one applies from its start date until the next one starts</param>
+        /// <param name="dateOverrides">The dates whose session is not the regular one of their day of the week</param>
+        /// <param name="bankHolidayDates">The dates the exchange trades but which are not business days</param>
+        internal SecurityExchangeHours(
+            DateTimeZone timeZone,
+            IEnumerable<MarketHoursSchedule> schedules,
+            IReadOnlyDictionary<DateTime, MarketHoursDateOverride> dateOverrides = null,
+            IEnumerable<DateTime> bankHolidayDates = null)
+        {
+            TimeZone = timeZone;
+            _schedules = (schedules ?? Enumerable.Empty<MarketHoursSchedule>()).OrderBy(x => x.StartDate).ToArray();
+            if (_schedules.Length == 0)
+            {
+                throw new ArgumentException(Messages.SecurityExchangeHours.ScheduleRequired, nameof(schedules));
+            }
+            for (var i = 1; i < _schedules.Length; i++)
+            {
+                if (_schedules[i].StartDate == _schedules[i - 1].StartDate)
+                {
+                    throw new ArgumentException(Messages.SecurityExchangeHours.DuplicateScheduleStartDate(_schedules[i].StartDate), nameof(schedules));
+                }
+            }
+
+            _holidays = new HashSet<long>();
+            _bankHolidays = (bankHolidayDates ?? Enumerable.Empty<DateTime>()).Select(x => x.Date.Ticks).ToHashSet();
+            var earlyCloses = new Dictionary<DateTime, TimeSpan>();
+            var lateOpens = new Dictionary<DateTime, TimeSpan>();
+            if (dateOverrides != null)
+            {
+                foreach (var kvp in dateOverrides)
+                {
+                    var date = kvp.Key.Date;
+                    var dateOverride = kvp.Value;
+                    if (dateOverride.IsClosed)
+                    {
+                        _holidays.Add(date.Ticks);
+                    }
+                    else if (dateOverride.SessionName == null && dateOverride.Session == null)
+                    {
+                        // the regular session, opening later and/or closing earlier
+                        if (dateOverride.Close.HasValue)
+                        {
+                            earlyCloses[date] = dateOverride.Close.Value;
+                        }
+                        if (dateOverride.Open.HasValue)
+                        {
+                            lateOpens[date] = dateOverride.Open.Value;
+                        }
+                    }
+                    else
+                    {
+                        var schedule = GetSchedule(date);
+                        var session = dateOverride.Session;
+                        if (session == null && !schedule.TryGetSession(dateOverride.SessionName, out session))
+                        {
+                            throw new ArgumentException(Messages.SecurityExchangeHours.SessionNotFound(dateOverride.SessionName, date), nameof(dateOverrides));
+                        }
+
+                        _dateSessions ??= new Dictionary<long, IReadOnlyList<MarketHoursSegment>>();
+                        _dateSessions[date.Ticks] = session;
+
+                        // these don't change the session, they let consumers know the regular hours are shorter that date
+                        var regularSession = schedule.GetSession(date.DayOfWeek);
+                        var regularOpen = GetFirstSegmentStart(regularSession);
+                        var regularClose = GetLastSegmentEnd(regularSession);
+                        var open = GetFirstSegmentStart(session);
+                        var close = GetLastSegmentEnd(session);
+                        if (regularClose.HasValue && close.HasValue && close.Value < regularClose.Value)
+                        {
+                            earlyCloses[date] = close.Value;
+                        }
+                        if (regularOpen.HasValue && open.HasValue && open.Value > regularOpen.Value)
+                        {
+                            lateOpens[date] = open.Value;
+                        }
+                    }
+                }
+            }
+            _earlyCloses = earlyCloses;
+            _lateOpens = lateOpens;
+
+            // what doesn't take a date reflects the current schedule
+            var currentSchedule = _schedules[_schedules.Length - 1];
+            _openHoursByDay = daysOfWeek.ToDictionary(day => day, day => currentSchedule.GetMarketHours(day));
+
+            Initialize();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SecurityExchangeHours"/> class with the schedules, holidays, early closes
+        /// and late opens of the given exchange hours, in another time zone. The local dates and times are kept as they are.
+        /// </summary>
+        /// <remarks>Unlike creating new exchange hours from <see cref="MarketHours"/>, which is the current schedule only,
+        /// this keeps the schedules that applied in the past</remarks>
+        /// <param name="timeZone">The time zone the dates and hours are represented in</param>
+        /// <param name="exchangeHours">The exchange hours to copy</param>
+        internal SecurityExchangeHours(DateTimeZone timeZone, SecurityExchangeHours exchangeHours)
+        {
+            if (exchangeHours == null)
+            {
+                throw new ArgumentNullException(nameof(exchangeHours));
+            }
+
+            // none of these change once created, so they can be shared
+            Update(exchangeHours);
+            TimeZone = timeZone;
+        }
+
+        /// <summary>
+        /// Gets the dates whose session is not the regular one of their day of the week, and what replaces it:
+        /// the holidays, the early closes and late opens, and the dates with a session of their own
+        /// </summary>
+        /// <returns>What replaces the regular session, keyed by date</returns>
+        internal Dictionary<DateTime, MarketHoursDateOverride> GetDateOverrides()
+        {
+            var result = new Dictionary<DateTime, MarketHoursDateOverride>();
+            foreach (var kvp in _earlyCloses)
+            {
+                result[kvp.Key.Date] = MarketHoursDateOverride.Times(_lateOpens.TryGetValue(kvp.Key, out var lateOpen) ? lateOpen : null, kvp.Value);
+            }
+            foreach (var kvp in _lateOpens)
+            {
+                if (!_earlyCloses.ContainsKey(kvp.Key))
+                {
+                    result[kvp.Key.Date] = MarketHoursDateOverride.Times(kvp.Value, null);
+                }
+            }
+
+            if (_dateSessions != null)
+            {
+                // a session of its own is what applies that date, its early close and late open are only informative
+                foreach (var kvp in _dateSessions)
+                {
+                    var date = new DateTime(kvp.Key);
+                    result[date] = GetSchedule(date).TryGetSessionName(kvp.Value, out var sessionName)
+                        ? MarketHoursDateOverride.Named(sessionName)
+                        : MarketHoursDateOverride.WithSession(kvp.Value);
+                }
+            }
+
+            // a holiday prevails over anything else
+            foreach (var holiday in _holidays)
+            {
+                result[new DateTime(holiday)] = MarketHoursDateOverride.Closed;
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Creates new exchange hours like these ones, where the regular session of the given days of the week is the given one.
+        /// </summary>
+        /// <remarks>The schedules that applied in the past, the holidays and the bank holidays are kept. On an early close or
+        /// late open date the given session closes earlier or opens later, also if that date had a session of its own</remarks>
+        /// <param name="marketHoursSegments">The segments of the session, such as premarket/market/postmarket</param>
+        /// <param name="days">The days of the week to set the session for</param>
+        /// <returns>The new exchange hours</returns>
+        internal SecurityExchangeHours WithMarketHours(IEnumerable<MarketHoursSegment> marketHoursSegments, IReadOnlyCollection<DayOfWeek> days)
+        {
+            var session = (marketHoursSegments ?? Enumerable.Empty<MarketHoursSegment>()).ToList();
+            var schedules = new List<MarketHoursSchedule>(_schedules.Length);
+            for (var i = 0; i < _schedules.Length; i++)
+            {
+                schedules.Add(_schedules[i].WithSession(session, days));
+            }
+
+            var dateOverrides = GetDateOverrides();
+            if (_dateSessions != null)
+            {
+                foreach (var ticks in _dateSessions.Keys)
+                {
+                    var date = new DateTime(ticks);
+                    if (_holidays.Contains(ticks) || !days.Contains(date.DayOfWeek))
+                    {
+                        continue;
+                    }
+
+                    // the session of this date replaced the regular one, which is being set, so we keep what it meant for the regular hours
+                    var hasLateOpen = _lateOpens.TryGetValue(date, out var lateOpen);
+                    var hasEarlyClose = _earlyCloses.TryGetValue(date, out var earlyClose);
+                    if (hasLateOpen || hasEarlyClose)
+                    {
+                        dateOverrides[date] = MarketHoursDateOverride.Times(hasLateOpen ? lateOpen : null, hasEarlyClose ? earlyClose : null);
+                    }
+                    else
+                    {
+                        dateOverrides.Remove(date);
+                    }
+                }
+            }
+
+            return new SecurityExchangeHours(TimeZone, schedules, dateOverrides, _bankHolidays.Select(ticks => new DateTime(ticks)));
         }
 
         /// <summary>
@@ -236,6 +438,29 @@ namespace QuantConnect.Securities
                 return extendedMarketHours;
             }
             return true;
+        }
+
+        /// <summary>
+        /// Determines if the given date is a trading day, that is, if it has a session of its own.
+        /// </summary>
+        /// <remarks>Unlike <see cref="IsDateOpen"/> this is not about the hours of the calendar day: a session that starts
+        /// the evening before makes that evening open, but the trading day is the one the session belongs to. So for a
+        /// session that runs from Sunday 21:00 to Monday 20:00, Monday is the trading day and Sunday is not</remarks>
+        /// <param name="localDate">The date to check</param>
+        /// <param name="extendedMarketHours">True to consider days with extended market hours only as trading days</param>
+        /// <returns>True if the date has a session, false otherwise</returns>
+        internal bool IsTradingDay(DateTime localDate, bool extendedMarketHours = false)
+        {
+            var session = GetSession(localDate.Date);
+            for (var i = 0; i < session.Count; i++)
+            {
+                if (session[i].State == MarketHoursState.Market)
+                {
+                    return true;
+                }
+            }
+            // a session that only has extended market hours, like sunday for futures
+            return extendedMarketHours && session.Count > 0;
         }
 
         /// <summary>
@@ -328,7 +553,7 @@ namespace QuantConnect.Securities
             do
             {
                 var marketHours = GetMarketHours(time);
-                if (!marketHours.IsClosedAllDay && !_holidays.Contains(time.Date.Ticks))
+                if (!marketHours.IsClosedAllDay)
                 {
                     var marketOpenTimeOfDay = marketHours.GetMarketOpen(time.TimeOfDay, extendedMarketHours, lastDaySegment?.End);
                     // the open found can be the start of the session holding the reference time, so keep searching after that session ends
@@ -408,7 +633,7 @@ namespace QuantConnect.Securities
             do
             {
                 var marketHours = GetMarketHours(time);
-                if (!marketHours.IsClosedAllDay && !_holidays.Contains(time.Date.Ticks))
+                if (!marketHours.IsClosedAllDay)
                 {
                     // Get next day first segment. This is made because we need to check the segment returned
                     // by GetMarketClose() ends at segment.End and not continues in the next segment. We get
@@ -453,41 +678,75 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
+        /// Sets what is derived from the schedules and from the dates whose session is not the regular one
+        /// </summary>
+        private void Initialize()
+        {
+            // pick the most common market hours duration, if there's a tie, pick the larger duration
+            RegularMarketDuration = _openHoursByDay.Values.GroupBy(lmh => lmh.MarketDuration)
+                .OrderByDescending(grp => grp.Count())
+                .ThenByDescending(grp => grp.Key)
+                .First().Key;
+
+            IsMarketAlwaysOpen = CheckIsMarketAlwaysOpen();
+
+            _daysBefore = _schedules.Max(schedule => schedule.DaysBefore);
+            _daysAfter = _schedules.Max(schedule => schedule.DaysAfter);
+            if (_dateSessions != null)
+            {
+                _daysBefore = Math.Max(_daysBefore, _dateSessions.Values.Max(MarketHoursSchedule.GetDaysBefore));
+                _daysAfter = Math.Max(_daysAfter, _dateSessions.Values.Max(MarketHoursSchedule.GetDaysAfter));
+            }
+
+            _irregularDates = null;
+            if (_daysBefore > 0 || _daysAfter > 0)
+            {
+                // a session reaches days other than its own date, so a date without its regular session changes the hours of those days too
+                _irregularDates = new HashSet<long>();
+                foreach (var holiday in _holidays)
+                {
+                    AddIrregularDates(holiday);
+                }
+                foreach (var earlyClose in _earlyCloses.Keys)
+                {
+                    AddIrregularDates(earlyClose.Date.Ticks);
+                }
+                foreach (var lateOpen in _lateOpens.Keys)
+                {
+                    AddIrregularDates(lateOpen.Date.Ticks);
+                }
+                if (_dateSessions != null)
+                {
+                    foreach (var date in _dateSessions.Keys)
+                    {
+                        AddIrregularDates(date);
+                    }
+                }
+                for (var i = 1; i < _schedules.Length; i++)
+                {
+                    // around the date a schedule starts a day can hold parts of sessions from both schedules
+                    AddIrregularDates(_schedules[i].StartDate.Ticks);
+                }
+            }
+        }
+
+        private void AddIrregularDates(long sessionDate)
+        {
+            for (var day = -_daysBefore; day <= _daysAfter; day++)
+            {
+                _irregularDates.Add(sessionDate + day * Time.OneDay.Ticks);
+            }
+        }
+
+        /// <summary>
         /// Check whether the market is always open or not
         /// </summary>
         /// <returns>True if the market is always open, false otherwise</returns>
         private bool CheckIsMarketAlwaysOpen()
         {
-            LocalMarketHours marketHours = null;
             for (var i = 0; i < daysOfWeek.Count; i++)
             {
-                var day = daysOfWeek[i];
-                switch (day)
-                {
-                    case DayOfWeek.Sunday:
-                        marketHours = _sunday;
-                        break;
-                    case DayOfWeek.Monday:
-                        marketHours = _monday;
-                        break;
-                    case DayOfWeek.Tuesday:
-                        marketHours = _tuesday;
-                        break;
-                    case DayOfWeek.Wednesday:
-                        marketHours = _wednesday;
-                        break;
-                    case DayOfWeek.Thursday:
-                        marketHours = _thursday;
-                        break;
-                    case DayOfWeek.Friday:
-                        marketHours = _friday;
-                        break;
-                    case DayOfWeek.Saturday:
-                        marketHours = _saturday;
-                        break;
-                }
-
-                if (!marketHours.IsOpenAllDay)
+                if (!_openHoursByDay[daysOfWeek[i]].IsOpenAllDay)
                 {
                     return false;
                 }
@@ -497,16 +756,64 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Helper to extract market hours from the <see cref="_openHoursByDay"/> dictionary, filling
-        /// in Closed instantes when not present
+        /// Gets the schedule that defines the session of the given date
         /// </summary>
-        private void SetMarketHoursForDay(DayOfWeek dayOfWeek, out LocalMarketHours localMarketHoursForDay)
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private MarketHoursSchedule GetSchedule(DateTime date)
         {
-            if (!_openHoursByDay.TryGetValue(dayOfWeek, out localMarketHoursForDay))
+            var schedules = _schedules;
+            for (var i = schedules.Length - 1; i > 0; i--)
             {
-                // assign to our dictionary that we're closed this day, as well as our local field
-                _openHoursByDay[dayOfWeek] = localMarketHoursForDay = LocalMarketHours.ClosedAllDay(dayOfWeek);
+                if (date >= schedules[i].StartDate)
+                {
+                    return schedules[i];
+                }
             }
+            return schedules[0];
+        }
+
+        /// <summary>
+        /// Determines whether the hours of the given day are not the regular ones of its day of the week
+        /// </summary>
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private bool IsIrregularDate(DateTime date)
+        {
+            if (_irregularDates != null)
+            {
+                return _irregularDates.Contains(date.Ticks);
+            }
+
+            return _holidays.Contains(date.Ticks)
+                || _earlyCloses.ContainsKey(date)
+                || _lateOpens.ContainsKey(date)
+                || _dateSessions != null && _dateSessions.ContainsKey(date.Ticks);
+        }
+
+        /// <summary>
+        /// Gets the session of the given date. The segment times are offsets from the date's midnight,
+        /// so the session can start before the date or end after it.
+        /// </summary>
+        private IReadOnlyList<MarketHoursSegment> GetSession(DateTime date)
+        {
+            if (_holidays.Contains(date.Ticks))
+            {
+                return Array.Empty<MarketHoursSegment>();
+            }
+
+            if (_dateSessions != null && _dateSessions.TryGetValue(date.Ticks, out var dateSession))
+            {
+                return dateSession;
+            }
+
+            var session = GetSchedule(date).GetSession(date.DayOfWeek);
+            var hasEarlyClose = _earlyCloses.TryGetValue(date, out var earlyCloseTime);
+            var hasLateOpen = _lateOpens.TryGetValue(date, out var lateOpenTime);
+            if (!hasEarlyClose && !hasLateOpen)
+            {
+                return session;
+            }
+
+            return ApplyEarlyCloseAndLateOpen(session, hasEarlyClose, earlyCloseTime, hasLateOpen, lateOpenTime);
         }
 
         /// <summary>
@@ -522,56 +829,45 @@ namespace QuantConnect.Securities
         public LocalMarketHours GetMarketHours(DateTime localDateTime)
         {
             var cachedMarketHours = _cachedMarketHours;
-            if (cachedMarketHours?.Date == localDateTime.Date)
+            var date = localDateTime.Date;
+            if (cachedMarketHours?.Date == date)
             {
                 return cachedMarketHours.LocalMarketHours;
             }
 
-            if (_holidays.Contains(localDateTime.Date.Ticks))
-            {
-                var result = LocalMarketHours.ClosedAllDay(localDateTime.DayOfWeek);
-                _cachedMarketHours = new(result, localDateTime);
-                return result;
-            }
-
             LocalMarketHours marketHours;
-            switch (localDateTime.DayOfWeek)
+            if (!IsIrregularDate(date))
             {
-                case DayOfWeek.Sunday:
-                    marketHours = _sunday;
-                    break;
-                case DayOfWeek.Monday:
-                    marketHours = _monday;
-                    break;
-                case DayOfWeek.Tuesday:
-                    marketHours = _tuesday;
-                    break;
-                case DayOfWeek.Wednesday:
-                    marketHours = _wednesday;
-                    break;
-                case DayOfWeek.Thursday:
-                    marketHours = _thursday;
-                    break;
-                case DayOfWeek.Friday:
-                    marketHours = _friday;
-                    break;
-                case DayOfWeek.Saturday:
-                    marketHours = _saturday;
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(localDateTime), localDateTime, null);
+                marketHours = GetSchedule(date).GetMarketHours(date.DayOfWeek);
+            }
+            else if (_irregularDates == null)
+            {
+                // every session stays within its own date, so the hours of the day are the session of the date
+                marketHours = _holidays.Contains(date.Ticks)
+                    ? LocalMarketHours.ClosedAllDay(date.DayOfWeek)
+                    : new LocalMarketHours(date.DayOfWeek, GetSession(date));
+            }
+            else
+            {
+                // the hours of the day are the parts of the sessions of the surrounding dates that fall into it
+                List<MarketHoursSegment> segments = null;
+                for (var dayShift = -_daysAfter; dayShift <= _daysBefore; dayShift++)
+                {
+                    MarketHoursSchedule.AddSessionParts(GetSession(date.AddDays(dayShift)), dayShift, ref segments);
+                }
+                marketHours = MarketHoursSchedule.CreateMarketHours(date.DayOfWeek, segments);
             }
 
-            var hasEarlyClose = _earlyCloses.TryGetValue(localDateTime.Date, out var earlyCloseTime);
-            var hasLateOpen = _lateOpens.TryGetValue(localDateTime.Date, out var lateOpenTime);
-            if (!hasEarlyClose && !hasLateOpen)
-            {
-                _cachedMarketHours = new(marketHours, localDateTime);
-                return marketHours;
-            }
+            _cachedMarketHours = new(marketHours, date);
+            return marketHours;
+        }
 
-            IReadOnlyList<MarketHoursSegment> marketHoursSegments = marketHours.Segments;
-
+        /// <summary>
+        /// Applies an early close and/or a late open to the given session
+        /// </summary>
+        private static IReadOnlyList<MarketHoursSegment> ApplyEarlyCloseAndLateOpen(IReadOnlyList<MarketHoursSegment> marketHoursSegments,
+            bool hasEarlyClose, TimeSpan earlyCloseTime, bool hasLateOpen, TimeSpan lateOpenTime)
+        {
             // If the earlyCloseTime is between a segment, change the close time with it
             // and add it after the segments prior to the earlyCloseTime
             // Otherwise, just take the segments prior to the earlyCloseTime
@@ -649,9 +945,37 @@ namespace QuantConnect.Securities
                 marketHoursSegments = segmentsEarlyClose;
             }
 
-            marketHours = new LocalMarketHours(localDateTime.DayOfWeek, marketHoursSegments);
-            _cachedMarketHours = new(marketHours, localDateTime);
-            return marketHours;
+            return marketHoursSegments;
+        }
+
+        /// <summary>
+        /// Gets the start of the first regular market segment of the session, or of its first segment if it has no regular market hours
+        /// </summary>
+        private static TimeSpan? GetFirstSegmentStart(IReadOnlyList<MarketHoursSegment> session)
+        {
+            for (var i = 0; i < session.Count; i++)
+            {
+                if (session[i].State == MarketHoursState.Market)
+                {
+                    return session[i].Start;
+                }
+            }
+            return session.Count == 0 ? null : session[0].Start;
+        }
+
+        /// <summary>
+        /// Gets the end of the last regular market segment of the session, or of its last segment if it has no regular market hours
+        /// </summary>
+        private static TimeSpan? GetLastSegmentEnd(IReadOnlyList<MarketHoursSegment> session)
+        {
+            for (var i = session.Count - 1; i >= 0; i--)
+            {
+                if (session[i].State == MarketHoursState.Market)
+                {
+                    return session[i].End;
+                }
+            }
+            return session.Count == 0 ? null : session[session.Count - 1].End;
         }
 
         /// <summary>
@@ -699,15 +1023,14 @@ namespace QuantConnect.Securities
 
             _cachedMarketHours = null;
             _holidays = other._holidays;
+            _bankHolidays = other._bankHolidays;
             _earlyCloses = other._earlyCloses;
             _lateOpens = other._lateOpens;
-            _sunday = other._sunday;
-            _monday = other._monday;
-            _tuesday = other._tuesday;
-            _wednesday = other._wednesday;
-            _thursday = other._thursday;
-            _friday = other._friday;
-            _saturday = other._saturday;
+            _schedules = other._schedules;
+            _dateSessions = other._dateSessions;
+            _irregularDates = other._irregularDates;
+            _daysBefore = other._daysBefore;
+            _daysAfter = other._daysAfter;
             _openHoursByDay = other._openHoursByDay;
             TimeZone = other.TimeZone;
             RegularMarketDuration = other.RegularMarketDuration;

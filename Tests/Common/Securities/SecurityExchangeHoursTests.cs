@@ -80,6 +80,51 @@ namespace QuantConnect.Tests.Common.Securities
         }
 
         [Test]
+        public void SetMarketHoursKeepsSchedulesAndCalendarDates()
+        {
+            var hours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+            var exchange = new SecurityExchange(hours);
+            exchange.SetMarketHours(new[] { new MarketHoursSegment(MarketHoursState.Market, TimeSpan.FromHours(10), TimeSpan.FromHours(15)) }, DayOfWeek.Monday);
+
+            // the schedule that applied before US equities started to trade overnight is still there
+            Assert.AreEqual(2, hours.Schedules.Count);
+            Assert.AreEqual(2, exchange.Hours.Schedules.Count);
+
+            // mondays have the new hours, before and after that change. After it the evening is the start of Tuesday's session
+            Assert.AreEqual("Monday: Market: 10:00:00-15:00:00", exchange.Hours.GetMarketHours(new DateTime(2024, 6, 3)).ToString());
+            Assert.AreEqual("Monday: Market: 10:00:00-15:00:00 | Overnight: 21:00:00-1.00:00:00", exchange.Hours.GetMarketHours(new DateTime(2027, 1, 11)).ToString());
+            // and Sunday evening was the start of Monday's session
+            Assert.IsFalse(hours.GetMarketHours(new DateTime(2027, 1, 10)).IsClosedAllDay);
+            Assert.IsTrue(exchange.Hours.GetMarketHours(new DateTime(2027, 1, 10)).IsClosedAllDay);
+
+            // an early close on a Monday applies to the new hours, and holidays are kept
+            Assert.AreEqual("Monday: Market: 10:00:00-13:00:00", exchange.Hours.GetMarketHours(new DateTime(2018, 12, 24)).ToString());
+            Assert.IsTrue(exchange.Hours.GetMarketHours(new DateTime(2024, 1, 15)).IsClosedAllDay);
+
+            // the other days keep the hours of their date: regular days, an early close and a holiday
+            foreach (var date in new[] { new DateTime(2024, 6, 4), new DateTime(2027, 1, 12), new DateTime(2024, 7, 3), new DateTime(2026, 12, 24), new DateTime(2026, 12, 25) })
+            {
+                Assert.AreEqual(hours.GetMarketHours(date).ToString(), exchange.Hours.GetMarketHours(date).ToString(), date.ToStringInvariant());
+            }
+        }
+
+        [Test]
+        public void SetMarketHoursKeepsBankHolidays()
+        {
+            var hours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.CME, "ES", SecurityType.Future).ExchangeHours;
+            Assert.IsNotEmpty(hours.BankHolidays);
+
+            var exchange = new SecurityExchange(hours);
+            exchange.SetMarketHours(new[] { MarketHoursSegment.OpenAllDay() });
+
+            Assert.IsTrue(exchange.Hours.MarketHours.Values.All(x => x.IsOpenAllDay));
+            CollectionAssert.AreEquivalent(hours.BankHolidays, exchange.Hours.BankHolidays);
+            CollectionAssert.AreEquivalent(hours.Holidays, exchange.Hours.Holidays);
+            CollectionAssert.AreEquivalent(hours.EarlyCloses, exchange.Hours.EarlyCloses);
+            CollectionAssert.AreEquivalent(hours.LateOpens, exchange.Hours.LateOpens);
+        }
+
+        [Test]
         public void StartIsOpen()
         {
             var exchangeHours = CreateForexSecurityExchangeHours();

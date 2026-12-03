@@ -38,6 +38,8 @@ using QuantConnect.Securities.Option;
 using QuantConnect.Securities.IndexOption;
 using QuantConnect.Configuration;
 using NodaTime;
+using System.IO;
+using QuantConnect.Logging;
 
 namespace QuantConnect.Tests.Engine.RealTime
 {
@@ -222,6 +224,45 @@ namespace QuantConnect.Tests.Engine.RealTime
             }
         }
 
+        [TestCase(1)]
+        [TestCase(int.MaxValue)]
+        public void KeepsRunningWhenTheMarketHoursCantBeRefreshed(int failures)
+        {
+            using var realTimeHandler = new FailingRefreshLiveTradingRealTimeHandler { Failures = failures };
+
+            var timeProvider = realTimeHandler.PublicTimeProvider;
+            timeProvider.SetCurrentTimeUtc(new DateTime(2023, 5, 30));
+
+            var algorithm = new AlgorithmStub();
+            algorithm.AddEquity("SPY");
+
+            realTimeHandler.Setup(algorithm,
+                new AlgorithmNodePacket(PacketType.AlgorithmNode),
+                new BacktestingResultHandler(),
+                null,
+                new TestTimeLimitManager());
+
+            algorithm.SetFinishedWarmingUp();
+            realTimeHandler.SetTime(timeProvider.GetUtcNow());
+
+            // wait for the internal thread to start
+            WaitUntilActive(realTimeHandler);
+
+            for (var refresh = 1; refresh <= 2; refresh++)
+            {
+                timeProvider.Advance(TimeSpan.FromDays(1));
+
+                // the symbol properties are refreshed after the market hours, which are tried once more when they fail
+                Assert.IsTrue(realTimeHandler.SpdbRefreshed.Wait(5000));
+                realTimeHandler.SpdbRefreshed.Reset();
+
+                var expectedAttempts = failures == 1 ? refresh + 1 : refresh * 2;
+                Assert.AreEqual(expectedAttempts, realTimeHandler.MarketHoursRefreshAttempts);
+                Assert.IsNull(algorithm.RunTimeError);
+                Assert.AreNotEqual(AlgorithmStatus.RuntimeError, algorithm.Status);
+            }
+        }
+
         [TestCase(SecurityType.Equity, typeof(SymbolProperties))]
         [TestCase(SecurityType.Forex, typeof(SymbolProperties))]
         [TestCase(SecurityType.Future, typeof(SymbolProperties))]
@@ -396,6 +437,24 @@ namespace QuantConnect.Tests.Engine.RealTime
                 var mhdb = new MarketHoursDatabase(new Dictionary<SecurityDatabaseKey, MarketHoursDatabase.Entry>() { { key, entry } });
                 MarketHoursDatabase.Merge(mhdb, resetCustomEntries: true);
                 OnSecurityUpdated.Set();
+            }
+        }
+
+        private class FailingRefreshLiveTradingRealTimeHandler : SPDBTestLiveTradingRealTimeHandler
+        {
+            public int Failures { get; set; }
+
+            public int MarketHoursRefreshAttempts { get; private set; }
+
+            internal override TimeSpan DatabaseRefreshRetryDelay => TimeSpan.FromMilliseconds(20);
+
+            protected override void ResetMarketHoursDatabase()
+            {
+                if (MarketHoursRefreshAttempts++ < Failures)
+                {
+                    throw new FormatException("The market hours database can't be read");
+                }
+                base.ResetMarketHoursDatabase();
             }
         }
 
@@ -711,6 +770,141 @@ namespace QuantConnect.Tests.Engine.RealTime
                 {
                     ResetMarketHoursDatabase();
                 }
+            }
+        }
+
+        [TestFixture]
+        [NonParallelizable]
+        public class MarketHoursFileThatCantBeRead
+        {
+            // the first evening US equities open, for the session of the day after
+            private static readonly DateTime FirstEveningOpen = new DateTime(2026, 12, 6, 21, 0, 0);
+
+            private string _originalCacheDataFolder;
+            private string _dataFolder;
+            private string _file;
+            private string _fileV1;
+
+            [SetUp]
+            public void SetUp()
+            {
+                _originalCacheDataFolder = Config.Get("cache-location");
+
+                // a data folder of its own with the two market hours files, so they can be changed
+                var source = Path.Combine(Globals.DataFolder, "market-hours");
+                _dataFolder = Path.Combine(Path.GetTempPath(), $"market-hours-{Guid.NewGuid():N}");
+                var directory = Directory.CreateDirectory(Path.Combine(_dataFolder, "market-hours")).FullName;
+                _file = Path.Combine(directory, MarketHoursDatabase.FileName);
+                _fileV1 = Path.Combine(directory, MarketHoursDatabase.FileNameV1);
+                File.Copy(Path.Combine(source, MarketHoursDatabase.FileName), _file);
+                File.Copy(Path.Combine(source, MarketHoursDatabase.FileNameV1), _fileV1);
+
+                Config.Set("cache-location", _dataFolder);
+                Globals.Reset();
+                MarketHoursDatabase.Reset();
+            }
+
+            [TearDown]
+            public void TearDown()
+            {
+                Config.Set("cache-location", _originalCacheDataFolder);
+                Globals.Reset();
+                MarketHoursDatabase.Reset();
+                Directory.Delete(_dataFolder, true);
+            }
+
+            [Test]
+            public void Version1FileIsUsedWhenStarting()
+            {
+                WriteHalfOfTheFile();
+
+                MarketHoursDatabase database = null;
+                var errors = GetErrorLogs(() => database = MarketHoursDatabase.FromDataFolder());
+
+                Assert.AreEqual(1, errors.Count, string.Join(Environment.NewLine, errors));
+                StringAssert.Contains("can't be read, using 'market-hours-database.json' instead", errors[0]);
+
+                // the version 1 file doesn't have the overnight session
+                var hours = database.GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+                Assert.IsFalse(hours.IsOpen(FirstEveningOpen, extendedMarketHours: true));
+                Assert.IsTrue(hours.IsOpen(FirstEveningOpen.AddHours(13), extendedMarketHours: false));
+            }
+
+            [Test]
+            public void ThrowsWhenStartingWithoutTheVersion1File()
+            {
+                WriteHalfOfTheFile();
+                File.Delete(_fileV1);
+
+                Assert.Catch(() => MarketHoursDatabase.FromDataFolder());
+            }
+
+            [Test]
+            public void RefreshKeepsTheHoursItHas()
+            {
+                var database = MarketHoursDatabase.FromDataFolder();
+                var hours = database.GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+                Assert.IsTrue(hours.IsOpen(FirstEveningOpen, extendedMarketHours: true));
+
+                var text = WriteHalfOfTheFile();
+
+                // the version 1 file is there and it's not used, it would take the overnight session away
+                Assert.Catch(() => database.UpdateDataFolderDatabase());
+
+                Assert.AreSame(database, MarketHoursDatabase.FromDataFolder());
+                Assert.AreSame(hours, database.GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity));
+                Assert.IsTrue(hours.IsOpen(FirstEveningOpen, extendedMarketHours: true));
+
+                // it's refreshed once the file can be read: here the overnight session starts a week later
+                var aWeekLater = text.Replace(@"""from"": ""20261207""", @"""from"": ""20261214""", StringComparison.InvariantCulture);
+                Assert.AreNotEqual(text, aWeekLater);
+                File.WriteAllText(_file, aWeekLater);
+
+                database.UpdateDataFolderDatabase();
+
+                Assert.AreSame(database, MarketHoursDatabase.FromDataFolder());
+                Assert.IsFalse(hours.IsOpen(FirstEveningOpen, extendedMarketHours: true));
+                Assert.IsTrue(hours.IsOpen(FirstEveningOpen.AddDays(7), extendedMarketHours: true));
+            }
+
+            [Test]
+            public void RefreshUsesTheVersion1FileWhenTheOtherOneIsRemoved()
+            {
+                var database = MarketHoursDatabase.FromDataFolder();
+                var hours = database.GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+                Assert.IsTrue(hours.IsOpen(FirstEveningOpen, extendedMarketHours: true));
+
+                File.Delete(_file);
+                var errors = GetErrorLogs(() => database.UpdateDataFolderDatabase());
+
+                Assert.AreEqual(1, errors.Count, string.Join(Environment.NewLine, errors));
+                StringAssert.Contains("was not found, using 'market-hours-database.json' instead", errors[0]);
+                Assert.IsFalse(hours.IsOpen(FirstEveningOpen, extendedMarketHours: true));
+                Assert.IsTrue(hours.IsOpen(FirstEveningOpen.AddHours(13), extendedMarketHours: false));
+            }
+
+            private string WriteHalfOfTheFile()
+            {
+                // like a file that is being written
+                var text = File.ReadAllText(_file);
+                File.WriteAllText(_file, text.Substring(0, text.Length / 2));
+                return text;
+            }
+
+            private static List<string> GetErrorLogs(Action action)
+            {
+                var handler = new QueueLogHandler();
+                var previous = Log.LogHandler;
+                Log.LogHandler = handler;
+                try
+                {
+                    action();
+                }
+                finally
+                {
+                    Log.LogHandler = previous;
+                }
+                return handler.Logs.Where(x => x.MessageType == LogType.Error).Select(x => x.Message).ToList();
             }
         }
 

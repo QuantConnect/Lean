@@ -128,15 +128,8 @@ namespace QuantConnect.Securities
         {
             if (days.IsNullOrEmpty()) days = Enum.GetValues(typeof(DayOfWeek)).OfType<DayOfWeek>().ToArray();
 
-            var marketHours = Hours.MarketHours.ToDictionary();
-            marketHoursSegments = marketHoursSegments as IList<MarketHoursSegment> ?? marketHoursSegments.ToList();
-            foreach (var day in days)
-            {
-                marketHours[day] = new LocalMarketHours(day, marketHoursSegments);
-            }
-
-            // create a new exchange hours instance for the new hours
-            Hours = new SecurityExchangeHours(Hours.TimeZone, Hours.Holidays, marketHours, Hours.EarlyCloses, Hours.LateOpens);
+            // create a new exchange hours instance for the new hours, which keeps the rest of what the current one defines
+            Hours = Hours.WithMarketHours(marketHoursSegments, days);
         }
     }
 }
