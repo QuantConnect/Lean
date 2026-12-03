@@ -451,27 +451,49 @@ namespace QuantConnect.Brokerages
                     return new List<Holding>();
                 }
                 Log.Trace($"Brokerage.GetAccountHoldings(): sourcing holdings from provided brokerage data, found {result.Count} entries");
-                var savedSymbols = result.Select(holding => holding.Symbol).ToHashSet();
-                var currentSymbols = result.Select(holding => FuturesExpiryUtilityFunctions.WithCurrentExpiry(holding.Symbol)).ToList();
-                for (var i = 0; i < result.Count; i++)
-                {
-                    // a saved future keeps the expiry it was stored with, which an expiry rule fix can change later.
-                    // if another saved holding already has, or moves to, the same contract, keep both as they are:
-                    // the setup would set the same security's holdings twice and lose one of them
-                    var holding = result[i];
-                    var current = currentSymbols[i];
-                    if (current != holding.Symbol && !savedSymbols.Contains(current) && currentSymbols.Count(symbol => symbol == current) == 1)
-                    {
-                        Log.Trace($"Brokerage.GetAccountHoldings(): saved future {holding.Symbol.Value} ({holding.Symbol.ID}) has an outdated expiry, using {current.Value} ({current.ID})");
-                        holding.Symbol = current;
-                    }
-                }
-                return result;
+                return MoveToCorrectedExpiries(result, securities);
             }
 
             return securities?.Where(security => security.Holdings.AbsoluteQuantity > 0)
                 .OrderBy(security => security.Symbol)
                 .Select(security => new Holding(security)).ToList() ?? new List<Holding>();
+        }
+
+        /// <summary>
+        /// Moves saved future holdings whose identifier an expiry fix changed to the corrected contract.
+        /// A holding keeps its saved identifier when the algorithm already requested that security, or when another
+        /// saved holding with a quantity already is, or also moves to, the corrected contract: the setup would set the
+        /// same security's holdings twice and lose one of them. A flat saved row that would block a move is dropped
+        /// </summary>
+        private static List<Holding> MoveToCorrectedExpiries(List<Holding> holdings, IEnumerable<Security> securities)
+        {
+            var requested = securities?.Select(security => security.Symbol).ToHashSet() ?? new HashSet<Symbol>();
+            var targets = holdings.Select(holding => requested.Contains(holding.Symbol)
+                ? holding.Symbol
+                : FuturesExpiryUtilityFunctions.WithCorrectedExpiry(holding.Symbol)).ToList();
+
+            var moveTargets = Enumerable.Range(0, holdings.Count)
+                .Where(i => targets[i] != holdings[i].Symbol && holdings[i].Quantity != 0)
+                .Select(i => targets[i]).ToHashSet();
+            var kept = holdings.Where(holding => holding.Quantity != 0 || !moveTargets.Contains(holding.Symbol)).ToList();
+            foreach (var flat in holdings.Except(kept))
+            {
+                Log.Trace($"Brokerage.GetAccountHoldings(): dropping flat saved holding {flat.Symbol.Value} ({flat.Symbol.ID}), another saved holding moves to it");
+            }
+
+            var keptSymbols = kept.Select(holding => holding.Symbol).ToHashSet();
+            var keptTargets = kept.Select(holding => targets[holdings.IndexOf(holding)]).ToList();
+            for (var i = 0; i < kept.Count; i++)
+            {
+                var holding = kept[i];
+                var target = keptTargets[i];
+                if (target != holding.Symbol && !keptSymbols.Contains(target) && keptTargets.Count(other => other == target) == 1)
+                {
+                    Log.Trace($"Brokerage.GetAccountHoldings(): saved future {holding.Symbol.Value} ({holding.Symbol.ID}) has an outdated expiry, using {target.Value} ({target.ID})");
+                    holding.Symbol = target;
+                }
+            }
+            return kept;
         }
 
         /// <summary>

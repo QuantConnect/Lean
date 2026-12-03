@@ -160,6 +160,20 @@ namespace QuantConnect.Tests.Common.Securities.Futures
         }
 
         [Test]
+        public void BrentLastDayFinancialCorrectedExpiriesMatchTheCurrentRule()
+        {
+            var canonical = Symbol.Create(QuantConnect.Securities.Futures.Energy.BrentLastDayFinancial, SecurityType.Future, Market.NYMEX);
+            var expiration = FuturesExpiryFunctions.FuturesExpiryDictionary[canonical];
+            foreach (var (oldExpiry, newExpiry) in FuturesExpiryUtilityFunctions.BrentLastDayFinancialCorrectedExpiries)
+            {
+                // the contract month is two months after the expiry month
+                var contractMonth = new DateTime(oldExpiry.Year, oldExpiry.Month, 1).AddMonths(2);
+                Assert.AreEqual(newExpiry, expiration(contractMonth), $"contract month {contractMonth:yyyy-MM}");
+                Assert.AreNotEqual(oldExpiry, newExpiry);
+            }
+        }
+
+        [Test]
         public void BrentLastDayFinancialFebruaryFutureBeforeTheRuleChangeKeepsItsExpiry()
         {
             // BZG16 predates the rule that starts with the March 2016 contract, so the February exception doesn't apply

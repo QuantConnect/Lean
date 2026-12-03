@@ -62,6 +62,11 @@ namespace QuantConnect.Tests.Brokerages.Paper
         // the old and the new BZG27 identifiers are both saved: both are kept, so neither overwrites the other
         [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,-1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,-1" })]
         [TestCase(new[] { "BZ,nymex,20261230,-1", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,-1", "BZ,nymex,20261231,2" })]
+        // a flat row on the corrected identifier is dropped, so it can't block the move or overwrite the moved position
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,0" }, new[] { "BZ,nymex,20261230,2" })]
+        [TestCase(new[] { "BZ,nymex,20261230,0", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,2" })]
+        // a BZ expiry this fix didn't change is kept, even one the rule gets wrong (2029-03-30 is Good Friday, #10260)
+        [TestCase(new[] { "BZ,nymex,20290329,2" }, new[] { "BZ,nymex,20290329,2" })]
         public void RestoresSavedFutureHoldingsWithTheCurrentExpiry(string[] saved, string[] expected)
         {
             static (Symbol Symbol, decimal Quantity) Parse(string holding)
@@ -81,6 +86,27 @@ namespace QuantConnect.Tests.Brokerages.Paper
             var holdings = brokerage.GetAccountHoldings();
 
             CollectionAssert.AreEqual(expected.Select(Parse).ToList(), holdings.Select(x => (x.Symbol, x.Quantity)).ToList());
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void KeepsASavedFutureHoldingTheAlgorithmRequested(bool requestOldIdentifier)
+        {
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31));
+            var corrected = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 30));
+            var job = new LiveNodePacket();
+            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(saved)},\"q\":2,\"a\":60}}]";
+
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            // the algorithm asked for one of the two identifiers in its initialization
+            algorithm.AddFutureContract(requestOldIdentifier ? saved : corrected);
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            var holdings = brokerage.GetAccountHoldings();
+
+            Assert.AreEqual(1, holdings.Count);
+            Assert.AreEqual(requestOldIdentifier ? saved : corrected, holdings[0].Symbol);
+            Assert.AreEqual(2, holdings[0].Quantity);
         }
 
         [Test]

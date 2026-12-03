@@ -371,51 +371,48 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Futures whose expiry rule was corrected, so a stored contract can carry the expiry of the previous rule.
-        /// They list a single contract per contract month: other futures, such as VX with its weeklies, can have
-        /// several contracts in the same month, and moving one to the rule's expiry would turn it into another contract
+        /// The Brent Last Day Financial (BZ) expiries the UK bank holiday and February fixes changed, from the old expiry to the new one.
+        /// Only these identifiers are stale: any other BZ expiry, even one the current rule doesn't give, is kept as stored
         /// </summary>
-        private static readonly HashSet<Symbol> CorrectedExpiryRules = new()
+        internal static readonly Dictionary<DateTime, DateTime> BrentLastDayFinancialCorrectedExpiries = new()
         {
-            // Brent Last Day Financial: UK bank holidays and the February contract
-            Symbol.Create(Futures.Energy.BrentLastDayFinancial, SecurityType.Future, Market.NYMEX)
+            { new DateTime(2016, 12, 30), new DateTime(2016, 12, 29) },
+            { new DateTime(2017, 12, 29), new DateTime(2017, 12, 28) },
+            { new DateTime(2018, 12, 31), new DateTime(2018, 12, 28) },
+            { new DateTime(2019, 12, 31), new DateTime(2019, 12, 30) },
+            { new DateTime(2020, 8, 31), new DateTime(2020, 8, 28) },
+            { new DateTime(2020, 12, 31), new DateTime(2020, 12, 30) },
+            { new DateTime(2022, 12, 30), new DateTime(2022, 12, 29) },
+            { new DateTime(2023, 12, 29), new DateTime(2023, 12, 28) },
+            { new DateTime(2024, 12, 31), new DateTime(2024, 12, 30) },
+            { new DateTime(2025, 12, 31), new DateTime(2025, 12, 30) },
+            { new DateTime(2026, 8, 31), new DateTime(2026, 8, 28) },
+            { new DateTime(2026, 12, 31), new DateTime(2026, 12, 30) },
+            { new DateTime(2028, 12, 29), new DateTime(2028, 12, 28) },
+            { new DateTime(2029, 12, 31), new DateTime(2029, 12, 28) },
+            { new DateTime(2030, 12, 31), new DateTime(2030, 12, 30) },
+            { new DateTime(2031, 12, 31), new DateTime(2031, 12, 30) },
+            { new DateTime(2032, 12, 31), new DateTime(2032, 12, 30) },
+            { new DateTime(2033, 12, 30), new DateTime(2033, 12, 29) },
+            { new DateTime(2034, 12, 29), new DateTime(2034, 12, 28) },
         };
 
+        private static readonly Symbol BrentLastDayFinancial = Symbol.Create(Futures.Energy.BrentLastDayFinancial, SecurityType.Future, Market.NYMEX);
+
         /// <summary>
-        /// Gets the future contract with the expiry the current expiry rule gives for its contract month,
-        /// for the futures whose expiry rule was corrected. A stored symbol keeps the expiry it was created with
+        /// Gets the contract a stored future symbol stands for after an expiry fix changed its identifier.
+        /// A stored symbol keeps the expiry it was created with
         /// </summary>
         /// <param name="future">The future contract, such as a saved holding's symbol</param>
-        /// <returns>The same symbol if its expiry is current, its rule wasn't corrected, or it can't be moved to another expiry
-        /// of the same contract month, else the symbol with the current expiry</returns>
-        internal static Symbol WithCurrentExpiry(Symbol future)
+        /// <returns>The symbol with the corrected expiry if its expiry was changed by a fix, else the same symbol</returns>
+        internal static Symbol WithCorrectedExpiry(Symbol future)
         {
-            if (future.SecurityType != SecurityType.Future || future.IsCanonical() || !CorrectedExpiryRules.Contains(future.Canonical)
-                || !FuturesExpiryFunctions.FuturesExpiryDictionary.TryGetValue(future.Canonical, out var expiryFunction))
+            if (future.SecurityType == SecurityType.Future && future.Canonical == BrentLastDayFinancial
+                && BrentLastDayFinancialCorrectedExpiries.TryGetValue(future.ID.Date, out var corrected))
             {
-                return future;
+                return Symbol.CreateFuture(future.ID.Symbol, future.ID.Market, corrected);
             }
-
-            var contractMonth = GetFutureContractMonth(future);
-            DateTime expiry;
-            try
-            {
-                expiry = expiryFunction(contractMonth);
-            }
-            catch (Exception)
-            {
-                // a rule that can't resolve this contract month leaves the stored symbol as it is
-                return future;
-            }
-            if (expiry == future.ID.Date)
-            {
-                return future;
-            }
-
-            var current = Symbol.CreateFuture(future.ID.Symbol, future.ID.Market, expiry);
-            // the contract month comes from the expiry and a fixed month offset, which some rules don't follow:
-            // keep the stored symbol unless the new expiry maps back to the same contract month
-            return GetFutureContractMonth(current) == contractMonth ? current : future;
+            return future;
         }
 
         /// <summary>
