@@ -16,6 +16,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using NUnit.Framework;
@@ -47,29 +48,39 @@ namespace QuantConnect.Tests.Brokerages.Paper
     [TestFixture]
     public class PaperBrokerageTests
     {
+        // each holding is "ticker,market,expiry,quantity"
         // BZG27 saved before the February expiry fix: stored with 2026-12-31, the current rule gives 2026-12-30
-        [TestCase("BZ", Market.NYMEX, "20261231", "20261230")]
+        [TestCase(new[] { "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,2" })]
         // an expiry that didn't change is restored as it is
-        [TestCase("ES", Market.CME, "20261218", "20261218")]
-        // 6L expires the month before its contract month, which the contract month helper doesn't know (#9890):
-        // the April 2026 contract is restored as it is, not moved to the March contract
-        [TestCase("6L", Market.CME, "20260331", "20260331")]
-        public void RestoresSavedFutureHoldingsWithTheCurrentExpiry(string ticker, string market, string storedExpiry, string expectedExpiry)
+        [TestCase(new[] { "ES,cme,20261218,2" }, new[] { "ES,cme,20261218,2" })]
+        // 6L expires the month before its contract month: the April 2026 contract is restored as it is
+        [TestCase(new[] { "6L,cme,20260331,2" }, new[] { "6L,cme,20260331,2" })]
+        // a VX weekly is not the monthly of its contract month: only the corrected futures (BZ) are moved
+        [TestCase(new[] { "VX,cfe,20261209,2" }, new[] { "VX,cfe,20261209,2" })]
+        // a VX weekly and the monthly of the same month are different contracts: both are restored as they are
+        [TestCase(new[] { "VX,cfe,20261209,2", "VX,cfe,20261216,-1" }, new[] { "VX,cfe,20261209,2", "VX,cfe,20261216,-1" })]
+        // the old and the new BZG27 identifiers are both saved: both are kept, so neither overwrites the other
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,-1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,-1" })]
+        [TestCase(new[] { "BZ,nymex,20261230,-1", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,-1", "BZ,nymex,20261231,2" })]
+        public void RestoresSavedFutureHoldingsWithTheCurrentExpiry(string[] saved, string[] expected)
         {
-            var stored = Symbol.CreateFuture(ticker, market, Time.ParseDate(storedExpiry));
-            var expected = Symbol.CreateFuture(ticker, market, Time.ParseDate(expectedExpiry));
+            static (Symbol Symbol, decimal Quantity) Parse(string holding)
+            {
+                var parts = holding.Split(',');
+                return (Symbol.CreateFuture(parts[0], parts[1], Time.ParseDate(parts[2])), decimal.Parse(parts[3], CultureInfo.InvariantCulture));
+            }
+
             var job = new LiveNodePacket();
             // the saved holdings as the live results store them
-            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(stored)},\"q\":2,\"a\":60}}]";
+            job.BrokerageData["live-holdings"] = "[" + string.Join(",", saved.Select(Parse)
+                .Select(x => $"{{\"symbol\":{JsonConvert.SerializeObject(x.Symbol)},\"q\":{x.Quantity.ToStringInvariant()},\"a\":60}}")) + "]";
 
             var algorithm = new AlgorithmStub(new MockDataFeed());
             using var brokerage = new PaperBrokerage(algorithm, job);
 
             var holdings = brokerage.GetAccountHoldings();
 
-            Assert.AreEqual(1, holdings.Count);
-            Assert.AreEqual(expected, holdings[0].Symbol);
-            Assert.AreEqual(2, holdings[0].Quantity);
+            CollectionAssert.AreEqual(expected.Select(Parse).ToList(), holdings.Select(x => (x.Symbol, x.Quantity)).ToList());
         }
 
         [Test]

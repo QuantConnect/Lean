@@ -20,8 +20,10 @@ using System.Collections.Generic;
 using System.Linq;
 using Moq;
 using NUnit.Framework;
+using Newtonsoft.Json;
 using QuantConnect.Algorithm;
 using QuantConnect.Brokerages;
+using QuantConnect.Brokerages.Paper;
 using QuantConnect.Interfaces;
 using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Lean.Engine.RealTime;
@@ -602,6 +604,42 @@ namespace QuantConnect.Tests.Engine.Setup
             Assert.AreEqual("GOOGL", security.Symbol.Value);
             Assert.AreEqual(googl.ID, SymbolCache.GetSymbol("GOOGL").ID);
             Assert.AreEqual(currentGoog.ID, algorithm.AddEquity("GOOG").Symbol.ID);
+        }
+
+        [Test]
+        public void PaperTradingRestartRestoresASavedBZG27PositionUnderItsCurrentIdentifier()
+        {
+            // a BZG27 position saved before the February expiry fix, with the identifier of the old expiry
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31));
+            var current = SymbolRepresentation.ParseFutureSymbol("BZG27");
+            Assert.AreEqual(new DateTime(2026, 12, 30), current.ID.Date);
+
+            var algorithm = new TestAlgorithm();
+            algorithm.SetBrokerageModel(BrokerageName.Default);
+            algorithm.SetHistoryProvider(new BrokerageTransactionHandlerTests.BrokerageTransactionHandlerTests.EmptyHistoryProvider());
+            var job = GetJob();
+            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(saved)},\"q\":2,\"a\":60}}]";
+
+            var resultHandler = new Mock<IResultHandler>();
+            var transactionHandler = new Mock<ITransactionHandler>();
+            var realTimeHandler = new Mock<IRealTimeHandler>();
+            transactionHandler.Setup(x => x.GetOpenOrders(It.IsAny<Func<Order, bool>>())).Returns(new List<Order>());
+            algorithm.Transactions.SetOrderProcessor(transactionHandler.Object);
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            using var setupHandler = new BrokerageSetupHandler();
+
+            IBrokerageFactory factory;
+            setupHandler.CreateBrokerage(job, algorithm, out factory);
+            factory.Dispose();
+
+            Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(_dataManager.UniverseSelection, algorithm, brokerage, job, resultHandler.Object,
+                transactionHandler.Object, realTimeHandler.Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
+
+            // the position is added once, under the identifier the algorithm resolves for the contract today
+            var futures = algorithm.Securities.Keys.Where(x => x.SecurityType == SecurityType.Future && !x.IsCanonical()).ToList();
+            CollectionAssert.AreEqual(new[] { current }, futures);
+            Assert.AreEqual(2, algorithm.Portfolio[current].Quantity);
         }
 
         [Test]

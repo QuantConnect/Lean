@@ -451,11 +451,16 @@ namespace QuantConnect.Brokerages
                     return new List<Holding>();
                 }
                 Log.Trace($"Brokerage.GetAccountHoldings(): sourcing holdings from provided brokerage data, found {result.Count} entries");
-                foreach (var holding in result)
+                var savedSymbols = result.Select(holding => holding.Symbol).ToHashSet();
+                var currentSymbols = result.Select(holding => FuturesExpiryUtilityFunctions.WithCurrentExpiry(holding.Symbol)).ToList();
+                for (var i = 0; i < result.Count; i++)
                 {
-                    // a saved future keeps the expiry it was stored with, which an expiry rule fix can change later
-                    var current = FuturesExpiryUtilityFunctions.WithCurrentExpiry(holding.Symbol);
-                    if (current != holding.Symbol)
+                    // a saved future keeps the expiry it was stored with, which an expiry rule fix can change later.
+                    // if another saved holding already has, or moves to, the same contract, keep both as they are:
+                    // the setup would set the same security's holdings twice and lose one of them
+                    var holding = result[i];
+                    var current = currentSymbols[i];
+                    if (current != holding.Symbol && !savedSymbols.Contains(current) && currentSymbols.Count(symbol => symbol == current) == 1)
                     {
                         Log.Trace($"Brokerage.GetAccountHoldings(): saved future {holding.Symbol.Value} ({holding.Symbol.ID}) has an outdated expiry, using {current.Value} ({current.ID})");
                         holding.Symbol = current;

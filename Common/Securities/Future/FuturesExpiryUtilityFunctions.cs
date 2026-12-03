@@ -371,15 +371,26 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Gets the future contract with the expiry the current expiry rule gives for its contract month.
-        /// A stored symbol keeps the expiry it was created with, which an expiry rule fix can change later
+        /// Futures whose expiry rule was corrected, so a stored contract can carry the expiry of the previous rule.
+        /// They list a single contract per contract month: other futures, such as VX with its weeklies, can have
+        /// several contracts in the same month, and moving one to the rule's expiry would turn it into another contract
+        /// </summary>
+        private static readonly HashSet<Symbol> CorrectedExpiryRules = new()
+        {
+            // Brent Last Day Financial: UK bank holidays and the February contract
+            Symbol.Create(Futures.Energy.BrentLastDayFinancial, SecurityType.Future, Market.NYMEX)
+        };
+
+        /// <summary>
+        /// Gets the future contract with the expiry the current expiry rule gives for its contract month,
+        /// for the futures whose expiry rule was corrected. A stored symbol keeps the expiry it was created with
         /// </summary>
         /// <param name="future">The future contract, such as a saved holding's symbol</param>
-        /// <returns>The same symbol if its expiry is current, or it can't be moved to another expiry of the same contract month,
-        /// else the symbol with the current expiry</returns>
+        /// <returns>The same symbol if its expiry is current, its rule wasn't corrected, or it can't be moved to another expiry
+        /// of the same contract month, else the symbol with the current expiry</returns>
         internal static Symbol WithCurrentExpiry(Symbol future)
         {
-            if (future.SecurityType != SecurityType.Future || future.IsCanonical()
+            if (future.SecurityType != SecurityType.Future || future.IsCanonical() || !CorrectedExpiryRules.Contains(future.Canonical)
                 || !FuturesExpiryFunctions.FuturesExpiryDictionary.TryGetValue(future.Canonical, out var expiryFunction))
             {
                 return future;
