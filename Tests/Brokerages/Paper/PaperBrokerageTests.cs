@@ -19,6 +19,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using NUnit.Framework;
+using Newtonsoft.Json;
 using QuantConnect.Orders;
 using QuantConnect.Brokerages;
 using QuantConnect.Orders.Fees;
@@ -46,6 +47,31 @@ namespace QuantConnect.Tests.Brokerages.Paper
     [TestFixture]
     public class PaperBrokerageTests
     {
+        // BZG27 saved before the February expiry fix: stored with 2026-12-31, the current rule gives 2026-12-30
+        [TestCase("BZ", Market.NYMEX, "20261231", "20261230")]
+        // an expiry that didn't change is restored as it is
+        [TestCase("ES", Market.CME, "20261218", "20261218")]
+        // 6L expires the month before its contract month, which the contract month helper doesn't know (#9890):
+        // the April 2026 contract is restored as it is, not moved to the March contract
+        [TestCase("6L", Market.CME, "20260331", "20260331")]
+        public void RestoresSavedFutureHoldingsWithTheCurrentExpiry(string ticker, string market, string storedExpiry, string expectedExpiry)
+        {
+            var stored = Symbol.CreateFuture(ticker, market, Time.ParseDate(storedExpiry));
+            var expected = Symbol.CreateFuture(ticker, market, Time.ParseDate(expectedExpiry));
+            var job = new LiveNodePacket();
+            // the saved holdings as the live results store them
+            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(stored)},\"q\":2,\"a\":60}}]";
+
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            var holdings = brokerage.GetAccountHoldings();
+
+            Assert.AreEqual(1, holdings.Count);
+            Assert.AreEqual(expected, holdings[0].Symbol);
+            Assert.AreEqual(2, holdings[0].Quantity);
+        }
+
         [Test]
         public void AppliesDividendDistributionDirectlyToPortfolioCashBook()
         {

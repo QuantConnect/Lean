@@ -375,7 +375,8 @@ namespace QuantConnect.Securities.Future
         /// A stored symbol keeps the expiry it was created with, which an expiry rule fix can change later
         /// </summary>
         /// <param name="future">The future contract, such as a saved holding's symbol</param>
-        /// <returns>The same symbol if its expiry is current or it has no expiry rule, else the symbol with the current expiry</returns>
+        /// <returns>The same symbol if its expiry is current, or it can't be moved to another expiry of the same contract month,
+        /// else the symbol with the current expiry</returns>
         internal static Symbol WithCurrentExpiry(Symbol future)
         {
             if (future.SecurityType != SecurityType.Future || future.IsCanonical()
@@ -384,17 +385,26 @@ namespace QuantConnect.Securities.Future
                 return future;
             }
 
+            var contractMonth = GetFutureContractMonth(future);
             DateTime expiry;
             try
             {
-                expiry = expiryFunction(GetFutureContractMonth(future));
+                expiry = expiryFunction(contractMonth);
             }
             catch (Exception)
             {
                 // a rule that can't resolve this contract month leaves the stored symbol as it is
                 return future;
             }
-            return expiry == future.ID.Date ? future : Symbol.CreateFuture(future.ID.Symbol, future.ID.Market, expiry);
+            if (expiry == future.ID.Date)
+            {
+                return future;
+            }
+
+            var current = Symbol.CreateFuture(future.ID.Symbol, future.ID.Market, expiry);
+            // the contract month comes from the expiry and a fixed month offset, which some rules don't follow:
+            // keep the stored symbol unless the new expiry maps back to the same contract month
+            return GetFutureContractMonth(current) == contractMonth ? current : future;
         }
 
         /// <summary>

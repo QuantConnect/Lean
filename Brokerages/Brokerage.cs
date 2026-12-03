@@ -23,6 +23,7 @@ using QuantConnect.Logging;
 using System.Threading.Tasks;
 using QuantConnect.Interfaces;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Future;
 using QuantConnect.Orders.Fees;
 using System.Collections.Generic;
 using System.Collections.Concurrent;
@@ -450,6 +451,16 @@ namespace QuantConnect.Brokerages
                     return new List<Holding>();
                 }
                 Log.Trace($"Brokerage.GetAccountHoldings(): sourcing holdings from provided brokerage data, found {result.Count} entries");
+                foreach (var holding in result)
+                {
+                    // a saved future keeps the expiry it was stored with, which an expiry rule fix can change later
+                    var current = FuturesExpiryUtilityFunctions.WithCurrentExpiry(holding.Symbol);
+                    if (current != holding.Symbol)
+                    {
+                        Log.Trace($"Brokerage.GetAccountHoldings(): saved future {holding.Symbol.Value} ({holding.Symbol.ID}) has an outdated expiry, using {current.Value} ({current.ID})");
+                        holding.Symbol = current;
+                    }
+                }
                 return result;
             }
 
