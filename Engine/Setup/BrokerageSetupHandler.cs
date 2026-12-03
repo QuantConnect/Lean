@@ -31,6 +31,7 @@ using QuantConnect.Lean.Engine.TransactionHandlers;
 using QuantConnect.Logging;
 using QuantConnect.Packets;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Future;
 using QuantConnect.Util;
 
 namespace QuantConnect.Lean.Engine.Setup
@@ -428,6 +429,8 @@ namespace QuantConnect.Lean.Engine.Setup
                 {
                     Log.Trace("BrokerageSetupHandler.Setup(): Has existing holding: " + holding);
 
+                    holding.Symbol = WithCurrentFutureExpiry(holding.Symbol);
+
                     // verify existing holding security type
                     Security security;
                     if (!GetOrAddUnrequestedSecurity(algorithm, holding.Symbol, holding.Type, out security))
@@ -471,6 +474,20 @@ namespace QuantConnect.Lean.Engine.Setup
             return true;
         }
 
+        /// <summary>
+        /// A saved future contract keeps the expiry it was stored with: move it to the current expiry rule's one,
+        /// so it is the same security the algorithm resolves for that contract today
+        /// </summary>
+        private static Symbol WithCurrentFutureExpiry(Symbol symbol)
+        {
+            var current = FuturesExpiryUtilityFunctions.WithCurrentExpiry(symbol);
+            if (current != symbol)
+            {
+                Log.Trace($"BrokerageSetupHandler.Setup(): Future {symbol.Value} ({symbol.ID}) expiry is outdated, using {current.Value} ({current.ID})");
+            }
+            return current;
+        }
+
         private bool GetOrAddUnrequestedSecurity(IAlgorithm algorithm, Symbol symbol, SecurityType securityType, out Security security)
         {
             return algorithm.GetOrAddUnrequestedSecurity(symbol, out security,
@@ -505,6 +522,8 @@ namespace QuantConnect.Lean.Engine.Setup
                     }
                     continue;
                 }
+
+                order.Symbol = WithCurrentFutureExpiry(order.Symbol);
 
                 // verify existing holding security type
                 Security security;

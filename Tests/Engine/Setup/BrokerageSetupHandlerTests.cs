@@ -604,6 +604,52 @@ namespace QuantConnect.Tests.Engine.Setup
             Assert.AreEqual(currentGoog.ID, algorithm.AddEquity("GOOG").Symbol.ID);
         }
 
+        // BZG27 saved before the February expiry fix: stored with 2026-12-31, the current rule gives 2026-12-30
+        [TestCase("BZ", Market.NYMEX, "20261231", "20261230")]
+        // an expiry that didn't change restores as it is
+        [TestCase("ES", Market.CME, "20261218", "20261218")]
+        public void RestoresFutureHoldingsAndOrdersWithTheCurrentExpiry(string ticker, string market, string storedExpiry, string currentExpiry)
+        {
+            var stored = Symbol.CreateFuture(ticker, market, Time.ParseDate(storedExpiry));
+            var current = Symbol.CreateFuture(ticker, market, Time.ParseDate(currentExpiry));
+
+            var algorithm = new TestAlgorithm();
+            algorithm.SetBrokerageModel(BrokerageName.InteractiveBrokersBrokerage);
+            algorithm.SetHistoryProvider(new BrokerageTransactionHandlerTests.BrokerageTransactionHandlerTests.EmptyHistoryProvider());
+            var job = GetJob();
+
+            var resultHandler = new Mock<IResultHandler>();
+            var transactionHandler = new Mock<ITransactionHandler>();
+            var realTimeHandler = new Mock<IRealTimeHandler>();
+            var brokerage = new Mock<IBrokerage>();
+
+            var order = new LimitOrder(stored, 1, 50m, new DateTime(2026, 11, 27));
+            brokerage.Setup(x => x.IsConnected).Returns(true);
+            brokerage.Setup(x => x.AccountBaseCurrency).Returns(Currencies.USD);
+            brokerage.Setup(x => x.GetCashBalance()).Returns(new List<CashAmount>());
+            brokerage.Setup(x => x.GetAccountHoldings()).Returns(new List<Holding>
+            {
+                new Holding { Symbol = stored, Quantity = 2, AveragePrice = 60 }
+            });
+            brokerage.Setup(x => x.GetOpenOrders()).Returns(new List<Order> { order });
+
+            using var setupHandler = new BrokerageSetupHandler();
+
+            IBrokerageFactory factory;
+            setupHandler.CreateBrokerage(job, algorithm, out factory);
+            factory.Dispose();
+
+            Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(_dataManager.UniverseSelection, algorithm, brokerage.Object, job, resultHandler.Object,
+                transactionHandler.Object, realTimeHandler.Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
+
+            // the position is restored once, under the identifier the algorithm resolves for the contract today
+            var futures = algorithm.Securities.Keys.Where(x => x.SecurityType == SecurityType.Future && !x.IsCanonical()).ToList();
+            Assert.AreEqual(1, futures.Count);
+            Assert.AreEqual(current, futures[0]);
+            Assert.AreEqual(2, algorithm.Portfolio[current].Quantity);
+            Assert.AreEqual(current, order.Symbol);
+        }
+
         [Test]
         public void RestoredEquityUsesTheCurrentTickerWhenTheAlgorithmTimeIsHistorical()
         {
