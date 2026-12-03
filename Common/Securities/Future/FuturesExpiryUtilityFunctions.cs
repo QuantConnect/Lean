@@ -410,7 +410,10 @@ namespace QuantConnect.Securities.Future
             if (future.SecurityType == SecurityType.Future && future.Canonical == BrentLastDayFinancial
                 && BrentLastDayFinancialCorrectedExpiries.TryGetValue(future.ID.Date, out var corrected))
             {
-                return Symbol.CreateFuture(future.ID.Symbol, future.ID.Market, corrected);
+                var sid = SecurityIdentifier.GenerateFuture(corrected, future.ID.Symbol, future.ID.Market);
+                // a saved symbol can carry a custom name: keep it, and generate the default one again for the corrected expiry
+                var value = future.Value != Symbol.GetAlias(future.ID) ? future.Value : Symbol.GetAlias(sid);
+                return new Symbol(sid, value, null);
             }
             return future;
         }

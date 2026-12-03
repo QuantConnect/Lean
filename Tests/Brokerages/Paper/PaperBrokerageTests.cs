@@ -120,6 +120,23 @@ namespace QuantConnect.Tests.Brokerages.Paper
         }
 
         [Test]
+        public void KeepsACustomAliasOnAMovedFutureHolding()
+        {
+            // a saved symbol can carry a custom name, which only the deserialized symbol keeps
+            var saved = new Symbol(Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31)).ID, "MY-BRENT", null);
+            var job = new LiveNodePacket();
+            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(saved)},\"q\":2,\"a\":60}}]";
+
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            var holding = brokerage.GetAccountHoldings().Single();
+
+            Assert.AreEqual(Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 30)), holding.Symbol);
+            Assert.AreEqual("MY-BRENT", holding.Symbol.Value);
+        }
+
+        [Test]
         public void AppliesDividendDistributionDirectlyToPortfolioCashBook()
         {
             // init algorithm

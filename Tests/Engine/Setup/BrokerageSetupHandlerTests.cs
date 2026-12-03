@@ -606,11 +606,17 @@ namespace QuantConnect.Tests.Engine.Setup
             Assert.AreEqual(currentGoog.ID, algorithm.AddEquity("GOOG").Symbol.ID);
         }
 
-        [Test]
-        public void PaperTradingRestartRestoresASavedBZG27PositionUnderItsCurrentIdentifier()
+        [TestCase(null)]
+        // a custom alias saved with the holding still resolves to the position
+        [TestCase("MY-BRENT")]
+        public void PaperTradingRestartRestoresASavedBZG27PositionUnderItsCurrentIdentifier(string alias)
         {
             // a BZG27 position saved before the February expiry fix, with the identifier of the old expiry
             var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31));
+            if (alias != null)
+            {
+                saved = new Symbol(saved.ID, alias, null);
+            }
             var current = SymbolRepresentation.ParseFutureSymbol("BZG27");
             Assert.AreEqual(new DateTime(2026, 12, 30), current.ID.Date);
 
@@ -640,6 +646,8 @@ namespace QuantConnect.Tests.Engine.Setup
             var futures = algorithm.Securities.Keys.Where(x => x.SecurityType == SecurityType.Future && !x.IsCanonical()).ToList();
             CollectionAssert.AreEqual(new[] { current }, futures);
             Assert.AreEqual(2, algorithm.Portfolio[current].Quantity);
+            Assert.AreEqual(alias ?? "BZ30G27", algorithm.Securities[current].Symbol.Value);
+            Assert.AreEqual(2, algorithm.Portfolio[alias ?? "BZ30G27"].Quantity);
         }
 
         [Test]
