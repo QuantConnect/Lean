@@ -758,5 +758,38 @@ namespace QuantConnect
                 return Invariant($"{order.Type} order is not supported by RBI. Currently, only Market Order, Limit Order, StopMarket Order and StopLimit Order are supported.");
             }
         }
+
+        /// <summary>
+        /// Provides user-facing messages for the <see cref="Brokerages.Trading212BrokerageModel"/> class and its consumers or related classes
+        /// </summary>
+        public static class Trading212BrokerageModel
+        {
+            /// <summary>
+            /// Returns a message indicating that short selling is not supported
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public static string ShortSellingNotSupported(Orders.Order order)
+            {
+                return Invariant($"Trading 212 is long only and does not support short selling, but an order with quantity {order.Quantity} would open or increase a short position.");
+            }
+
+            /// <summary>
+            /// Returns a message indicating that the security is not listed on a market the brokerage supports
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public static string UnsupportedEquityMarket(Securities.Security security)
+            {
+                return Invariant($"Trading 212 only accepts US-listed shares and ETFs, so {security.Symbol.Value} ({security.Symbol.ID.Market}) is not supported.");
+            }
+
+            /// <summary>
+            /// Returns a message indicating that an order cannot be amended
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public static string OrderUpdateNotSupported(Orders.Order order)
+            {
+                return Invariant($"Trading 212's public API cannot amend an order, so order {order.Id} ({order.Symbol}) has to be cancelled and placed again instead of being updated.");
+            }
+        }
     }
 }
