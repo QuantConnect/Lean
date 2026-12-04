@@ -90,10 +90,17 @@ namespace QuantConnect.Securities
             lock (DataFolderDatabaseLock)
             {
                 Reset();
-                var newDatabase = _loadFromFromDataFolder();
-                Merge(newDatabase, resetCustomEntries: false);
-                // Make sure we keep this as the data folder database
-                DataFolderDatabase = (T)this;
+                try
+                {
+                    var newDatabase = _loadFromFromDataFolder();
+                    Merge(newDatabase, resetCustomEntries: false);
+                }
+                finally
+                {
+                    // Make sure we keep this as the data folder database, also when the new one can't be read:
+                    // what this one holds is used until it can
+                    DataFolderDatabase = (T)this;
+                }
             }
         }
 

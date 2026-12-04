@@ -137,7 +137,7 @@ namespace QuantConnect.Scheduling
         public IDateRule EveryDay(Symbol symbol, bool extendedMarketHours = false)
         {
             var securitySchedule = GetSecurityExchangeHours(symbol);
-            return new FuncDateRule($"{symbol.Value}: EveryDay", (start, end) => Time.EachTradeableDay(securitySchedule, start, end, extendedMarketHours));
+            return new FuncDateRule($"{symbol.Value}: EveryDay", (start, end) => Time.EachDay(start, end).Where(date => securitySchedule.IsTradingDay(date, extendedMarketHours)));
         }
 
         /// <summary>
@@ -439,15 +439,14 @@ namespace QuantConnect.Scheduling
         public IDateRule WeekStart(Symbol symbol, int daysOffset = 0, bool extendedMarketHours = true)
         {
             var securitySchedule = GetSecurityExchangeHours(symbol);
-            var tradingDays = securitySchedule.MarketHours.Values
-                .Where(x => x.IsClosedAllDay == false).OrderBy(x => x.DayOfWeek).ToList();
+            var tradingDays = GetTradingDaysOfWeek(securitySchedule);
 
             // Limit offsets to securities weekly schedule
             if (daysOffset > tradingDays.Count - 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(daysOffset),
-                    $"DateRules.WeekStart() : {tradingDays.First().DayOfWeek}+{daysOffset} is out of range for {symbol}'s schedule," +
-                    $" please use an offset between 0 - {tradingDays.Count - 1}; Schedule : {string.Join(", ", tradingDays.Select(x => x.DayOfWeek))}");
+                    $"DateRules.WeekStart() : {tradingDays.First()}+{daysOffset} is out of range for {symbol}'s schedule," +
+                    $" please use an offset between 0 - {tradingDays.Count - 1}; Schedule : {string.Join(", ", tradingDays)}");
             }
 
             // Create the new DateRule and return it
@@ -493,15 +492,14 @@ namespace QuantConnect.Scheduling
         public IDateRule WeekEnd(Symbol symbol, int daysOffset = 0, bool extendedMarketHours = true)
         {
             var securitySchedule = GetSecurityExchangeHours(symbol);
-            var tradingDays = securitySchedule.MarketHours.Values
-                .Where(x => x.IsClosedAllDay == false).OrderBy(x => x.DayOfWeek).ToList();
+            var tradingDays = GetTradingDaysOfWeek(securitySchedule);
 
             // Limit offsets to securities weekly schedule
             if (daysOffset > tradingDays.Count - 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(daysOffset),
-                    $"DateRules.WeekEnd() : {tradingDays.Last().DayOfWeek}-{daysOffset} is out of range for {symbol}'s schedule," +
-                    $" please use an offset between 0 - {tradingDays.Count - 1}; Schedule : {string.Join(", ", tradingDays.Select(x => x.DayOfWeek))}");
+                    $"DateRules.WeekEnd() : {tradingDays.Last()}-{daysOffset} is out of range for {symbol}'s schedule," +
+                    $" please use an offset between 0 - {tradingDays.Count - 1}; Schedule : {string.Join(", ", tradingDays)}");
             }
 
             // Create the new DateRule and return it
@@ -539,8 +537,9 @@ namespace QuantConnect.Scheduling
             // By default the scheduled date is the given day
             var scheduledDate = baseDay;
 
-            // If its not open on this day find the next trading day by searching in the given direction
-            if (!securityExchangeHours.IsDateOpen(scheduledDate, extendedMarketHours))
+            // If its not a trading day find the next one by searching in the given direction. A day that only holds the start
+            // of the next day's session, like the evening before, is not a trading day itself
+            if (!securityExchangeHours.IsTradingDay(scheduledDate, extendedMarketHours))
             {
                 scheduledDate = searchForward
                     ? securityExchangeHours.GetNextTradingDay(scheduledDate)
@@ -679,6 +678,16 @@ namespace QuantConnect.Scheduling
             return BaseIterator(securitySchedule, start, end, offset, searchForward, beginningOfStartOfYear, endOfEndYear, baseDateFunc, boundaryDateFunc, extendedMarketHours);
         }
 
+        /// <summary>
+        /// Gets the days of the week that have a session in the current schedule of the exchange. A day that only holds
+        /// the start of the next day's session is not one of them.
+        /// </summary>
+        private static List<DayOfWeek> GetTradingDaysOfWeek(SecurityExchangeHours securitySchedule)
+        {
+            var schedule = securitySchedule.Schedules[securitySchedule.Schedules.Count - 1];
+            return Enum.GetValues<DayOfWeek>().Where(day => schedule.GetSession(day).Count > 0).ToList();
+        }
+
         private static IEnumerable<DateTime> WeekIterator(SecurityExchangeHours securitySchedule, DateTime start, DateTime end, int offset, bool searchForward, bool extendedMarketHours)
         {
             // Determine the weekly base day and boundary to schedule off of
@@ -697,12 +706,11 @@ namespace QuantConnect.Scheduling
             else
             {
                 // Fetch the securities schedule 
-                var weeklySchedule = securitySchedule.MarketHours.Values
-                    .Where(x => x.IsClosedAllDay == false).OrderBy(x => x.DayOfWeek).ToList();
+                var weeklySchedule = GetTradingDaysOfWeek(securitySchedule);
 
                 // Determine our weekly base day and boundary for this security
-                weeklyBaseDay = searchForward ? weeklySchedule.First().DayOfWeek : weeklySchedule.Last().DayOfWeek;
-                weeklyBoundaryDay = searchForward ? weeklySchedule.Last().DayOfWeek : weeklySchedule.First().DayOfWeek;
+                weeklyBaseDay = searchForward ? weeklySchedule.First() : weeklySchedule.Last();
+                weeklyBoundaryDay = searchForward ? weeklySchedule.Last() : weeklySchedule.First();
             }
 
             // Iterate all days between the beginning of "start" week, through end of "end" week.

@@ -54,6 +54,11 @@ namespace QuantConnect.Lean.Engine.RealTime
         protected virtual ITimeProvider TimeProvider { get; } = RealTimeProvider.Instance;
 
         /// <summary>
+        /// The time to wait before trying once more to refresh a database that could not be read
+        /// </summary>
+        internal virtual TimeSpan DatabaseRefreshRetryDelay => TimeSpan.FromSeconds(10);
+
+        /// <summary>
         /// Boolean flag indicating thread state.
         /// </summary>
         public override bool IsActive { get; protected set; }
@@ -72,8 +77,8 @@ namespace QuantConnect.Lean.Engine.RealTime
 
             Add(new ScheduledEvent("RefreshMarketHoursAndSymbolProperties", times, (name, triggerTime) =>
             {
-                ResetMarketHoursDatabase();
-                ResetSymbolPropertiesDatabase();
+                RefreshDatabase("market hours database", ResetMarketHoursDatabase);
+                RefreshDatabase("symbol properties database", ResetSymbolPropertiesDatabase);
             }));
         }
 
@@ -173,9 +178,38 @@ namespace QuantConnect.Lean.Engine.RealTime
         }
 
         /// <summary>
-        /// Resets the market hours database, forcing a reload when reused.
-        /// Called in tests where multiple algorithms are run sequentially,
-        /// and we need to guarantee that every test starts with the same environment.
+        /// Refreshes a database from its file. A file that can't be read doesn't stop the algorithm: it could be in the middle
+        /// of being written, so it's read once more after a wait, and if it still can't be read the database keeps what it has
+        /// until the next refresh
+        /// </summary>
+        private void RefreshDatabase(string name, Action refresh)
+        {
+            try
+            {
+                refresh();
+            }
+            catch (Exception exception)
+            {
+                Log.Error(exception, $"LiveTradingRealTimeHandler.RefreshDatabase(): failed to update the {name}, trying again in {DatabaseRefreshRetryDelay}");
+                if (_cancellationTokenSource.Token.WaitHandle.WaitOne(DatabaseRefreshRetryDelay))
+                {
+                    // we are exiting
+                    return;
+                }
+
+                try
+                {
+                    refresh();
+                }
+                catch (Exception retryException)
+                {
+                    Log.Error(retryException, $"LiveTradingRealTimeHandler.RefreshDatabase(): failed to update the {name}, the current one is kept until the next refresh");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Updates the market hours database with what its file holds now
         /// </summary>
         protected virtual void ResetMarketHoursDatabase()
         {

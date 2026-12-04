@@ -29,68 +29,106 @@ namespace QuantConnect.Util
     /// <summary>
     /// Provides json conversion for the <see cref="MarketHoursDatabase"/> class
     /// </summary>
-    public class MarketHoursDatabaseJsonConverter : TypeChangeJsonConverter<MarketHoursDatabase, MarketHoursDatabaseJsonConverter.MarketHoursDatabaseJson>
+    /// <remarks>The root of the json holds the database once per version of the format, keyed by the version number, so a new
+    /// version of the format can be added to the file without breaking the versions of Lean that read the ones it has:
+    /// each reads the latest version it supports and skips the rest. The database is written in the current version only,
+    /// see <see cref="MarketHoursDatabaseJson"/>. The version 1 format, a file without versions, can still be read</remarks>
+    public class MarketHoursDatabaseJsonConverter : JsonConverter
     {
         /// <summary>
-        /// Convert the input value to a value to be serialized
+        /// Determines whether this instance can convert the specified object type
         /// </summary>
-        /// <param name="value">The input value to be converted before serialization</param>
-        /// <returns>A new instance of TResult that is to be serialized</returns>
-        protected override MarketHoursDatabaseJson Convert(MarketHoursDatabase value)
+        /// <param name="objectType">Type of the object</param>
+        /// <returns>True if this instance can convert the specified object type</returns>
+        public override bool CanConvert(Type objectType)
         {
-            return new MarketHoursDatabaseJson(value);
+            return typeof(MarketHoursDatabase) == objectType;
         }
 
         /// <summary>
-        /// Converts the input value to be deserialized
+        /// Reads the database from the latest version of the format the json holds that this version of Lean supports
         /// </summary>
-        /// <param name="value">The deserialized value that needs to be converted to T</param>
-        /// <returns>The converted value</returns>
-        protected override MarketHoursDatabase Convert(MarketHoursDatabaseJson value)
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
-            return value.Convert();
+            if (reader.TokenType == JsonToken.Null)
+            {
+                return null;
+            }
+            if (reader.TokenType != JsonToken.StartObject)
+            {
+                throw new FormatException($"Invalid market hours database, an object is expected and '{reader.TokenType}' was found");
+            }
+
+            MarketHoursDatabase result = null;
+#pragma warning disable 618 // The version 1 format is read until its file is removed
+            Dictionary<string, MarketHoursDatabaseEntryJsonV1> version1Entries = null;
+            var versions = new List<int>();
+            // the text can end before the database does, like in a file that was not fully written, which is an error
+            while (MarketHoursDatabaseJson.ReadToken(reader) && reader.TokenType == JsonToken.PropertyName)
+            {
+                var name = (string)reader.Value;
+                MarketHoursDatabaseJson.ReadToken(reader);
+                if (int.TryParse(name.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var version))
+                {
+                    versions.Add(version);
+                    if (version == MarketHoursDatabaseJson.FormatVersion && result == null)
+                    {
+                        result = MarketHoursDatabaseJson.Read(reader);
+                    }
+                    else
+                    {
+                        // a version this version of Lean doesn't read, or doesn't need to
+                        reader.Skip();
+                    }
+                }
+                else if (name.Equals("entries", StringComparison.OrdinalIgnoreCase))
+                {
+                    // a file without versions is in the version 1 format, which is only read
+                    version1Entries = new JsonSerializer().Deserialize<Dictionary<string, MarketHoursDatabaseEntryJsonV1>>(reader);
+                }
+                else
+                {
+                    Log.Error($"MarketHoursDatabaseJsonConverter.ReadJson(): the market hours database has the property '{name}', which is not known and is ignored");
+                    reader.Skip();
+                }
+            }
+
+            if (result != null)
+            {
+                return result;
+            }
+            if (versions.Count > 0)
+            {
+                throw new NotSupportedException($"The market hours database holds version {string.Join(", ", versions)} of its format, " +
+                    $"the supported version is {MarketHoursDatabaseJson.FormatVersion}. Please update Lean.");
+            }
+            return new MarketHoursDatabaseJsonV1 { Entries = version1Entries ?? new() }.Convert();
+#pragma warning restore 618
         }
 
         /// <summary>
-        /// Creates an instance of the un-projected type to be deserialized
+        /// Writes the database in the current version of the format
         /// </summary>
-        /// <param name="type">The input object type, this is the data held in the token</param>
-        /// <param name="token">The input data to be converted into a T</param>
-        /// <returns>A new instance of T that is to be serialized using default rules</returns>
-        protected override MarketHoursDatabase Create(Type type, JToken token)
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
         {
-            var jobject = (JObject) token;
-            var instance = jobject.ToObject<MarketHoursDatabaseJson>();
-            return Convert(instance);
+            writer.WriteStartObject();
+            writer.WritePropertyName(MarketHoursDatabaseJson.FormatVersion.ToStringInvariant());
+            serializer.Serialize(writer, new MarketHoursDatabaseJson((MarketHoursDatabase)value));
+            writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Defines the json structure of the market-hours-database.json file
+        /// Defines the json structure of the version 1 market hours database file, market-hours-database.json
         /// </summary>
         [JsonObject(MemberSerialization.OptIn)]
-        public class MarketHoursDatabaseJson
+        [Obsolete("The version 1 format of the market hours database, market-hours-database.json, is replaced by market-hours.json and will be removed.")]
+        internal class MarketHoursDatabaseJsonV1
         {
             /// <summary>
             /// The entries in the market hours database, keyed by <see cref="SecurityDatabaseKey"/>
             /// </summary>
             [JsonProperty("entries")]
-            public Dictionary<string, MarketHoursDatabaseEntryJson> Entries { get; set; }
-
-            /// <summary>
-            /// Initializes a new instance of the <see cref="MarketHoursDatabaseJson"/> class
-            /// </summary>
-            /// <param name="database">The database instance to copy</param>
-            public MarketHoursDatabaseJson(MarketHoursDatabase database)
-            {
-                if (database == null) return;
-                Entries = new Dictionary<string, MarketHoursDatabaseEntryJson>();
-                foreach (var kvp in database.ExchangeHoursListing)
-                {
-                    var key = kvp.Key;
-                    var entry = kvp.Value;
-                    Entries[key.ToString()] = new MarketHoursDatabaseEntryJson(entry);
-                }
-            }
+            public Dictionary<string, MarketHoursDatabaseEntryJsonV1> Entries { get; set; } = new();
 
             /// <summary>
             /// Converts this json representation to the <see cref="MarketHoursDatabase"/> type
@@ -99,7 +137,7 @@ namespace QuantConnect.Util
             public MarketHoursDatabase Convert()
             {
                 // first we parse the entries keys so that later we can sort by security type
-                var entries = new Dictionary<SecurityDatabaseKey, MarketHoursDatabaseEntryJson>(Entries.Count);
+                var entries = new Dictionary<SecurityDatabaseKey, MarketHoursDatabaseEntryJsonV1>(Entries.Count);
                 foreach (var entry in Entries)
                 {
                     try
@@ -160,10 +198,11 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Defines the json structure of a single entry in the market-hours-database.json file
+        /// Defines the json structure of a single entry in the version 1 market hours database file, market-hours-database.json
         /// </summary>
         [JsonObject(MemberSerialization.OptIn)]
-        public class MarketHoursDatabaseEntryJson
+        [Obsolete("The version 1 format of the market hours database, market-hours-database.json, is replaced by market-hours.json and will be removed.")]
+        internal class MarketHoursDatabaseEntryJsonV1
         {
             /// <summary>
             /// The data's raw time zone
@@ -244,35 +283,6 @@ namespace QuantConnect.Util
             public List<string> BankHolidays { get; set; } = new();
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="MarketHoursDatabaseEntryJson"/> class
-            /// </summary>
-            /// <param name="entry">The entry instance to copy</param>
-            public MarketHoursDatabaseEntryJson(MarketHoursDatabase.Entry entry)
-            {
-                if (entry == null) return;
-                DataTimeZone = entry.DataTimeZone.Id;
-                var hours = entry.ExchangeHours;
-                ExchangeTimeZone = hours.TimeZone.Id;
-                SetSegmentsForDay(hours, DayOfWeek.Sunday, out var sunday);
-                Sunday = sunday;
-                SetSegmentsForDay(hours, DayOfWeek.Monday, out var monday);
-                Monday = monday;
-                SetSegmentsForDay(hours, DayOfWeek.Tuesday, out var tuesday);
-                Tuesday = tuesday;
-                SetSegmentsForDay(hours, DayOfWeek.Wednesday, out var wednesday);
-                Wednesday = wednesday;
-                SetSegmentsForDay(hours, DayOfWeek.Thursday, out var thursday);
-                Thursday = thursday;
-                SetSegmentsForDay(hours, DayOfWeek.Friday, out var friday);
-                Friday = friday;
-                SetSegmentsForDay(hours, DayOfWeek.Saturday, out var saturday);
-                Saturday = saturday;
-                Holidays = hours.Holidays.Select(x => x.ToString("M/d/yyyy", CultureInfo.InvariantCulture)).ToList();
-                EarlyCloses = entry.ExchangeHours.EarlyCloses.ToDictionary(pair => pair.Key.ToString("M/d/yyyy", CultureInfo.InvariantCulture), pair => pair.Value);
-                LateOpens = entry.ExchangeHours.LateOpens.ToDictionary(pair => pair.Key.ToString("M/d/yyyy", CultureInfo.InvariantCulture), pair => pair.Value);
-            }
-
-            /// <summary>
             /// Converts this json representation to the <see cref="MarketHoursDatabase.Entry"/> type
             /// </summary>
             /// <returns>A new instance of the <see cref="MarketHoursDatabase.Entry"/> class</returns>
@@ -351,19 +361,6 @@ namespace QuantConnect.Util
 
                 var exchangeHours = new SecurityExchangeHours(exchangeTimeZone, holidayDates, hours, earlyCloses, lateOpens, bankHolidayDates);
                 return new MarketHoursDatabase.Entry(DateTimeZoneProviders.Tzdb[DataTimeZone], exchangeHours);
-            }
-
-            private void SetSegmentsForDay(SecurityExchangeHours hours, DayOfWeek day, out List<MarketHoursSegment> segments)
-            {
-                LocalMarketHours local;
-                if (hours.MarketHours.TryGetValue(day, out local))
-                {
-                    segments = local.Segments.ToList();
-                }
-                else
-                {
-                    segments = new List<MarketHoursSegment>();
-                }
             }
 
             /// <summary>

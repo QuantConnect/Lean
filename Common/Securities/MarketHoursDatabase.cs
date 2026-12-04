@@ -17,6 +17,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using Newtonsoft.Json;
 using NodaTime;
 using QuantConnect.Configuration;
@@ -36,6 +37,16 @@ namespace QuantConnect.Securities
         private readonly bool _forceExchangeAlwaysOpen = Config.GetBool("force-exchange-always-open");
 
         private static MarketHoursDatabase _alwaysOpenMarketHoursDatabase;
+
+        /// <summary>
+        /// The name of the market hours database file, which holds the database once per version of its format
+        /// </summary>
+        internal const string FileName = "market-hours.json";
+
+        /// <summary>
+        /// The name of the market hours database file in its version 1 format, which is used if <see cref="FileName"/> is not found
+        /// </summary>
+        internal const string FileNameV1 = "market-hours-database.json";
 
         /// <summary>
         /// Gets all the exchange hours held by this provider
@@ -71,7 +82,9 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <param name="exchangeHours">The full listing of exchange hours by key</param>
         public MarketHoursDatabase(Dictionary<SecurityDatabaseKey, Entry> exchangeHours)
-            : base(exchangeHours, FromDataFolder, (entry, other) => entry.Update(other))
+            // a database that is being updated doesn't use the version 1 file when the other one can't be read: it throws,
+            // so the hours it already has are kept
+            : base(exchangeHours, () => FromDataFolder(useVersion1IfInvalid: false), (entry, other) => entry.Update(other))
         {
         }
 
@@ -117,14 +130,45 @@ namespace QuantConnect.Securities
         /// <returns>A <see cref="MarketHoursDatabase"/> class that represents the data in the market-hours folder</returns>
         public static MarketHoursDatabase FromDataFolder()
         {
+            return FromDataFolder(useVersion1IfInvalid: true);
+        }
+
+        /// <summary>
+        /// Gets the market hours database of the data folder, reading it if required
+        /// </summary>
+        /// <param name="useVersion1IfInvalid">True to read the version 1 file when the other one can't be read</param>
+        private static MarketHoursDatabase FromDataFolder(bool useVersion1IfInvalid)
+        {
             if (DataFolderDatabase == null)
             {
                 lock (DataFolderDatabaseLock)
                 {
                     if (DataFolderDatabase == null)
                     {
-                        var path = Path.Combine(Globals.GetDataFolderPath("market-hours"), "market-hours-database.json");
-                        DataFolderDatabase = FromFile(path);
+                        var directory = Globals.GetDataFolderPath("market-hours");
+                        var path = Path.Combine(directory, FileName);
+                        var pathV1 = Path.Combine(directory, FileNameV1);
+                        if (!File.Exists(path))
+                        {
+                            // a data folder that was not updated yet only has the version 1 file
+                            Log.Error(Messages.MarketHoursDatabase.FileNotFound(path, FileNameV1));
+                            path = pathV1;
+                        }
+                        else if (useVersion1IfInvalid && File.Exists(pathV1))
+                        {
+                            try
+                            {
+                                DataFolderDatabase = FromFile(path);
+                            }
+                            catch (Exception exception)
+                            {
+                                // nothing runs without market hours, so the version 1 file is used while it exists
+                                Log.Error(exception, $"MarketHoursDatabase.FromDataFolder(): '{path}' can't be read, using '{FileNameV1}' instead, " +
+                                    "which is out of date and will stop being read");
+                                path = pathV1;
+                            }
+                        }
+                        DataFolderDatabase ??= FromFile(path);
                     }
                 }
             }
@@ -133,13 +177,17 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Reads the specified file as a market hours database instance
+        /// Reads the specified file as a market hours database instance, in any of its format versions
         /// </summary>
+        /// <remarks>The entries are built the first time they are used, so what's wrong in one is known when it's used</remarks>
         /// <param name="path">The market hours database file path</param>
         /// <returns>A new instance of the <see cref="MarketHoursDatabase"/> class</returns>
         public static MarketHoursDatabase FromFile(string path)
         {
-            return JsonConvert.DeserializeObject<MarketHoursDatabase>(File.ReadAllText(path));
+            // the file is read at once, so it's not open while it's parsed nor later: what the entries are built from is kept
+            // in memory. Dates are read as the text they are
+            using var reader = new JsonTextReader(new StreamReader(new MemoryStream(File.ReadAllBytes(path)))) { DateParseHandling = DateParseHandling.None };
+            return JsonSerializer.CreateDefault().Deserialize<MarketHoursDatabase>(reader);
         }
 
         /// <summary>
@@ -281,14 +329,44 @@ namespace QuantConnect.Securities
         /// </summary>
         public class Entry
         {
+            private readonly object _lock = new();
+            // builds this entry the first time it's used, null once it's built
+            private Func<Entry> _factory;
+            private DateTimeZone _dataTimeZone;
+            private SecurityExchangeHours _exchangeHours;
+
             /// <summary>
             /// Gets the raw data time zone for this entry
             /// </summary>
-            public DateTimeZone DataTimeZone { get; private set; }
+            public DateTimeZone DataTimeZone
+            {
+                get
+                {
+                    Build();
+                    return _dataTimeZone;
+                }
+                private set
+                {
+                    _dataTimeZone = value;
+                }
+            }
+
             /// <summary>
             /// Gets the exchange hours for this entry
             /// </summary>
-            public SecurityExchangeHours ExchangeHours { get; init; }
+            public SecurityExchangeHours ExchangeHours
+            {
+                get
+                {
+                    Build();
+                    return _exchangeHours;
+                }
+                init
+                {
+                    _exchangeHours = value;
+                }
+            }
+
             /// <summary>
             /// Initializes a new instance of the <see cref="Entry"/> class
             /// </summary>
@@ -300,10 +378,57 @@ namespace QuantConnect.Securities
                 ExchangeHours = exchangeHours;
             }
 
+            /// <summary>
+            /// Initializes a new instance of the <see cref="Entry"/> class that is built the first time it's used: an algorithm
+            /// uses a few of the entries of the database, and building them all takes most of the time it takes to load it
+            /// </summary>
+            /// <param name="factory">Creates the entry, it throws if the entry is not valid</param>
+            internal Entry(Func<Entry> factory)
+            {
+                _factory = factory;
+            }
+
             internal void Update(Entry other)
             {
+                lock (_lock)
+                {
+                    if (_factory != null)
+                    {
+                        // nobody used this entry yet, so there are no exchange hours to update: it's built from the other one
+                        _factory = () => other;
+                        return;
+                    }
+                }
+
                 DataTimeZone = other.DataTimeZone;
-                ExchangeHours.Update(other.ExchangeHours);
+                _exchangeHours.Update(other.ExchangeHours);
+            }
+
+            /// <summary>
+            /// Builds the entry if it was not built yet. It can be used from different threads: one builds it, the rest wait for it
+            /// </summary>
+            private void Build()
+            {
+                if (Volatile.Read(ref _factory) == null)
+                {
+                    return;
+                }
+
+                lock (_lock)
+                {
+                    var factory = _factory;
+                    if (factory == null)
+                    {
+                        return;
+                    }
+
+                    // if it throws the entry is not built, and it throws again the next time it's used
+                    var entry = factory();
+                    _dataTimeZone = entry.DataTimeZone;
+                    _exchangeHours = entry.ExchangeHours;
+                    // set last, so who finds it null finds the entry built
+                    Volatile.Write(ref _factory, null);
+                }
             }
         }
 

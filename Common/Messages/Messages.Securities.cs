@@ -628,6 +628,16 @@ namespace QuantConnect
                 "Please find your specific market in the symbol-properties database.";
 
             /// <summary>
+            /// Returns a string message saying the market hours database file was not found, so the file in the version 1 format is used
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public static string FileNotFound(string path, string fileNameVersion1)
+            {
+                return $"MarketHoursDatabase.FromDataFolder(): '{path}' was not found, using '{fileNameVersion1}' instead, " +
+                    "which is out of date and will stop being read. Please update the data folder.";
+            }
+
+            /// <summary>
             /// Returns a string message saying it was impossible to locate exchange hours for the given key. It also
             /// mentiones the available keys
             /// </summary>
@@ -816,6 +826,29 @@ namespace QuantConnect
             public static string LastMarketOpenNotFound(DateTime localDateTime, bool isMarketAlwaysOpen)
             {
                 return $"Did not find last market open for {localDateTime}. IsMarketAlwaysOpen: {isMarketAlwaysOpen}";
+            }
+
+            /// <summary>
+            /// String message saying at least one schedule is required
+            /// </summary>
+            public static string ScheduleRequired = "At least one market hours schedule is required.";
+
+            /// <summary>
+            /// Returns a string message saying two schedules start on the same given date
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public static string DuplicateScheduleStartDate(DateTime startDate)
+            {
+                return Invariant($"More than one market hours schedule starts on {startDate:yyyy-MM-dd}.");
+            }
+
+            /// <summary>
+            /// Returns a string message saying the schedule that applies on the given date has no session for the given kind of day
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public static string SessionNotFound(string sessionName, DateTime date)
+            {
+                return Invariant($"{date:yyyy-MM-dd} is a '{sessionName}' day but the market hours schedule that applies on that date has no '{sessionName}' session.");
             }
         }
 

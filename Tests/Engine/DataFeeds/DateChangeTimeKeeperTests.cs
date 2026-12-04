@@ -347,11 +347,8 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             else
             {
                 var databaseExchangeHours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);
-                exchangeHours = new SecurityExchangeHours(exchangeTimeZone,
-                    databaseExchangeHours.Holidays,
-                    databaseExchangeHours.MarketHours.ToDictionary(),
-                    databaseExchangeHours.EarlyCloses,
-                    databaseExchangeHours.LateOpens);
+                // the same hours in the given time zone, including the schedule that applied on the dates of these tests
+                exchangeHours = new SecurityExchangeHours(exchangeTimeZone, databaseExchangeHours);
             }
 
             return exchangeHours;
