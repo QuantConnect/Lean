@@ -1312,8 +1312,10 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                     _cancelPendingOrders.UpdateOrRemove(order.Id, orderEvent.Status);
                     // set the status of our order object based on the fill event except if the order status is filled/cancelled and the event is invalid
                     // in live trading it can happen that we submit an update which gets rejected by the brokerage because the order is already filled
-                    // so we don't want the invalid update event to set the order status to invalid if it's already filled
-                    if (order.Status != OrderStatus.Filled && order.Status != OrderStatus.Canceled || orderEvent.Status != OrderStatus.Invalid)
+                    // so we don't want the invalid update event to set the order status to invalid if it's already filled.
+                    // A trade the brokerage reports after the order's cancel is applied, but the order stays canceled
+                    if ((order.Status != OrderStatus.Filled && order.Status != OrderStatus.Canceled || orderEvent.Status != OrderStatus.Invalid)
+                        && (order.Status != OrderStatus.Canceled || orderEvent.Status != OrderStatus.PartiallyFilled))
                     {
                         order.Status = orderEvent.Status;
                     }

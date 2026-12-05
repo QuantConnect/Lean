@@ -991,6 +991,43 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
         }
 
         [Test]
+        public void PartialFillAfterCancelKeepsOrderCanceled()
+        {
+            _transactionHandler = new TestBrokerageTransactionHandler();
+            using var brokerage = new NoSubmitTestBrokerage(_algorithm);
+            _transactionHandler.Initialize(_algorithm, brokerage, new BacktestingResultHandler());
+
+            var security = _algorithm.Securities[_symbol];
+            var price = 1.12m;
+            security.SetMarketPrice(new Tick(DateTime.Now, security.Symbol, price, price, price));
+            var orderRequest = new SubmitOrderRequest(OrderType.Limit, security.Type, security.Symbol, 1000, 0, 1.11m, DateTime.Now, "");
+
+            _algorithm.Transactions.SetOrderProcessor(_transactionHandler);
+
+            var orderTicket = _transactionHandler.Process(orderRequest);
+            _transactionHandler.HandleOrderRequest(orderRequest);
+            Assert.IsTrue(orderRequest.Response.IsSuccess);
+
+            var order = _algorithm.Transactions.GetOrders().Single();
+            var statusesInCallback = new List<OrderStatus>();
+            _transactionHandler.NewOrderEvent += (_, _) => statusesInCallback.Add(orderTicket.Status);
+
+            brokerage.PublishOrderEvent(new OrderEvent(order, _algorithm.UtcTime, new OrderFee(new CashAmount(1, Currencies.USD)))
+            { Status = OrderStatus.PartiallyFilled, FillQuantity = 100, FillPrice = 1.11m });
+            brokerage.PublishOrderEvent(new OrderEvent(order, _algorithm.UtcTime, OrderFee.Zero) { Status = OrderStatus.Canceled });
+
+            // the brokerage reports a trade after the cancel
+            brokerage.PublishOrderEvent(new OrderEvent(order, _algorithm.UtcTime, new OrderFee(new CashAmount(1, Currencies.USD)))
+            { Status = OrderStatus.PartiallyFilled, FillQuantity = 200, FillPrice = 1.11m });
+
+            Assert.AreEqual(new[] { OrderStatus.PartiallyFilled, OrderStatus.Canceled, OrderStatus.Canceled }, statusesInCallback);
+            Assert.AreEqual(OrderStatus.Canceled, orderTicket.Status);
+            Assert.AreEqual(300, orderTicket.QuantityFilled);
+            Assert.AreEqual(300, security.Holdings.Quantity);
+            Assert.AreEqual(2, security.Holdings.TotalFees);
+        }
+
+        [Test]
         public void InvalidUpdateOrderRequestShouldNotInvalidateFilledOrder()
         {
             _transactionHandler = new TestBrokerageTransactionHandler();
