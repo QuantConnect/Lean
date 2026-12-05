@@ -19,6 +19,7 @@ using QuantConnect.Orders;
 using QuantConnect.Benchmarks;
 using QuantConnect.Securities;
 using QuantConnect.Orders.Fees;
+using QuantConnect.Orders.TimeInForces;
 using System.Collections.Generic;
 
 namespace QuantConnect.Brokerages
@@ -240,6 +241,15 @@ namespace QuantConnect.Brokerages
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
                     Messages.DefaultBrokerageModel.UnsupportedSecurityType(this, security));
+
+                return false;
+            }
+
+            // Binance orders are sent as good till canceled, so a resting day order would stay open past midnight UTC
+            if (order.TimeInForce is DayTimeInForce && order.Type != OrderType.Market)
+            {
+                message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
+                    Messages.DefaultBrokerageModel.UnsupportedTimeInForce(this, order));
 
                 return false;
             }

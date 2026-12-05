@@ -157,6 +157,66 @@ namespace QuantConnect.Tests.Common.Brokerages
             }
         }
 
+        [TestCase(OrderType.Market, true)]
+        [TestCase(OrderType.Limit, false)]
+        [TestCase(OrderType.StopLimit, false)]
+        public void CanSubmitOnlyMarketOrdersWithDayTimeInForce(OrderType orderType, bool canSubmit)
+        {
+            var security = GetSecurity();
+            security.SetMarketPrice(new Tick(DateTime.UtcNow, _btceur, 49999m, 50001m));
+            var order = CreateOrder(orderType, _btceur, new OrderProperties { TimeInForce = TimeInForce.Day });
+
+            Assert.AreEqual(canSubmit, BinanceBrokerageModel.CanSubmitOrder(security, order, out var message));
+            if (canSubmit)
+            {
+                Assert.IsNull(message);
+            }
+            else
+            {
+                Assert.AreEqual(Messages.DefaultBrokerageModel.UnsupportedTimeInForce(BinanceBrokerageModel, order), message.Message);
+            }
+        }
+
+        [TestCase(OrderType.Limit)]
+        [TestCase(OrderType.StopLimit)]
+        public void CanSubmitGoodTilCanceledAndGoodTilDateOrders(OrderType orderType)
+        {
+            var security = GetSecurity();
+            var goodTilDate = new OrderProperties { TimeInForce = TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)) };
+
+            Assert.IsTrue(BinanceBrokerageModel.CanSubmitOrder(security, CreateOrder(orderType, _btceur, new OrderProperties()), out var message));
+            Assert.IsNull(message);
+            Assert.IsTrue(BinanceBrokerageModel.CanSubmitOrder(security, CreateOrder(orderType, _btceur, goodTilDate), out message));
+            Assert.IsNull(message);
+        }
+
+        [TestCase(OrderType.Market, true)]
+        [TestCase(OrderType.Limit, false)]
+        [TestCase(OrderType.StopMarket, false)]
+        [TestCase(OrderType.StopLimit, false)]
+        public void FuturesCanSubmitOnlyMarketOrdersWithDayTimeInForce(OrderType orderType, bool canSubmit)
+        {
+            var ethusdt = Symbol.Create("ETHUSDT", SecurityType.CryptoFuture, Market.Binance);
+            var security = TestsHelpers.GetSecurity(securityType: ethusdt.SecurityType, symbol: ethusdt.Value, market: ethusdt.ID.Market, quoteCurrency: "USDT");
+            security.SetMarketPrice(new Tick(DateTime.UtcNow, ethusdt, 2999m, 3001m));
+            var order = CreateOrder(orderType, ethusdt, new OrderProperties { TimeInForce = TimeInForce.Day });
+
+            Assert.AreEqual(canSubmit, new BinanceFuturesBrokerageModel(AccountType.Margin).CanSubmitOrder(security, order, out var message));
+            Assert.AreEqual(canSubmit, message == null);
+        }
+
+        private static Order CreateOrder(OrderType orderType, Symbol symbol, OrderProperties properties)
+        {
+            return orderType switch
+            {
+                OrderType.Market => new MarketOrder(symbol, 0.01m, DateTime.UtcNow, properties: properties),
+                OrderType.Limit => new LimitOrder(symbol, 0.01m, 5500m, DateTime.UtcNow, properties: properties),
+                OrderType.StopMarket => new StopMarketOrder(symbol, 0.01m, 5500m, DateTime.UtcNow, properties: properties),
+                OrderType.StopLimit => new StopLimitOrder(symbol, 0.01m, 5500m, 5500m, DateTime.UtcNow, properties: properties),
+                _ => throw new ArgumentException($"Unexpected order type: {orderType}")
+            };
+        }
+
         [Test]
         public void Returns1m_IfCashAccount()
         {
