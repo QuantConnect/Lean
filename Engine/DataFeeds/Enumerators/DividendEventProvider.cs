@@ -32,6 +32,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         // and on the next trading day we use this data to produce the dividend instance
         private decimal? _priceFactorRatio;
         private decimal _referencePrice;
+        private decimal _splitFactor;
         private IFactorFileProvider _factorFileProvider;
         private MapFile _mapFile;
 
@@ -88,8 +89,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                         _referencePrice,
                         _priceFactorRatio.Value
                     );
-                    // let the config know about it for normalization
-                    Config.SumOfDividends += baseData.Distribution;
+                    Config.SumOfDividends += baseData.Distribution * _splitFactor;
                     _priceFactorRatio = null;
                     _referencePrice = 0;
 
@@ -103,6 +103,10 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 {
                     _priceFactorRatio = priceFactorRatio;
                     _referencePrice = referencePrice;
+                    // The distribution is per share at the reference close, even if the stock splits on the ex-date.
+                    _splitFactor = Config.DataNormalizationMode == DataNormalizationMode.TotalReturn
+                        ? FactorFile.GetPriceFactor(eventArgs.Date, DataNormalizationMode.TotalReturn)
+                        : 1m;
                 }
             }
         }
