@@ -95,29 +95,39 @@ namespace QuantConnect.Tests.Common.Brokerages
             Assert.That(message.Message, Does.Contain(orderType.ToString()));
         }
 
-        private static TestCaseData[] TimeInForces
+        private static TestCaseData[] TimeInForceOrders
         {
             get
             {
+                var symbol = Symbol.Create("AAPL", SecurityType.Equity, Market.USA);
+                var time = new DateTime(2026, 12, 7);
+                var goodTilDate = TimeInForce.GoodTilDate(new DateTime(2026, 12, 31));
                 return new[]
                 {
-                    new TestCaseData(TimeInForce.Day, true).SetArgDisplayNames("Day"),
-                    new TestCaseData(TimeInForce.GoodTilCanceled, true).SetArgDisplayNames("GoodTilCanceled"),
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = TimeInForce.Day }), true)
+                        .SetArgDisplayNames("LimitDay"),
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = TimeInForce.GoodTilCanceled }), true)
+                        .SetArgDisplayNames("LimitGoodTilCanceled"),
                     // Clear Street answers "Routing Failed: no session supports time_in_force '6'" on a good till date order.
-                    new TestCaseData(TimeInForce.GoodTilDate(new DateTime(2026, 12, 31)), false).SetArgDisplayNames("GoodTilDate")
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), false)
+                        .SetArgDisplayNames("LimitGoodTilDate"),
+                    new TestCaseData(new MarketOrder(symbol, 1m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), true)
+                        .SetArgDisplayNames("MarketGoodTilDate"),
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time,
+                        properties: new ClearStreetOrderProperties { TimeInForce = goodTilDate, OutsideRegularTradingHours = true }), false)
+                        .SetArgDisplayNames("LimitGoodTilDateOutsideRegularTradingHours")
                 };
             }
         }
 
-        [TestCaseSource(nameof(TimeInForces))]
-        public void CanSubmitOrderWhenTimeInForceIsNotGoodTilDate(TimeInForce timeInForce, bool isValidTimeInForce)
+        [TestCaseSource(nameof(TimeInForceOrders))]
+        public void CanSubmitOrderRejectsGoodTilDateUnlessMarketOrder(Order order, bool isValidOrder)
         {
             var security = GetSecurityForType(SecurityType.Equity);
-            var order = new LimitOrder(security.Symbol, 1m, 100m, DateTime.UtcNow, properties: new OrderProperties { TimeInForce = timeInForce });
 
             var canSubmit = _brokerageModel.CanSubmitOrder(security, order, out _);
 
-            Assert.That(canSubmit, Is.EqualTo(isValidTimeInForce));
+            Assert.That(canSubmit, Is.EqualTo(isValidOrder));
         }
 
         [TestCase(SecurityType.Equity)]
