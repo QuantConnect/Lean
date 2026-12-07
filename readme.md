@@ -193,6 +193,8 @@ Please submit bugs and feature requests as an issue to the [Lean Repository][5].
 
 The mailing list for the project can be found on [LEAN Forum][6]. Please use this to ask for assistance with your installation and setup questions.
 
+For AI-assisted macro research alongside LEAN, the free zero-key [US Treasury Fiscal Data MCP](https://mcpstamp.com/free-servers/us-treasury-fiscal-data-mcp/) ([source](https://github.com/theluckystrike/us-treasury-fiscal-data-mcp)) provides live Treasury rate, debt, and fiscal data queries.
+
 ## Contributors and Pull Requests ##
 
 Contributions are warmly welcomed, but we ask you to read the existing code to see how it is formatted and commented on and ensure contributions match the existing style. All code submissions must include accompanying tests. Please see the [contributor guidelines][7]. All accepted pull requests will get a $50 cloud credit on QuantConnect. Once your pull request has been merged, write to us at support@quantconnect.com with a link to your PR to claim your free live trading. QC <3 Open Source.
