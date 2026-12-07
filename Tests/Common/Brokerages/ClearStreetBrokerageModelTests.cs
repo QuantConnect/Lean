@@ -95,6 +95,31 @@ namespace QuantConnect.Tests.Common.Brokerages
             Assert.That(message.Message, Does.Contain(orderType.ToString()));
         }
 
+        private static TestCaseData[] TimeInForces
+        {
+            get
+            {
+                return new[]
+                {
+                    new TestCaseData(TimeInForce.Day, true).SetArgDisplayNames("Day"),
+                    new TestCaseData(TimeInForce.GoodTilCanceled, true).SetArgDisplayNames("GoodTilCanceled"),
+                    // Clear Street answers "Routing Failed: no session supports time_in_force '6'" on a good till date order.
+                    new TestCaseData(TimeInForce.GoodTilDate(new DateTime(2026, 12, 31)), false).SetArgDisplayNames("GoodTilDate")
+                };
+            }
+        }
+
+        [TestCaseSource(nameof(TimeInForces))]
+        public void CanSubmitOrderWhenTimeInForceIsNotGoodTilDate(TimeInForce timeInForce, bool isValidTimeInForce)
+        {
+            var security = GetSecurityForType(SecurityType.Equity);
+            var order = new LimitOrder(security.Symbol, 1m, 100m, DateTime.UtcNow, properties: new OrderProperties { TimeInForce = timeInForce });
+
+            var canSubmit = _brokerageModel.CanSubmitOrder(security, order, out _);
+
+            Assert.That(canSubmit, Is.EqualTo(isValidTimeInForce));
+        }
+
         [TestCase(SecurityType.Equity)]
         [TestCase(SecurityType.Option)]
         [TestCase(SecurityType.IndexOption)]

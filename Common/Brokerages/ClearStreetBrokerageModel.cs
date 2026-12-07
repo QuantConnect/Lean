@@ -15,6 +15,7 @@
 */
 
 using QuantConnect.Orders;
+using QuantConnect.Orders.TimeInForces;
 using QuantConnect.Securities;
 using System.Collections.Generic;
 
@@ -70,6 +71,14 @@ namespace QuantConnect.Brokerages
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
                     Messages.DefaultBrokerageModel.UnsupportedOrderType(this, order, supportOrderTypes));
+                return false;
+            }
+
+            // Clear Street has no routing session for a good till date order, so it rejects every one.
+            if (order.TimeInForce is GoodTilDateTimeInForce)
+            {
+                message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
+                    Messages.DefaultBrokerageModel.UnsupportedTimeInForce(this, order));
                 return false;
             }
 
