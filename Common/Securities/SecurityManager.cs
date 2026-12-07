@@ -203,7 +203,21 @@ namespace QuantConnect.Securities
         /// <returns>Boolean true on success</returns>
         public bool Remove(KeyValuePair<Symbol, Security> pair)
         {
-            return Remove(pair.Key);
+            Security security;
+            lock (_securityManager)
+            {
+                // Only an active security stored under this symbol and equal to the supplied value is removed;
+                // the match and the removal happen under the same lock
+                if (!_securityManager.TryGetValue(pair.Key, out security)
+                    || !EqualityComparer<Security>.Default.Equals(security, pair.Value))
+                {
+                    return false;
+                }
+                _securityManager.Remove(pair.Key);
+            }
+
+            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Remove, security));
+            return true;
         }
 
         /// <summary>
