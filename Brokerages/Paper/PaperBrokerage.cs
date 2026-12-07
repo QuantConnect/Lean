@@ -75,12 +75,18 @@ namespace QuantConnect.Brokerages.Paper
 
         /// <summary>
         /// Moves the holdings saved on the July 2027 Brent contract's former expiry to the contract the current calendar resolves,
-        /// unless that contract has a saved holding of its own
+        /// unless that contract has a saved holding of its own or a saved option still delivers against the former one
         /// </summary>
         private static void MoveLegacyBrentJuly2027Holdings(List<Holding> holdings)
         {
+            if (!holdings.Any(holding => holding.Symbol == _legacyBrentJuly2027)
+                || holdings.Any(holding => holding.Symbol.HasUnderlying && holding.Symbol.Underlying == _legacyBrentJuly2027))
+            {
+                return;
+            }
+
             var current = SymbolRepresentation.ParseFutureSymbol("BZN27");
-            if (current.ID.Date != _brentJuly2027Expiry || holdings.Any(holding => holding.Symbol == current))
+            if (current == null || current.ID.Date != _brentJuly2027Expiry || holdings.Any(holding => holding.Symbol == current))
             {
                 return;
             }

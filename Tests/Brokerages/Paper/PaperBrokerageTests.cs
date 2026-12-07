@@ -16,6 +16,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using Newtonsoft.Json.Linq;
@@ -501,6 +502,57 @@ namespace QuantConnect.Tests.Brokerages.Paper
             Assert.AreEqual(-1, holdings.Single(holding => holding.Symbol == resolved).Quantity);
         }
 
+        [Test]
+        public void KeepsAHoldingSavedOnTheFormerExpiryWhenASavedOptionDeliversAgainstIt()
+        {
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+            var option = Symbol.CreateOption(saved, Market.NYMEX, OptionStyle.American, OptionRight.Put, 75, new DateTime(2027, 5, 26));
+
+            var holdings = GetSavedAccountHoldings(
+                new Holding { Symbol = saved, Quantity = 1, AveragePrice = 70 },
+                new Holding { Symbol = option, Quantity = 1, AveragePrice = 5 });
+
+            Assert.AreEqual(saved, holdings[0].Symbol);
+            Assert.AreEqual(option, holdings[1].Symbol);
+            Assert.AreEqual(saved, holdings[1].Symbol.Underlying);
+        }
+
+        [TestCase(false, TestName = "RestoresOtherHoldingsWithoutBrentSymbolProperties")]
+        [TestCase(true, TestName = "KeepsAHoldingSavedOnTheFormerExpiryWithoutBrentSymbolProperties")]
+        public void RestoresSavedHoldingsWithoutBrentSymbolProperties(bool saveBrent)
+        {
+            var spy = Symbols.SPY;
+            var brent = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+            var savedHoldings = new List<Holding> { new Holding { Symbol = spy, Quantity = 10, AveragePrice = 500 } };
+            if (saveBrent)
+            {
+                savedHoldings.Add(new Holding { Symbol = brent, Quantity = 2, AveragePrice = 70 });
+            }
+
+            var file = Path.GetTempFileName();
+            try
+            {
+                var path = Path.Combine(Globals.GetDataFolderPath("symbol-properties"), "symbol-properties-database.csv");
+                File.WriteAllLines(file, File.ReadLines(path).Where(line => !line.StartsWith("nymex,BZ,future,", StringComparison.OrdinalIgnoreCase)));
+                SymbolPropertiesDatabaseWithoutBrent.UseAsDataFolderDatabase(file);
+                Assert.IsNull(SymbolRepresentation.ParseFutureSymbol("BZN27"));
+
+                var holdings = GetSavedAccountHoldings(savedHoldings.ToArray());
+
+                Assert.AreEqual(savedHoldings.Count, holdings.Count);
+                Assert.AreEqual(10, holdings.Single(holding => holding.Symbol == spy).Quantity);
+                if (saveBrent)
+                {
+                    Assert.AreEqual(2, holdings.Single(holding => holding.Symbol == brent).Quantity);
+                }
+            }
+            finally
+            {
+                SymbolPropertiesDatabase.Reset();
+                File.Delete(file);
+            }
+        }
+
         private static List<Holding> GetSavedAccountHoldings(params Holding[] savedHoldings)
         {
             var algorithm = new AlgorithmStub(new MockDataFeed());
@@ -521,6 +573,21 @@ namespace QuantConnect.Tests.Brokerages.Paper
                 ["quantity"] = holding.Quantity,
                 ["averagePrice"] = holding.AveragePrice
             })).ToString();
+        }
+
+        private class SymbolPropertiesDatabaseWithoutBrent : SymbolPropertiesDatabase
+        {
+            private SymbolPropertiesDatabaseWithoutBrent(string file) : base(file)
+            {
+            }
+
+            public static void UseAsDataFolderDatabase(string file)
+            {
+                lock (DataFolderDatabaseLock)
+                {
+                    DataFolderDatabase = new SymbolPropertiesDatabaseWithoutBrent(file);
+                }
+            }
         }
 
         internal class TestBrokerage : BacktestingBrokerage
