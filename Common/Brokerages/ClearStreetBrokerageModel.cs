@@ -74,7 +74,6 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
-            // Clear Street has no routing session for a good till date order, so it rejects every one.
             if (order.TimeInForce is GoodTilDateTimeInForce)
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
