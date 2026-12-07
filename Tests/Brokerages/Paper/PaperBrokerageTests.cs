@@ -437,19 +437,21 @@ namespace QuantConnect.Tests.Brokerages.Paper
         }
 
         // BZN27 expired on May 31 2027 until the May 31 bank holiday was added to the calendar, it expires on May 28 since
-        [TestCase(31, 28, TestName = "MovesAHoldingSavedOnAnExpiryTheCalendarNowCloses")]
-        [TestCase(28, 28, TestName = "KeepsAHoldingSavedOnTheCurrentExpiry")]
-        [TestCase(27, 27, TestName = "KeepsAHoldingSavedOnAnExpiryTheCalendarKeepsOpen")]
-        public void RestoresSavedFutureHoldingsOnTheCurrentCalendarsExpiry(int savedExpiryDay, int expectedExpiryDay)
+        [TestCase("2027-05-31", "2027-05-28", TestName = "MovesAHoldingSavedOnAnExpiryTheCalendarNowCloses")]
+        [TestCase("2027-05-28", "2027-05-28", TestName = "KeepsAHoldingSavedOnTheCurrentExpiry")]
+        [TestCase("2027-05-27", "2027-05-27", TestName = "KeepsAHoldingSavedOnAnExpiryTheCalendarKeepsOpen")]
+        // July 5 2027 is a holiday whose contract month, September 2027, expires on July 30: weeks away, so not the same contract
+        [TestCase("2027-07-05", "2027-07-05", TestName = "KeepsAHoldingSavedOnAClosedDateWeeksFromItsContractMonthsExpiry")]
+        public void RestoresSavedFutureHoldingsOnTheCurrentCalendarsExpiry(string savedExpiry, string expectedExpiry)
         {
             var resolved = SymbolRepresentation.ParseFutureSymbol("BZN27");
             Assert.AreEqual(new DateTime(2027, 5, 28), resolved.ID.Date);
 
-            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, savedExpiryDay));
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, Parse.DateTimeExact(savedExpiry, "yyyy-MM-dd"));
             var holdings = GetSavedAccountHoldings(new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 });
 
             var holding = holdings.Single();
-            Assert.AreEqual(Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, expectedExpiryDay)), holding.Symbol);
+            Assert.AreEqual(Symbol.CreateFuture("BZ", Market.NYMEX, Parse.DateTimeExact(expectedExpiry, "yyyy-MM-dd")), holding.Symbol);
             Assert.AreEqual(2, holding.Quantity);
             Assert.AreEqual(70, holding.AveragePrice);
         }
