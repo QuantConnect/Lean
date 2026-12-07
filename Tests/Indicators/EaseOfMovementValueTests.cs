@@ -81,6 +81,23 @@ namespace QuantConnect.Tests.Indicators
             Assert.IsTrue(emv.IsReady);
         }
 
+        [TestCase(10000)]
+        [TestCase(0)]
+        public void BarWithoutMovementBecomesThePrecedingBar(decimal flatBarVolume)
+        {
+            // A flat or zero-volume bar contributes 0 itself, but the next bar's midpoint change is measured from it
+            var emv = new EaseOfMovementValue(1, 10000);
+            var time = new DateTime(2024, 1, 2, 9, 30, 0);
+
+            emv.Update(new TradeBar(time, Symbols.SPY, 9, 10, 8, 9, 10000, TimeSpan.FromMinutes(1)));
+            emv.Update(new TradeBar(time.AddMinutes(1), Symbols.SPY, 20, 20, 20, 20, flatBarVolume, TimeSpan.FromMinutes(1)));
+            Assert.AreEqual(0m, emv.Current.Value);
+
+            // midpoint 21 vs the flat bar's 20; box ratio (10000 / 10000) / (22 - 20) = 0.5; EMV = 1 / 0.5 = 2
+            emv.Update(new TradeBar(time.AddMinutes(2), Symbols.SPY, 20, 22, 20, 22, 10000, TimeSpan.FromMinutes(1)));
+            Assert.AreEqual(2m, emv.Current.Value);
+        }
+
         /// <summary>
         /// The final value of this indicator is zero because it uses the Volume of the bars it receives.
         /// Since RenkoBar's don't always have Volume, the final current value is zero. Therefore we
