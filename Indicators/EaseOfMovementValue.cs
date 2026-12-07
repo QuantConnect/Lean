@@ -77,17 +77,21 @@ namespace QuantConnect.Indicators
                 _previousLowMinimum = input.Low;
             }
 
+            var previousMidpoint = (_previousHighMaximum + _previousLowMinimum) / 2;
+
+            // Every bar becomes the preceding bar for the next one, including a flat or zero-volume bar that
+            // contributes 0 itself; otherwise the next bar measures its midpoint change against an older bar
+            _previousHighMaximum = input.High;
+            _previousLowMinimum = input.Low;
+
             if (input.Volume == 0 || input.High == input.Low)
             {
                 _sma.Update(input.EndTime, 0);
                 return _sma.Current.Value;
             }
 
-            var midValue = ((input.High + input.Low) / 2) - ((_previousHighMaximum + _previousLowMinimum) / 2);
+            var midValue = ((input.High + input.Low) / 2) - previousMidpoint;
             var midRatio = ((input.Volume / _scale) / (input.High - input.Low));
-
-            _previousHighMaximum = input.High;
-            _previousLowMinimum = input.Low;
 
             _sma.Update(input.EndTime, midValue / midRatio);
 
