@@ -174,6 +174,58 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.Throws(typeof(ArgumentException), () => { subscriptionDataConfigList.SetDataNormalizationMode(DataNormalizationMode.TotalReturn); });
         }
 
+        [Test]
+        public void RemoveKeyValuePairWithMismatchedValueDoesNotRemove([Values] bool nullValue)
+        {
+            var manager = new SecurityManager(new TimeKeeper(new DateTime(2015, 12, 07)));
+            var security = CreateSecurity();
+            manager.Add(security.Symbol, security);
+            var removals = 0;
+            manager.CollectionChanged += (_, e) => { if (e.Action == NotifyCollectionChangedAction.Remove) removals++; };
+
+            ICollection<KeyValuePair<Symbol, Security>> collection = manager;
+            var pair = new KeyValuePair<Symbol, Security>(security.Symbol, nullValue ? null : CreateSecurity());
+
+            Assert.IsFalse(collection.Contains(pair));
+            Assert.IsFalse(collection.Remove(pair));
+            Assert.AreEqual(1, manager.Count);
+            Assert.AreSame(security, manager.Values.Single());
+            Assert.AreEqual(0, removals);
+        }
+
+        [Test]
+        public void RemoveKeyValuePairWithMatchingValueRemovesAndNotifies()
+        {
+            var manager = new SecurityManager(new TimeKeeper(new DateTime(2015, 12, 07)));
+            var security = CreateSecurity();
+            manager.Add(security.Symbol, security);
+            var removed = new List<object>();
+            manager.CollectionChanged += (_, e) => { if (e.Action == NotifyCollectionChangedAction.Remove) removed.AddRange(e.OldItems.OfType<object>()); };
+
+            ICollection<KeyValuePair<Symbol, Security>> collection = manager;
+
+            Assert.IsTrue(collection.Remove(new KeyValuePair<Symbol, Security>(security.Symbol, security)));
+            Assert.AreEqual(0, manager.Count);
+            CollectionAssert.AreEqual(new[] { security }, removed);
+
+            // Already removed: a second removal of the same pair does nothing
+            Assert.IsFalse(collection.Remove(new KeyValuePair<Symbol, Security>(security.Symbol, security)));
+            Assert.AreEqual(1, removed.Count);
+        }
+
+        private Security CreateSecurity()
+        {
+            return new Security(
+                SecurityExchangeHours.AlwaysOpen(TimeZones.NewYork),
+                CreateTradeBarConfig(),
+                new Cash(Currencies.USD, 0, 1m),
+                SymbolProperties.GetDefault(Currencies.USD),
+                ErrorCurrencyConverter.Instance,
+                RegisteredSecurityDataTypesProvider.Null,
+                new SecurityCache()
+            );
+        }
+
         private SubscriptionDataConfig CreateTradeBarConfig()
         {
             return new SubscriptionDataConfig(typeof(TradeBar), Symbols.SPY, Resolution.Minute, TimeZones.NewYork, TimeZones.NewYork, true, true, false);
