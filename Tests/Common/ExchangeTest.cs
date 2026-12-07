@@ -40,6 +40,8 @@ namespace QuantConnect.Tests.Common
         [TestCase("EDGA", "J")]
         [TestCase("EDGX", "K")]
         [TestCase("AMEX", "A")]
+        [TestCase("NE24X", "G")]
+        [TestCase("TXSE", "F")]
         [TestCase("UNKNOWN", "")]
         [TestCase("", "")]
         [TestCase(null, "")]
@@ -57,6 +59,7 @@ namespace QuantConnect.Tests.Common
         [TestCase("ISE_GEMINI", "H", SecurityType.Option)]
         [TestCase("ISE_MERCURY", "J", SecurityType.Option)]
         [TestCase("OPRA", "O", SecurityType.Option)]
+        [TestCase("MX2", "MX2", SecurityType.Option)]
         public void ExchangeCorrectlyReturnedAsSingleLetterSecurityType(string exchange, string expectedExchange, SecurityType securityType)
         {
             Assert.AreEqual(expectedExchange, exchange.GetPrimaryExchangeCodeGetPrimaryExchange(securityType));
@@ -158,6 +161,9 @@ namespace QuantConnect.Tests.Common
 
                 new TestCaseData(Exchange.IEX, "V", "IEX", SecurityType.Equity),
                 new TestCaseData(Exchange.MEMX, "U", "MEMX", SecurityType.Equity),
+                new TestCaseData(Exchange.NE24X, "G", "NE24X", SecurityType.Equity),
+                new TestCaseData(Exchange.TXSE, "F", "TXSE", SecurityType.Equity),
+                new TestCaseData(Exchange.MX2, "MX2", "MX2", SecurityType.Option),
             };
         }
     }
