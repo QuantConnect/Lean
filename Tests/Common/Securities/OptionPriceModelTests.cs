@@ -127,6 +127,76 @@ namespace QuantConnect.Tests.Common
             Assert.AreEqual(0, results.Greeks.Theta);
         }
 
+        [TestCase(2025, 10, 13, OptionRight.Call, OptionStyle.European)] // Columbus Day (US bond holiday, equity/index options open)
+        [TestCase(2025, 10, 13, OptionRight.Put, OptionStyle.European)]
+        [TestCase(2025, 11, 11, OptionRight.Call, OptionStyle.European)] // Veterans Day (US bond holiday, equity/index options open)
+        [TestCase(2025, 11, 11, OptionRight.Put, OptionStyle.European)]
+        [TestCase(2025, 11, 11, OptionRight.Call, OptionStyle.American)]
+        public void ExpirationDateOnUsBondHolidaysProducesNonZeroIvAndGreeks(int year, int month, int day, OptionRight right, OptionStyle style)
+        {
+            const decimal price = 1.50m;
+            const decimal underlyingPrice = 200m;
+            const decimal strike = 200m;
+            const decimal underlyingVol = 0.20m;
+            var tz = TimeZones.NewYork;
+            var spy = Symbols.SPY;
+            var evaluationDate = new DateTime(year, month, day);
+            var symbol = GetOptionSymbol(spy, style, right, strike, evaluationDate);
+
+            var equity = GetEquity(spy, underlyingPrice, underlyingVol, tz);
+            var contract = GetOptionContract(symbol, spy, evaluationDate);
+            var option = GetOption(symbol, equity, tz);
+            option.SetMarketPrice(new Tick { Value = price });
+
+            var priceModel = style == OptionStyle.European
+                ? OptionPriceModels.QuantLib.BlackScholes()
+                : OptionPriceModels.QuantLib.BinomialCoxRossRubinstein();
+
+            var results = priceModel.Evaluate(new OptionPriceModelParameters(option, null, contract));
+
+            Assert.Greater(results.TheoreticalPrice, 0m);
+            Assert.Greater(results.ImpliedVolatility, 0m);
+            Assert.AreNotEqual(0m, results.Greeks.Delta);
+            Assert.Greater(results.Greeks.Gamma, 0m);
+            Assert.Greater(results.Greeks.Vega, 0m);
+            Assert.AreNotEqual(0m, results.Greeks.Theta);
+            Assert.AreNotEqual(0m, results.Greeks.Rho);
+        }
+
+        [Test]
+        public void OneDteOnUsBondHolidayMatchesRegularTradingDay()
+        {
+            const decimal price = 2.00m;
+            const decimal underlyingPrice = 200m;
+            const decimal strike = 200m;
+            const decimal underlyingVol = 0.20m;
+            var tz = TimeZones.NewYork;
+            var spy = Symbols.SPY;
+            var equity = GetEquity(spy, underlyingPrice, underlyingVol, tz);
+            var priceModel = OptionPriceModels.QuantLib.BlackScholes();
+
+            // Veterans Day (2025-11-11) with 1DTE expiry (2025-11-12) vs regular day (2025-11-12) with 1DTE expiry (2025-11-13)
+            var holidayEval = new DateTime(2025, 11, 11);
+            var holidaySymbol = GetOptionSymbol(spy, OptionStyle.European, OptionRight.Call, strike, holidayEval.AddDays(1));
+            var holidayOption = GetOption(holidaySymbol, equity, tz);
+            holidayOption.SetMarketPrice(new Tick { Value = price });
+            var holidayResult = priceModel.Evaluate(new OptionPriceModelParameters(holidayOption, null, GetOptionContract(holidaySymbol, spy, holidayEval)));
+
+            var regularEval = new DateTime(2025, 11, 12);
+            var regularSymbol = GetOptionSymbol(spy, OptionStyle.European, OptionRight.Call, strike, regularEval.AddDays(1));
+            var regularOption = GetOption(regularSymbol, equity, tz);
+            regularOption.SetMarketPrice(new Tick { Value = price });
+            var regularResult = priceModel.Evaluate(new OptionPriceModelParameters(regularOption, null, GetOptionContract(regularSymbol, spy, regularEval)));
+
+            Assert.AreEqual((double)regularResult.TheoreticalPrice, (double)holidayResult.TheoreticalPrice, 1e-6);
+            Assert.AreEqual((double)regularResult.ImpliedVolatility, (double)holidayResult.ImpliedVolatility, 1e-6);
+            Assert.AreEqual((double)regularResult.Greeks.Delta, (double)holidayResult.Greeks.Delta, 1e-6);
+            Assert.AreEqual((double)regularResult.Greeks.Gamma, (double)holidayResult.Greeks.Gamma, 1e-6);
+            Assert.AreEqual((double)regularResult.Greeks.Vega, (double)holidayResult.Greeks.Vega, 1e-6);
+            Assert.AreEqual((double)regularResult.Greeks.Theta, (double)holidayResult.Greeks.Theta, 1e-6);
+            Assert.AreEqual((double)regularResult.Greeks.Rho, (double)holidayResult.Greeks.Rho, 1e-6);
+        }
+
         [Test]
         public void ChangesWithEvaluationDate()
         {
