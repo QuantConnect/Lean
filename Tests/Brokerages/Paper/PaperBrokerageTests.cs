@@ -18,6 +18,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using QuantConnect.Orders;
 using QuantConnect.Brokerages;
@@ -433,6 +434,61 @@ namespace QuantConnect.Tests.Brokerages.Paper
             Assert.IsTrue(algorithm.Portfolio.CashBook.ContainsKey("BNFCR"));
             Assert.IsTrue(algorithm.Portfolio.CashBook.ContainsKey("TEST"));
             Assert.IsFalse(algorithm.Portfolio.CashBook.ContainsKey("EUR"));
+        }
+
+        // BZN27 expired on May 31 2027 until the May 31 bank holiday was added to the calendar, it expires on May 28 since
+        [TestCase(31, 28, TestName = "MovesAHoldingSavedOnAnExpiryTheCalendarNowCloses")]
+        [TestCase(28, 28, TestName = "KeepsAHoldingSavedOnTheCurrentExpiry")]
+        [TestCase(27, 27, TestName = "KeepsAHoldingSavedOnAnExpiryTheCalendarKeepsOpen")]
+        public void RestoresSavedFutureHoldingsOnTheCurrentCalendarsExpiry(int savedExpiryDay, int expectedExpiryDay)
+        {
+            var resolved = SymbolRepresentation.ParseFutureSymbol("BZN27");
+            Assert.AreEqual(new DateTime(2027, 5, 28), resolved.ID.Date);
+
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, savedExpiryDay));
+            var holdings = GetSavedAccountHoldings(new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 });
+
+            var holding = holdings.Single();
+            Assert.AreEqual(Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, expectedExpiryDay)), holding.Symbol);
+            Assert.AreEqual(2, holding.Quantity);
+            Assert.AreEqual(70, holding.AveragePrice);
+        }
+
+        [Test]
+        public void KeepsAHoldingSavedOnAnExpiryTheCalendarNowClosesWhenTheCurrentExpiryHasItsOwn()
+        {
+            var resolved = SymbolRepresentation.ParseFutureSymbol("BZN27");
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+
+            var holdings = GetSavedAccountHoldings(
+                new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 },
+                new Holding { Symbol = resolved, Quantity = -1, AveragePrice = 72 });
+
+            Assert.AreEqual(2, holdings.Count);
+            Assert.AreEqual(2, holdings.Single(holding => holding.Symbol == saved).Quantity);
+            Assert.AreEqual(-1, holdings.Single(holding => holding.Symbol == resolved).Quantity);
+        }
+
+        private static List<Holding> GetSavedAccountHoldings(params Holding[] savedHoldings)
+        {
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            var job = new LiveNodePacket();
+            job.BrokerageData["live-holdings"] = SerializeSavedHoldings(savedHoldings);
+            using var brokerage = new PaperBrokerage(algorithm, job);
+            return brokerage.GetAccountHoldings();
+        }
+
+        /// <summary>
+        /// Serializes holdings the way a live deployment saves them, symbol included
+        /// </summary>
+        internal static string SerializeSavedHoldings(params Holding[] holdings)
+        {
+            return new JArray(holdings.Select(holding => new JObject
+            {
+                ["symbol"] = JToken.FromObject(holding.Symbol),
+                ["quantity"] = holding.Quantity,
+                ["averagePrice"] = holding.AveragePrice
+            })).ToString();
         }
 
         internal class TestBrokerage : BacktestingBrokerage

@@ -23,6 +23,7 @@ using QuantConnect.Logging;
 using System.Threading.Tasks;
 using QuantConnect.Interfaces;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Future;
 using QuantConnect.Orders.Fees;
 using System.Collections.Generic;
 using System.Collections.Concurrent;
@@ -460,6 +461,43 @@ namespace QuantConnect.Brokerages
                     return new List<Holding>();
                 }
                 Log.Trace($"Brokerage.GetAccountHoldings(): sourcing holdings from provided brokerage data, found {result.Count} entries");
+
+                var savedSymbols = result.Select(holding => holding.Symbol).ToHashSet();
+                foreach (var holding in result)
+                {
+                    var symbol = holding.Symbol;
+                    if (symbol.SecurityType != SecurityType.Future
+                        || !FuturesExpiryFunctions.FuturesExpiryDictionary.TryGetValue(symbol.Canonical, out var expiryFunction)
+                        || !MarketHoursDatabase.FromDataFolder().TryGetEntry(symbol.ID.Market, symbol, symbol.SecurityType, out var entry))
+                    {
+                        continue;
+                    }
+
+                    // a saved contract keeps the expiry of the calendar it was saved under: once a holiday added to the calendar
+                    // closes that date, its contract month expires on another date, under the identifier the algorithm resolves today
+                    var savedExpiry = symbol.ID.Date.Date;
+                    if (FuturesExpiryUtilityFunctions.NotHoliday(savedExpiry, entry.ExchangeHours.Holidays.Concat(entry.ExchangeHours.BankHolidays)))
+                    {
+                        continue;
+                    }
+
+                    var currentExpiry = expiryFunction(FuturesExpiryUtilityFunctions.GetFutureContractMonth(symbol)).Date;
+                    // a weekly contract expiring on a bank holiday is at least a week from the standard expiry
+                    if (Math.Abs((currentExpiry - savedExpiry).TotalDays) >= 7)
+                    {
+                        continue;
+                    }
+
+                    var current = Symbol.CreateFuture(symbol.ID.Symbol, symbol.ID.Market, currentExpiry);
+                    // a position saved on the current identifier too keeps both, instead of one overwriting the other
+                    if (!savedSymbols.Add(current))
+                    {
+                        continue;
+                    }
+
+                    Log.Trace($"Brokerage.GetAccountHoldings(): moving the saved {symbol.ID} holding to {current.ID}, its contract month's expiry under the current calendar");
+                    holding.Symbol = current;
+                }
                 return result;
             }
 

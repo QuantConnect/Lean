@@ -22,6 +22,8 @@ using Moq;
 using NUnit.Framework;
 using QuantConnect.Algorithm;
 using QuantConnect.Brokerages;
+using QuantConnect.Brokerages.Paper;
+using QuantConnect.Tests.Brokerages.Paper;
 using QuantConnect.Interfaces;
 using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Lean.Engine.RealTime;
@@ -552,6 +554,35 @@ namespace QuantConnect.Tests.Engine.Setup
             }
             Assert.AreEqual(googl.ID, SymbolCache.GetSymbol("GOOGL").ID);
             Assert.AreEqual(currentGoog.ID, algorithm.AddEquity("GOOG").Symbol.ID);
+        }
+
+        [Test]
+        public void LoadsPaperFutureHoldingsSavedOnAnExpiryTheCalendarNowClosesOnTheResolvedContract()
+        {
+            // BZN27 expired on May 31 2027 until the May 31 bank holiday was added to the calendar, it expires on May 28 since
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+
+            var algorithm = new TestAlgorithm();
+            algorithm.SetHistoryProvider(new BrokerageTransactionHandlerTests.BrokerageTransactionHandlerTests.EmptyHistoryProvider());
+            var resolved = algorithm.AddFutureContract(SymbolRepresentation.ParseFutureSymbol("BZN27")).Symbol;
+
+            var job = GetJob();
+            job.BrokerageData["live-holdings"] = PaperBrokerageTests.SerializeSavedHoldings(new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 });
+            using var brokerage = new PaperBrokerage(algorithm, job);
+            var transactionHandler = new Mock<ITransactionHandler>();
+            transactionHandler.Setup(x => x.GetOpenOrders(It.IsAny<Func<Order, bool>>())).Returns(new List<Order>());
+            algorithm.Transactions.SetOrderProcessor(transactionHandler.Object);
+
+            using var setupHandler = new BrokerageSetupHandler();
+            setupHandler.CreateBrokerage(job, algorithm, out var factory);
+            factory.Dispose();
+
+            Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(_dataManager.UniverseSelection, algorithm, brokerage, job, new Mock<IResultHandler>().Object,
+                transactionHandler.Object, new Mock<IRealTimeHandler>().Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
+
+            Assert.AreEqual(new DateTime(2027, 5, 28), resolved.ID.Date);
+            Assert.AreEqual(2, algorithm.Portfolio[resolved].Quantity);
+            Assert.IsFalse(algorithm.Securities.ContainsKey(saved));
         }
 
         [Test]
