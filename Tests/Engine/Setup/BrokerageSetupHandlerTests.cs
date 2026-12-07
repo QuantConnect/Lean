@@ -556,8 +556,9 @@ namespace QuantConnect.Tests.Engine.Setup
             Assert.AreEqual(currentGoog.ID, algorithm.AddEquity("GOOG").Symbol.ID);
         }
 
-        [Test]
-        public void LoadsPaperFutureHoldingsSavedOnAnExpiryTheCalendarNowClosesOnTheResolvedContract()
+        [TestCase(1)]
+        [TestCase(2)]
+        public void LoadsPaperFutureHoldingsSavedOnAnExpiryTheCalendarNowClosesOnTheResolvedContract(int savedRows)
         {
             // BZN27 expired on May 31 2027 until the May 31 bank holiday was added to the calendar, it expires on May 28 since
             var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
@@ -567,7 +568,8 @@ namespace QuantConnect.Tests.Engine.Setup
             var resolved = algorithm.AddFutureContract(SymbolRepresentation.ParseFutureSymbol("BZN27")).Symbol;
 
             var job = GetJob();
-            job.BrokerageData["live-holdings"] = PaperBrokerageTests.SerializeSavedHoldings(new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 });
+            job.BrokerageData["live-holdings"] = PaperBrokerageTests.SerializeSavedHoldings(Enumerable.Range(0, savedRows)
+                .Select(_ => new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 }).ToArray());
             using var brokerage = new PaperBrokerage(algorithm, job);
             var transactionHandler = new Mock<ITransactionHandler>();
             transactionHandler.Setup(x => x.GetOpenOrders(It.IsAny<Func<Order, bool>>())).Returns(new List<Order>());

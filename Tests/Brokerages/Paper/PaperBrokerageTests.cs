@@ -440,8 +440,8 @@ namespace QuantConnect.Tests.Brokerages.Paper
         [TestCase("2027-05-31", "2027-05-28", TestName = "MovesAHoldingSavedOnAnExpiryTheCalendarNowCloses")]
         [TestCase("2027-05-28", "2027-05-28", TestName = "KeepsAHoldingSavedOnTheCurrentExpiry")]
         [TestCase("2027-05-27", "2027-05-27", TestName = "KeepsAHoldingSavedOnAnExpiryTheCalendarKeepsOpen")]
-        // July 5 2027 is a holiday whose contract month, September 2027, expires on July 30: weeks away, so not the same contract
-        [TestCase("2027-07-05", "2027-07-05", TestName = "KeepsAHoldingSavedOnAClosedDateWeeksFromItsContractMonthsExpiry")]
+        // July 5 2027 is a bank holiday too, but no BZ contract was saved there under the former calendar
+        [TestCase("2027-07-05", "2027-07-05", TestName = "KeepsAHoldingSavedOnAnotherClosedExpiry")]
         public void RestoresSavedFutureHoldingsOnTheCurrentCalendarsExpiry(string savedExpiry, string expectedExpiry)
         {
             var resolved = SymbolRepresentation.ParseFutureSymbol("BZN27");
@@ -454,6 +454,36 @@ namespace QuantConnect.Tests.Brokerages.Paper
             Assert.AreEqual(Symbol.CreateFuture("BZ", Market.NYMEX, Parse.DateTimeExact(expectedExpiry, "yyyy-MM-dd")), holding.Symbol);
             Assert.AreEqual(2, holding.Quantity);
             Assert.AreEqual(70, holding.AveragePrice);
+        }
+
+        [Test]
+        public void MovesEveryHoldingRowSavedOnTheFormerExpiryToOnePosition()
+        {
+            var resolved = SymbolRepresentation.ParseFutureSymbol("BZN27");
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+
+            var holdings = GetSavedAccountHoldings(
+                new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 },
+                new Holding { Symbol = saved, Quantity = 2, AveragePrice = 70 });
+
+            Assert.AreEqual(2, holdings.Count);
+            Assert.IsTrue(holdings.All(holding => holding.Symbol == resolved && holding.Quantity == 2));
+        }
+
+        [Test]
+        public void KeepsOtherFutureHoldingsSavedOnAClosedExpiry()
+        {
+            // June 18 2027 is a bank holiday for ES, the expiry of its June 2027 contract, which a saved option can deliver
+            var saved = Symbol.CreateFuture(Futures.Indices.SP500EMini, Market.CME, new DateTime(2027, 6, 18));
+            var option = Symbol.CreateOption(saved, Market.CME, OptionStyle.American, OptionRight.Put, 5000, new DateTime(2027, 6, 18));
+
+            var holdings = GetSavedAccountHoldings(
+                new Holding { Symbol = saved, Quantity = 1, AveragePrice = 5000 },
+                new Holding { Symbol = option, Quantity = 1, AveragePrice = 10 });
+
+            Assert.AreEqual(saved, holdings[0].Symbol);
+            Assert.AreEqual(option, holdings[1].Symbol);
+            Assert.AreEqual(saved, holdings[1].Symbol.Underlying);
         }
 
         [Test]
