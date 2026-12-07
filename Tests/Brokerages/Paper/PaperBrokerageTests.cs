@@ -518,24 +518,50 @@ namespace QuantConnect.Tests.Brokerages.Paper
         }
 
         [TestCase(false, TestName = "RestoresOtherHoldingsWithoutBrentSymbolProperties")]
-        [TestCase(true, TestName = "KeepsAHoldingSavedOnTheFormerExpiryWithoutBrentSymbolProperties")]
+        [TestCase(true, TestName = "MovesAHoldingSavedOnTheFormerExpiryWithoutBrentSymbolProperties")]
         public void RestoresSavedHoldingsWithoutBrentSymbolProperties(bool saveBrent)
         {
+            RestoresSavedHoldingsWithSymbolProperties(
+                lines => lines.Where(line => !line.StartsWith("nymex,BZ,future,", StringComparison.OrdinalIgnoreCase)),
+                () => Assert.IsNull(SymbolRepresentation.ParseFutureSymbol("BZN27")),
+                saveBrent);
+        }
+
+        [TestCase(false, TestName = "RestoresOtherHoldingsWhenAnotherMarketListsBrentFirst")]
+        [TestCase(true, TestName = "MovesAHoldingSavedOnTheFormerExpiryWithinNymexWhenAnotherMarketListsBrentFirst")]
+        public void RestoresSavedHoldingsWhenAnotherMarketListsBrentFirst(bool saveBrent)
+        {
+            RestoresSavedHoldingsWithSymbolProperties(
+                lines => lines.SelectMany(line => line.StartsWith("nymex,BZ,future,", StringComparison.OrdinalIgnoreCase)
+                    ? new[] { Market.ICE + line.Substring(Market.NYMEX.Length), line }
+                    : new[] { line }),
+                () =>
+                {
+                    Assert.IsTrue(SymbolPropertiesDatabase.FromDataFolder().TryGetMarket("BZ", SecurityType.Future, out var market));
+                    Assert.AreEqual(Market.ICE, market);
+                },
+                saveBrent);
+        }
+
+        private static void RestoresSavedHoldingsWithSymbolProperties(Func<IEnumerable<string>, IEnumerable<string>> editDatabase,
+            Action assertDatabase, bool saveBrent)
+        {
             var spy = Symbols.SPY;
-            var brent = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+            var savedBrent = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 31));
+            var currentBrent = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2027, 5, 28));
             var savedHoldings = new List<Holding> { new Holding { Symbol = spy, Quantity = 10, AveragePrice = 500 } };
             if (saveBrent)
             {
-                savedHoldings.Add(new Holding { Symbol = brent, Quantity = 2, AveragePrice = 70 });
+                savedHoldings.Add(new Holding { Symbol = savedBrent, Quantity = 2, AveragePrice = 70 });
             }
 
             var file = Path.GetTempFileName();
             try
             {
                 var path = Path.Combine(Globals.GetDataFolderPath("symbol-properties"), "symbol-properties-database.csv");
-                File.WriteAllLines(file, File.ReadLines(path).Where(line => !line.StartsWith("nymex,BZ,future,", StringComparison.OrdinalIgnoreCase)));
-                SymbolPropertiesDatabaseWithoutBrent.UseAsDataFolderDatabase(file);
-                Assert.IsNull(SymbolRepresentation.ParseFutureSymbol("BZN27"));
+                File.WriteAllLines(file, editDatabase(File.ReadLines(path)));
+                CustomSymbolPropertiesDatabase.UseAsDataFolderDatabase(file);
+                assertDatabase();
 
                 var holdings = GetSavedAccountHoldings(savedHoldings.ToArray());
 
@@ -543,7 +569,10 @@ namespace QuantConnect.Tests.Brokerages.Paper
                 Assert.AreEqual(10, holdings.Single(holding => holding.Symbol == spy).Quantity);
                 if (saveBrent)
                 {
-                    Assert.AreEqual(2, holdings.Single(holding => holding.Symbol == brent).Quantity);
+                    var brent = holdings.Single(holding => holding.Symbol != spy);
+                    Assert.AreEqual(currentBrent, brent.Symbol);
+                    Assert.AreEqual(2, brent.Quantity);
+                    Assert.AreEqual(70, brent.AveragePrice);
                 }
             }
             finally
@@ -575,9 +604,9 @@ namespace QuantConnect.Tests.Brokerages.Paper
             })).ToString();
         }
 
-        private class SymbolPropertiesDatabaseWithoutBrent : SymbolPropertiesDatabase
+        private class CustomSymbolPropertiesDatabase : SymbolPropertiesDatabase
         {
-            private SymbolPropertiesDatabaseWithoutBrent(string file) : base(file)
+            private CustomSymbolPropertiesDatabase(string file) : base(file)
             {
             }
 
@@ -585,7 +614,7 @@ namespace QuantConnect.Tests.Brokerages.Paper
             {
                 lock (DataFolderDatabaseLock)
                 {
-                    DataFolderDatabase = new SymbolPropertiesDatabaseWithoutBrent(file);
+                    DataFolderDatabase = new CustomSymbolPropertiesDatabase(file);
                 }
             }
         }

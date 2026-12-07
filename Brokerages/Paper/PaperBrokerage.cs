@@ -22,6 +22,7 @@ using QuantConnect.Interfaces;
 using QuantConnect.Logging;
 using QuantConnect.Packets;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Future;
 
 namespace QuantConnect.Brokerages.Paper
 {
@@ -85,8 +86,10 @@ namespace QuantConnect.Brokerages.Paper
                 return;
             }
 
-            var current = SymbolRepresentation.ParseFutureSymbol("BZN27");
-            if (current == null || current.ID.Date != _brentJuly2027Expiry || holdings.Any(holding => holding.Symbol == current))
+            // Resolved from the saved identifier's own market and expiry rule: a ticker lookup could pick another market listing BZ
+            var expiry = FuturesExpiryFunctions.FuturesExpiryFunction(_legacyBrentJuly2027)(new DateTime(2027, 7, 1));
+            var current = Symbol.CreateFuture(_legacyBrentJuly2027.ID.Symbol, _legacyBrentJuly2027.ID.Market, expiry);
+            if (expiry.Date != _brentJuly2027Expiry || holdings.Any(holding => holding.Symbol == current))
             {
                 return;
             }
