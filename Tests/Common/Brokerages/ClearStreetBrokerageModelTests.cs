@@ -111,7 +111,7 @@ namespace QuantConnect.Tests.Common.Brokerages
                     // Clear Street answers "Routing Failed: no session supports time_in_force '6'" on a good till date order.
                     new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), false)
                         .SetArgDisplayNames("LimitGoodTilDate"),
-                    new TestCaseData(new MarketOrder(symbol, 1m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), true)
+                    new TestCaseData(new MarketOrder(symbol, 1m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), false)
                         .SetArgDisplayNames("MarketGoodTilDate"),
                     new TestCaseData(new LimitOrder(symbol, 1m, 100m, time,
                         properties: new ClearStreetOrderProperties { TimeInForce = goodTilDate, OutsideRegularTradingHours = true }), false)
@@ -121,7 +121,7 @@ namespace QuantConnect.Tests.Common.Brokerages
         }
 
         [TestCaseSource(nameof(TimeInForceOrders))]
-        public void CanSubmitOrderRejectsGoodTilDateUnlessMarketOrder(Order order, bool isValidOrder)
+        public void CanSubmitOrderRejectsGoodTilDate(Order order, bool isValidOrder)
         {
             var security = GetSecurityForType(SecurityType.Equity);
 
