@@ -198,7 +198,6 @@ public class BybitBrokerageModel : DefaultBrokerageModel
             return false;
         }
 
-        // Bybit can't expire an order at a given time, so a resting day order would stay open past midnight UTC
         if (order.TimeInForce is DayTimeInForce && order.Type != OrderType.Market)
         {
             message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
