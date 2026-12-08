@@ -19,6 +19,7 @@ using System.Linq;
 using QuantConnect.Benchmarks;
 using QuantConnect.Orders;
 using QuantConnect.Orders.Fees;
+using QuantConnect.Orders.TimeInForces;
 using QuantConnect.Securities;
 using QuantConnect.Securities.CryptoFuture;
 using QuantConnect.Util;
@@ -193,6 +194,14 @@ public class BybitBrokerageModel : DefaultBrokerageModel
         {
             message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
                 Messages.DefaultBrokerageModel.InvalidOrderQuantity(security, order.Quantity));
+
+            return false;
+        }
+
+        if (order.TimeInForce is not GoodTilCanceledTimeInForce)
+        {
+            message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
+                Messages.DefaultBrokerageModel.UnsupportedTimeInForce(this, order));
 
             return false;
         }

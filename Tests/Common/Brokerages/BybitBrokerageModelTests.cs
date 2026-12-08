@@ -190,6 +190,51 @@ namespace QuantConnect.Tests.Common.Brokerages
             }
         }
 
+        private static IEnumerable<TestCaseData> TimeInForceTestCases
+        {
+            get
+            {
+                foreach (var symbol in new[] { BTCUSDT, BTCUSDT_Future })
+                {
+                    foreach (var orderType in new[] { OrderType.Market, OrderType.Limit, OrderType.StopMarket, OrderType.StopLimit })
+                    {
+                        yield return new TestCaseData(symbol, orderType, TimeInForce.GoodTilCanceled, true);
+                        yield return new TestCaseData(symbol, orderType, TimeInForce.Day, false);
+                        yield return new TestCaseData(symbol, orderType, TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)), false);
+                    }
+                }
+            }
+        }
+
+        [TestCaseSource(nameof(TimeInForceTestCases))]
+        public void CanSubmitOnlyGoodTilCanceledOrders(Symbol symbol, OrderType orderType, TimeInForce timeInForce, bool canSubmit)
+        {
+            var security = GetSecurity(symbol);
+            var order = CreateOrder(orderType, symbol, new OrderProperties { TimeInForce = timeInForce });
+
+            Assert.AreEqual(canSubmit, BybitBrokerageModel.CanSubmitOrder(security, order, out var message));
+            if (canSubmit)
+            {
+                Assert.IsNull(message);
+            }
+            else
+            {
+                Assert.AreEqual(Messages.DefaultBrokerageModel.UnsupportedTimeInForce(BybitBrokerageModel, order), message.Message);
+            }
+        }
+
+        private static Order CreateOrder(OrderType orderType, Symbol symbol, OrderProperties properties)
+        {
+            return orderType switch
+            {
+                OrderType.Market => new MarketOrder(symbol, 0.01m, DateTime.UtcNow, properties: properties),
+                OrderType.Limit => new LimitOrder(symbol, 0.01m, 5500m, DateTime.UtcNow, properties: properties),
+                OrderType.StopMarket => new StopMarketOrder(symbol, 0.01m, 5500m, DateTime.UtcNow, properties: properties),
+                OrderType.StopLimit => new StopLimitOrder(symbol, 0.01m, 5500m, 5500m, DateTime.UtcNow, properties: properties),
+                _ => throw new ArgumentException($"Unexpected order type: {orderType}")
+            };
+        }
+
         [TestCase(SecurityType.Crypto, AccountType.Cash, ExpectedResult = 1)]
         [TestCase(SecurityType.Crypto, AccountType.Margin, ExpectedResult = 10)]
         [TestCase(SecurityType.CryptoFuture, AccountType.Cash, ExpectedResult = 1)]
