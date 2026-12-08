@@ -387,6 +387,18 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.IsFalse(exchangeHours.IsOpen(eve.AddDays(1).AddHours(1), true));
         }
 
+        // 2027-01-01 is a Friday holiday: there's no after-hours session to continue on the Saturday,
+        // so the next opening after the 2026-12-31 eve is the Monday's pre-market
+        [TestCase("2026-12-31 12:30")]
+        [TestCase("2027-01-01 18:00")]
+        public void HangSengFuturesNextOpenAfterTheNewYearEve(string time)
+        {
+            var exchangeHours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.HKFE, "HSI", SecurityType.Future).ExchangeHours;
+            var localTime = DateTime.Parse(time, CultureInfo.InvariantCulture);
+
+            Assert.AreEqual(new DateTime(2027, 1, 4, 8, 45, 0), exchangeHours.GetNextMarketOpen(localTime, true));
+        }
+
         // HSI futures' after-hours session starts at 17:00 from 2026-07-20, at 17:15 before, and ends at 03:00 of the next date
         [TestCase("2026-07-16", "17:15:00")]
         [TestCase("2026-07-17", "17:15:00")]
