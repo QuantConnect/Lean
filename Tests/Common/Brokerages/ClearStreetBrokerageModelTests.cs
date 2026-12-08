@@ -95,6 +95,41 @@ namespace QuantConnect.Tests.Common.Brokerages
             Assert.That(message.Message, Does.Contain(orderType.ToString()));
         }
 
+        private static TestCaseData[] TimeInForceOrders
+        {
+            get
+            {
+                var symbol = Symbol.Create("AAPL", SecurityType.Equity, Market.USA);
+                var time = new DateTime(2026, 12, 7);
+                var goodTilDate = TimeInForce.GoodTilDate(new DateTime(2026, 12, 31));
+                return new[]
+                {
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = TimeInForce.Day }), true)
+                        .SetArgDisplayNames("LimitDay"),
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = TimeInForce.GoodTilCanceled }), true)
+                        .SetArgDisplayNames("LimitGoodTilCanceled"),
+                    // Clear Street answers "Routing Failed: no session supports time_in_force '6'" on a good till date order.
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), false)
+                        .SetArgDisplayNames("LimitGoodTilDate"),
+                    new TestCaseData(new MarketOrder(symbol, 1m, time, properties: new OrderProperties { TimeInForce = goodTilDate }), false)
+                        .SetArgDisplayNames("MarketGoodTilDate"),
+                    new TestCaseData(new LimitOrder(symbol, 1m, 100m, time,
+                        properties: new ClearStreetOrderProperties { TimeInForce = goodTilDate, OutsideRegularTradingHours = true }), false)
+                        .SetArgDisplayNames("LimitGoodTilDateOutsideRegularTradingHours")
+                };
+            }
+        }
+
+        [TestCaseSource(nameof(TimeInForceOrders))]
+        public void CanSubmitOrderRejectsGoodTilDate(Order order, bool isValidOrder)
+        {
+            var security = GetSecurityForType(SecurityType.Equity);
+
+            var canSubmit = _brokerageModel.CanSubmitOrder(security, order, out _);
+
+            Assert.That(canSubmit, Is.EqualTo(isValidOrder));
+        }
+
         [TestCase(SecurityType.Equity)]
         [TestCase(SecurityType.Option)]
         [TestCase(SecurityType.IndexOption)]
