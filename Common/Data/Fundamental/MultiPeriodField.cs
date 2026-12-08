@@ -13,6 +13,7 @@
  * limitations under the License.
 */
 
+using System;
 using System.Linq;
 using Python.Runtime;
 using System.Collections.Generic;
@@ -90,6 +91,21 @@ namespace QuantConnect.Data.Fundamental
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
         public abstract T GetPeriodValue(string period);
+
+        /// <summary>
+        /// Gets the value of the field's fundamental property for the requested period
+        /// </summary>
+        /// <param name="field">The field's fundamental property name without the period, such as OperationRatios_ROE</param>
+        /// <param name="period">The requested period</param>
+        /// <returns>The value for the period, or <see cref="NoValue"/> if the field has no such period</returns>
+        protected T GetPropertyValue(string field, string period)
+        {
+            if (!Enum.TryParse<FundamentalProperty>($"{field}_{ConvertPeriod(period)}", out var property))
+            {
+                return NoValue;
+            }
+            return FundamentalService.Get<T>(TimeProvider.GetUtcNow(), SecurityIdentifier, property);
+        }
 
         /// <summary>
         /// Gets the list of available period names for the field

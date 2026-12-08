@@ -47,5 +47,24 @@ namespace QuantConnect.Tests.Common.Data.Fundamental
             Assert.AreEqual(0, fine.Price);
             Assert.AreEqual(0, fine.MarketCap);
         }
+
+        [Test]
+        public void GeneratedMultiPeriodFieldReturnsTheRequestedPeriodValue()
+        {
+            var growth = new QuantConnect.Data.Fundamental.Fundamental(new DateTime(2014, 04, 01), Symbols.AAPL).EarningRatios.EquityPerShareGrowth;
+
+            Assert.IsTrue(growth.HasPeriodValue(QuantConnect.Data.Fundamental.Period.OneYear));
+            Assert.AreEqual(0.091652d, growth.GetPeriodValue(QuantConnect.Data.Fundamental.Period.OneYear));
+        }
+
+        [Test]
+        public void GeneratedMultiPeriodFieldHasNoValueForAPeriodItLacks()
+        {
+            // EquityPerShareGrowth has no twelve months period
+            var growth = new QuantConnect.Data.Fundamental.Fundamental(new DateTime(2014, 04, 01), Symbols.AAPL).EarningRatios.EquityPerShareGrowth;
+
+            Assert.IsFalse(growth.HasPeriodValue(QuantConnect.Data.Fundamental.Period.TwelveMonths));
+            Assert.AreEqual(MultiPeriodField.NoValue, growth.GetPeriodValue(QuantConnect.Data.Fundamental.Period.TwelveMonths));
+        }
     }
 }
