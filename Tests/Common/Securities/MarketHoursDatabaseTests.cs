@@ -373,6 +373,7 @@ namespace QuantConnect.Tests.Common.Securities
         [TestCase("2025-12-31", "Wednesday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
         [TestCase("2026-02-16", "Monday: PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
         [TestCase("2026-12-24", "Thursday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        [TestCase("2026-12-31", "Thursday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
         public void HangSengFuturesTradeUntil1230OnEves(string date, string expectedHours)
         {
             var exchangeHours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.HKFE, "HSI", SecurityType.Future).ExchangeHours;
@@ -402,6 +403,18 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.IsTrue(exchangeHours.IsOpen(start, true));
             Assert.IsTrue(exchangeHours.IsOpen(day.AddDays(1).Add(new TimeSpan(2, 59, 0)), true));
             Assert.IsFalse(exchangeHours.IsOpen(day.AddDays(1).AddHours(3), true));
+        }
+
+        // the 17:00 start is HSI's: the HKFE futures without an entry of their own keep the after-hours session starting at 17:15
+        [TestCase("2026-07-16")]
+        [TestCase("2026-12-04")]
+        public void OtherHkfeFuturesKeepTheAfterHoursSessionStart(string date)
+        {
+            var exchangeHours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.HKFE, "VHSI", SecurityType.Future).ExchangeHours;
+            var day = DateTime.Parse(date, CultureInfo.InvariantCulture);
+
+            Assert.AreEqual("PostMarket: 17:15:00-1.00:00:00", exchangeHours.GetMarketHours(day).Segments.Last().ToString());
+            Assert.IsFalse(exchangeHours.IsOpen(day.Add(new TimeSpan(17, 5, 0)), true));
         }
 
         [Test]

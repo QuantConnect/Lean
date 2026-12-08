@@ -841,7 +841,7 @@
             "20240101", "20240210", "20240212", "20240213", "20240329", "20240401", "20240404", "20240501", "20240515", "20240610", "20240701", "20240918", "20241001", "20241011", "20241225", "20241226",
             "20250101", "20250129", "20250130", "20250131", "20250404", "20250418", "20250421", "20250501", "20250505", "20250701", "20251001", "20251007", "20251029", "20251225", "20251226",
             "20260101", "20260217", "20260218", "20260219", "20260403", "20260406", "20260407", "20260501", "20260525", "20260619", "20260701", "20261001", "20261019", "20261225",
-            "20270618"
+            "20270101", "20270618"
           ]
         },
         "hours": [
@@ -6591,6 +6591,26 @@
             { "start": "17:15:00", "end": "1.00:00:00", "state": "postmarket" }
           ],
           "saturday": [ { "start": "00:00:00", "end": "03:00:00", "state": "premarket" } ]
+        }
+      ],
+      "future-hkfe-hsi": [
+        {
+          "monday": [
+            { "start": "08:45:00", "end": "09:15:00", "state": "premarket" },
+            { "start": "09:15:00", "end": "12:00:00", "state": "market" },
+            { "start": "12:30:00", "end": "13:00:00", "state": "premarket" },
+            { "start": "13:00:00", "end": "16:30:00", "state": "market" },
+            { "start": "17:15:00", "end": "1.00:00:00", "state": "postmarket" }
+          ],
+          "tuesday-friday": [
+            { "start": "00:00:00", "end": "03:00:00", "state": "premarket" },
+            { "start": "08:45:00", "end": "09:15:00", "state": "premarket" },
+            { "start": "09:15:00", "end": "12:00:00", "state": "market" },
+            { "start": "12:30:00", "end": "13:00:00", "state": "premarket" },
+            { "start": "13:00:00", "end": "16:30:00", "state": "market" },
+            { "start": "17:15:00", "end": "1.00:00:00", "state": "postmarket" }
+          ],
+          "saturday": [ { "start": "00:00:00", "end": "03:00:00", "state": "premarket" } ]
         },
         {
           "from": "20260720",
@@ -7253,11 +7273,19 @@
         },
         {
           "market": "hkfe",
-          "tickers": ["*", "hsi"],
+          "tickers": ["*"],
           "dataTimeZone": "Asia/Hong_Kong",
           "exchangeTimeZone": "Asia/Hong_Kong",
           "calendars": ["future-hkfe"],
           "schedule": "future-hkfe"
+        },
+        {
+          "market": "hkfe",
+          "tickers": ["hsi"],
+          "dataTimeZone": "Asia/Hong_Kong",
+          "exchangeTimeZone": "Asia/Hong_Kong",
+          "calendars": ["future-hkfe"],
+          "schedule": "future-hkfe-hsi"
         },
         {
           "market": "krx",
