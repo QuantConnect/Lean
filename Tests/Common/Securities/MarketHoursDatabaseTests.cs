@@ -365,6 +365,45 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(2, exchangeHours.GetMarketHours(ordinaryDay).Segments.Count);
         }
 
+        // On the eves of Christmas, New Year and Lunar New Year HSI futures trade until 12:30, without an afternoon or after-hours session.
+        // The previous evening's after-hours session ends at 03:00 of the eve, except on a Monday
+        [TestCase("2018-12-24", "Monday: PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        [TestCase("2024-02-09", "Friday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        [TestCase("2025-12-24", "Wednesday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        [TestCase("2025-12-31", "Wednesday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        [TestCase("2026-02-16", "Monday: PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        [TestCase("2026-12-24", "Thursday: PreMarket: 00:00:00-03:00:00 | PreMarket: 08:45:00-09:15:00 | Market: 09:15:00-12:30:00")]
+        public void HangSengFuturesTradeUntil1230OnEves(string date, string expectedHours)
+        {
+            var exchangeHours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.HKFE, "HSI", SecurityType.Future).ExchangeHours;
+            var eve = DateTime.Parse(date, CultureInfo.InvariantCulture);
+
+            Assert.AreEqual(expectedHours, exchangeHours.GetMarketHours(eve).ToString());
+            Assert.AreEqual(new TimeSpan(12, 30, 0), exchangeHours.EarlyCloses[eve]);
+            Assert.IsTrue(exchangeHours.IsOpen(eve.Add(new TimeSpan(12, 29, 0)), false));
+            Assert.IsFalse(exchangeHours.IsOpen(eve.Add(new TimeSpan(12, 30, 0)), true));
+            // there's no after-hours session, which would end at 03:00 of the next date
+            Assert.IsFalse(exchangeHours.IsOpen(eve.AddDays(1).AddHours(1), true));
+        }
+
+        // HSI futures' after-hours session starts at 17:00 from 2026-07-20, at 17:15 before, and ends at 03:00 of the next date
+        [TestCase("2026-07-16", "17:15:00")]
+        [TestCase("2026-07-17", "17:15:00")]
+        [TestCase("2026-07-20", "17:00:00")]
+        [TestCase("2026-12-04", "17:00:00")]
+        public void HangSengFuturesAfterHoursSessionStart(string date, string afterHoursStart)
+        {
+            var exchangeHours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.HKFE, "HSI", SecurityType.Future).ExchangeHours;
+            var day = DateTime.Parse(date, CultureInfo.InvariantCulture);
+            var start = day.Add(TimeSpan.Parse(afterHoursStart, CultureInfo.InvariantCulture));
+
+            Assert.AreEqual($"PostMarket: {afterHoursStart}-1.00:00:00", exchangeHours.GetMarketHours(day).Segments.Last().ToString());
+            Assert.IsFalse(exchangeHours.IsOpen(start.AddMinutes(-1), true));
+            Assert.IsTrue(exchangeHours.IsOpen(start, true));
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddDays(1).Add(new TimeSpan(2, 59, 0)), true));
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddDays(1).AddHours(3), true));
+        }
+
         [Test]
         public void CorrectlyReadFxcmForexMarketHours()
         {
