@@ -15,6 +15,7 @@
 
 using Moq;
 using System;
+using System.Collections.Generic;
 using NUnit.Framework;
 using QuantConnect.Orders;
 using QuantConnect.Securities;
@@ -157,14 +158,25 @@ namespace QuantConnect.Tests.Common.Brokerages
             }
         }
 
-        [TestCase(OrderType.Market, true)]
-        [TestCase(OrderType.Limit, false)]
-        [TestCase(OrderType.StopLimit, false)]
-        public void CanSubmitOnlyMarketOrdersWithDayTimeInForce(OrderType orderType, bool canSubmit)
+        private static IEnumerable<TestCaseData> TimeInForceTestCases
+        {
+            get
+            {
+                foreach (var orderType in new[] { OrderType.Market, OrderType.Limit, OrderType.StopLimit })
+                {
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilCanceled, true);
+                    yield return new TestCaseData(orderType, TimeInForce.Day, false);
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)), false);
+                }
+            }
+        }
+
+        [TestCaseSource(nameof(TimeInForceTestCases))]
+        public void CanSubmitOnlyGoodTilCanceledOrders(OrderType orderType, TimeInForce timeInForce, bool canSubmit)
         {
             var security = GetSecurity();
             security.SetMarketPrice(new Tick(DateTime.UtcNow, _btceur, 49999m, 50001m));
-            var order = CreateOrder(orderType, _btceur, new OrderProperties { TimeInForce = TimeInForce.Day });
+            var order = CreateOrder(orderType, _btceur, new OrderProperties { TimeInForce = timeInForce });
 
             Assert.AreEqual(canSubmit, BinanceBrokerageModel.CanSubmitOrder(security, order, out var message));
             if (canSubmit)
@@ -177,32 +189,37 @@ namespace QuantConnect.Tests.Common.Brokerages
             }
         }
 
-        [TestCase(OrderType.Limit)]
-        [TestCase(OrderType.StopLimit)]
-        public void CanSubmitGoodTilCanceledAndGoodTilDateOrders(OrderType orderType)
+        private static IEnumerable<TestCaseData> FuturesTimeInForceTestCases
         {
-            var security = GetSecurity();
-            var goodTilDate = new OrderProperties { TimeInForce = TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)) };
-
-            Assert.IsTrue(BinanceBrokerageModel.CanSubmitOrder(security, CreateOrder(orderType, _btceur, new OrderProperties()), out var message));
-            Assert.IsNull(message);
-            Assert.IsTrue(BinanceBrokerageModel.CanSubmitOrder(security, CreateOrder(orderType, _btceur, goodTilDate), out message));
-            Assert.IsNull(message);
+            get
+            {
+                foreach (var orderType in new[] { OrderType.Market, OrderType.Limit, OrderType.StopMarket, OrderType.StopLimit })
+                {
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilCanceled, true);
+                    yield return new TestCaseData(orderType, TimeInForce.Day, false);
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)), false);
+                }
+            }
         }
 
-        [TestCase(OrderType.Market, true)]
-        [TestCase(OrderType.Limit, false)]
-        [TestCase(OrderType.StopMarket, false)]
-        [TestCase(OrderType.StopLimit, false)]
-        public void FuturesCanSubmitOnlyMarketOrdersWithDayTimeInForce(OrderType orderType, bool canSubmit)
+        [TestCaseSource(nameof(FuturesTimeInForceTestCases))]
+        public void FuturesCanSubmitOnlyGoodTilCanceledOrders(OrderType orderType, TimeInForce timeInForce, bool canSubmit)
         {
             var ethusdt = Symbol.Create("ETHUSDT", SecurityType.CryptoFuture, Market.Binance);
             var security = TestsHelpers.GetSecurity(securityType: ethusdt.SecurityType, symbol: ethusdt.Value, market: ethusdt.ID.Market, quoteCurrency: "USDT");
             security.SetMarketPrice(new Tick(DateTime.UtcNow, ethusdt, 2999m, 3001m));
-            var order = CreateOrder(orderType, ethusdt, new OrderProperties { TimeInForce = TimeInForce.Day });
+            var model = new BinanceFuturesBrokerageModel(AccountType.Margin);
+            var order = CreateOrder(orderType, ethusdt, new OrderProperties { TimeInForce = timeInForce });
 
-            Assert.AreEqual(canSubmit, new BinanceFuturesBrokerageModel(AccountType.Margin).CanSubmitOrder(security, order, out var message));
-            Assert.AreEqual(canSubmit, message == null);
+            Assert.AreEqual(canSubmit, model.CanSubmitOrder(security, order, out var message));
+            if (canSubmit)
+            {
+                Assert.IsNull(message);
+            }
+            else
+            {
+                Assert.AreEqual(Messages.DefaultBrokerageModel.UnsupportedTimeInForce(model, order), message.Message);
+            }
         }
 
         private static Order CreateOrder(OrderType orderType, Symbol symbol, OrderProperties properties)

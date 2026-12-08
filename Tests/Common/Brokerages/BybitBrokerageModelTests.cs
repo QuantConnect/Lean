@@ -190,25 +190,27 @@ namespace QuantConnect.Tests.Common.Brokerages
             }
         }
 
-        private static IEnumerable<TestCaseData> DayTimeInForceTestCases
+        private static IEnumerable<TestCaseData> TimeInForceTestCases
         {
             get
             {
                 foreach (var symbol in new[] { BTCUSDT, BTCUSDT_Future })
                 {
-                    yield return new TestCaseData(symbol, OrderType.Market, true);
-                    yield return new TestCaseData(symbol, OrderType.Limit, false);
-                    yield return new TestCaseData(symbol, OrderType.StopMarket, false);
-                    yield return new TestCaseData(symbol, OrderType.StopLimit, false);
+                    foreach (var orderType in new[] { OrderType.Market, OrderType.Limit, OrderType.StopMarket, OrderType.StopLimit })
+                    {
+                        yield return new TestCaseData(symbol, orderType, TimeInForce.GoodTilCanceled, true);
+                        yield return new TestCaseData(symbol, orderType, TimeInForce.Day, false);
+                        yield return new TestCaseData(symbol, orderType, TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)), false);
+                    }
                 }
             }
         }
 
-        [TestCaseSource(nameof(DayTimeInForceTestCases))]
-        public void CanSubmitOnlyMarketOrdersWithDayTimeInForce(Symbol symbol, OrderType orderType, bool canSubmit)
+        [TestCaseSource(nameof(TimeInForceTestCases))]
+        public void CanSubmitOnlyGoodTilCanceledOrders(Symbol symbol, OrderType orderType, TimeInForce timeInForce, bool canSubmit)
         {
             var security = GetSecurity(symbol);
-            var order = CreateOrder(orderType, symbol, new OrderProperties { TimeInForce = TimeInForce.Day });
+            var order = CreateOrder(orderType, symbol, new OrderProperties { TimeInForce = timeInForce });
 
             Assert.AreEqual(canSubmit, BybitBrokerageModel.CanSubmitOrder(security, order, out var message));
             if (canSubmit)
@@ -219,19 +221,6 @@ namespace QuantConnect.Tests.Common.Brokerages
             {
                 Assert.AreEqual(Messages.DefaultBrokerageModel.UnsupportedTimeInForce(BybitBrokerageModel, order), message.Message);
             }
-        }
-
-        [TestCase(OrderType.Limit)]
-        [TestCase(OrderType.StopMarket)]
-        [TestCase(OrderType.StopLimit)]
-        public void CanSubmitGoodTilCanceledAndGoodTilDateOrders(OrderType orderType)
-        {
-            var goodTilDate = new OrderProperties { TimeInForce = TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)) };
-
-            Assert.IsTrue(BybitBrokerageModel.CanSubmitOrder(_crypto, CreateOrder(orderType, BTCUSDT, new OrderProperties()), out var message));
-            Assert.IsNull(message);
-            Assert.IsTrue(BybitBrokerageModel.CanSubmitOrder(_crypto, CreateOrder(orderType, BTCUSDT, goodTilDate), out message));
-            Assert.IsNull(message);
         }
 
         private static Order CreateOrder(OrderType orderType, Symbol symbol, OrderProperties properties)

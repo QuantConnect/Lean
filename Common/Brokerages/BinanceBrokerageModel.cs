@@ -245,7 +245,7 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
-            if (order.TimeInForce is DayTimeInForce && order.Type != OrderType.Market)
+            if (order.TimeInForce is not GoodTilCanceledTimeInForce)
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
                     Messages.DefaultBrokerageModel.UnsupportedTimeInForce(this, order));
