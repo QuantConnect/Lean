@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override DateTime GetPeriodValue(string period) => FundamentalService.Get<DateTime>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_FileDate_{ConvertPeriod(period)}"));
+        public override DateTime GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_FileDate", period);
 
         /// <summary>
         /// Creates a new empty instance
