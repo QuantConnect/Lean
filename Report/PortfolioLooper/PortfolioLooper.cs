@@ -345,6 +345,8 @@ namespace QuantConnect.Report
             // the exercise order's price is the strike when it was in the money, zero otherwise
             if (order.Price != 0)
             {
+                // history ends at the algorithm's time, the order's submission until now
+                Algorithm.SetDateTime(fillTimeUtc);
                 var end = fillTimeUtc.ConvertFromUtc(Algorithm.TimeZone);
                 foreach (var resolution in new[] { Resolution.Minute, Resolution.Hour, Resolution.Daily })
                 {

@@ -309,6 +309,42 @@ namespace QuantConnect.Tests.Report
         }
 
         [Test]
+        public void CashSettledOptionExerciseSettlesAtTheFillTimeOfAnEarlierSubmission()
+        {
+            // submitted at 10:00 ET and exercised at 10:10 ET, when SPX's minute close was 3818.35
+            var contract = Symbol.CreateOption(Symbols.SPX, "SPXW", Market.USA, OptionStyle.European, OptionRight.Put, 3830m, new DateTime(2021, 1, 15));
+            var entryOrder = CreateFilledOrder(1, contract, 1, new DateTime(2021, 1, 14, 14, 31, 0));
+            entryOrder.GetType().GetProperty("Price").SetValue(entryOrder, 15m);
+            var exerciseOrder = CreateExerciseOrder(2, contract, -1, 3830m, new DateTime(2021, 1, 14, 15, 0, 0));
+            exerciseOrder.LastFillTime = new DateTime(2021, 1, 14, 15, 10, 0);
+            var equityPoints = new SortedList<DateTime, double> { { entryOrder.Time, 100000 }, { new DateTime(2021, 1, 25), 100000 } };
+
+            var pointInTimePortfolio = PortfolioLooper.FromOrders(new Series<DateTime, double>(equityPoints),
+                new List<Order> { entryOrder, exerciseOrder }).ToList();
+
+            Assert.AreEqual(100000 - 1500 + 1165, pointInTimePortfolio[1].Cash);
+        }
+
+        [Test]
+        public void WorthlessCashSettledOptionExerciseKeepsTheUnderlyingHoldingsValue()
+        {
+            var contract = Symbol.CreateOption(Symbols.SPX, "SPXW", Market.USA, OptionStyle.European, OptionRight.Put, 3700m, new DateTime(2021, 1, 15));
+            var underlyingOrder = CreateFilledOrder(1, Symbols.SPX, 1, new DateTime(2021, 1, 14, 14, 31, 0));
+            underlyingOrder.GetType().GetProperty("Price").SetValue(underlyingOrder, 3784.40m);
+            var entryOrder = CreateFilledOrder(2, contract, 1, new DateTime(2021, 1, 14, 14, 32, 0));
+            entryOrder.GetType().GetProperty("Price").SetValue(entryOrder, 5.1m);
+            var exerciseOrder = CreateExerciseOrder(3, contract, -1, 0m, new DateTime(2021, 1, 16, 6, 0, 0));
+            var equityPoints = new SortedList<DateTime, double> { { underlyingOrder.Time, 100000 }, { new DateTime(2021, 1, 25), 100000 } };
+
+            var pointInTimePortfolio = PortfolioLooper.FromOrders(new Series<DateTime, double>(equityPoints),
+                new List<Order> { underlyingOrder, entryOrder, exerciseOrder }).ToList();
+
+            var afterExercise = pointInTimePortfolio[2];
+            Assert.AreEqual(100000 - 3784.40m - 510, afterExercise.Cash);
+            Assert.AreEqual(3784.40m, afterExercise.Holdings.Single(x => x.Symbol == Symbols.SPX).HoldingsValue);
+        }
+
+        [Test]
         public void PartialOptionExerciseKeepsTheRemainingContractsMarketPrice()
         {
             var contract = Symbol.CreateOption(Symbols.SPX, Market.USA, OptionStyle.European, OptionRight.Call, 3200m, new DateTime(2021, 1, 15));
