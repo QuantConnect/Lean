@@ -51,42 +51,52 @@ namespace QuantConnect.Report
         /// <param name="orders">Orders to use</param>
         public void FromOrders(IEnumerable<Order> orders)
         {
-            var symbols = orders.Select(x => x.Symbol).Distinct().ToList();
-            // options need their underlying, as in an algorithm, to settle exercises in cash
-            var underlyingSymbols = symbols.Where(x => x.SecurityType.IsOption()).Select(x => x.Underlying);
-
-            foreach (var symbol in symbols.Union(underlyingSymbols))
+            foreach (var symbol in orders.Select(x => x.Symbol).Distinct())
             {
-                Resolution resolution;
-                switch (symbol.SecurityType)
-                {
-                    case SecurityType.Option:
-                    case SecurityType.Future:
-                        resolution = Resolution.Minute;
-                        break;
-                    default:
-                        resolution = Resolution.Daily;
-                        break;
-                }
-
-                var configs = SubscriptionManager.SubscriptionDataConfigService.Add(symbol, resolution, false, false);
-                var security = Securities.CreateSecurity(symbol, configs, 0m);
-                if (symbol.SecurityType == SecurityType.Crypto)
-                {
-                    security.BuyingPowerModel = new SecurityMarginModel();
-                }
-
-                // Set leverage to 10000 to account for unknown leverage values in user algorithms
-                security.SetLeverage(10000m);
-
-                var method = typeof(QCAlgorithm).GetMethod("AddToUserDefinedUniverse", BindingFlags.NonPublic | BindingFlags.Instance);
-                method.Invoke(this, new object[] { security, configs });
+                AddReplaySecurity(symbol);
             }
 
-            foreach (var option in Securities.Values.OfType<Option>())
+            // a cash settled exercise pays the intrinsic value at the underlying's price, as in an algorithm
+            var cashExercisedOptions = orders.Where(x => x.Type == OrderType.OptionExercise)
+                .Select(x => Securities[x.Symbol])
+                .OfType<Option>()
+                .Where(x => x.ExerciseSettlement == SettlementType.Cash)
+                .Distinct();
+            foreach (var option in cashExercisedOptions)
             {
-                option.Underlying = Securities[option.Symbol.Underlying];
+                option.Underlying = Securities.TryGetValue(option.Symbol.Underlying, out var underlying)
+                    ? underlying
+                    : AddReplaySecurity(option.Symbol.Underlying);
             }
+        }
+
+        private Security AddReplaySecurity(Symbol symbol)
+        {
+            Resolution resolution;
+            switch (symbol.SecurityType)
+            {
+                case SecurityType.Option:
+                case SecurityType.Future:
+                    resolution = Resolution.Minute;
+                    break;
+                default:
+                    resolution = Resolution.Daily;
+                    break;
+            }
+
+            var configs = SubscriptionManager.SubscriptionDataConfigService.Add(symbol, resolution, false, false);
+            var security = Securities.CreateSecurity(symbol, configs, 0m);
+            if (symbol.SecurityType == SecurityType.Crypto)
+            {
+                security.BuyingPowerModel = new SecurityMarginModel();
+            }
+
+            // Set leverage to 10000 to account for unknown leverage values in user algorithms
+            security.SetLeverage(10000m);
+
+            var method = typeof(QCAlgorithm).GetMethod("AddToUserDefinedUniverse", BindingFlags.NonPublic | BindingFlags.Instance);
+            method.Invoke(this, new object[] { security, configs });
+            return security;
         }
 
         /// <summary>
