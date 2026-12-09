@@ -258,6 +258,69 @@ namespace QuantConnect.Tests.Report
             }
         }
 
+        // SPX closed at 3795.54 on 2021-01-14, the last data before the exercise
+        [TestCase(OptionRight.Call, 3200, 620.4, true, 97514)]
+        [TestCase(OptionRight.Put, 4200, 384.5, true, 101996)]
+        [TestCase(OptionRight.Call, 4000, 10, false, 99000)]
+        public void CashSettledOptionExerciseClosesThePositionAndPaysTheIntrinsicValue(OptionRight right, decimal strike, decimal premium,
+            bool inTheMoney, decimal expectedCash)
+        {
+            var equityPoints = new SortedList<DateTime, double>
+            {
+                { new DateTime(2021, 1, 14, 14, 31, 0), 100000 },
+                { new DateTime(2021, 1, 29, 21, 0, 0), (double)expectedCash }
+            };
+            var series = new Series<DateTime, double>(equityPoints);
+            var contract = Symbol.CreateOption(Symbols.SPX, Market.USA, OptionStyle.European, right, strike, new DateTime(2021, 1, 15));
+
+            var entryOrder = CreateFilledOrder(1, contract, 1, new DateTime(2021, 1, 14, 14, 31, 0));
+            entryOrder.GetType().GetProperty("Price").SetValue(entryOrder, premium);
+
+            var exerciseTime = new DateTime(2021, 1, 16, 6, 0, 0);
+            var exerciseOrder = new OptionExerciseOrder(contract, -1, exerciseTime) { LastFillTime = exerciseTime };
+            exerciseOrder.GetType().GetProperty("Id").SetValue(exerciseOrder, 2);
+            exerciseOrder.GetType().GetProperty("Price").SetValue(exerciseOrder, inTheMoney ? strike : 0m);
+            exerciseOrder.GetType().GetProperty("Status").SetValue(exerciseOrder, OrderStatus.Filled);
+
+            var pointInTimePortfolio = PortfolioLooper.FromOrders(series, new List<Order> { entryOrder, exerciseOrder }).ToList();
+
+            Assert.AreEqual(3, pointInTimePortfolio.Count);
+            Assert.AreEqual(100000 - premium * 100, pointInTimePortfolio[0].Cash);
+            Assert.AreEqual(1, pointInTimePortfolio[0].Holdings.Single().Quantity);
+
+            var afterExercise = pointInTimePortfolio[1];
+            Assert.AreEqual(0, afterExercise.Holdings.Single(x => x.Symbol == contract).Quantity);
+            Assert.AreEqual(expectedCash, afterExercise.Cash);
+            Assert.AreEqual(expectedCash, afterExercise.TotalPortfolioValue);
+        }
+
+        [Test]
+        public void PartialOptionExerciseKeepsTheRemainingContractsMarketPrice()
+        {
+            var equityPoints = new SortedList<DateTime, double>
+            {
+                { new DateTime(2019, 1, 3, 15, 0, 0), 100000 },
+                { new DateTime(2019, 1, 5, 15, 0, 0), 100000 }
+            };
+            var series = new Series<DateTime, double>(equityPoints);
+            var contract = Symbol.CreateOption(Symbols.SPY, Market.USA, OptionStyle.American, OptionRight.Call, 200m, new DateTime(2019, 1, 18));
+
+            var entryOrder = CreateFilledOrder(1, contract, 2, new DateTime(2019, 1, 3, 15, 0, 0));
+            entryOrder.GetType().GetProperty("Price").SetValue(entryOrder, 5m);
+
+            var exerciseTime = new DateTime(2019, 1, 4, 15, 0, 0);
+            var exerciseOrder = new OptionExerciseOrder(contract, -1, exerciseTime) { LastFillTime = exerciseTime };
+            exerciseOrder.GetType().GetProperty("Id").SetValue(exerciseOrder, 2);
+            exerciseOrder.GetType().GetProperty("Price").SetValue(exerciseOrder, 200m);
+            exerciseOrder.GetType().GetProperty("Status").SetValue(exerciseOrder, OrderStatus.Filled);
+
+            var pointInTimePortfolio = PortfolioLooper.FromOrders(series, new List<Order> { entryOrder, exerciseOrder }).ToList();
+
+            var remaining = pointInTimePortfolio[1].Holdings.Single(x => x.Symbol == contract);
+            Assert.AreEqual(1, remaining.Quantity);
+            Assert.AreEqual(500, remaining.HoldingsValue);
+        }
+
         private static Order CreateFilledOrder(int id, Symbol symbol, decimal quantity, DateTime time)
         {
             var order = Order.CreateOrder(new SubmitOrderRequest(OrderType.Market, SecurityType.Equity, symbol, quantity, 0m, 0m, time, string.Empty));

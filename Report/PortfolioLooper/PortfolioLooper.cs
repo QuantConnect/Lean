@@ -26,6 +26,7 @@ using QuantConnect.Lean.Engine.TransactionHandlers;
 using QuantConnect.Logging;
 using QuantConnect.Packets;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Option;
 using QuantConnect.Util;
 using System;
 using System.Collections.Generic;
@@ -379,8 +380,12 @@ namespace QuantConnect.Report
                 // For most asset types this might be enough as well, but there is the
                 // possibility that some trades might get filtered, so we cover that
                 // case by setting the market price via Tick as well.
-                orderSecurity.SetMarketPrice(tradeBar);
-                orderSecurity.SetMarketPrice(tick);
+                // An exercise order's price is the strike, not the contract's market price.
+                if (order.Type != OrderType.OptionExercise)
+                {
+                    orderSecurity.SetMarketPrice(tradeBar);
+                    orderSecurity.SetMarketPrice(tick);
+                }
 
                 // Check if we have a base currency (i.e. forex or crypto that requires currency conversion)
                 // to ensure the proper conversion rate is set for them
@@ -415,8 +420,25 @@ namespace QuantConnect.Report
                 // calculate on stale data.
                 Algorithm.Portfolio.InvalidateTotalPortfolioValue();
 
+                var fillPrice = order.Price;
+                if (order.Type == OrderType.OptionExercise)
+                {
+                    // as in the exercise model, the contract closes at no price
+                    fillPrice = 0;
+
+                    // a cash settlement pays the intrinsic value at the underlying's price
+                    var option = (Option)orderSecurity;
+                    if (option.ExerciseSettlement == SettlementType.Cash)
+                    {
+                        foreach (var data in Algorithm.GetLastKnownPrices(option.Underlying))
+                        {
+                            option.Underlying.SetMarketPrice(data);
+                        }
+                    }
+                }
+
                 var ticket = order.ToOrderTicket(Algorithm.Transactions);
-                var orderEvent = new OrderEvent(order, order.Time, Orders.Fees.OrderFee.Zero) { FillPrice = order.Price, FillQuantity = order.Quantity, Ticket = ticket };
+                var orderEvent = new OrderEvent(order, order.Time, Orders.Fees.OrderFee.Zero) { FillPrice = fillPrice, FillQuantity = order.Quantity, Ticket = ticket };
 
                 // Process the order
                 Algorithm.Portfolio.ProcessFills(new List<OrderEvent> { orderEvent });

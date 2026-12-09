@@ -16,6 +16,7 @@
 using QuantConnect.Algorithm;
 using QuantConnect.Orders;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Option;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -50,7 +51,11 @@ namespace QuantConnect.Report
         /// <param name="orders">Orders to use</param>
         public void FromOrders(IEnumerable<Order> orders)
         {
-            foreach (var symbol in orders.Select(x => x.Symbol).Distinct())
+            var symbols = orders.Select(x => x.Symbol).Distinct().ToList();
+            // options need their underlying, as in an algorithm, to settle exercises in cash
+            var underlyingSymbols = symbols.Where(x => x.SecurityType.IsOption()).Select(x => x.Underlying);
+
+            foreach (var symbol in symbols.Union(underlyingSymbols))
             {
                 Resolution resolution;
                 switch (symbol.SecurityType)
@@ -76,6 +81,11 @@ namespace QuantConnect.Report
 
                 var method = typeof(QCAlgorithm).GetMethod("AddToUserDefinedUniverse", BindingFlags.NonPublic | BindingFlags.Instance);
                 method.Invoke(this, new object[] { security, configs });
+            }
+
+            foreach (var option in Securities.Values.OfType<Option>())
+            {
+                option.Underlying = Securities[option.Symbol.Underlying];
             }
         }
 
