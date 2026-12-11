@@ -51,6 +51,10 @@ namespace QuantConnect.Report
         /// <param name="orders">Orders to use</param>
         public void FromOrders(IEnumerable<Order> orders)
         {
+            // an index option exercise settles in cash at the index's last known price, a traded index keeps minute data for it
+            var settlementUnderlyings = orders.Where(x => x.Type == OrderType.OptionExercise && x.Symbol.SecurityType == SecurityType.IndexOption)
+                .Select(x => x.Symbol.Underlying)
+                .ToHashSet();
             foreach (var symbol in orders.Select(x => x.Symbol).Distinct())
             {
                 Resolution resolution;
@@ -61,7 +65,7 @@ namespace QuantConnect.Report
                         resolution = Resolution.Minute;
                         break;
                     default:
-                        resolution = Resolution.Daily;
+                        resolution = settlementUnderlyings.Contains(symbol) ? Resolution.Minute : Resolution.Daily;
                         break;
                 }
 
