@@ -49,6 +49,7 @@ class ReportCharts:
             "Cfd": "#FFD700",
             "Crypto": "#FFDAB9",
             "FutureOption": "#1ED3A9",
+            "Index": "#4063A3",
             "IndexOption": "#A4AACC",
             "CryptoFuture": "#E55812"
         }
