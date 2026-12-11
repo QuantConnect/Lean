@@ -172,6 +172,52 @@ namespace QuantConnect.Tests.Report
             Assert.IsTrue(result.Charts.All(kvp => !kvp.Value.IsEmpty()));
         }
 
+        [TestCase(false, "{}")]
+        [TestCase(false, "{\"charts\":null}")]
+        [TestCase(true, "{}")]
+        [TestCase(true, "{\"Charts\":null}")]
+        public void ResultWithoutChartsIsDeserialized(bool isLive, string json)
+        {
+            var result = DeserializeResult(json, isLive);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0, result.Charts?.Count ?? 0);
+        }
+
+        [TestCase(false, false, false)]
+        [TestCase(false, false, true)]
+        [TestCase(false, true, false)]
+        [TestCase(false, true, true)]
+        [TestCase(true, false, false)]
+        [TestCase(true, false, true)]
+        [TestCase(true, true, false)]
+        [TestCase(true, true, true)]
+        public void IncompleteChartsAndSeriesDoNotPreventReadingValidPoints(bool isLive, bool testSeries, bool useExplicitNull)
+        {
+            var series = testSeries ? (useExplicitNull ? ",\"series\":null" : "") : ",\"Series\":{}";
+            var values = testSeries ? ",\"Values\":[]" : (useExplicitNull ? ",\"values\":null" : "");
+            var json = "{\"charts\":{"
+                + "\"Incomplete\":{\"Name\":\"Incomplete\"" + series + "},"
+                + "\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"series\":{"
+                + "\"Empty\":{\"Name\":\"Empty\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0" + values + "},"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"values\":[{\"x\":1695991900,\"y\":null},{\"x\":1695992500,\"y\":123.45}]}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            Assert.AreEqual(0, result.Charts["Incomplete"].Series?.Count ?? 0);
+            var chart = result.Charts["Strategy Equity"];
+            Assert.IsEmpty(chart.Series["Empty"].Values);
+            Assert.AreEqual(123.45m, chart.Series["Equity"].Values.Cast<ChartPoint>().Single().y);
+        }
+
+        private static Result DeserializeResult(string json, bool isLive)
+        {
+            return isLive
+                ? JsonConvert.DeserializeObject<LiveResult>(json, new NullResultValueTypeJsonConverter<LiveResult>())
+                : JsonConvert.DeserializeObject<BacktestResult>(json, new NullResultValueTypeJsonConverter<BacktestResult>());
+        }
+
         [Test]
         public void BacktestResult_NullChartPoint_IsSkipped()
         {
