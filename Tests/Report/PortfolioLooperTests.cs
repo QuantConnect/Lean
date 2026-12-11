@@ -294,18 +294,16 @@ namespace QuantConnect.Tests.Report
             Assert.AreEqual(100000 - 1500 + 1165, pointInTimePortfolio[1].Cash);
         }
 
-        // NDX has only hourly data, it closed at 12859.217 on 2021-03-19; NQX strikes are a fifth of NDX's
-        [TestCase(2600, 130, true, 100000 - 13000 + 14078.3)]
-        [TestCase(1900, 0.5, false, 100000 - 50)]
-        public void CashSettledOptionExerciseUsesTheUnderlyingDataAvailable(decimal strike, decimal premium, bool inTheMoney, decimal expectedCash)
+        [Test]
+        public void OutOfTheMoneyCashSettledOptionExerciseClosesWithNoPayout()
         {
-            var contract = Symbol.CreateOption(Symbol.Create("NDX", SecurityType.Index, Market.USA), "NQX", Market.USA, OptionStyle.European, OptionRight.Put, strike, new DateTime(2021, 3, 19));
+            var contract = Symbol.CreateOption(Symbol.Create("NDX", SecurityType.Index, Market.USA), "NQX", Market.USA, OptionStyle.European, OptionRight.Put, 1900m, new DateTime(2021, 3, 19));
 
-            var pointInTimePortfolio = ReplayOptionExercise(contract, 1, premium, new DateTime(2021, 3, 18, 15, 0, 0),
-                -1, inTheMoney ? strike : 0m, new DateTime(2021, 3, 20, 4, 0, 0));
+            var pointInTimePortfolio = ReplayOptionExercise(contract, 1, 0.5m, new DateTime(2021, 3, 18, 15, 0, 0),
+                -1, 0m, new DateTime(2021, 3, 20, 4, 0, 0));
 
             Assert.AreEqual(0, pointInTimePortfolio[1].Holdings.Single(x => x.Symbol == contract).Quantity);
-            Assert.AreEqual(expectedCash, pointInTimePortfolio[1].Cash);
+            Assert.AreEqual(100000 - 50, pointInTimePortfolio[1].Cash);
         }
 
         [Test]

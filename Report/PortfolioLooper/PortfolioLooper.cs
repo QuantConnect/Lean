@@ -48,11 +48,6 @@ namespace QuantConnect.Report
         /// </summary>
         private const Resolution _resolution = Resolution.Hour;
 
-        /// <summary>
-        /// How far back to look for the underlying price a cash exercise settles at
-        /// </summary>
-        private static readonly TimeSpan SettlementPriceLookback = TimeSpan.FromDays(7);
-
         private SecurityService _securityService;
         private DataManager _dataManager;
         private IResultHandler _resultHandler;
@@ -336,29 +331,19 @@ namespace QuantConnect.Report
         }
 
         /// <summary>
-        /// Sets the underlying price a cash exercise settles at: its last price at the fill time, from the finest data
-        /// available. An exercise the backtest recorded as out of the money, or one without any price, pays nothing.
+        /// Sets the underlying price a cash exercise settles at: its last known price at the fill time.
+        /// An exercise the backtest recorded as out of the money, or one without any price, pays nothing.
         /// </summary>
         private void SetSettlementPrice(Option option, Order order, DateTime fillTimeUtc)
         {
-            TradeBar settlementBar = null;
+            BaseData settlementPrice = null;
             // the exercise order's price is the strike when it was in the money, zero otherwise
             if (order.Price != 0)
             {
                 // history ends at the algorithm's time, the order's submission until now
                 Algorithm.SetDateTime(fillTimeUtc);
-                var end = fillTimeUtc.ConvertFromUtc(Algorithm.TimeZone);
-                foreach (var resolution in new[] { Resolution.Minute, Resolution.Hour, Resolution.Daily })
-                {
-                    var data = Algorithm.History<TradeBar>(option.Underlying.Symbol, end - SettlementPriceLookback, end, resolution, fillForward: false)
-                        .LastOrDefault();
-                    if (data != null && (settlementBar == null || data.EndTime > settlementBar.EndTime))
-                    {
-                        settlementBar = data;
-                    }
-                }
-
-                if (settlementBar == null)
+                settlementPrice = Algorithm.GetLastKnownPrices(option.Underlying.Symbol).LastOrDefault();
+                if (settlementPrice == null)
                 {
                     Log.Error($"PortfolioLooper.SetSettlementPrice(): No {option.Underlying.Symbol} price before {fillTimeUtc} UTC " +
                         $"to settle the exercise of {option.Symbol}, it is settled with no payout");
@@ -367,7 +352,7 @@ namespace QuantConnect.Report
 
             // at the strike, the contract has no intrinsic value
             var strike = option.ScaledStrikePrice;
-            option.Underlying.SetMarketPrice(settlementBar ?? new TradeBar(fillTimeUtc, option.Underlying.Symbol, strike, strike, strike, strike, 0));
+            option.Underlying.SetMarketPrice(settlementPrice ?? new TradeBar(fillTimeUtc, option.Underlying.Symbol, strike, strike, strike, strike, 0));
         }
 
         /// <summary>
