@@ -65,12 +65,20 @@ namespace QuantConnect.Report
                 return null;
             }
 
-            foreach (JProperty property in GetProperty(token, "Charts").Children())
+            foreach (JProperty chart in (GetProperty(token, "Charts") ?? new JObject()).Children())
             {
-                foreach (JProperty seriesProperty in GetProperty(property.Value, "Series"))
+                foreach (JProperty series in (GetProperty(chart.Value, "Series") ?? new JObject()).Children())
                 {
+                    var values = GetProperty(series.Value, "Values");
+                    if (values == null)
+                    {
+                        // SeriesJsonConverter requires an array, even for an empty series.
+                        series.Value["Values"] = new JArray();
+                        continue;
+                    }
+
                     var newValues = new List<JToken>();
-                    foreach (var entry in GetProperty(seriesProperty.Value, "Values"))
+                    foreach (var entry in values)
                     {
                         if (entry is JObject jobj &&
                             (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
@@ -89,16 +97,7 @@ namespace QuantConnect.Report
                         newValues.Add(entry);
                     }
 
-                    var chart = GetProperty(token, "Charts")[property.Name];
-                    var series = GetProperty(chart, "Series")[seriesProperty.Name];
-                    if (series["Values"] != null)
-                    {
-                        series["Values"] = JArray.FromObject(newValues);
-                    }
-                    else if (series["values"] != null)
-                    {
-                        series["values"] = JArray.FromObject(newValues);
-                    }
+                    values.Replace(JArray.FromObject(newValues));
                 }
             }
 
