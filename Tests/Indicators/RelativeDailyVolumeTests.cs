@@ -182,6 +182,20 @@ namespace QuantConnect.Tests.Indicators
             Assert.AreEqual(50m / 200m, rdv.Current.Value);
         }
 
+        [Test]
+        public void UsesMostRecentHistoricalSlotAfterTheFinalTimeSlot()
+        {
+            var rdv = new RelativeDailyVolume(1);
+            var start = new DateTime(2024, 1, 2, 9, 30, 0);
+
+            rdv.Update(new TradeBar { Symbol = Symbols.SPY, Volume = 100, Time = start });
+            rdv.Update(new TradeBar { Symbol = Symbols.SPY, Volume = 100, Time = start.AddMinutes(1) });
+            rdv.Update(new TradeBar { Symbol = Symbols.SPY, Volume = 50, Time = start.AddDays(1).AddMinutes(2) });
+
+            Assert.IsTrue(rdv.IsReady);
+            Assert.AreEqual(0.25m, rdv.Current.Value);
+        }
+
         /// <summary>
         /// The final value of this indicator is zero because it uses the Volume of the bars it receives.
         /// Since RenkoBar's don't always have Volume, the final current value is zero. Therefore we

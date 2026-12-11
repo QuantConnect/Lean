@@ -121,13 +121,19 @@ namespace QuantConnect.Indicators
                 // If there is no historical data for the current time, get most recent historical data
                 // This may come into play for crypto assets or a circuit breaker event
                 var relativeDataKeys = _relativeData.Keys.ToList();
+                var foundLaterTimeSlot = false;
                 for (int i = 1; i < relativeDataKeys.Count; i++)
                 {
                     if (relativeDataKeys[i] > currentTimeBar)
                     {
                         denominator = _relativeData[relativeDataKeys[i - 1]].Current.Value;
+                        foundLaterTimeSlot = true;
                         break; // Stop at the first key greater than currentTimeBar, using the greatest slot <= currentTimeBar
                     }
+                }
+                if (!foundLaterTimeSlot && relativeDataKeys.Count > 0)
+                {
+                    denominator = _relativeData[relativeDataKeys[relativeDataKeys.Count - 1]].Current.Value;
                 }
             }
             if (denominator == 0)
