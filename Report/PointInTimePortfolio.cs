@@ -76,7 +76,8 @@ namespace QuantConnect.Report
                 .Where(x => x.Holdings.Quantity != 0 || x.Symbol == order.Symbol)
                 .Select(x => new PointInTimeHolding(x.Symbol, x.Holdings.HoldingsValue, x.Holdings.Quantity))
                 .ToList();
-            Leverage = Holdings.Sum(x => x.AbsoluteHoldingsValue) / TotalPortfolioValue;
+            // a portfolio with no equity, such as one whose only option expired worthless, has no leverage
+            Leverage = TotalPortfolioValue == 0 ? 0 : Holdings.Sum(x => x.AbsoluteHoldingsValue) / TotalPortfolioValue;
         }
 
         /// <summary>

@@ -16,6 +16,7 @@
 using QuantConnect.Algorithm;
 using QuantConnect.Orders;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Option;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -50,6 +51,10 @@ namespace QuantConnect.Report
         /// <param name="orders">Orders to use</param>
         public void FromOrders(IEnumerable<Order> orders)
         {
+            // an index option exercise settles in cash at the index's last known price, a traded index keeps minute data for it
+            var settlementUnderlyings = orders.Where(x => x.Type == OrderType.OptionExercise && x.Symbol.SecurityType == SecurityType.IndexOption)
+                .Select(x => x.Symbol.Underlying)
+                .ToHashSet();
             foreach (var symbol in orders.Select(x => x.Symbol).Distinct())
             {
                 Resolution resolution;
@@ -60,7 +65,7 @@ namespace QuantConnect.Report
                         resolution = Resolution.Minute;
                         break;
                     default:
-                        resolution = Resolution.Daily;
+                        resolution = settlementUnderlyings.Contains(symbol) ? Resolution.Minute : Resolution.Daily;
                         break;
                 }
 
@@ -76,6 +81,18 @@ namespace QuantConnect.Report
 
                 var method = typeof(QCAlgorithm).GetMethod("AddToUserDefinedUniverse", BindingFlags.NonPublic | BindingFlags.Instance);
                 method.Invoke(this, new object[] { security, configs });
+            }
+
+            // a cash settled exercise pays the intrinsic value at the underlying's price, as in an algorithm. The underlying is
+            // a security of its own, outside the portfolio, so the price it settles at doesn't value the underlying's holdings
+            var cashExercisedOptions = orders.Where(x => x.Type == OrderType.OptionExercise)
+                .Select(x => Securities[x.Symbol])
+                .OfType<Option>()
+                .Where(x => x.ExerciseSettlement == SettlementType.Cash)
+                .Distinct();
+            foreach (var option in cashExercisedOptions)
+            {
+                option.Underlying = Securities.CreateBenchmarkSecurity(option.Symbol.Underlying);
             }
         }
 
