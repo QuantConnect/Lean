@@ -36,6 +36,12 @@ namespace QuantConnect.Tests.Common.Securities
 
         private static readonly SecurityDatabaseKey UsEquityKey = new SecurityDatabaseKey(Market.USA, null, SecurityType.Equity);
 
+        // the first trade date of HSI futures with the after-hours session starting at 17:00 instead of 17:15
+        private static readonly DateTime HsiFutures1700AfterHoursStartDate = new DateTime(2026, 7, 20);
+
+        // when HKFE futures close on the eves of Christmas, New Year and Lunar New Year
+        private static readonly TimeSpan HkfeFuturesEveClose = new TimeSpan(12, 30, 0);
+
         // version 1 is not updated any more: the dates market-hours.json gets from here on are all later than this
         private static readonly DateTime Version1LastUpdate = new DateTime(2026, 12, 5);
 
@@ -144,7 +150,8 @@ namespace QuantConnect.Tests.Common.Securities
 
         /// <summary>
         /// Version 2 was created from version 1 mechanically, so both have to yield the same hours for every entry and date.
-        /// The only entry written by hand is US equities, which differs from the start of its new schedule on. The dates version 2
+        /// The only entry written by hand is US equities, which differs from the start of its new schedule on. HKFE futures were
+        /// corrected in version 2, and only where <see cref="GetVersion1HoursWithCorrections"/> says. The dates version 2
         /// got later, which version 1 has nothing for, are another difference. And the DAX index has the holidays of the Eurex
         /// indexes, which version 1 loses.
         /// </summary>
@@ -171,7 +178,7 @@ namespace QuantConnect.Tests.Common.Securities
                 var lastDate = kvp.Key.Equals(UsEquityKey) ? UsEquity23x5StartDate.AddDays(-2) : end;
                 for (var date = start; date <= lastDate; date = date.AddDays(1))
                 {
-                    var expectedHours = ToString(expected.GetMarketHours(date));
+                    var expectedHours = ToString(GetVersion1HoursWithCorrections(kvp.Key, expected, date));
                     var actualHours = ToString(actual.ExchangeHours.GetMarketHours(date));
                     if (expectedHours != actualHours && !IsAddedLater(expected, date) && differences.Count < 20)
                     {
@@ -179,8 +186,9 @@ namespace QuantConnect.Tests.Common.Securities
                     }
 
                     // when each day of the week is its own session, the trading days are the dates that are open
+                    var closedByCorrection = IsHkfeFuturesSaturdayAfterEve(kvp.Key, expected, date);
                     if ((expected.IsDateOpen(date) != actual.ExchangeHours.IsTradingDay(date)
-                        || expected.IsDateOpen(date, true) != actual.ExchangeHours.IsTradingDay(date, true))
+                        || (expected.IsDateOpen(date, true) && !closedByCorrection) != actual.ExchangeHours.IsTradingDay(date, true))
                         && !IsAddedLater(expected, date) && differences.Count < 20)
                     {
                         differences.Add($"{kvp.Key} {date:yyyy-MM-dd} trading day differs");
@@ -194,7 +202,8 @@ namespace QuantConnect.Tests.Common.Securities
         /// <summary>
         /// Holidays and bank holidays drive expiry rules, and algorithms read early closes and late opens, so they have to match too.
         /// Version 2 holds one thing per date, so it doesn't keep the early closes and late opens of version 1 that did nothing:
-        /// the ones on a holiday or on a day of the week without hours. The dates version 2 got later are not in version 1.
+        /// the ones on a holiday or on a day of the week without hours. The dates version 2 got later are not in version 1. HKFE
+        /// futures were corrected in version 2: their eves close at 12:30, and the Saturday after a Friday eve is a holiday.
         /// </summary>
         [Test]
         public void CalendarDatesMatchVersion1()
@@ -208,13 +217,17 @@ namespace QuantConnect.Tests.Common.Securities
                 var expected = GetVersion1Hours(version1, kvp.Key);
                 var actual = current[kvp.Key].ExchangeHours;
                 var holidays = expected.Holidays;
+                var expectedHolidays = holidays.Concat(expected.EarlyCloses.Keys.Select(x => x.AddDays(1))
+                    .Where(x => IsHkfeFuturesSaturdayAfterEve(kvp.Key, expected, x)));
+                var expectedEarlyCloses = expected.EarlyCloses.Select(x => IsHkfeFutures(kvp.Key)
+                    ? new KeyValuePair<DateTime, TimeSpan>(x.Key, HkfeFuturesEveClose) : x);
 
                 bool IsInVersion1(DateTime date) => !IsAddedLater(expected, date);
-                CollectionAssert.AreEquivalent(holidays, actual.Holidays.Where(IsInVersion1), $"{kvp.Key} holidays");
+                CollectionAssert.AreEquivalent(expectedHolidays, actual.Holidays.Where(IsInVersion1), $"{kvp.Key} holidays");
                 CollectionAssert.AreEquivalent(expected.BankHolidays, actual.BankHolidays, $"{kvp.Key} bank holidays");
 
                 bool HasEffect(DateTime date) => !holidays.Contains(date) && !expected.MarketHours[date.DayOfWeek].IsClosedAllDay;
-                CollectionAssert.AreEquivalent(expected.EarlyCloses.Where(x => HasEffect(x.Key)),
+                CollectionAssert.AreEquivalent(expectedEarlyCloses.Where(x => HasEffect(x.Key)),
                     actual.EarlyCloses.Where(x => HasEffect(x.Key) && IsInVersion1(x.Key)), $"{kvp.Key} early closes");
                 CollectionAssert.AreEquivalent(expected.LateOpens.Where(x => HasEffect(x.Key)),
                     actual.LateOpens.Where(x => HasEffect(x.Key) && IsInVersion1(x.Key)), $"{kvp.Key} late opens");
@@ -244,6 +257,54 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.IsEmpty(generic.LateOpens);
             return new SecurityExchangeHours(hours.TimeZone, generic.Holidays, hours.MarketHours.ToDictionary(x => x.Key, x => x.Value),
                 hours.EarlyCloses, hours.LateOpens, hours.BankHolidays);
+        }
+
+        private static bool IsHkfeFutures(SecurityDatabaseKey key)
+        {
+            return key.SecurityType == SecurityType.Future && key.Market == Market.HKFE;
+        }
+
+        /// <summary>
+        /// Gets the hours version 1 has for a date, with the corrections version 2 made to HKFE futures. On the eves of Christmas,
+        /// New Year and Lunar New Year, the only early closes of HKFE futures in version 1, they trade until 12:30 instead of 12:00.
+        /// There's no after-hours session on the eves, so the Saturday after a Friday eve is closed. And from 2026-07-20 the
+        /// after-hours session of HSI futures starts at 17:00 instead of 17:15. Every other segment stays as in version 1
+        /// </summary>
+        private static LocalMarketHours GetVersion1HoursWithCorrections(SecurityDatabaseKey key, SecurityExchangeHours version1, DateTime date)
+        {
+            var hours = version1.GetMarketHours(date);
+            if (!IsHkfeFutures(key))
+            {
+                return hours;
+            }
+            if (IsHkfeFuturesSaturdayAfterEve(key, version1, date))
+            {
+                return LocalMarketHours.ClosedAllDay(date.DayOfWeek);
+            }
+
+            var isEve = version1.EarlyCloses.ContainsKey(date);
+            var isHsiFrom1700 = key.Symbol == "HSI" && date >= HsiFutures1700AfterHoursStartDate;
+            return new LocalMarketHours(date.DayOfWeek, hours.Segments.Select(segment =>
+            {
+                if (isEve && segment.State == MarketHoursState.Market && segment.End == version1.EarlyCloses[date])
+                {
+                    return new MarketHoursSegment(segment.State, segment.Start, HkfeFuturesEveClose);
+                }
+                if (isHsiFrom1700 && segment.State == MarketHoursState.PostMarket && segment.Start == new TimeSpan(17, 15, 0))
+                {
+                    return new MarketHoursSegment(segment.State, new TimeSpan(17, 0, 0), segment.End);
+                }
+                return segment;
+            }));
+        }
+
+        /// <summary>
+        /// Whether a date is the Saturday after a Friday eve of HKFE futures, which version 1 opens for the 00:00-03:00 end of the
+        /// eve's after-hours session, and version 2 closes, since there's none
+        /// </summary>
+        private static bool IsHkfeFuturesSaturdayAfterEve(SecurityDatabaseKey key, SecurityExchangeHours version1, DateTime date)
+        {
+            return IsHkfeFutures(key) && date.DayOfWeek == DayOfWeek.Saturday && version1.EarlyCloses.ContainsKey(date.AddDays(-1));
         }
 
         /// <summary>
