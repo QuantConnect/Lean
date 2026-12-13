@@ -15,7 +15,6 @@
 */
 
 using System;
-using System.Linq;
 using System.Collections.Generic;
 using QuantConnect.Data;
 using QuantConnect.Data.Auxiliary;
@@ -76,6 +75,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 && FactorFile != null
                 && _mapFile.HasData(eventArgs.Date))
             {
+                var dividendEmitted = false;
                 if (_priceFactorRatio != null)
                 {
                     if (_referencePrice == 0)
@@ -86,13 +86,15 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     var baseData = CreateDividend(eventArgs.Date, _referencePrice, _priceFactorRatio.Value);
                     _priceFactorRatio = null;
                     _referencePrice = 0;
+                    dividendEmitted = true;
 
                     yield return baseData;
                 }
 
-                foreach (var rowDate in GetLateDividendRowDates(eventArgs.Date))
+                var lateRowDate = GetLateDividendRowDate(eventArgs.Date, dividendEmitted);
+                if (lateRowDate.HasValue)
                 {
-                    FactorFile.HasDividendEventOnNextTradingDay(rowDate, out var lateRowPriceFactorRatio, out var lateRowReferencePrice);
+                    FactorFile.HasDividendEventOnNextTradingDay(lateRowDate.Value, out var lateRowPriceFactorRatio, out var lateRowReferencePrice);
                     yield return CreateDividend(eventArgs.Date, lateRowReferencePrice, lateRowPriceFactorRatio);
                 }
 
@@ -108,14 +110,16 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         }
 
         /// <summary>
-        /// Gets the dates, before the given tradable date, of the factor file rows whose dividend wasn't in the factor file
-        /// when their date was checked, so they are emitted on the given tradable date
+        /// Gets the date, before the given tradable date, of a factor file row whose dividend wasn't in the factor file
+        /// when its date was checked, so it's emitted on the given tradable date
         /// </summary>
         /// <param name="tradableDate">The new tradable date</param>
-        /// <returns>The dates of the factor file rows of the dividends to emit late</returns>
-        protected virtual IEnumerable<DateTime> GetLateDividendRowDates(DateTime tradableDate)
+        /// <param name="dividendEmitted">True if a dividend was already emitted on the given tradable date. A slice holds
+        /// a single dividend per symbol, so no late one can be emitted with it</param>
+        /// <returns>The date of the factor file row of the dividend to emit late, null if none</returns>
+        protected virtual DateTime? GetLateDividendRowDate(DateTime tradableDate, bool dividendEmitted)
         {
-            return Enumerable.Empty<DateTime>();
+            return null;
         }
 
         private Dividend CreateDividend(DateTime date, decimal referencePrice, decimal priceFactorRatio)

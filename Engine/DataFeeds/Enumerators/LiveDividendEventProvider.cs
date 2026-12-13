@@ -29,8 +29,14 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
     /// <remarks>Only special behavior is that it will refresh factor file on each new tradable date event</remarks>
     public class LiveDividendEventProvider : DividendEventProvider
     {
+        // the reported late rows reach the factor file one or two trading days after their date
+        private static readonly TimeSpan LateDividendRowMaxAge = TimeSpan.FromDays(7);
+        // shorter than the monthly dividends that repeat the same distribution
+        private static readonly TimeSpan RepeatedDividendWindow = TimeSpan.FromDays(14);
+
         private DateTime? _firstTradableDate;
         private readonly HashSet<DateTime> _handledDividendRowDates = new();
+        private readonly List<(DateTime RowDate, decimal Distribution)> _emittedDividends = new();
 
         /// <summary>
         /// Check for dividends and returns them
@@ -59,28 +65,52 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         }
 
         /// <summary>
-        /// Gets the dates, before the given tradable date, of the factor file rows whose dividend reached the refreshed
-        /// factor file after their date was checked, so they are emitted late rather than never
+        /// Gets the date, before the given tradable date, of a factor file row whose dividend reached the refreshed
+        /// factor file after its date was checked, so it's emitted late rather than never
         /// </summary>
         /// <param name="tradableDate">The new tradable date</param>
-        /// <returns>The dates of the factor file rows of the dividends to emit late</returns>
-        protected override IEnumerable<DateTime> GetLateDividendRowDates(DateTime tradableDate)
+        /// <param name="dividendEmitted">True if a dividend was already emitted on the given tradable date, the late
+        /// dividend then waits for the next one</param>
+        /// <returns>The date of the factor file row of the dividend to emit late, null if none</returns>
+        protected override DateTime? GetLateDividendRowDate(DateTime tradableDate, bool dividendEmitted)
         {
             // rows before the first tradable date aren't caught up, they could have been emitted before a restart
             _firstTradableDate ??= tradableDate;
+            var earliestRowDate = tradableDate - LateDividendRowMaxAge;
 
-            // without a reference price the dividend can't be emitted, so it's skipped as it was before
-            var lateRowDates = FactorFile.SortedFactorFileData.Keys
-                .Where(date => date >= _firstTradableDate && date < tradableDate && !_handledDividendRowDates.Contains(date)
-                    && FactorFile.HasDividendEventOnNextTradingDay(date, out _, out var referencePrice) && referencePrice != 0)
-                .ToList();
-            _handledDividendRowDates.UnionWith(lateRowDates);
+            DateTime? lateRowDate = null;
+            if (!dividendEmitted)
+            {
+                foreach (var rowDate in FactorFile.SortedFactorFileData.Keys.Where(date => date >= _firstTradableDate
+                    && date >= earliestRowDate && date < tradableDate && !_handledDividendRowDates.Contains(date)))
+                {
+                    // without a reference price the dividend can't be emitted, so it's skipped as it was before
+                    if (!FactorFile.HasDividendEventOnNextTradingDay(rowDate, out var priceFactorRatio, out var referencePrice)
+                        || referencePrice == 0)
+                    {
+                        continue;
+                    }
 
-            if (FactorFile.HasDividendEventOnNextTradingDay(tradableDate, out _, out _))
+                    _handledDividendRowDates.Add(rowDate);
+                    var distribution = Dividend.ComputeDistribution(referencePrice, priceFactorRatio, 2);
+                    // a revision that moves or repeats a dividend already emitted isn't a new dividend
+                    if (!_emittedDividends.Any(dividend => dividend.Distribution == distribution
+                        && (dividend.RowDate - rowDate).Duration() <= RepeatedDividendWindow))
+                    {
+                        _emittedDividends.Add((rowDate, distribution));
+                        lateRowDate = rowDate;
+                        break;
+                    }
+                }
+            }
+
+            // the dividend of the tradable date's row is emitted on the next one
+            if (FactorFile.HasDividendEventOnNextTradingDay(tradableDate, out var nextPriceFactorRatio, out var nextReferencePrice))
             {
                 _handledDividendRowDates.Add(tradableDate);
+                _emittedDividends.Add((tradableDate, Dividend.ComputeDistribution(nextReferencePrice, nextPriceFactorRatio, 2)));
             }
-            return lateRowDates;
+            return lateRowDate;
         }
     }
 }

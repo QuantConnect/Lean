@@ -22,6 +22,8 @@ using QuantConnect.Interfaces;
 using QuantConnect.Data.Market;
 using System.Collections.Generic;
 using QuantConnect.Data.Auxiliary;
+using QuantConnect.Data.UniverseSelection;
+using QuantConnect.Tests.Common.Data.UniverseSelection;
 using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Lean.Engine.DataFeeds.Enumerators;
 
@@ -110,15 +112,11 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
         }
 
         [Test]
-        public void EmitsLateDividendAndDividendOfThePreviousDateTogether()
+        public void EmitsLateDividendTheDateAfterTheDividendOfThePreviousDate()
         {
             var startDate = new DateTime(2026, 11, 27);
             var nextRowDate = new DateTime(2026, 12, 1);
-            _factorFileProvider.FactorFile = new CorporateFactorProvider("AAPL", new[]
-            {
-                new CorporateFactorRow(nextRowDate, 0.99m, 1, 50m),
-                LastRow
-            });
+            SetFactorFile(new CorporateFactorRow(nextRowDate, 0.99m, 1, 50m), LastRow);
             _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
 
             for (var date = startDate; date <= nextRowDate; date = date.AddDays(1))
@@ -127,16 +125,75 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             }
 
             // the Monday row arrives the morning the Tuesday row's dividend is emitted
-            _factorFileProvider.FactorFile = new CorporateFactorProvider("AAPL", new[]
-            {
-                new CorporateFactorRow(RowDate, 0.99m * 0.9967591m, 1, 91.67m),
-                new CorporateFactorRow(nextRowDate, 0.99m, 1, 50m),
-                LastRow
-            });
-            var dividends = GetDividends(new DateTime(2026, 12, 2));
+            SetFactorFile(new CorporateFactorRow(RowDate, 0.99m * 0.9967591m, 1, 91.67m), new CorporateFactorRow(nextRowDate, 0.99m, 1, 50m), LastRow);
 
-            CollectionAssert.AreEquivalent(new[] { 0.50m, 0.30m }, dividends.Select(dividend => dividend.Distribution));
+            // a slice holds a single dividend per symbol, so the late one waits for the next date
+            CollectionAssert.AreEqual(new[] { 0.50m }, GetDividends(new DateTime(2026, 12, 2)).Select(dividend => dividend.Distribution));
+            CollectionAssert.AreEqual(new[] { 0.30m }, GetDividends(new DateTime(2026, 12, 3)).Select(dividend => dividend.Distribution));
+            CollectionAssert.IsEmpty(GetDividends(new DateTime(2026, 12, 4)));
+            Assert.AreEqual(0.80m, _config.SumOfDividends);
+        }
+
+        [Test]
+        public void EmitsLateDividendsOfTheSameDateOnSeparateDates()
+        {
+            var startDate = new DateTime(2026, 11, 27);
+            SetFactorFile(LastRow);
+            _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
+            CollectionAssert.IsEmpty(GetDividends(startDate));
+            CollectionAssert.IsEmpty(GetDividends(new DateTime(2026, 11, 30)));
+
+            // the Friday and Monday rows arrive together
+            SetFactorFile(new CorporateFactorRow(new DateTime(2026, 11, 27), 0.99m * 0.9967591m, 1, 50m), new CorporateFactorRow(RowDate, 0.9967591m, 1, 91.67m), LastRow);
+
+            CollectionAssert.AreEqual(new[] { 0.50m }, GetDividends(new DateTime(2026, 12, 1)).Select(dividend => dividend.Distribution));
+            CollectionAssert.AreEqual(new[] { 0.30m }, GetDividends(new DateTime(2026, 12, 2)).Select(dividend => dividend.Distribution));
             CollectionAssert.IsEmpty(GetDividends(new DateTime(2026, 12, 3)));
+            Assert.AreEqual(0.80m, _config.SumOfDividends);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void DoesNotEmitAgainDividendWhoseRowMovesToAPastDate(bool rowOnTime)
+        {
+            var startDate = new DateTime(2026, 11, 27);
+            SetFactorFile(rowOnTime ? new[] { DividendRow, LastRow } : new[] { LastRow });
+            _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
+
+            var dividends = new List<(DateTime Date, Dividend Dividend)>();
+            for (var date = startDate; date <= new DateTime(2026, 12, 10); date = date.AddDays(1))
+            {
+                if (date == new DateTime(2026, 12, 2))
+                {
+                    SetFactorFile(DividendRow, LastRow);
+                }
+                else if (date == new DateTime(2026, 12, 3))
+                {
+                    // a revision moves the same distribution to the next row date, which has already been checked
+                    SetFactorFile(new CorporateFactorRow(new DateTime(2026, 12, 1), 0.9967591m, 1, 91.67m), LastRow);
+                }
+                dividends.AddRange(GetDividends(date).Select(dividend => (date, dividend)));
+            }
+
+            Assert.AreEqual(1, dividends.Count);
+            Assert.AreEqual(new DateTime(2026, 12, rowOnTime ? 1 : 2), dividends[0].Date);
+            Assert.AreEqual(0.30m, _config.SumOfDividends);
+        }
+
+        [Test]
+        public void DoesNotEmitDividendWhoseRowArrivesMoreThanAWeekAfterItsDate()
+        {
+            SetFactorFile(LastRow);
+            _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, RowDate);
+
+            for (var date = RowDate; date <= new DateTime(2026, 12, 12); date = date.AddDays(1))
+            {
+                if (date == new DateTime(2026, 12, 8))
+                {
+                    SetFactorFile(DividendRow, LastRow);
+                }
+                CollectionAssert.IsEmpty(GetDividends(date));
+            }
         }
 
         [Test]
@@ -147,11 +204,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
             CollectionAssert.IsEmpty(GetDividends(startDate));
 
-            _factorFileProvider.FactorFile = new CorporateFactorProvider("AAPL", new[]
-            {
-                new CorporateFactorRow(RowDate, 0.9967591m, 1, 0m),
-                LastRow
-            });
+            SetFactorFile(new CorporateFactorRow(RowDate, 0.9967591m, 1, 0m), LastRow);
 
             for (var date = startDate.AddDays(1); date <= new DateTime(2026, 12, 5); date = date.AddDays(1))
             {
@@ -202,6 +255,51 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             Assert.AreEqual(0.30m, dividends[0].Dividend.Distribution);
         }
 
+        [Test]
+        public void EveryDividendReachesTheSlice()
+        {
+            var nextRowDate = new DateTime(2026, 12, 1);
+            SetFactorFile(new CorporateFactorRow(nextRowDate, 0.99m, 1, 50m), LastRow);
+            var timeProvider = new ManualTimeProvider(new DateTime(2026, 11, 27, 10, 0, 0), TimeZones.NewYork);
+            Assert.IsTrue(LiveAuxiliaryDataEnumerator.TryCreate(_config, timeProvider, new SecurityCache(), TestGlobals.MapFileProvider,
+                _factorFileProvider, new DateTime(2026, 11, 27), out var enumerator));
+
+            var dividends = new List<Dividend>();
+            for (var time = new DateTime(2026, 11, 27, 10, 0, 0); time <= new DateTime(2026, 12, 4, 10, 0, 0); time = time.AddHours(1))
+            {
+                timeProvider.SetCurrentTime(time);
+                // the Monday row arrives the morning the Tuesday row's dividend is emitted
+                if (time == new DateTime(2026, 12, 2, 7, 0, 0))
+                {
+                    SetFactorFile(new CorporateFactorRow(RowDate, 0.99m * 0.9967591m, 1, 91.67m), new CorporateFactorRow(nextRowDate, 0.99m, 1, 50m), LastRow);
+                }
+                Assert.IsTrue(enumerator.MoveNext());
+                if (enumerator.Current is Dividend dividend)
+                {
+                    dividends.Add(dividend);
+                }
+            }
+            enumerator.Dispose();
+
+            var security = new Security(SecurityExchangeHours.AlwaysOpen(TimeZones.NewYork), _config, new Cash(Currencies.USD, 0, 1m),
+                SymbolProperties.GetDefault(Currencies.USD), ErrorCurrencyConverter.Instance, RegisteredSecurityDataTypesProvider.Null,
+                new SecurityCache());
+            var timeSliceFactory = new TimeSliceFactory(TimeZones.NewYork);
+            // the data the synchronizer puts in one time slice, it shares a time
+            var sliceDividends = dividends.GroupBy(dividend => dividend.EndTime)
+                .Select(group => timeSliceFactory.Create(group.Key.ConvertToUtc(TimeZones.NewYork),
+                    new List<DataFeedPacket> { new(security, _config, group.ToList<BaseData>()) },
+                    SecurityChangesTests.CreateNonInternal(Enumerable.Empty<Security>(), Enumerable.Empty<Security>()),
+                    new Dictionary<Universe, BaseDataCollection>()))
+                .SelectMany(timeSlice => timeSlice.Slice.Dividends.Values)
+                .ToList();
+
+            CollectionAssert.AreEqual(new[] { 0.50m, 0.30m }, sliceDividends.Select(dividend => dividend.Distribution));
+            CollectionAssert.AreEqual(new[] { new DateTime(2026, 12, 2), new DateTime(2026, 12, 3) },
+                sliceDividends.Select(dividend => dividend.EndTime));
+            Assert.AreEqual(0.80m, _config.SumOfDividends);
+        }
+
         private List<Dividend> GetDividends(DateTime date)
         {
             return _provider.GetEvents(new NewTradableDateEventArgs(date, null, Symbols.AAPL, null)).Cast<Dividend>().ToList();
@@ -209,7 +307,11 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
 
         private void SetFactorFile(bool withDividend)
         {
-            var rows = withDividend ? new[] { DividendRow, LastRow } : new[] { LastRow };
+            SetFactorFile(withDividend ? new[] { DividendRow, LastRow } : new[] { LastRow });
+        }
+
+        private void SetFactorFile(params CorporateFactorRow[] rows)
+        {
             _factorFileProvider.FactorFile = new CorporateFactorProvider("AAPL", rows);
         }
 
