@@ -91,6 +91,12 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     yield return baseData;
                 }
 
+                // check the factor file to see if we have a dividend event tomorrow
+                decimal priceFactorRatio;
+                decimal referencePrice;
+                var nextTradingDayDividend = FactorFile.HasDividendEventOnNextTradingDay(eventArgs.Date, out priceFactorRatio, out referencePrice)
+                    && IsNewDividend(eventArgs.Date, referencePrice, priceFactorRatio);
+
                 var lateRowDate = GetLateDividendRowDate(eventArgs.Date, dividendEmitted);
                 if (lateRowDate.HasValue)
                 {
@@ -98,10 +104,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     yield return CreateDividend(eventArgs.Date, lateRowReferencePrice, lateRowPriceFactorRatio);
                 }
 
-                // check the factor file to see if we have a dividend event tomorrow
-                decimal priceFactorRatio;
-                decimal referencePrice;
-                if (FactorFile.HasDividendEventOnNextTradingDay(eventArgs.Date, out priceFactorRatio, out referencePrice))
+                if (nextTradingDayDividend)
                 {
                     _priceFactorRatio = priceFactorRatio;
                     _referencePrice = referencePrice;
@@ -120,6 +123,19 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         protected virtual DateTime? GetLateDividendRowDate(DateTime tradableDate, bool dividendEmitted)
         {
             return null;
+        }
+
+        /// <summary>
+        /// Determines whether the dividend of the factor file row of the given tradable date, emitted on the next
+        /// tradable date, is a new one. It's called before <see cref="GetLateDividendRowDate"/> for the same date
+        /// </summary>
+        /// <param name="tradableDate">The new tradable date, the date of the factor file row</param>
+        /// <param name="referencePrice">The reference price of the dividend</param>
+        /// <param name="priceFactorRatio">The price factor ratio of the dividend</param>
+        /// <returns>True if the dividend is emitted on the next tradable date</returns>
+        protected virtual bool IsNewDividend(DateTime tradableDate, decimal referencePrice, decimal priceFactorRatio)
+        {
+            return true;
         }
 
         private Dividend CreateDividend(DateTime date, decimal referencePrice, decimal priceFactorRatio)

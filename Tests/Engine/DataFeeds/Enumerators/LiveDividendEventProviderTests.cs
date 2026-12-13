@@ -181,6 +181,82 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
         }
 
         [Test]
+        public void DoesNotEmitAgainLateDividendRepeatedOnTheTradableDate()
+        {
+            var startDate = new DateTime(2026, 11, 27);
+            var repeatedRowDate = new DateTime(2026, 12, 2);
+            SetFactorFile(LastRow);
+            _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
+
+            var dividends = new List<(DateTime Date, Dividend Dividend)>();
+            for (var date = startDate; date <= new DateTime(2026, 12, 10); date = date.AddDays(1))
+            {
+                if (date == repeatedRowDate)
+                {
+                    // the late row arrives together with a repeat of it on the tradable date's row
+                    SetFactorFile(new CorporateFactorRow(RowDate, 0.9967591m * 0.9967591m, 1, 91.67m),
+                        new CorporateFactorRow(repeatedRowDate, 0.9967591m, 1, 91.67m), LastRow);
+                }
+                dividends.AddRange(GetDividends(date).Select(dividend => (date, dividend)));
+            }
+
+            Assert.AreEqual(1, dividends.Count);
+            Assert.AreEqual(new DateTime(2026, 12, 3), dividends[0].Date);
+            Assert.AreEqual(0.30m, _config.SumOfDividends);
+        }
+
+        [Test]
+        public void DoesNotEmitAgainLateDividendWhoseRowMovesForward()
+        {
+            var startDate = new DateTime(2026, 11, 27);
+            SetFactorFile(LastRow);
+            _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
+
+            var dividends = new List<(DateTime Date, Dividend Dividend)>();
+            for (var date = startDate; date <= new DateTime(2026, 12, 10); date = date.AddDays(1))
+            {
+                if (date == new DateTime(2026, 12, 2))
+                {
+                    SetFactorFile(DividendRow, LastRow);
+                }
+                else if (date == new DateTime(2026, 12, 4))
+                {
+                    // a revision moves the row of the dividend emitted late to the tradable date
+                    SetFactorFile(new CorporateFactorRow(date, 0.9967591m, 1, 91.67m), LastRow);
+                }
+                dividends.AddRange(GetDividends(date).Select(dividend => (date, dividend)));
+            }
+
+            Assert.AreEqual(1, dividends.Count);
+            Assert.AreEqual(new DateTime(2026, 12, 2), dividends[0].Date);
+            Assert.AreEqual(0.30m, _config.SumOfDividends);
+        }
+
+        [Test]
+        public void EmitsWeeklyDividendOfTheSameDistributionAsALateOne()
+        {
+            var startDate = new DateTime(2026, 11, 27);
+            var nextWeekRowDate = new DateTime(2026, 12, 7);
+            SetFactorFile(LastRow);
+            _provider.Initialize(_config, _factorFileProvider, TestGlobals.MapFileProvider, startDate);
+
+            var dividends = new List<(DateTime Date, Dividend Dividend)>();
+            for (var date = startDate; date <= new DateTime(2026, 12, 10); date = date.AddDays(1))
+            {
+                if (date == new DateTime(2026, 12, 2))
+                {
+                    SetFactorFile(new CorporateFactorRow(RowDate, 0.9967591m * 0.9967591m, 1, 91.67m),
+                        new CorporateFactorRow(nextWeekRowDate, 0.9967591m, 1, 91.67m), LastRow);
+                }
+                dividends.AddRange(GetDividends(date).Select(dividend => (date, dividend)));
+            }
+
+            CollectionAssert.AreEqual(new[] { new DateTime(2026, 12, 2), new DateTime(2026, 12, 8) }, dividends.Select(dividend => dividend.Date));
+            CollectionAssert.AreEqual(new[] { 0.30m, 0.30m }, dividends.Select(dividend => dividend.Dividend.Distribution));
+            Assert.AreEqual(0.60m, _config.SumOfDividends);
+        }
+
+        [Test]
         public void DoesNotEmitDividendWhoseRowArrivesMoreThanAWeekAfterItsDate()
         {
             SetFactorFile(LastRow);

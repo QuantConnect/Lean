@@ -36,7 +36,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 
         private DateTime? _firstTradableDate;
         private readonly HashSet<DateTime> _handledDividendRowDates = new();
-        private readonly List<(DateTime RowDate, decimal Distribution)> _emittedDividends = new();
+        private readonly List<(DateTime RowDate, decimal Distribution, bool Late)> _emittedDividends = new();
 
         /// <summary>
         /// Check for dividends and returns them
@@ -62,6 +62,28 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
             }
 
             return base.GetEvents(eventArgs);
+        }
+
+        /// <summary>
+        /// Determines whether the dividend of the factor file row of the given tradable date is a new one, it isn't
+        /// when a revision moved there the row of a dividend that was emitted late
+        /// </summary>
+        /// <param name="tradableDate">The new tradable date, the date of the factor file row</param>
+        /// <param name="referencePrice">The reference price of the dividend</param>
+        /// <param name="priceFactorRatio">The price factor ratio of the dividend</param>
+        /// <returns>True if the dividend is emitted on the next tradable date</returns>
+        protected override bool IsNewDividend(DateTime tradableDate, decimal referencePrice, decimal priceFactorRatio)
+        {
+            _handledDividendRowDates.Add(tradableDate);
+            var distribution = Dividend.ComputeDistribution(referencePrice, priceFactorRatio, 2);
+            // a late dividend's row moved forward is less than a week after it, unlike the next weekly dividend
+            if (_emittedDividends.Any(dividend => dividend.Late && dividend.Distribution == distribution
+                && dividend.RowDate < tradableDate && tradableDate - dividend.RowDate < LateDividendRowMaxAge))
+            {
+                return false;
+            }
+            _emittedDividends.Add((tradableDate, distribution, false));
+            return true;
         }
 
         /// <summary>
@@ -97,18 +119,11 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     if (!_emittedDividends.Any(dividend => dividend.Distribution == distribution
                         && (dividend.RowDate - rowDate).Duration() <= RepeatedDividendWindow))
                     {
-                        _emittedDividends.Add((rowDate, distribution));
+                        _emittedDividends.Add((rowDate, distribution, true));
                         lateRowDate = rowDate;
                         break;
                     }
                 }
-            }
-
-            // the dividend of the tradable date's row is emitted on the next one
-            if (FactorFile.HasDividendEventOnNextTradingDay(tradableDate, out var nextPriceFactorRatio, out var nextReferencePrice))
-            {
-                _handledDividendRowDates.Add(tradableDate);
-                _emittedDividends.Add((tradableDate, Dividend.ComputeDistribution(nextReferencePrice, nextPriceFactorRatio, 2)));
             }
             return lateRowDate;
         }
