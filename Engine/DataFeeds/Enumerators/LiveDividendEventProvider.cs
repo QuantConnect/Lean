@@ -14,6 +14,7 @@
  *
 */
 
+using System;
 using System.Linq;
 using QuantConnect.Data;
 using QuantConnect.Logging;
@@ -28,6 +29,9 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
     /// <remarks>Only special behavior is that it will refresh factor file on each new tradable date event</remarks>
     public class LiveDividendEventProvider : DividendEventProvider
     {
+        private DateTime? _firstTradableDate;
+        private readonly HashSet<DateTime> _handledDividendRowDates = new();
+
         /// <summary>
         /// Check for dividends and returns them
         /// </summary>
@@ -52,6 +56,31 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
             }
 
             return base.GetEvents(eventArgs);
+        }
+
+        /// <summary>
+        /// Gets the dates, before the given tradable date, of the factor file rows whose dividend reached the refreshed
+        /// factor file after their date was checked, so they are emitted late rather than never
+        /// </summary>
+        /// <param name="tradableDate">The new tradable date</param>
+        /// <returns>The dates of the factor file rows of the dividends to emit late</returns>
+        protected override IEnumerable<DateTime> GetLateDividendRowDates(DateTime tradableDate)
+        {
+            // rows before the first tradable date aren't caught up, they could have been emitted before a restart
+            _firstTradableDate ??= tradableDate;
+
+            // without a reference price the dividend can't be emitted, so it's skipped as it was before
+            var lateRowDates = FactorFile.SortedFactorFileData.Keys
+                .Where(date => date >= _firstTradableDate && date < tradableDate && !_handledDividendRowDates.Contains(date)
+                    && FactorFile.HasDividendEventOnNextTradingDay(date, out _, out var referencePrice) && referencePrice != 0)
+                .ToList();
+            _handledDividendRowDates.UnionWith(lateRowDates);
+
+            if (FactorFile.HasDividendEventOnNextTradingDay(tradableDate, out _, out _))
+            {
+                _handledDividendRowDates.Add(tradableDate);
+            }
+            return lateRowDates;
         }
     }
 }

@@ -15,6 +15,7 @@
 */
 
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using QuantConnect.Data;
 using QuantConnect.Data.Auxiliary;
@@ -82,18 +83,17 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                         throw new InvalidOperationException($"Zero reference price for {Config.Symbol} dividend at {eventArgs.Date}");
                     }
 
-                    var baseData = Dividend.Create(
-                        Config.Symbol,
-                        eventArgs.Date,
-                        _referencePrice,
-                        _priceFactorRatio.Value
-                    );
-                    // let the config know about it for normalization
-                    Config.SumOfDividends += baseData.Distribution;
+                    var baseData = CreateDividend(eventArgs.Date, _referencePrice, _priceFactorRatio.Value);
                     _priceFactorRatio = null;
                     _referencePrice = 0;
 
                     yield return baseData;
+                }
+
+                foreach (var rowDate in GetLateDividendRowDates(eventArgs.Date))
+                {
+                    FactorFile.HasDividendEventOnNextTradingDay(rowDate, out var lateRowPriceFactorRatio, out var lateRowReferencePrice);
+                    yield return CreateDividend(eventArgs.Date, lateRowReferencePrice, lateRowPriceFactorRatio);
                 }
 
                 // check the factor file to see if we have a dividend event tomorrow
@@ -105,6 +105,25 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     _referencePrice = referencePrice;
                 }
             }
+        }
+
+        /// <summary>
+        /// Gets the dates, before the given tradable date, of the factor file rows whose dividend wasn't in the factor file
+        /// when their date was checked, so they are emitted on the given tradable date
+        /// </summary>
+        /// <param name="tradableDate">The new tradable date</param>
+        /// <returns>The dates of the factor file rows of the dividends to emit late</returns>
+        protected virtual IEnumerable<DateTime> GetLateDividendRowDates(DateTime tradableDate)
+        {
+            return Enumerable.Empty<DateTime>();
+        }
+
+        private Dividend CreateDividend(DateTime date, decimal referencePrice, decimal priceFactorRatio)
+        {
+            var dividend = Dividend.Create(Config.Symbol, date, referencePrice, priceFactorRatio);
+            // let the config know about it for normalization
+            Config.SumOfDividends += dividend.Distribution;
+            return dividend;
         }
 
         /// <summary>
