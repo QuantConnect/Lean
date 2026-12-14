@@ -252,8 +252,7 @@ namespace QuantConnect.Tests.Common.Orders
         public void CloneWhenBrokerageAlreadyFilledPartOfTheOrderKeepsThoseFills()
         {
             // Arrange
-            var order = new LimitOrder(Symbols.SPY, 300, 11m, DateTime.UtcNow);
-            order.SetQuantityFilled(100, 10m);
+            var order = new LimitOrder(Symbols.SPY, 300, 11m, DateTime.UtcNow) { QuantityFilled = 100, AverageFillPrice = 10m };
 
             // Act
             var clone = order.Clone();

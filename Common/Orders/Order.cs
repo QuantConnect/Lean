@@ -132,14 +132,16 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
-        /// The signed quantity the brokerage had already filled when it handed this open order to Lean, zero for an order placed through Lean
+        /// The signed quantity already filled. Set it only when creating an order with the <see cref="OrderStatus.PartiallyFilled"/> status
         /// </summary>
-        internal decimal QuantityFilled { get; private set; }
+        [JsonProperty(PropertyName = "quantityFilled", DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public decimal QuantityFilled { get; set; }
 
         /// <summary>
-        /// The average price of the quantity the brokerage had already filled when it handed this open order to Lean
+        /// The average price of the quantity already filled. Set it only when creating an order with the <see cref="OrderStatus.PartiallyFilled"/> status
         /// </summary>
-        internal decimal AverageFillPrice { get; private set; }
+        [JsonProperty(PropertyName = "averageFillPrice", DefaultValueHandling = DefaultValueHandling.Ignore)]
+        public decimal AverageFillPrice { get; set; }
 
         /// <summary>
         /// Order Type
@@ -407,19 +409,6 @@ namespace QuantConnect.Orders
             {
                 Tag = request.Tag;
             }
-        }
-
-        /// <summary>
-        /// Sets what the brokerage had already filled of this open order before it handed the order to Lean, for example an order
-        /// that was partially filled when the algorithm was deployed. The order ticket starts with these fills. The portfolio is
-        /// not changed, because the holdings and the cash the brokerage reports already include them
-        /// </summary>
-        /// <param name="quantityFilled">The filled quantity, signed like the order quantity: negative for a sell order</param>
-        /// <param name="averageFillPrice">The average price of the filled quantity</param>
-        public void SetQuantityFilled(decimal quantityFilled, decimal averageFillPrice)
-        {
-            QuantityFilled = quantityFilled.Normalize();
-            AverageFillPrice = averageFillPrice.Normalize();
         }
 
         /// <summary>

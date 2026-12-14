@@ -816,12 +816,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             var orderTicket = order.ToOrderTicket(algorithm.Transactions);
             if (order.QuantityFilled != 0)
             {
-                orderTicket.AddOrderEvent(new OrderEvent(order, order.Time, OrderFee.Zero, "Filled at the brokerage before Lean received the order")
-                {
-                    Status = OrderStatus.PartiallyFilled,
-                    FillQuantity = order.QuantityFilled,
-                    FillPrice = order.AverageFillPrice
-                });
+                orderTicket.AddOrderEvent(new OrderEvent(order, OrderStatus.PartiallyFilled, "Partially filled at the brokerage"));
             }
 
             SetPriceAdjustmentMode(order, algorithm);

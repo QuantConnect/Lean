@@ -124,6 +124,29 @@ def get_tag_message_and_time(order_event: OrderEvent):
             Assert.AreEqual(order.Type, orderEvent.OrderType);
         }
 
+        [TestCase(300, 100)]
+        [TestCase(-300, -100)]
+        public void ConstructorWhenBrokerageAlreadyFilledPartOfTheOrderTakesThoseFills(decimal quantity, decimal quantityFilled)
+        {
+            // Arrange
+            var order = new LimitOrder(Symbols.SPY, quantity, 11m, new DateTime(2026, 12, 14, 15, 0, 0))
+            {
+                QuantityFilled = quantityFilled,
+                AverageFillPrice = 10m
+            };
+
+            // Act
+            var orderEvent = new OrderEvent(order, OrderStatus.PartiallyFilled, "Partially filled at the brokerage");
+
+            // Assert
+            Assert.AreEqual(OrderStatus.PartiallyFilled, orderEvent.Status);
+            Assert.AreEqual(quantityFilled, orderEvent.FillQuantity);
+            Assert.AreEqual(10m, orderEvent.FillPrice);
+            Assert.AreEqual(order.Time, orderEvent.UtcTime);
+            Assert.AreEqual(OrderFee.Zero, orderEvent.OrderFee);
+            Assert.AreEqual("Partially filled at the brokerage", orderEvent.Message);
+        }
+
         [Test]
         public void GroupIdIsTakenFromTheOrder()
         {

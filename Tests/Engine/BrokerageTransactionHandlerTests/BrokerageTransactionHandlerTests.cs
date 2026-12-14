@@ -2844,8 +2844,12 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             _algorithm.Transactions.SetOrderProcessor(_transactionHandler);
             var security = _algorithm.Securities[_symbol];
             security.SetMarketPrice(new Tick(DateTime.UtcNow, security.Symbol, 1.12m, 1.12m, 1.12m));
-            var order = new LimitOrder(_symbol, quantity, limitPrice, DateTime.UtcNow) { Status = OrderStatus.PartiallyFilled };
-            order.SetQuantityFilled(quantityFilled, 1.10m);
+            var order = new LimitOrder(_symbol, quantity, limitPrice, DateTime.UtcNow)
+            {
+                Status = OrderStatus.PartiallyFilled,
+                QuantityFilled = quantityFilled,
+                AverageFillPrice = 1.10m
+            };
 
             // Act
             _transactionHandler.AddOpenOrder(order, _algorithm);

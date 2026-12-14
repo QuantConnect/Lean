@@ -338,6 +338,22 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
+        /// Helper Constructor for what the brokerage had already filled of an open order when it handed the order to Lean:
+        /// the fill quantity and the fill price are the <see cref="Order.QuantityFilled"/> and the <see cref="Order.AverageFillPrice"/>
+        /// of the order, the time is the time of the order and there is no fee
+        /// </summary>
+        /// <param name="order">The open order the brokerage handed to Lean</param>
+        /// <param name="status">Status of the order</param>
+        /// <param name="message">Message from exchange or QC.</param>
+        public OrderEvent(Order order, OrderStatus status, string message = "")
+            : this(order, order.Time, OrderFee.Zero, message)
+        {
+            Status = status;
+            FillQuantity = order.QuantityFilled;
+            FillPrice = order.AverageFillPrice;
+        }
+
+        /// <summary>
         /// Returns a string that represents the current object.
         /// </summary>
         /// <returns>
