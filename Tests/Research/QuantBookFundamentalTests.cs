@@ -89,6 +89,19 @@ namespace QuantConnect.Tests.Research
             Assert.AreEqual(expectedEndDate, lastDay[aapl.Symbol].EndTime);
         }
 
+        [Test]
+        public void NoPointForTheEveningBeforeATradingDay()
+        {
+            // US equities trade from 21:00 the evening before each trading day from 2026-12-07
+            var start = new DateTime(2026, 12, 10);
+            var end = new DateTime(2026, 12, 14);
+
+            IEnumerable<DataDictionary<dynamic>> data = _qb.GetFundamental("AAPL", "", start, end);
+
+            var expected = new[] { new DateTime(2026, 12, 11), new DateTime(2026, 12, 12), new DateTime(2026, 12, 15) };
+            CollectionAssert.AreEqual(expected, data.Select(x => x.Time).ToList());
+        }
+
         [TestCaseSource(nameof(DataTestCases))]
         public void PyFundamentalData(dynamic input)
         {

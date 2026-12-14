@@ -1058,7 +1058,7 @@ namespace QuantConnect.Research
             foreach (var symbol in symbols)
             {
                 var exchangeHours = MarketHoursDatabase.GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);
-                foreach (var date in QuantConnect.Time.EachTradeableDayInTimeZone(exchangeHours, startTime, endTime, TimeZones.NewYork))
+                foreach (var date in QuantConnect.Time.EachTradeableDayInTimeZone(exchangeHours, startTime, endTime, TimeZones.NewYork, includeExtendedMarketHours: false))
                 {
                     var currentData = new Fundamental(date, symbol);
                     var time = currentData.EndTime;
