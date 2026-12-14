@@ -783,7 +783,8 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         }
 
         /// <summary>
-        /// Register an already open Order
+        /// Register an already open Order. What the brokerage had already filled of it starts the order ticket only:
+        /// the holdings and the cash the brokerage reports already include those fills
         /// </summary>
         public void AddOpenOrder(Order order, IAlgorithm algorithm)
         {
@@ -813,6 +814,15 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             }
 
             var orderTicket = order.ToOrderTicket(algorithm.Transactions);
+            if (order.QuantityFilled != 0)
+            {
+                orderTicket.AddOrderEvent(new OrderEvent(order, order.Time, OrderFee.Zero, "Filled at the brokerage before Lean received the order")
+                {
+                    Status = OrderStatus.PartiallyFilled,
+                    FillQuantity = order.QuantityFilled,
+                    FillPrice = order.AverageFillPrice
+                });
+            }
 
             SetPriceAdjustmentMode(order, algorithm);
 

@@ -248,6 +248,21 @@ namespace QuantConnect.Tests.Common.Orders
             Assert.AreEqual(33, comboOrder.GroupId);
         }
 
+        [Test]
+        public void CloneWhenBrokerageAlreadyFilledPartOfTheOrderKeepsThoseFills()
+        {
+            // Arrange
+            var order = new LimitOrder(Symbols.SPY, 300, 11m, DateTime.UtcNow);
+            order.SetQuantityFilled(100, 10m);
+
+            // Act
+            var clone = order.Clone();
+
+            // Assert
+            Assert.AreEqual(100, clone.QuantityFilled);
+            Assert.AreEqual(10m, clone.AverageFillPrice);
+        }
+
         public class ValueTestParameters
         {
             public string Name { get; init; }

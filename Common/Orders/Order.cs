@@ -132,6 +132,16 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
+        /// The signed quantity the brokerage had already filled when it handed this open order to Lean, zero for an order placed through Lean
+        /// </summary>
+        internal decimal QuantityFilled { get; private set; }
+
+        /// <summary>
+        /// The average price of the quantity the brokerage had already filled when it handed this open order to Lean
+        /// </summary>
+        internal decimal AverageFillPrice { get; private set; }
+
+        /// <summary>
         /// Order Type
         /// </summary>
         [JsonProperty(PropertyName = "type")]
@@ -400,6 +410,19 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
+        /// Sets what the brokerage had already filled of this open order before it handed the order to Lean, for example an order
+        /// that was partially filled when the algorithm was deployed. The order ticket starts with these fills. The portfolio is
+        /// not changed, because the holdings and the cash the brokerage reports already include them
+        /// </summary>
+        /// <param name="quantityFilled">The filled quantity, signed like the order quantity: negative for a sell order</param>
+        /// <param name="averageFillPrice">The average price of the filled quantity</param>
+        public void SetQuantityFilled(decimal quantityFilled, decimal averageFillPrice)
+        {
+            QuantityFilled = quantityFilled.Normalize();
+            AverageFillPrice = averageFillPrice.Normalize();
+        }
+
+        /// <summary>
         /// Returns a string that represents the current object.
         /// </summary>
         /// <returns>
@@ -438,6 +461,8 @@ namespace QuantConnect.Orders
             order.Price = Price;
             order.PriceCurrency = PriceCurrency;
             order.Quantity = Quantity;
+            order.QuantityFilled = QuantityFilled;
+            order.AverageFillPrice = AverageFillPrice;
             order.Status = Status;
             order.Symbol = Symbol;
             order.Tag = Tag;

@@ -2832,6 +2832,45 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             Assert.AreEqual(expectedNormalizationMode, _transactionHandler.GetOrderById(order.Id).PriceAdjustmentMode);
         }
 
+        [TestCase(3000, 1000, 500, 1.14)]
+        [TestCase(-3000, -1000, -500, 1.09)]
+        public void AddOpenOrderWhenBrokerageAlreadyFilledPartOfTheOrderStartsTheTicketWithThoseFills(decimal quantity, decimal quantityFilled,
+            decimal newFillQuantity, decimal limitPrice)
+        {
+            // Arrange
+            _transactionHandler = new TestBrokerageTransactionHandler();
+            using var brokerage = new NoSubmitTestBrokerage(_algorithm);
+            _transactionHandler.Initialize(_algorithm, brokerage, new BacktestingResultHandler());
+            _algorithm.Transactions.SetOrderProcessor(_transactionHandler);
+            var security = _algorithm.Securities[_symbol];
+            security.SetMarketPrice(new Tick(DateTime.UtcNow, security.Symbol, 1.12m, 1.12m, 1.12m));
+            var order = new LimitOrder(_symbol, quantity, limitPrice, DateTime.UtcNow) { Status = OrderStatus.PartiallyFilled };
+            order.SetQuantityFilled(quantityFilled, 1.10m);
+
+            // Act
+            _transactionHandler.AddOpenOrder(order, _algorithm);
+            var ticket = _transactionHandler.GetOrderTicket(order.Id);
+            var quantityFilledAtStart = ticket.QuantityFilled;
+            var quantityRemainingAtStart = ticket.QuantityRemaining;
+            var averageFillPriceAtStart = ticket.AverageFillPrice;
+            var holdingsQuantityAtStart = security.Holdings.Quantity;
+            brokerage.PublishOrderEvent(new OrderEvent(_transactionHandler.GetOrderById(order.Id), _algorithm.UtcTime, OrderFee.Zero)
+            {
+                Status = OrderStatus.PartiallyFilled,
+                FillQuantity = newFillQuantity,
+                FillPrice = 1.13m
+            });
+
+            // Assert
+            Assert.AreEqual(quantityFilled, quantityFilledAtStart);
+            Assert.AreEqual(quantity - quantityFilled, quantityRemainingAtStart);
+            Assert.AreEqual(1.10m, averageFillPriceAtStart);
+            Assert.AreEqual(0, holdingsQuantityAtStart);
+            Assert.AreEqual(quantityFilled + newFillQuantity, ticket.QuantityFilled);
+            Assert.AreEqual(1.11m, ticket.AverageFillPrice);
+            Assert.AreEqual(newFillQuantity, security.Holdings.Quantity);
+        }
+
         private static TestCaseData[] BrokerageSideOrdersTestCases => new[]
         {
             new TestCaseData(OrderType.Limit, false),
