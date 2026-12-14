@@ -96,44 +96,44 @@ namespace QuantConnect.Report
 
         private static void RemoveNullPoints(JObject series)
         {
-            var valuesProperties = GetProperties(series, "Values");
-            foreach (var valuesProperty in valuesProperties)
+            // SeriesJsonConverter reads "Values", else "values", and ignores any other casing,
+            // so only the array it will read is cleaned up
+            var valuesProperty = series.Property("Values", StringComparison.Ordinal)
+                ?? series.Property("values", StringComparison.Ordinal)
+                ?? GetProperties(series, "Values").FirstOrDefault();
+            if (valuesProperty == null)
             {
-                var newValues = new List<JToken>();
-                foreach (var entry in valuesProperty.Value)
-                {
-                    if (entry is JObject jobj &&
-                        (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
-                         jobj["y"] == null || jobj["y"].Value<decimal?>() == null))
-                    {
-                        // null chart point
-                        continue;
-                    }
-
-                    if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
-                    {
-                        // null candlestick
-                        continue;
-                    }
-
-                    newValues.Add(entry);
-                }
-
-                valuesProperty.Value = JArray.FromObject(newValues);
+                // The reader requires an array, even for an empty series
+                series["Values"] = new JArray();
+                return;
             }
 
-            // SeriesJsonConverter only reads "Values" or "values" and requires an array, even for an empty series
-            if (series["Values"] == null && series["values"] == null)
+            var newValues = new List<JToken>();
+            foreach (var entry in valuesProperty.Value)
             {
-                var valuesProperty = valuesProperties.FirstOrDefault();
-                if (valuesProperty == null)
+                if (entry is JObject jobj &&
+                    (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
+                     jobj["y"] == null || jobj["y"].Value<decimal?>() == null))
                 {
-                    series["Values"] = new JArray();
+                    // null chart point
+                    continue;
                 }
-                else
+
+                if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
                 {
-                    valuesProperty.Replace(new JProperty("Values", valuesProperty.Value));
+                    // null candlestick
+                    continue;
                 }
+
+                newValues.Add(entry);
+            }
+
+            valuesProperty.Value = JArray.FromObject(newValues);
+
+            if (valuesProperty.Name != "Values" && valuesProperty.Name != "values")
+            {
+                // Values under another casing are moved to "Values" so the reader finds them
+                valuesProperty.Replace(new JProperty("Values", valuesProperty.Value));
             }
         }
 

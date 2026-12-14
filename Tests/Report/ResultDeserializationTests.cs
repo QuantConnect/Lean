@@ -236,6 +236,27 @@ namespace QuantConnect.Tests.Report
             Assert.AreEqual(1.5m, chart.Series["Candles"].Values.Cast<Candlestick>().Single().Close);
         }
 
+        [TestCase(false, "Values", "values")]
+        [TestCase(false, "Values", "VALUES")]
+        [TestCase(false, "values", "VALUES")]
+        [TestCase(true, "Values", "values")]
+        [TestCase(true, "Values", "VALUES")]
+        [TestCase(true, "values", "VALUES")]
+        public void ValuesCasingNotReadBySeriesIsLeftUntouched(bool isLive, string readValues, string ignoredValues)
+        {
+            // The ignored array holds a point that fails to parse, so cleaning it up would throw
+            var json = "{\"Charts\":{\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"{ignoredValues}\":[{{\"x\":{{}},\"y\":10}}],"
+                + $"\"{readValues}\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1696377600,\"y\":107}}]}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var point = result.Charts["Strategy Equity"].Series["Equity"].Values.Cast<ChartPoint>().Single();
+            Assert.AreEqual(1696377600, point.x);
+            Assert.AreEqual(107m, point.y);
+        }
+
         private static Result DeserializeResult(string json, bool isLive)
         {
             return isLive
