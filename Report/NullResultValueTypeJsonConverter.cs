@@ -65,17 +65,21 @@ namespace QuantConnect.Report
                 return null;
             }
 
-            // Deserialization binds these names in any casing, so every casing is cleaned up
-            foreach (var charts in GetProperties(token, "Charts"))
+            // Deserialization binds these names in any casing. When several casings are present,
+            // only the first by precedence is cleaned up and the others are left as they are
+            var charts = GetProperty(token, "Charts");
+            if (charts != null)
             {
                 foreach (JProperty chart in charts.Value.Children())
                 {
-                    foreach (var seriesCollection in GetProperties(chart.Value, "Series"))
+                    var seriesCollection = GetProperty(chart.Value, "Series");
+                    if (seriesCollection == null)
                     {
-                        foreach (JProperty series in seriesCollection.Value.Children())
-                        {
-                            RemoveNullPoints((JObject)series.Value);
-                        }
+                        continue;
+                    }
+                    foreach (JProperty series in seriesCollection.Value.Children())
+                    {
+                        RemoveNullPoints((JObject)series.Value);
                     }
                 }
             }
@@ -98,9 +102,7 @@ namespace QuantConnect.Report
         {
             // SeriesJsonConverter reads "Values", else "values", and ignores any other casing,
             // so only the array it will read is cleaned up
-            var valuesProperty = series.Property("Values", StringComparison.Ordinal)
-                ?? series.Property("values", StringComparison.Ordinal)
-                ?? GetProperties(series, "Values").FirstOrDefault();
+            var valuesProperty = GetProperty(series, "Values");
             if (valuesProperty == null)
             {
                 // The reader requires an array, even for an empty series
@@ -137,11 +139,15 @@ namespace QuantConnect.Report
             }
         }
 
-        private static List<JProperty> GetProperties(JToken jToken, string name)
+        /// <summary>
+        /// Gets the property with the given name, else its lower case name, else the first in any other casing
+        /// </summary>
+        private static JProperty GetProperty(JToken jToken, string name)
         {
-            return ((JObject)jToken).Properties()
-                .Where(property => string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
-                .ToList();
+            var jObject = (JObject)jToken;
+            return jObject.Property(name, StringComparison.Ordinal)
+                ?? jObject.Property(name.ToLowerInvariant(), StringComparison.Ordinal)
+                ?? jObject.Properties().FirstOrDefault(property => string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase));
         }
     }
 }

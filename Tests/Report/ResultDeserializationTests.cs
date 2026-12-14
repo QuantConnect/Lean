@@ -257,6 +257,62 @@ namespace QuantConnect.Tests.Report
             Assert.AreEqual(107m, point.y);
         }
 
+        [TestCase(false, "Charts", "CHARTS", "{\"Unused\":null}")]
+        [TestCase(false, "Charts", "CHARTS", NotNumericPointChart)]
+        [TestCase(false, "charts", "CHARTS", NotNumericPointChart)]
+        [TestCase(true, "Charts", "CHARTS", "{\"Unused\":null}")]
+        [TestCase(true, "Charts", "CHARTS", NotNumericPointChart)]
+        [TestCase(true, "charts", "CHARTS", NotNumericPointChart)]
+        public void ChartsCasingNotCleanedUpIsLeftUntouched(bool isLive, string cleanedCharts, string otherCharts, string otherChartsValue)
+        {
+            var json = $"{{\"{cleanedCharts}\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"Series\":{{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"Values\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1696377600,\"y\":107}}]}}}}}}}},"
+                + $"\"{otherCharts}\":{otherChartsValue}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            AssertSinglePoint(result.Charts["Strategy Equity"].Series["Equity"], 107m);
+            if (result.Charts.TryGetValue("Benchmark", out var benchmark))
+            {
+                AssertSinglePoint(benchmark.Series["Benchmark"], 5m);
+            }
+            else
+            {
+                Assert.IsNull(result.Charts["Unused"]);
+            }
+        }
+
+        [TestCase(false, "Series", "SERIES")]
+        [TestCase(false, "series", "SERIES")]
+        [TestCase(true, "Series", "SERIES")]
+        [TestCase(true, "series", "SERIES")]
+        public void SeriesCasingNotCleanedUpIsLeftUntouched(bool isLive, string cleanedSeries, string otherSeries)
+        {
+            var json = $"{{\"Charts\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{cleanedSeries}\":{{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"Values\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1696377600,\"y\":107}}]}}}},"
+                + $"\"{otherSeries}\":{NotNumericPointSeries}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+            AssertSinglePoint(chart.Series["Equity"], 107m);
+            AssertSinglePoint(chart.Series["Benchmark"], 5m);
+        }
+
+        private static void AssertSinglePoint(BaseSeries series, decimal y)
+        {
+            var point = series.Values.Cast<ChartPoint>().Single();
+            Assert.AreEqual(1696377600, point.x);
+            Assert.AreEqual(y, point.y);
+        }
+
+        // The series reader skips the point that isn't a number, while cleaning it up would throw
+        private const string NotNumericPointSeries = "{\"Benchmark\":{\"Name\":\"Benchmark\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+            + "\"Values\":[{\"x\":1695991900,\"y\":\"NaN\"},{\"x\":1696377600,\"y\":5}]}}";
+        private const string NotNumericPointChart = "{\"Benchmark\":{\"Name\":\"Benchmark\",\"Series\":" + NotNumericPointSeries + "}}";
+
         private static Result DeserializeResult(string json, bool isLive)
         {
             return isLive
