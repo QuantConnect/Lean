@@ -209,6 +209,33 @@ namespace QuantConnect.Tests.Report
             Assert.AreEqual(123.45m, chart.Series["Equity"].Values.Cast<ChartPoint>().Single().y);
         }
 
+        [TestCase(false, "Charts", "Series", "Values")]
+        [TestCase(false, "charts", "series", "values")]
+        [TestCase(false, "CHARTS", "Series", "Values")]
+        [TestCase(false, "Charts", "SERIES", "Values")]
+        [TestCase(false, "Charts", "Series", "VALUES")]
+        [TestCase(false, "CHARTS", "SERIES", "VALUES")]
+        [TestCase(true, "Charts", "Series", "Values")]
+        [TestCase(true, "charts", "series", "values")]
+        [TestCase(true, "CHARTS", "Series", "Values")]
+        [TestCase(true, "Charts", "SERIES", "Values")]
+        [TestCase(true, "Charts", "Series", "VALUES")]
+        [TestCase(true, "CHARTS", "SERIES", "VALUES")]
+        public void NullPointsAreRemovedWhateverTheFieldNameCasing(bool isLive, string charts, string series, string values)
+        {
+            var json = $"{{\"{charts}\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{series}\":{{"
+                + $"\"Equity\":{{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"{values}\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1695992500,\"y\":123.45}}]}},"
+                + $"\"Candles\":{{\"Name\":\"Candles\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
+                + $"\"{values}\":[[1695991900,1,2,0.5,null],[1695992500,1,2,0.5,1.5]]}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+            Assert.AreEqual(123.45m, chart.Series["Equity"].Values.Cast<ChartPoint>().Single().y);
+            Assert.AreEqual(1.5m, chart.Series["Candles"].Values.Cast<Candlestick>().Single().Close);
+        }
+
         private static Result DeserializeResult(string json, bool isLive)
         {
             return isLive

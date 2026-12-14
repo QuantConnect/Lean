@@ -65,39 +65,18 @@ namespace QuantConnect.Report
                 return null;
             }
 
-            foreach (JProperty chart in (GetProperty(token, "Charts") ?? new JObject()).Children())
+            // Deserialization binds these names in any casing, so every casing is cleaned up
+            foreach (var charts in GetProperties(token, "Charts"))
             {
-                foreach (JProperty series in (GetProperty(chart.Value, "Series") ?? new JObject()).Children())
+                foreach (JProperty chart in charts.Value.Children())
                 {
-                    var values = GetProperty(series.Value, "Values");
-                    if (values == null)
+                    foreach (var seriesCollection in GetProperties(chart.Value, "Series"))
                     {
-                        // SeriesJsonConverter requires an array, even for an empty series.
-                        series.Value["Values"] = new JArray();
-                        continue;
-                    }
-
-                    var newValues = new List<JToken>();
-                    foreach (var entry in values)
-                    {
-                        if (entry is JObject jobj &&
-                            (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
-                             jobj["y"] == null || jobj["y"].Value<decimal?>() == null))
+                        foreach (JProperty series in seriesCollection.Value.Children())
                         {
-                            // null chart point
-                            continue;
+                            RemoveNullPoints((JObject)series.Value);
                         }
-
-                        if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
-                        {
-                            // null candlestick
-                            continue;
-                        }
-
-                        newValues.Add(entry);
                     }
-
-                    values.Replace(JArray.FromObject(newValues));
                 }
             }
 
@@ -115,9 +94,54 @@ namespace QuantConnect.Report
             throw new NotImplementedException();
         }
 
-        private static JToken GetProperty(JToken jToken, string name)
+        private static void RemoveNullPoints(JObject series)
         {
-            return jToken[name] ?? jToken[name.ToLower()];
+            var valuesProperties = GetProperties(series, "Values");
+            foreach (var valuesProperty in valuesProperties)
+            {
+                var newValues = new List<JToken>();
+                foreach (var entry in valuesProperty.Value)
+                {
+                    if (entry is JObject jobj &&
+                        (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
+                         jobj["y"] == null || jobj["y"].Value<decimal?>() == null))
+                    {
+                        // null chart point
+                        continue;
+                    }
+
+                    if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
+                    {
+                        // null candlestick
+                        continue;
+                    }
+
+                    newValues.Add(entry);
+                }
+
+                valuesProperty.Value = JArray.FromObject(newValues);
+            }
+
+            // SeriesJsonConverter only reads "Values" or "values" and requires an array, even for an empty series
+            if (series["Values"] == null && series["values"] == null)
+            {
+                var valuesProperty = valuesProperties.FirstOrDefault();
+                if (valuesProperty == null)
+                {
+                    series["Values"] = new JArray();
+                }
+                else
+                {
+                    valuesProperty.Replace(new JProperty("Values", valuesProperty.Value));
+                }
+            }
+        }
+
+        private static List<JProperty> GetProperties(JToken jToken, string name)
+        {
+            return ((JObject)jToken).Properties()
+                .Where(property => string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                .ToList();
         }
     }
 }
