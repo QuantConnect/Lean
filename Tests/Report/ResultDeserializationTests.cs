@@ -172,6 +172,154 @@ namespace QuantConnect.Tests.Report
             Assert.IsTrue(result.Charts.All(kvp => !kvp.Value.IsEmpty()));
         }
 
+        [TestCase(false, "{}")]
+        [TestCase(false, "{\"charts\":null}")]
+        [TestCase(true, "{}")]
+        [TestCase(true, "{\"Charts\":null}")]
+        public void ResultWithoutChartsIsDeserialized(bool isLive, string json)
+        {
+            var result = DeserializeResult(json, isLive);
+
+            Assert.IsNotNull(result);
+            Assert.AreEqual(0, result.Charts?.Count ?? 0);
+        }
+
+        [TestCase(false, "", ",\"Values\":[]")]
+        [TestCase(false, ",\"series\":null", ",\"Values\":[]")]
+        [TestCase(false, ",\"Series\":{}", "")]
+        [TestCase(false, ",\"Series\":{}", ",\"values\":null")]
+        [TestCase(true, "", ",\"Values\":[]")]
+        [TestCase(true, ",\"series\":null", ",\"Values\":[]")]
+        [TestCase(true, ",\"Series\":{}", "")]
+        [TestCase(true, ",\"Series\":{}", ",\"values\":null")]
+        public void IncompleteChartsAndSeriesDoNotPreventReadingValidPoints(bool isLive, string series, string values)
+        {
+            var json = "{\"charts\":{"
+                + "\"Incomplete\":{\"Name\":\"Incomplete\"" + series + "},"
+                + "\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"series\":{"
+                + "\"Empty\":{\"Name\":\"Empty\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0" + values + "},"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"values\":[{\"x\":1695991900,\"y\":null},{\"x\":1695992500,\"y\":123.45}]}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            Assert.AreEqual(0, result.Charts["Incomplete"].Series?.Count ?? 0);
+            var chart = result.Charts["Strategy Equity"];
+            Assert.IsEmpty(chart.Series["Empty"].Values);
+            Assert.AreEqual(123.45m, chart.Series["Equity"].Values.Cast<ChartPoint>().Single().y);
+        }
+
+        [TestCase(false, "Charts", "Series", "Values")]
+        [TestCase(false, "charts", "series", "values")]
+        [TestCase(false, "CHARTS", "Series", "Values")]
+        [TestCase(false, "Charts", "SERIES", "Values")]
+        [TestCase(false, "Charts", "Series", "VALUES")]
+        [TestCase(false, "CHARTS", "SERIES", "VALUES")]
+        [TestCase(true, "Charts", "Series", "Values")]
+        [TestCase(true, "charts", "series", "values")]
+        [TestCase(true, "CHARTS", "Series", "Values")]
+        [TestCase(true, "Charts", "SERIES", "Values")]
+        [TestCase(true, "Charts", "Series", "VALUES")]
+        [TestCase(true, "CHARTS", "SERIES", "VALUES")]
+        public void NullPointsAreRemovedWhateverTheFieldNameCasing(bool isLive, string charts, string series, string values)
+        {
+            var json = $"{{\"{charts}\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{series}\":{{"
+                + $"\"Equity\":{{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"{values}\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1695992500,\"y\":123.45}}]}},"
+                + $"\"Candles\":{{\"Name\":\"Candles\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
+                + $"\"{values}\":[[1695991900,1,2,0.5,null],[1695992500,1,2,0.5,1.5]]}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+            Assert.AreEqual(123.45m, chart.Series["Equity"].Values.Cast<ChartPoint>().Single().y);
+            Assert.AreEqual(1.5m, chart.Series["Candles"].Values.Cast<Candlestick>().Single().Close);
+        }
+
+        [TestCase(false, "Values", "values")]
+        [TestCase(false, "Values", "VALUES")]
+        [TestCase(false, "values", "VALUES")]
+        [TestCase(true, "Values", "values")]
+        [TestCase(true, "Values", "VALUES")]
+        [TestCase(true, "values", "VALUES")]
+        public void ValuesCasingNotReadBySeriesIsLeftUntouched(bool isLive, string readValues, string ignoredValues)
+        {
+            // The ignored array holds a point that fails to parse, so cleaning it up would throw
+            var json = "{\"Charts\":{\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"{ignoredValues}\":[{{\"x\":{{}},\"y\":10}}],"
+                + $"\"{readValues}\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1696377600,\"y\":107}}]}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var point = result.Charts["Strategy Equity"].Series["Equity"].Values.Cast<ChartPoint>().Single();
+            Assert.AreEqual(1696377600, point.x);
+            Assert.AreEqual(107m, point.y);
+        }
+
+        [TestCase(false, "Charts", "CHARTS", "{\"Unused\":null}")]
+        [TestCase(false, "Charts", "CHARTS", NotNumericPointChart)]
+        [TestCase(false, "charts", "CHARTS", NotNumericPointChart)]
+        [TestCase(true, "Charts", "CHARTS", "{\"Unused\":null}")]
+        [TestCase(true, "Charts", "CHARTS", NotNumericPointChart)]
+        [TestCase(true, "charts", "CHARTS", NotNumericPointChart)]
+        public void ChartsCasingNotCleanedUpIsLeftUntouched(bool isLive, string cleanedCharts, string otherCharts, string otherChartsValue)
+        {
+            var json = $"{{\"{cleanedCharts}\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"Series\":{{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"Values\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1696377600,\"y\":107}}]}}}}}}}},"
+                + $"\"{otherCharts}\":{otherChartsValue}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            AssertSinglePoint(result.Charts["Strategy Equity"].Series["Equity"], 107m);
+            if (result.Charts.TryGetValue("Benchmark", out var benchmark))
+            {
+                AssertSinglePoint(benchmark.Series["Benchmark"], 5m);
+            }
+            else
+            {
+                Assert.IsNull(result.Charts["Unused"]);
+            }
+        }
+
+        [TestCase(false, "Series", "SERIES")]
+        [TestCase(false, "series", "SERIES")]
+        [TestCase(true, "Series", "SERIES")]
+        [TestCase(true, "series", "SERIES")]
+        public void SeriesCasingNotCleanedUpIsLeftUntouched(bool isLive, string cleanedSeries, string otherSeries)
+        {
+            var json = $"{{\"Charts\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{cleanedSeries}\":{{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"Values\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1696377600,\"y\":107}}]}}}},"
+                + $"\"{otherSeries}\":{NotNumericPointSeries}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+            AssertSinglePoint(chart.Series["Equity"], 107m);
+            AssertSinglePoint(chart.Series["Benchmark"], 5m);
+        }
+
+        private static void AssertSinglePoint(BaseSeries series, decimal y)
+        {
+            var point = series.Values.Cast<ChartPoint>().Single();
+            Assert.AreEqual(1696377600, point.x);
+            Assert.AreEqual(y, point.y);
+        }
+
+        // The series reader skips the point that isn't a number, while cleaning it up would throw
+        private const string NotNumericPointSeries = "{\"Benchmark\":{\"Name\":\"Benchmark\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+            + "\"Values\":[{\"x\":1695991900,\"y\":\"NaN\"},{\"x\":1696377600,\"y\":5}]}}";
+        private const string NotNumericPointChart = "{\"Benchmark\":{\"Name\":\"Benchmark\",\"Series\":" + NotNumericPointSeries + "}}";
+
+        private static Result DeserializeResult(string json, bool isLive)
+        {
+            return isLive
+                ? JsonConvert.DeserializeObject<LiveResult>(json, new NullResultValueTypeJsonConverter<LiveResult>())
+                : JsonConvert.DeserializeObject<BacktestResult>(json, new NullResultValueTypeJsonConverter<BacktestResult>());
+        }
+
         [Test]
         public void BacktestResult_NullChartPoint_IsSkipped()
         {

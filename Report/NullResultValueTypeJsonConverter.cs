@@ -65,39 +65,21 @@ namespace QuantConnect.Report
                 return null;
             }
 
-            foreach (JProperty property in GetProperty(token, "Charts").Children())
+            // Deserialization binds these names in any casing. When several casings are present,
+            // only the first by precedence is cleaned up and the others are left as they are
+            var charts = GetProperty(token, "Charts");
+            if (charts != null)
             {
-                foreach (JProperty seriesProperty in GetProperty(property.Value, "Series"))
+                foreach (JProperty chart in charts.Value.Children())
                 {
-                    var newValues = new List<JToken>();
-                    foreach (var entry in GetProperty(seriesProperty.Value, "Values"))
+                    var seriesCollection = GetProperty(chart.Value, "Series");
+                    if (seriesCollection == null)
                     {
-                        if (entry is JObject jobj &&
-                            (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
-                             jobj["y"] == null || jobj["y"].Value<decimal?>() == null))
-                        {
-                            // null chart point
-                            continue;
-                        }
-
-                        if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
-                        {
-                            // null candlestick
-                            continue;
-                        }
-
-                        newValues.Add(entry);
+                        continue;
                     }
-
-                    var chart = GetProperty(token, "Charts")[property.Name];
-                    var series = GetProperty(chart, "Series")[seriesProperty.Name];
-                    if (series["Values"] != null)
+                    foreach (JProperty series in seriesCollection.Value.Children())
                     {
-                        series["Values"] = JArray.FromObject(newValues);
-                    }
-                    else if (series["values"] != null)
-                    {
-                        series["values"] = JArray.FromObject(newValues);
+                        RemoveNullPoints((JObject)series.Value);
                     }
                 }
             }
@@ -116,9 +98,56 @@ namespace QuantConnect.Report
             throw new NotImplementedException();
         }
 
-        private static JToken GetProperty(JToken jToken, string name)
+        private static void RemoveNullPoints(JObject series)
         {
-            return jToken[name] ?? jToken[name.ToLower()];
+            // SeriesJsonConverter reads "Values", else "values", and ignores any other casing,
+            // so only the array it will read is cleaned up
+            var valuesProperty = GetProperty(series, "Values");
+            if (valuesProperty == null)
+            {
+                // The reader requires an array, even for an empty series
+                series["Values"] = new JArray();
+                return;
+            }
+
+            var newValues = new List<JToken>();
+            foreach (var entry in valuesProperty.Value)
+            {
+                if (entry is JObject jobj &&
+                    (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
+                     jobj["y"] == null || jobj["y"].Value<decimal?>() == null))
+                {
+                    // null chart point
+                    continue;
+                }
+
+                if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
+                {
+                    // null candlestick
+                    continue;
+                }
+
+                newValues.Add(entry);
+            }
+
+            valuesProperty.Value = JArray.FromObject(newValues);
+
+            if (valuesProperty.Name != "Values" && valuesProperty.Name != "values")
+            {
+                // Values under another casing are moved to "Values" so the reader finds them
+                valuesProperty.Replace(new JProperty("Values", valuesProperty.Value));
+            }
+        }
+
+        /// <summary>
+        /// Gets the property with the given name, else its lower case name, else the first in any other casing
+        /// </summary>
+        private static JProperty GetProperty(JToken jToken, string name)
+        {
+            var jObject = (JObject)jToken;
+            return jObject.Property(name, StringComparison.Ordinal)
+                ?? jObject.Property(name.ToLowerInvariant(), StringComparison.Ordinal)
+                ?? jObject.Properties().FirstOrDefault(property => string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase));
         }
     }
 }
