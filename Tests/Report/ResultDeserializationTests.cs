@@ -184,18 +184,16 @@ namespace QuantConnect.Tests.Report
             Assert.AreEqual(0, result.Charts?.Count ?? 0);
         }
 
-        [TestCase(false, false, false)]
-        [TestCase(false, false, true)]
-        [TestCase(false, true, false)]
-        [TestCase(false, true, true)]
-        [TestCase(true, false, false)]
-        [TestCase(true, false, true)]
-        [TestCase(true, true, false)]
-        [TestCase(true, true, true)]
-        public void IncompleteChartsAndSeriesDoNotPreventReadingValidPoints(bool isLive, bool testSeries, bool useExplicitNull)
+        [TestCase(false, "", ",\"Values\":[]")]
+        [TestCase(false, ",\"series\":null", ",\"Values\":[]")]
+        [TestCase(false, ",\"Series\":{}", "")]
+        [TestCase(false, ",\"Series\":{}", ",\"values\":null")]
+        [TestCase(true, "", ",\"Values\":[]")]
+        [TestCase(true, ",\"series\":null", ",\"Values\":[]")]
+        [TestCase(true, ",\"Series\":{}", "")]
+        [TestCase(true, ",\"Series\":{}", ",\"values\":null")]
+        public void IncompleteChartsAndSeriesDoNotPreventReadingValidPoints(bool isLive, string series, string values)
         {
-            var series = testSeries ? (useExplicitNull ? ",\"series\":null" : "") : ",\"Series\":{}";
-            var values = testSeries ? ",\"Values\":[]" : (useExplicitNull ? ",\"values\":null" : "");
             var json = "{\"charts\":{"
                 + "\"Incomplete\":{\"Name\":\"Incomplete\"" + series + "},"
                 + "\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"series\":{"
