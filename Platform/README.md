@@ -1,56 +1,73 @@
 # LEAN Platform
 
-This directory contains the platform layer alongside the LEAN engine.
+The platform layer runs alongside the original LEAN engine. It provides a web API and dashboard without replacing LEAN's algorithm, data, brokerage, or execution architecture.
 
-## Milestone 01: read-only operations dashboard (complete)
+## Milestone status
 
-- `Lean.Platform.Api` is an ASP.NET Core .NET 10 application.
-- `/api/health` reports API process health.
-- `/api/platform/overview` reports explicit engine, data-provider, and brokerage integration state.
-- The dashboard is served from `wwwroot/index.html`.
-- `Lean.Platform.Tests` verifies safe startup defaults.
+- **M01 — Read-only operations dashboard:** complete.
+- **M02 — Authentication, authorization, and workspaces:** complete.
+- **M03 — LEAN job adapter and backtest lifecycle:** complete.
+- **M04 — PostgreSQL persistence:** implemented; validate with the commands below and CI before treating it as verified.
+- **M05 — Portfolio, orders, and risk controls:** planned.
 
-The dashboard deliberately reports integrations as not-connected / not-configured and trading as disabled. It does not fabricate account balances, positions, P&L, backtest results, or brokerage connectivity.
+## M04: PostgreSQL persistence
 
-## Milestone 02: authentication, authorization, workspace management (complete)
+EF Core uses Npgsql and the initial migration creates:
 
-- **Identity**: user registration (`/api/auth/register`), login (`/api/auth/login`), current user (`/api/auth/me`).
-- **Passwords**: hashed with PBKDF2-SHA256 (200k iterations, per-password random salt), never stored plaintext.
-- **Tokens**: short-lived (15 min) JWT access tokens signed with HMAC-SHA256; claims include user id, email, role, and workspace.
-- **Authorization**: role-based policies (`Viewer`, `User`, `Admin`) via `[Authorize]`; trading disabled by default.
-- **Workspaces**: each registered user gets an isolated workspace boundary.
-- **API keys**: create, list, revoke, and record usage (`/api/apikeys`); key values encrypted at rest with AES-256-GCM (`CredentialVault`), never returned in plaintext after creation.
-- **API key auth**: `X-Api-Key` header middleware authenticates service-to-service calls against stored keys.
-- **Data layer**: EF Core `AppDbContext` (Npgsql PostgreSQL provider) with `User`, `Workspace`, and `ApiKey` entities.
+- `users`, `workspaces`, and `api_keys`
+- `lean_jobs` and `job_logs`
+- Unique email/workspace-slug/API-key-name indexes and tenant/job-log query indexes
+- Foreign keys for workspace ownership, API-key ownership, job ownership/workspace, and job logs
+- Backtest results stored as PostgreSQL `jsonb` in `lean_jobs.result_json`
 
-### Configuration
+The API model exposes `LeanJob.Result` as a typed object while persisting its JSON representation in `ResultJson`. This avoids EF treating the nested backtest result graph as a separate set of relational entities.
 
-| Setting | Description | Required |
-|---|---|---|
-| `ConnectionStrings:PlatformDb` | PostgreSQL connection string | M04+ |
-| `Jwt:SigningKey` | Base64-encoded JWT signing key (>= 32 bytes) | yes |
-| `Jwt:Issuer` | JWT issuer (default `lean-platform`) | no |
-| `Jwt:Audience` | JWT audience (default `lean-platform`) | no |
-| `CredentialVault:KeyBase64` | Base64-encoded 32-byte AES-256 key | dev fallback generates a random key |
+### Configure a local database
 
-## Milestone 03: LEAN job adapter + backtest lifecycle (in progress)
+Provide a PostgreSQL database and set the connection string through an environment variable or .NET user-secrets. Do not commit credentials.
 
-## Milestone 04: persistence - run metadata & result references (planned)
+macOS/Linux:
 
-## Milestone 05: portfolio & orders, risk controls, paper/live separation (planned)
+    export ConnectionStrings__PlatformDb='Host=localhost;Port=5432;Database=lean_platform;Username=postgres;Password=YOUR_LOCAL_PASSWORD'
 
-## Run locally
+PowerShell:
+
+    $env:ConnectionStrings__PlatformDb = 'Host=localhost;Port=5432;Database=lean_platform;Username=postgres;Password=YOUR_LOCAL_PASSWORD'
+
+### Apply migrations locally
 
 From the repository root:
 
+    dotnet tool restore
+    dotnet restore Platform/Lean.Platform.Api/Lean.Platform.Api.csproj
+    dotnet ef migrations list --project Platform/Lean.Platform.Api --startup-project Platform/Lean.Platform.Api
+    dotnet ef database update --project Platform/Lean.Platform.Api --startup-project Platform/Lean.Platform.Api
+
+The design-time factory supports EF tooling and reads `ConnectionStrings__PlatformDb`. Its local fallback is only for generating migration scripts; use a real, explicitly configured connection string before applying migrations.
+
+To generate a reviewable SQL script without applying it:
+
+    dotnet ef migrations script --idempotent --project Platform/Lean.Platform.Api --startup-project Platform/Lean.Platform.Api --output ./artifacts/lean-platform-migrations.sql
+
+Do not automatically run migrations at API startup in production. Back up the database, review the generated SQL, and apply schema changes through a controlled deployment step.
+
+### Run the API and tests
+
     dotnet run --project Platform/Lean.Platform.Api
+    dotnet test Platform/Lean.Platform.Tests/Lean.Platform.Tests.csproj -c Release
 
-Open the local URL printed by ASP.NET Core. API endpoints: `/api/health`, `/api/platform/overview`, `/api/auth/*`, `/api/apikeys`.
+The persistence model tests validate relational metadata without requiring a running PostgreSQL server. Applying migrations requires PostgreSQL.
 
-## Test
+## Existing API
 
-    dotnet test Platform/Lean.Platform.Tests/Lean.Platform.Tests.csproj
+- `GET /api/health`
+- `GET /api/platform/overview`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+- `/api/apikeys`
+- `/api/jobs`
 
 ## Security boundary
 
-This platform layer is intended for local development. Authentication and secret management are implemented; brokerage adapters and order execution are not yet live-trading capable. Trading remains disabled by default. Never put brokerage credentials, API tokens, or JWT signing keys in source control. Use user secrets or environment variables for all secrets.
+Passwords are hashed, API-key material is encrypted at rest, and JWT access tokens are short-lived. Trading remains disabled by default. Live trading requires explicit authorization and is not enabled by this persistence milestone. Never put brokerage credentials, API tokens, JWT signing keys, or database passwords in source control.
+
+LEAN Engine remains the execution authority. Backtest results must come from actual LEAN output; the platform must not fabricate account balances, positions, fills, or performance metrics.
