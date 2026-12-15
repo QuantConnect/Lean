@@ -9,6 +9,9 @@ using QuantConnect.Lean.Platform.Api.Data;
 [Migration("20261216010000_InitialPlatformPersistence")]
 public partial class InitialPlatformPersistence : Migration
 {
+    protected override void BuildTargetModel(ModelBuilder modelBuilder)
+        => AppDbContextModelSnapshot.BuildSnapshot(modelBuilder);
+
     protected override void Up(MigrationBuilder migrationBuilder)
     {
         migrationBuilder.CreateTable(
