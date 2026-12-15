@@ -39,7 +39,7 @@ namespace QuantConnect.Data.Fundamental
         private BalanceSheetFileDate _bSFileDate;
 
         /// <summary>
-        /// Period ending date of the balance sheet as its own feed delivers it. PeriodEndingDate on FinancialStatements moves only once every statement has reached a period; this one moves as soon as the balance sheet has.
+        /// Period ending date of the balance sheet as its own feed delivers it. PeriodEndingDate on FinancialStatements follows the income statement; this one moves as soon as the balance sheet has.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQQ6C

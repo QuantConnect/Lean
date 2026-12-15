@@ -39,7 +39,7 @@ namespace QuantConnect.Data.Fundamental
         private CashFlowFileDate _cFFileDate;
 
         /// <summary>
-        /// Period ending date of the cash flow statement as its own feed delivers it. PeriodEndingDate on FinancialStatements moves only once every statement has reached a period; this one moves as soon as the cash flow statement has.
+        /// Period ending date of the cash flow statement as its own feed delivers it. PeriodEndingDate on FinancialStatements follows the income statement; this one moves as soon as the cash flow statement has.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQ5AB

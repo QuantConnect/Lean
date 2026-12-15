@@ -29,7 +29,7 @@ namespace QuantConnect.Data.Fundamental
     public class FinancialStatements : FundamentalTimeDependentProperty
     {
         /// <summary>
-        /// The period ending date of the financial statements, dated by the filing the balance sheet, income statement and cash flow statement were reported in. Each statement also carries its own date: BalanceSheet.PeriodEndingDate, IncomeStatement.PeriodEndingDate and CashFlowStatement.PeriodEndingDate.
+        /// The period ending date of the financial statements, following the income statement's filing for each period. Each statement also carries its own date: BalanceSheet.PeriodEndingDate, IncomeStatement.PeriodEndingDate and CashFlowStatement.PeriodEndingDate.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20001

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Period ending date of the income statement as its own feed delivers it. FinancialStatements.PeriodEndingDate moves only once every statement has reached a period; this one moves as soon as the income statement has.
+    /// Period ending date of the income statement as its own feed delivers it. FinancialStatements.PeriodEndingDate follows this statement.
     /// </summary>
     public class IncomeStatementPeriodEndingDate : MultiPeriodField<DateTime>
     {

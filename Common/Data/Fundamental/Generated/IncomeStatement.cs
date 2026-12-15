@@ -39,7 +39,7 @@ namespace QuantConnect.Data.Fundamental
         private IncomeStatementFileDate _iSFileDate;
 
         /// <summary>
-        /// Period ending date of the income statement as its own feed delivers it. PeriodEndingDate on FinancialStatements moves only once every statement has reached a period; this one moves as soon as the income statement has.
+        /// Period ending date of the income statement as its own feed delivers it. PeriodEndingDate on FinancialStatements follows this statement.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQR0R
