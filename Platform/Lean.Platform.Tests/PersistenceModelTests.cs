@@ -47,6 +47,24 @@ public sealed class PersistenceModelTests
     }
 
     [Test]
+    public void BacktestResult_RoundTripsThroughJsonbStorageProperty()
+    {
+        var job = new LeanJob
+        {
+            Result = new BacktestResult
+            {
+                TotalReturn = 0.125m,
+                SharpeRatio = 1.7m,
+                EquityCurve = new() { new EquityPoint { Time = new DateTime(2026, 1, 2), Value = 101250m } }
+            }
+        };
+
+        Assert.That(job.ResultJson, Does.Contain("0.125"));
+        Assert.That(job.Result?.TotalReturn, Is.EqualTo(0.125m));
+        Assert.That(job.Result?.EquityCurve.Single().Value, Is.EqualTo(101250m));
+    }
+
+    [Test]
     public void Jobs_AreIndexedByTenantAndCreationTime()
     {
         using var db = CreateContext();
