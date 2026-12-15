@@ -8,4 +8,4 @@ app.MapGet("/api/health", () => Results.Ok(new { status = "healthy", service = "
 app.MapGet("/api/platform/overview", (PlatformOverviewProvider provider) => Results.Ok(provider.GetOverview()));
 app.MapFallbackToFile("index.html");
 app.Run();
-public partial class Program;
+public partial class Program { }
