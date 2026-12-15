@@ -1,104 +1,78 @@
 # LEAN Platform Implementation Plan
 
-Current state: Milestone 01 complete (read-only dashboard API + CI + tests, all passing).
+Current state: M01–M03 implemented. M04 PostgreSQL persistence implementation is on `feature/lean-platform-mvp` and awaits CI/build/migration-script verification.
 
 Target branch: `feature/lean-platform-mvp` (never `master`).
 
 ## Guiding principles
+
 - Preserve LEAN Engine architecture; do not replace the core.
 - No mock data presented as real trading data.
 - Trading disabled by default; live trading requires explicit user authorization.
-- Never commit API keys, brokerage credentials, or secrets.
+- Never commit API keys, brokerage credentials, database passwords, or signing keys.
 - Every milestone: build + tests + validation before declaring complete.
 
 ## Milestones
 
-### M01 (done) Read-only operations dashboard
-- `/api/health`, `/api/platform/overview`
-- `wwwroot/index.html` dark terminal dashboard
-- `Lean.Platform.Tests` (3 tests passing)
-- CI workflow `lean-platform-ci.yml`
+### M01 — Read-only operations dashboard (complete)
 
-### M02 Authentication, authorization, workspace management
-Goal: secure identity foundation with RBAC and encrypted credential storage.
+- ASP.NET Core .NET 10 API and dashboard.
+- `/api/health`, `/api/platform/overview`.
+- Safe defaults: trading disabled; integrations not connected/configured.
 
-New projects/files:
-- `Platform/Lean.Platform.Api/Data/AppDbContext.cs` — EF Core DbContext
-- `Platform/Lean.Platform.Api/Models/User.cs` — application user (id, email, role, created)
-- `Platform/Lean.Platform.Api/Models/Workspace.cs` — user workspace boundary
-- `Platform/Lean.Platform.Api/Models/ApiKey.cs` — encrypted stored API key (name, encrypted value, last used, expires)
-- `Platform/Lean.Platform.Api/Services/IPasswordHasher.cs`, `PasswordHasher.cs`
-- `Platform/Lean.Platform.Api/Services/IJwtTokenService.cs`, `JwtTokenService.cs` — JWT issue/validate
-- `Platform/Lean.Platform.Api/Services/ICredentialVault.cs`, `CredentialVault.cs` — AES-256-GCM encryption at rest
-- `Platform/Lean.Platform.Api/Controllers/AuthController.cs` — register/login/me
-- `Platform/Lean.Platform.Api/Controllers/ApiKeysController.cs` — list/create/revoke API keys
-- `Platform/Lean.Platform.Api/Middleware/ApiKeyAuthMiddleware.cs` — API key authentication
-- `Platform/Lean.Platform.Api/Policy/` — authorization policies (RequireTradingEnabled, RequireAdmin, etc.)
-- `Platform/Lean.Platform.Tests/` — auth, vault, policy tests
-- Migrations: `Platform/Lean.Platform.Api/Migrations/`
+### M02 — Authentication, authorization, and workspaces (implemented)
 
-Dependencies:
-- `Microsoft.EntityFrameworkCore`, `Npgsql.EntityFrameworkCore.PostgreSQL`
-- `Microsoft.AspNetCore.Authentication.JwtBearer`
-- `System.IdentityModel.Tokens.Jwt` (or manual JWT via `System.Security.Cryptography`)
+- EF Core `AppDbContext` with users, workspaces, API keys, jobs, and logs.
+- PBKDF2-SHA256 password hashing, short-lived HMAC-SHA256 JWTs.
+- AES-256-GCM encrypted API-key material.
+- JWT authentication, API-key middleware, role and trading authorization policies.
+- User/workspace-scoped API boundaries.
 
-Security:
-- Passwords hashed (BCrypt), never stored plaintext
-- API keys encrypted at rest (AES-256-GCM), key derived from config secret
-- JWT short-lived access tokens; refresh tokens optional later
-- Role claims: `Admin`, `User`, `Viewer`
-- Trading disabled by default; `RequireTradingEnabled` policy gates execution
+### M03 — LEAN job adapter and backtest lifecycle (implemented)
 
-### M03 LEAN job adapter boundary + backtest lifecycle
-Goal: controlled submission, monitoring, and result retrieval of LEAN backtests without exposing engine internals.
+- Job submission, status lifecycle, cancellation, logs, and user-scoped retrieval.
+- Process-based LEAN engine runner configured by `Lean:EnginePath`.
+- Typed backtest result model; no synthetic results presented as real.
 
-New projects/files:
-- `Platform/Lean.Platform.Api/Jobs/ILeanJobService.cs` — submit/cancel/get status
-- `Platform/Lean.Platform.Api/Jobs/LeanJobService.cs` — orchestrates LEAN engine process
-- `Platform/Lean.Platform.Api/Jobs/LeanJob.cs` — job entity (id, status, type, algorithm, parameters, dates, capital)
-- `Platform/Lean.Platform.Api/Jobs/JobStatus.cs` — Queued/Running/Completed/Failed/Cancelled
-- `Platform/Lean.Platform.Api/Jobs/JobLog.cs` — structured log entries
-- `Platform/Lean.Platform.Api/Controllers/JobsController.cs` — submit, list, get, cancel, logs
-- `Platform/Lean.Platform.Api/Jobs/BacktestResult.cs` — parsed backtest metrics (returns, Sharpe, drawdown, trades)
-- Sandboxing: process isolation, resource limits, no network/file escape (documented boundary)
+### M04 — PostgreSQL persistence (implementation added; verification pending)
 
-Behavior:
-- Jobs run in paper mode only; live execution gated by M05
-- Results never fabricated; metrics come from LEAN report output
-- Log stream via polling endpoint (SignalR optional later)
+- Initial EF Core migration for users, workspaces, API keys, LEAN jobs, and job logs.
+- Explicit PostgreSQL table/column mappings, foreign keys, and query indexes.
+- Backtest result payload persisted as JSONB.
+- Design-time DbContext factory and pinned local `dotnet-ef` tool manifest.
+- Model metadata tests that do not require a running PostgreSQL service.
+- SQL script generation in CI; applying migrations to a real database remains an environment-level verification step.
 
-### M04 Persistence: run metadata & result references
-Goal: durable storage of jobs, results, portfolios.
+### M05 — Portfolio, orders, risk controls, and paper/live separation (planned)
 
-- EF Core migrations for Users, Workspaces, ApiKeys, Jobs, JobLogs, BacktestResults, Positions, Orders
-- `AppDbContext` configured with Npgsql PostgreSQL provider
-- Connection string via user secrets / env var; never committed
-- Local dev: docker-compose or documented PostgreSQL requirement
+- Portfolio, orders, and risk APIs backed by authorized account/brokerage sources.
+- Max daily loss, max drawdown, max position size, max order value, and exposure limits.
+- Emergency halt and strict separation between paper and live environments.
+- Live brokerage adapters remain disconnected unless explicitly enabled and authorized.
+- No fabricated balances, positions, fills, or P&L.
 
-### M05 Portfolio, orders, risk controls, paper/live separation
-Goal: real portfolio/order views + risk gates before any live trading.
+### M06+ — Platform UX and operations (planned)
 
-- `PortfolioController`, `OrdersController`, `RiskController`
-- Risk models: MaxDailyLoss, MaxDrawdown, MaxPositionSize, MaxOrderValue, Exposure limits
-- `EmergencyHalt` flag
-- Paper brokerage adapter (QuantConnect paper trading) — real paper fills, not simulated
-- Live brokerage adapters remain disconnected unless explicitly enabled + authorized
-- `RequireLiveTradingAuthorization` policy
+- Dashboard, strategy editor, backtest analytics, data management, audit trail, and operational observability.
+- Integrate with LEAN through supported adapters; do not fork or replace core engine behavior.
 
-## Dependencies & compatibility risks
-- .NET 10 target (existing). Local runtime must be installed for tests.
-- PostgreSQL required for M04+; SQLite not used (production parity).
-- QuantConnect.LEAN engine referenced via existing `Engine/` project; add project reference where needed.
-- Python algorithm support deferred to later milestone (PythonNet sandboxing complexity).
+## Dependencies and compatibility
 
-## Verification per milestone
-- `dotnet build` (Release) — 0 warnings, 0 errors
-- `dotnet test` — all tests pass
-- API endpoints validated (status codes, authz, error shapes)
-- Migrations validated (`ef migrations list` / script)
-- Security: credentials never in source; trading disabled by default
+- .NET 10.
+- PostgreSQL via Npgsql; SQLite is not used for production parity.
+- The original LEAN Engine, brokerage, data, and algorithm projects remain authoritative.
+- Python algorithm support and sandbox hardening require separate security milestones.
+
+## Verification
+
+- `dotnet build` (Release) — zero warnings/errors.
+- `dotnet test` — all platform tests pass.
+- `dotnet ef migrations list` and idempotent SQL script generation.
+- Database apply/rollback tested against a disposable PostgreSQL instance before production use.
+- Security: secrets never committed; trading disabled by default.
 
 ## Git workflow
-- All work on `feature/lean-platform-mvp`
-- Conventional commits: `feat(platform): ...`, `fix(platform): ...`
-- Draft PR created; never merged without explicit approval
+
+- All work on `feature/lean-platform-mvp`.
+- Conventional commits: `feat(platform): ...`.
+- Draft PR only; never merge to `master` without explicit approval.
