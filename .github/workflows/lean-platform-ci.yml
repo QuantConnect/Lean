@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - "Platform/**"
+      - ".config/**"
       - ".github/workflows/lean-platform-ci.yml"
 permissions:
   contents: read
@@ -19,9 +20,15 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Restore local tools
+        run: dotnet tool restore
       - name: Restore
         run: dotnet restore Platform/Lean.Platform.Tests/Lean.Platform.Tests.csproj
       - name: Build API
         run: dotnet build Platform/Lean.Platform.Api/Lean.Platform.Api.csproj --no-restore --configuration Release
       - name: Run platform tests
         run: dotnet test Platform/Lean.Platform.Tests/Lean.Platform.Tests.csproj --no-restore --configuration Release --logger "console;verbosity=normal"
+      - name: Validate EF Core migrations
+        run: dotnet ef migrations script --idempotent --no-build --project Platform/Lean.Platform.Api --startup-project Platform/Lean.Platform.Api --output "$RUNNER_TEMP/lean-platform-migrations.sql"
+      - name: Verify generated SQL
+        run: test -s "$RUNNER_TEMP/lean-platform-migrations.sql"
