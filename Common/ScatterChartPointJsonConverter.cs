@@ -54,7 +54,7 @@ namespace QuantConnect
                 var jObject = JObject.Load(reader);
                 var tooltip = jObject.TryGetPropertyValue<string>("tooltip");
 
-                return new ScatterChartPoint(jObject["x"].Value<long>(), jObject["y"].Value<decimal?>(), tooltip);
+                return new ScatterChartPoint(jObject["x"].Value<long>(), jObject["y"]?.Value<decimal?>(), tooltip);
             }
 
             var jArray = JArray.Load(reader);
