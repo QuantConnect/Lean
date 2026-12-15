@@ -1,5 +1,7 @@
 namespace QuantConnect.Lean.Platform.Api.Jobs;
 
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 public enum JobStatus
@@ -18,6 +20,8 @@ public sealed class JobType
 
 public sealed class LeanJob
 {
+    private static readonly JsonSerializerOptions ResultJsonOptions = new(JsonSerializerDefaults.Web);
+
     public Guid Id { get; set; } = Guid.NewGuid();
     public Guid UserId { get; set; }
     public Guid WorkspaceId { get; set; }
@@ -33,7 +37,17 @@ public sealed class LeanJob
     public DateTimeOffset? StartedAt { get; set; }
     public DateTimeOffset? CompletedAt { get; set; }
     public string? ErrorMessage { get; set; }
-    public BacktestResult? Result { get; set; }
+
+    [NotMapped]
+    public BacktestResult? Result
+    {
+        get => string.IsNullOrWhiteSpace(ResultJson)
+            ? null
+            : JsonSerializer.Deserialize<BacktestResult>(ResultJson, ResultJsonOptions);
+        set => ResultJson = value is null ? null : JsonSerializer.Serialize(value, ResultJsonOptions);
+    }
+
+    public string? ResultJson { get; set; }
 }
 
 public sealed class JobLog
