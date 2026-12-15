@@ -161,6 +161,88 @@ namespace QuantConnect.Tests.Indicators
             }
         }
 
+        [Test]
+        public void ResistancePriceIsHighestHighOfTheNineSetupBars()
+        {
+            var indicator = CreateIndicator();
+            var time = new DateTime(2023, 1, 1, 9, 30, 0);
+
+            // Buy setup runs from index 5 (close 95) to index 13 (close 87). The bar before
+            // setup bar 1 (index 4, high 96) must not be included in the resistance price.
+            foreach (var price in CreateBuySetupPerfect())
+            {
+                indicator.Update(new TradeBar(time, "ABC", price.Open, price.High, price.Low, price.Close, 1000));
+                time = time.AddMinutes(1);
+            }
+
+            Assert.AreEqual((decimal)TomDemarkSequentialPhase.BuySetupPerfect, indicator.Current.Value);
+            Assert.AreEqual(9, indicator.SetupPhaseStepCount);
+            Assert.AreEqual(95m, indicator.ResistancePrice);
+        }
+
+        [Test]
+        public void SupportPriceIsLowestLowOfTheNineSetupBars()
+        {
+            var indicator = CreateIndicator();
+            var time = new DateTime(2023, 1, 1, 9, 30, 0);
+
+            // Sell setup runs from index 5 (close 104) to index 13 (close 112). The bar before
+            // setup bar 1 (index 4, low 103) must not be included in the support price.
+            foreach (var price in CreateSellSetupPerfect())
+            {
+                indicator.Update(new TradeBar(time, "ABC", price.Open, price.High, price.Low, price.Close, 1000));
+                time = time.AddMinutes(1);
+            }
+
+            Assert.AreEqual((decimal)TomDemarkSequentialPhase.SellSetupPerfect, indicator.Current.Value);
+            Assert.AreEqual(9, indicator.SetupPhaseStepCount);
+            Assert.AreEqual(104m, indicator.SupportPrice);
+        }
+
+        [Test]
+        public void CountdownRestartsWhenANewSetupCompletes()
+        {
+            var indicator = CreateIndicator();
+            var time = new DateTime(2023, 1, 1, 9, 30, 0);
+            // Bars have Open = High = Low = Close
+            var closes = new decimal[]
+            {
+                90, 99, 98, 97, 96,
+                // first buy setup (bars 1-9), bar 9 starts the countdown at 1
+                95, 94, 93, 92, 91, 90, 89, 88, 87,
+                // close above the setup resistance (95) cancels the countdown
+                97, 98, 99, 100, 101,
+                // second buy setup bars 1-8
+                96, 95, 94, 93, 92, 91, 90, 89,
+                // second setup bar 9: close (91) < close 4 bars earlier (92) but > low 2 bars earlier (90),
+                // so it does not count as a countdown bar
+                91,
+                // first countdown bar of the new countdown: close (80) <= low 2 bars earlier (89)
+                80
+            };
+
+            var results = new List<(decimal Value, int Countdown)>();
+            foreach (var close in closes)
+            {
+                indicator.Update(new TradeBar(time, "ABC", close, close, close, close, 1000));
+                results.Add((indicator.Current.Value, indicator.CountdownPhaseStepCount));
+                time = time.AddMinutes(1);
+            }
+
+            // First setup completes with countdown bar 1
+            Assert.AreEqual((decimal)TomDemarkSequentialPhase.BuySetupPerfect, results[13].Value);
+            Assert.AreEqual(1, results[13].Countdown);
+
+            // Second setup completes, previous countdown progress must be discarded
+            Assert.AreEqual((decimal)TomDemarkSequentialPhase.BuySetupPerfect, results[27].Value);
+            Assert.AreEqual(0, results[27].Countdown);
+            Assert.AreEqual(96m, indicator.ResistancePrice);
+
+            // Next qualifying bar is countdown bar 1 of the new countdown
+            Assert.AreEqual((decimal)TomDemarkSequentialPhase.BuyCountdown, results[28].Value);
+            Assert.AreEqual(1, results[28].Countdown);
+        }
+
         private struct OCHL
         {
             public decimal Open { get; set; }
