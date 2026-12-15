@@ -1,0 +1,27 @@
+name: LEAN Platform CI
+on:
+  push:
+    branches:
+      - feature/lean-platform-mvp
+  pull_request:
+    paths:
+      - "Platform/**"
+      - ".github/workflows/lean-platform-ci.yml"
+permissions:
+  contents: read
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore Platform/Lean.Platform.Tests/Lean.Platform.Tests.csproj
+      - name: Build API
+        run: dotnet build Platform/Lean.Platform.Api/Lean.Platform.Api.csproj --no-restore --configuration Release
+      - name: Run platform tests
+        run: dotnet test Platform/Lean.Platform.Tests/Lean.Platform.Tests.csproj --no-restore --configuration Release --logger "console;verbosity=normal"
