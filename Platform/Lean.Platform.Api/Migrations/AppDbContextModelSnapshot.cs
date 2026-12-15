@@ -24,7 +24,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.Property<bool>("IsActive").HasColumnType("boolean");
             b.Property<DateTimeOffset?>("LastLoginAt").HasColumnType("timestamp with time zone");
             b.Property<string>("PasswordHash").IsRequired().HasColumnType("text");
-            b.Property<string>("Role").IsRequired().HasMaxLength(16).HasColumnType("character varying(16)");
+            b.Property<UserRole>("Role").IsRequired().HasConversion<string>().HasMaxLength(16).HasColumnType("character varying(16)");
             b.HasKey("Id");
             b.HasIndex("Email").IsUnique();
             b.ToTable("users");
@@ -71,7 +71,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             b.Property<decimal>("InitialCapital").HasPrecision(28, 8).HasColumnType("numeric(28,8)");
             b.Property<string>("ResultJson").HasColumnType("jsonb");
             b.Property<DateTime>("StartDate").HasColumnType("timestamp without time zone");
-            b.Property<int>("Status").HasColumnType("integer");
+            b.Property<JobStatus>("Status").HasColumnType("integer");
             b.Property<DateTimeOffset?>("StartedAt").HasColumnType("timestamp with time zone");
             b.Property<DateTimeOffset?>("CompletedAt").HasColumnType("timestamp with time zone");
             b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
