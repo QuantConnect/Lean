@@ -255,6 +255,53 @@ namespace QuantConnect.Tests.Common.Util
         }
 
         [Test]
+        public void DeserializeNullChartPointReturnsNull()
+        {
+            Assert.IsNull(JsonConvert.DeserializeObject<ChartPoint>("null"));
+        }
+
+        [Test]
+        public void DeserializeSeriesSkipsNullEntries()
+        {
+            var lineJson = "{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[null,{\"x\":1695991900,\"y\":null},{\"x\":1695992500,\"y\":123.45},null,[1696377600,456.78],null]}";
+            var lineSeries = JsonConvert.DeserializeObject<Series>(lineJson);
+
+            var linePoints = lineSeries.GetValues<ChartPoint>().ToList();
+            Assert.AreEqual(3, linePoints.Count);
+            Assert.AreEqual(1695991900, linePoints[0].x);
+            Assert.IsNull(linePoints[0].y);
+            Assert.AreEqual(1695992500, linePoints[1].x);
+            Assert.AreEqual(123.45m, linePoints[1].y);
+            Assert.AreEqual(1696377600, linePoints[2].x);
+            Assert.AreEqual(456.78m, linePoints[2].y);
+
+            var candleJson = "{\"Name\":\"Candles\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
+                + "\"Values\":[null,[1695992500,1,2,0.5,1.5],null,{\"x\":1696377600,\"y\":2.5},[1696464000,3.5]]}";
+            var candleSeries = JsonConvert.DeserializeObject<CandlestickSeries>(candleJson);
+
+            var candles = candleSeries.GetValues<Candlestick>().ToList();
+            Assert.AreEqual(3, candles.Count);
+            Assert.AreEqual(1.5m, candles[0].Close);
+            Assert.AreEqual(2.5m, candles[1].Close);
+            Assert.AreEqual(3.5m, candles[2].Close);
+
+            var scatterJson = "{\"Name\":\"Scatter\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":1,"
+                + "\"Values\":[null,{\"x\":1695992500,\"y\":123.45,\"tooltip\":\"filled\"},null,[1696377600,456.78]]}";
+            var scatterSeries = JsonConvert.DeserializeObject<Series>(scatterJson);
+
+            var scatterPoints = scatterSeries.GetValues<ScatterChartPoint>().ToList();
+            Assert.AreEqual(2, scatterPoints.Count);
+            Assert.AreEqual(123.45m, scatterPoints[0].y);
+            Assert.AreEqual("filled", scatterPoints[0].Tooltip);
+            Assert.AreEqual(456.78m, scatterPoints[1].y);
+
+            var onlyNullsJson = "{\"Name\":\"Empty\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,\"Values\":[null,null]}";
+            var emptySeries = JsonConvert.DeserializeObject<Series>(onlyNullsJson);
+            Assert.IsEmpty(emptySeries.Values);
+        }
+
+        [Test]
         public void HandlesAnyBaseSeries()
         {
             var date = new DateTime(2050, 1, 1, 1, 1, 1);

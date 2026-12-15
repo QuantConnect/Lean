@@ -49,14 +49,20 @@ namespace QuantConnect.Report
                 case Series s:
                     foreach (ChartPoint point in s.Values)
                     {
-                        points[point.Time] = Convert.ToDouble(point.y);
+                        if (point?.y != null)
+                        {
+                            points[point.Time] = Convert.ToDouble(point.y.Value);
+                        }
                     }
                     break;
 
                 case CandlestickSeries candlestickSeries:
                     foreach (Candlestick candlestick in candlestickSeries.Values)
                     {
-                        points[candlestick.Time] = Convert.ToDouble(candlestick.Close);
+                        if (candlestick?.Close != null)
+                        {
+                            points[candlestick.Time] = Convert.ToDouble(candlestick.Close.Value);
+                        }
                     }
                     break;
             }
@@ -93,7 +99,10 @@ namespace QuantConnect.Report
             // Benchmark should be a Series, so we cast the points directly to ChartPoint
             foreach (ChartPoint point in result.Charts[BaseResultsHandler.BenchmarkKey].Series[BaseResultsHandler.BenchmarkKey].Values)
             {
-                points[Time.UnixTimeStampToDateTime(point.x)] = Convert.ToDouble(point.y);
+                if (point?.y != null)
+                {
+                    points[Time.UnixTimeStampToDateTime(point.x)] = Convert.ToDouble(point.y.Value);
+                }
             }
 
             return points;

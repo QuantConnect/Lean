@@ -44,12 +44,17 @@ namespace QuantConnect
         /// </summary>
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
+            if (reader.TokenType == JsonToken.Null)
+            {
+                return null;
+            }
+
             if (reader.TokenType == JsonToken.StartObject)
             {
                 var jObject = JObject.Load(reader);
                 var tooltip = jObject.TryGetPropertyValue<string>("tooltip");
 
-                return new ScatterChartPoint(jObject["x"].Value<long>(), jObject["y"].Value<decimal?>(), tooltip);
+                return new ScatterChartPoint(jObject["x"].Value<long>(), jObject["y"]?.Value<decimal?>(), tooltip);
             }
 
             var jArray = JArray.Load(reader);

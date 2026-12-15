@@ -301,6 +301,187 @@ namespace QuantConnect.Tests.Report
             AssertSinglePoint(chart.Series["Benchmark"], 5m);
         }
 
+        [TestCase(false, "Charts", "Series", "Values")]
+        [TestCase(false, "charts", "series", "values")]
+        [TestCase(false, "CHARTS", "SERIES", "VALUES")]
+        [TestCase(true, "Charts", "Series", "Values")]
+        [TestCase(true, "charts", "series", "values")]
+        [TestCase(true, "CHARTS", "SERIES", "VALUES")]
+        public void NullEntriesInSeriesValuesAreSkipped(bool isLive, string charts, string series, string values)
+        {
+            var json = $"{{\"{charts}\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{series}\":{{"
+                + $"\"Equity\":{{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"{values}\":[null,{{\"x\":1695991900,\"y\":null}},{{\"x\":1695992500,\"y\":123.45}},null,[1696377600,456.78],null]}},"
+                + $"\"Candles\":{{\"Name\":\"Candles\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
+                + $"\"{values}\":[null,[1695991900,1,2,0.5,null],[1695992500,1,2,0.5,1.5],null,{{\"x\":1696377600,\"y\":2.5}}]}},"
+                + $"\"Scatter\":{{\"Name\":\"Scatter\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":1,"
+                + $"\"{values}\":[null,{{\"x\":1695992500,\"y\":123.45,\"tooltip\":\"filled\"}},null]}},"
+                + $"\"OnlyNulls\":{{\"Name\":\"OnlyNulls\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + $"\"{values}\":[null,null]}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+
+            var equityPoints = chart.Series["Equity"].Values.Cast<ChartPoint>().ToList();
+            Assert.AreEqual(2, equityPoints.Count);
+            Assert.AreEqual(1695992500, equityPoints[0].x);
+            Assert.AreEqual(123.45m, equityPoints[0].y);
+            Assert.AreEqual(1696377600, equityPoints[1].x);
+            Assert.AreEqual(456.78m, equityPoints[1].y);
+
+            var candlePoints = chart.Series["Candles"].Values.Cast<Candlestick>().ToList();
+            Assert.AreEqual(2, candlePoints.Count);
+            Assert.AreEqual(1695992500, candlePoints[0].LongTime);
+            Assert.AreEqual(1.5m, candlePoints[0].Close);
+            Assert.AreEqual(1696377600, candlePoints[1].LongTime);
+            Assert.AreEqual(2.5m, candlePoints[1].Close);
+
+            var scatterPoint = chart.Series["Scatter"].Values.Cast<ScatterChartPoint>().Single();
+            Assert.AreEqual(1695992500, scatterPoint.x);
+            Assert.AreEqual(123.45m, scatterPoint.y);
+            Assert.AreEqual("filled", scatterPoint.Tooltip);
+
+            Assert.IsEmpty(chart.Series["OnlyNulls"].Values);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void NullEntriesInSecondaryCasingAreSkipped(bool isLive)
+        {
+            var json = "{\"Charts\":{\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[null,{\"x\":1696377600,\"y\":107}]}},"
+                + "\"SERIES\":{\"Candles\":{\"Name\":\"Candles\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
+                + "\"Values\":[null,[1696291200,1,2,0.5,null],[1696377600,1,2,0.5,1.5]],"
+                + "\"values\":[{\"x\":{},\"y\":10}]}}}},"
+                + "\"CHARTS\":{\"Benchmark\":{\"Name\":\"Benchmark\",\"Series\":{"
+                + "\"Benchmark\":{\"Name\":\"Benchmark\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[null,[1696291200,null],{\"x\":1696377600,\"y\":5}],"
+                + "\"values\":[{\"x\":{},\"y\":10}]}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            AssertSinglePoint(result.Charts["Strategy Equity"].Series["Equity"], 107m);
+            var candle = result.Charts["Strategy Equity"].Series["Candles"].Values.Cast<Candlestick>().Single();
+            Assert.AreEqual(1696377600, candle.LongTime);
+            Assert.AreEqual(1.5m, candle.Close);
+            AssertSinglePoint(result.Charts["Benchmark"].Series["Benchmark"], 5m);
+            CollectionAssert.AreEqual(
+                new[] { 5.0 },
+                ResultsUtil.BenchmarkPoints(result).Values);
+        }
+
+        [TestCase(false, false, "CHARTS", "Series")]
+        [TestCase(false, true, "CHARTS", "Series")]
+        [TestCase(false, false, "Charts", "SERIES")]
+        [TestCase(false, true, "Charts", "SERIES")]
+        [TestCase(true, false, "CHARTS", "Series")]
+        [TestCase(true, true, "CHARTS", "Series")]
+        [TestCase(true, false, "Charts", "SERIES")]
+        [TestCase(true, true, "Charts", "SERIES")]
+        public void MissingEquityPricesInSecondaryCasingAreSkippedInReport(bool isLive, bool isCandle, string equityChartsKey, string equitySeriesKey)
+        {
+            var seriesType = isCandle ? 2 : 0;
+            var values = isCandle
+                ? "[[1695992500,101,102,100,101],[1696078900,101,103,101,102],null,[1696165300,102,102,102,null],{\"x\":1696251700,\"y\":null}]"
+                : "[[1695992500,101],[1696078900,102],null,[1696165300,null],{\"x\":1696251700,\"y\":null}]";
+            var equitySeries = $"\"Equity\":{{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":{seriesType},"
+                + $"\"Values\":{values},\"values\":[{{\"x\":{{}},\"y\":10}}]}}";
+
+            var json = equityChartsKey == "CHARTS"
+                ? $"{{\"Charts\":{{}},\"CHARTS\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{equitySeriesKey}\":{{{equitySeries}}}}}}}}}"
+                : $"{{\"Charts\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"Series\":{{}},\"{equitySeriesKey}\":{{{equitySeries}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+            var equityPoints = ResultsUtil.EquityPoints(result);
+
+            Assert.AreEqual(2, equityPoints.Count);
+            Assert.AreEqual(101.0, equityPoints[Time.UnixTimeStampToDateTime(1695992500)]);
+            Assert.AreEqual(102.0, equityPoints[Time.UnixTimeStampToDateTime(1696078900)]);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ResultsUtilSkipsNullPricesWhileOrdinaryDeserializationPreservesGaps(bool isLive)
+        {
+            var lineJson = "{\"Charts\":{"
+                + "\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[[1695992500,101],[1696078900,null],[1696165300,0],[1696251700,102]]}}},"
+                + "\"Benchmark\":{\"Name\":\"Benchmark\",\"Series\":{"
+                + "\"Benchmark\":{\"Name\":\"Benchmark\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[[1695992500,50],[1696078900,null],[1696165300,0],[1696251700,52]]}}}}}";
+            var candleJson = "{\"Charts\":{\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
+                + "\"Values\":[[1695992500,101,102,100,101],[1696078900,101,102,100,null],[1696165300,0,0,0,0],[1696251700,101,103,101,102]]}}}}}";
+
+            Result lineResult = isLive
+                ? JsonConvert.DeserializeObject<LiveResult>(lineJson)
+                : JsonConvert.DeserializeObject<BacktestResult>(lineJson);
+            Result candleResult = isLive
+                ? JsonConvert.DeserializeObject<LiveResult>(candleJson)
+                : JsonConvert.DeserializeObject<BacktestResult>(candleJson);
+
+            // Ordinary deserialization preserves gap points
+            Assert.AreEqual(4, lineResult.Charts["Strategy Equity"].Series["Equity"].Values.Count);
+            Assert.IsNull(((ChartPoint)lineResult.Charts["Strategy Equity"].Series["Equity"].Values[1]).y);
+            Assert.AreEqual(4, candleResult.Charts["Strategy Equity"].Series["Equity"].Values.Count);
+            Assert.IsNull(((Candlestick)candleResult.Charts["Strategy Equity"].Series["Equity"].Values[1]).Close);
+
+            // Report helpers skip missing prices without dropping explicit zero values
+            CollectionAssert.AreEqual(new[] { 101.0, 0.0, 102.0 }, ResultsUtil.EquityPoints(lineResult).Values);
+            CollectionAssert.AreEqual(new[] { 50.0, 0.0, 52.0 }, ResultsUtil.BenchmarkPoints(lineResult).Values);
+            CollectionAssert.AreEqual(new[] { 101.0, 0.0, 102.0 }, ResultsUtil.EquityPoints(candleResult).Values);
+        }
+
+        [TestCase(false, "Charts", "Series")]
+        [TestCase(false, "charts", "series")]
+        [TestCase(false, "CHARTS", "SERIES")]
+        [TestCase(true, "Charts", "Series")]
+        [TestCase(true, "charts", "series")]
+        [TestCase(true, "CHARTS", "SERIES")]
+        public void NonNumericPointIsSkippedUnderAnyChartsCasing(bool isLive, string charts, string series)
+        {
+            var json = $"{{\"{charts}\":{{\"Benchmark\":{{\"Name\":\"Benchmark\",\"{series}\":{NotNumericPointSeries}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            AssertSinglePoint(result.Charts["Benchmark"].Series["Benchmark"], 5m);
+        }
+
+        [TestCase(false, "Values", "\"\"")]
+        [TestCase(false, "Values", "0")]
+        [TestCase(false, "Values", "false")]
+        [TestCase(false, "Values", "{}")]
+        [TestCase(false, "values", "\"\"")]
+        [TestCase(false, "VALUES", "\"\"")]
+        [TestCase(false, "VALUES", "0")]
+        [TestCase(false, "VALUES", "false")]
+        [TestCase(false, "VALUES", "{}")]
+        [TestCase(true, "Values", "\"\"")]
+        [TestCase(true, "Values", "0")]
+        [TestCase(true, "Values", "false")]
+        [TestCase(true, "Values", "{}")]
+        [TestCase(true, "values", "\"\"")]
+        [TestCase(true, "VALUES", "\"\"")]
+        [TestCase(true, "VALUES", "0")]
+        [TestCase(true, "VALUES", "false")]
+        [TestCase(true, "VALUES", "{}")]
+        public void NonArraySeriesValuesReadAsEmptyNextToValidSeries(bool isLive, string valuesKey, string nonArrayValues)
+        {
+            var json = "{\"Charts\":{\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[null,{\"x\":1696377600,\"y\":107}]},"
+                + $"\"Return\":{{\"Name\":\"Return\",\"Unit\":\"$\",\"Index\":1,\"SeriesType\":0,\"{valuesKey}\":{nonArrayValues}}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+            AssertSinglePoint(chart.Series["Equity"], 107m);
+            Assert.IsEmpty(chart.Series["Return"].Values);
+        }
+
         private static void AssertSinglePoint(BaseSeries series, decimal y)
         {
             var point = series.Values.Cast<ChartPoint>().Single();
@@ -308,7 +489,7 @@ namespace QuantConnect.Tests.Report
             Assert.AreEqual(y, point.y);
         }
 
-        // The series reader skips the point that isn't a number, while cleaning it up would throw
+        // The series reader skips the point that isn't a number
         private const string NotNumericPointSeries = "{\"Benchmark\":{\"Name\":\"Benchmark\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
             + "\"Values\":[{\"x\":1695991900,\"y\":\"NaN\"},{\"x\":1696377600,\"y\":5}]}}";
         private const string NotNumericPointChart = "{\"Benchmark\":{\"Name\":\"Benchmark\",\"Series\":" + NotNumericPointSeries + "}}";
