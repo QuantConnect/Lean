@@ -113,6 +113,11 @@ namespace QuantConnect.Report
             var newValues = new List<JToken>();
             foreach (var entry in valuesProperty.Value)
             {
+                if (entry.Type == JTokenType.Null)
+                {
+                    continue;
+                }
+
                 if (entry is JObject jobj &&
                     (jobj["x"] == null || jobj["x"].Value<long?>() == null ||
                      jobj["y"] == null || jobj["y"].Value<decimal?>() == null))

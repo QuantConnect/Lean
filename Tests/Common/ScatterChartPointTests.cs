@@ -71,5 +71,11 @@ namespace QuantConnect.Tests.Common
             Assert.AreEqual(expected, deserialized.Y);
             Assert.AreEqual(toolTip, deserialized.Tooltip);
         }
+
+        [Test]
+        public void DeserializeNullReturnsNull()
+        {
+            Assert.IsNull(JsonConvert.DeserializeObject<ScatterChartPoint>("null"));
+        }
     }
 }
