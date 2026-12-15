@@ -1,9 +1,11 @@
 namespace QuantConnect.Lean.Platform.Api.Migrations;
 
 using System;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using QuantConnect.Lean.Platform.Api.Data;
 
-[DbContext(typeof(Data.AppDbContext))]
+[DbContext(typeof(AppDbContext))]
 [Migration("20261216010000_InitialPlatformPersistence")]
 public partial class InitialPlatformPersistence : Migration
 {
