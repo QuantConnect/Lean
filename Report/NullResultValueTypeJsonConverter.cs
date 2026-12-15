@@ -105,43 +105,32 @@ namespace QuantConnect.Report
                 return;
             }
 
-            if (valuesProperty.Value.Type == JTokenType.Null)
+            var newValues = new List<JToken>();
+            foreach (var entry in valuesProperty.Value)
             {
-                valuesProperty.Value = new JArray();
-            }
-            else if (valuesProperty.Value is JArray valuesArray)
-            {
-                var newValues = new List<JToken>();
-                foreach (var entry in valuesArray)
+                if (entry.Type == JTokenType.Null)
                 {
-                    if (entry.Type == JTokenType.Null)
-                    {
-                        continue;
-                    }
-
-                    if (entry is JObject jobj &&
-                        (jobj["x"] == null || jobj["x"].Type == JTokenType.Null ||
-                         jobj["y"] == null || jobj["y"].Type == JTokenType.Null))
-                    {
-                        // null chart point
-                        continue;
-                    }
-
-                    if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
-                    {
-                        // null candlestick
-                        continue;
-                    }
-
-                    newValues.Add(entry);
+                    continue;
                 }
 
-                valuesProperty.Value = JArray.FromObject(newValues);
+                if (entry is JObject jobj &&
+                    (jobj["x"] == null || jobj["x"].Type == JTokenType.Null ||
+                     jobj["y"] == null || jobj["y"].Type == JTokenType.Null))
+                {
+                    // null chart point
+                    continue;
+                }
+
+                if (entry is JArray jArray && jArray.Any(jToken => jToken.Type == JTokenType.Null))
+                {
+                    // null candlestick
+                    continue;
+                }
+
+                newValues.Add(entry);
             }
-            else
-            {
-                return;
-            }
+
+            valuesProperty.Value = JArray.FromObject(newValues);
 
             if (valuesProperty.Name != "Values" && valuesProperty.Name != "values")
             {

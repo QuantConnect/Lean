@@ -450,6 +450,38 @@ namespace QuantConnect.Tests.Report
             AssertSinglePoint(result.Charts["Benchmark"].Series["Benchmark"], 5m);
         }
 
+        [TestCase(false, "Values", "\"\"")]
+        [TestCase(false, "Values", "0")]
+        [TestCase(false, "Values", "false")]
+        [TestCase(false, "Values", "{}")]
+        [TestCase(false, "values", "\"\"")]
+        [TestCase(false, "VALUES", "\"\"")]
+        [TestCase(false, "VALUES", "0")]
+        [TestCase(false, "VALUES", "false")]
+        [TestCase(false, "VALUES", "{}")]
+        [TestCase(true, "Values", "\"\"")]
+        [TestCase(true, "Values", "0")]
+        [TestCase(true, "Values", "false")]
+        [TestCase(true, "Values", "{}")]
+        [TestCase(true, "values", "\"\"")]
+        [TestCase(true, "VALUES", "\"\"")]
+        [TestCase(true, "VALUES", "0")]
+        [TestCase(true, "VALUES", "false")]
+        [TestCase(true, "VALUES", "{}")]
+        public void NonArraySeriesValuesReadAsEmptyNextToValidSeries(bool isLive, string valuesKey, string nonArrayValues)
+        {
+            var json = "{\"Charts\":{\"Strategy Equity\":{\"Name\":\"Strategy Equity\",\"Series\":{"
+                + "\"Equity\":{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
+                + "\"Values\":[null,{\"x\":1696377600,\"y\":107}]},"
+                + $"\"Return\":{{\"Name\":\"Return\",\"Unit\":\"$\",\"Index\":1,\"SeriesType\":0,\"{valuesKey}\":{nonArrayValues}}}}}}}}}}}";
+
+            var result = DeserializeResult(json, isLive);
+
+            var chart = result.Charts["Strategy Equity"];
+            AssertSinglePoint(chart.Series["Equity"], 107m);
+            Assert.IsEmpty(chart.Series["Return"].Values);
+        }
+
         private static void AssertSinglePoint(BaseSeries series, decimal y)
         {
             var point = series.Values.Cast<ChartPoint>().Single();
