@@ -225,9 +225,9 @@ namespace QuantConnect.Tests.Report
         {
             var json = $"{{\"{charts}\":{{\"Strategy Equity\":{{\"Name\":\"Strategy Equity\",\"{series}\":{{"
                 + $"\"Equity\":{{\"Name\":\"Equity\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":0,"
-                + $"\"{values}\":[{{\"x\":1695991900,\"y\":null}},{{\"x\":1695992500,\"y\":123.45}}]}},"
+                + $"\"{values}\":[null,{{\"x\":1695991900,\"y\":null}},{{\"x\":1695992500,\"y\":123.45}},null]}},"
                 + $"\"Candles\":{{\"Name\":\"Candles\",\"Unit\":\"$\",\"Index\":0,\"SeriesType\":2,"
-                + $"\"{values}\":[[1695991900,1,2,0.5,null],[1695992500,1,2,0.5,1.5]]}}}}}}}}}}";
+                + $"\"{values}\":[null,[1695991900,1,2,0.5,null],[1695992500,1,2,0.5,1.5],null]}}}}}}}}}}";
 
             var result = DeserializeResult(json, isLive);
 
