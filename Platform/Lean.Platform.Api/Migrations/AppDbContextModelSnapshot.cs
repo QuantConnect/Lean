@@ -11,14 +11,16 @@ using QuantConnect.Lean.Platform.Api.Models;
 [DbContext(typeof(AppDbContext))]
 partial class AppDbContextModelSnapshot : ModelSnapshot
 {
-    protected override void BuildModel(ModelBuilder modelBuilder)
+    protected override void BuildModel(ModelBuilder modelBuilder) => BuildSnapshot(modelBuilder);
+
+    internal static void BuildSnapshot(ModelBuilder modelBuilder)
     {
         modelBuilder.HasAnnotation("ProductVersion", "10.0.0");
         modelBuilder.HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         modelBuilder.Entity("QuantConnect.Lean.Platform.Api.Models.User", b =>
         {
-            b.Property<Guid>("Id").HasColumnType("uuid");
+            b.Property<Guid>("Id").ValueGeneratedOnAdd().HasColumnType("uuid");
             b.Property<DateTimeOffset>("CreatedAt").HasColumnType("timestamp with time zone");
             b.Property<string>("Email").IsRequired().HasMaxLength(320).HasColumnType("character varying(320)");
             b.Property<bool>("IsActive").HasColumnType("boolean");
