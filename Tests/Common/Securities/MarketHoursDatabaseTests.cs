@@ -319,6 +319,23 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.IsTrue(exchangeHours.BankHolidays.Contains(day));
         }
 
+        // Before the overnight session started in June 2014, CFE traded VX on US holidays from 02:00 to 10:30 Chicago time only
+        [TestCase("2014-01-20")]
+        [TestCase("2014-02-17")]
+        [TestCase("2014-05-26")]
+        public void VxTradesFromTwoAmOnUsHolidaysBeforeTheOvernightSession(string date)
+        {
+            var exchangeHours = GetFutureExchangeHours("VX", Market.CFE);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(1).AddMinutes(59), true), "01:59 extended");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(2), true), "02:00 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(9), false), "09:00 regular");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(10).AddMinutes(29), true), "10:29 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(10).AddMinutes(30), true), "10:30 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), "17:30 extended");
+        }
+
         // On Christmas Day and New Year's Day VX only reopens in the evening
         [TestCase("2017-12-25", 18)]
         [TestCase("2023-12-25", 18)]
