@@ -69,6 +69,11 @@ namespace QuantConnect.Optimizer
         public string OrganizationId { get; set; } = string.Empty;
 
         /// <summary>
+        /// The environment this job was deployed from
+        /// </summary>
+        public string Environment { get; set; }
+
+        /// <summary>
         /// Limit for the amount of concurrent backtests being run
         /// </summary>
         public int MaximumConcurrentBacktests { get; set; }

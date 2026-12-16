@@ -36,6 +36,17 @@ namespace QuantConnect.Api
     public class ApiConnection : IDisposable
     {
         /// <summary>
+        /// Name of the request header reporting the Lean version, see <see cref="Globals.Version"/>
+        /// </summary>
+        public const string VersionHeader = "version";
+
+        /// <summary>
+        /// Name of the request header reporting the environment the job was deployed from, see <see cref="Globals.Environment"/>.
+        /// Set it in the default headers of a connection to report another one
+        /// </summary>
+        public const string EnvironmentHeader = "environment";
+
+        /// <summary>
         /// Authorized client to use for requests.
         /// </summary>
         private HttpClient _httpClient;
@@ -51,6 +62,9 @@ namespace QuantConnect.Api
         private readonly string _token;
 
         private LeanAuthenticator _authenticator;
+
+        // whether the default headers already report an environment
+        private bool _hasDefaultEnvironment;
 
         /// <summary>
         /// Create a new Api Connection Class.
@@ -114,6 +128,10 @@ namespace QuantConnect.Api
             _httpClient = new HttpClient(handler, disposeHandler: true) { BaseAddress = baseAddress };
 #pragma warning restore CA2000
             Client = new RestClient(baseUrl);
+
+            _httpClient.DefaultRequestHeaders.Add(VersionHeader, Globals.Version);
+            Client.AddDefaultHeader(VersionHeader, Globals.Version);
+            _hasDefaultEnvironment = defaultHeaders != null && defaultHeaders.ContainsKey(EnvironmentHeader);
 
             if (defaultHeaders != null)
             {
@@ -373,6 +391,10 @@ namespace QuantConnect.Api
             var base64EncodedAuthenticationString = GetAuthenticatorHeader(out var timeStamp);
             request.AddOrUpdateHeader("Authorization", $"Basic {base64EncodedAuthenticationString}");
             request.AddOrUpdateHeader("Timestamp", timeStamp);
+            if (ReportsGlobalEnvironment)
+            {
+                request.AddOrUpdateHeader(EnvironmentHeader, Globals.Environment);
+            }
         }
 
         private void SetAuthenticator(HttpRequestMessage request)
@@ -384,7 +406,18 @@ namespace QuantConnect.Api
             // concurrent requests and mutating them while requests are in flight is not thread safe
             request.Headers.Authorization = new AuthenticationHeaderValue("Basic", base64EncodedAuthenticationString);
             request.Headers.Add("Timestamp", timeStamp);
+
+            request.Headers.Remove(EnvironmentHeader);
+            if (ReportsGlobalEnvironment)
+            {
+                request.Headers.Add(EnvironmentHeader, Globals.Environment);
+            }
         }
+
+        /// <summary>
+        /// The environment is read on each request, the connection can be created before the job packet is received
+        /// </summary>
+        private bool ReportsGlobalEnvironment => !_hasDefaultEnvironment && !string.IsNullOrEmpty(Globals.Environment);
 
         private string GetAuthenticatorHeader(out string timeStamp)
         {
