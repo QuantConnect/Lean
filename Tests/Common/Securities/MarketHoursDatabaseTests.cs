@@ -230,6 +230,49 @@ namespace QuantConnect.Tests.Common.Securities
         /// carried from one year to the next, and carrying them by calendar date rather than by trading
         /// day strands them on full holidays and on weekends as soon as a holiday shifts weekday.
         /// </summary>
+        // On a US holiday the grains are closed during the day and reopen in the evening, and the metals and VX trade a
+        // shortened session; the market-wide holiday must not close these roots for the whole day
+        [TestCase("ZS", Market.CBOT, "2014-01-20")]
+        [TestCase("ZS", Market.CBOT, "2016-02-15")]
+        [TestCase("ZS", Market.CBOT, "2022-01-17")]
+        [TestCase("ZS", Market.CBOT, "2024-05-27")]
+        [TestCase("ZW", Market.CBOT, "2022-01-17")]
+        [TestCase("GC", Market.COMEX, "2023-01-16")]
+        [TestCase("GC", Market.COMEX, "2020-05-25")]
+        [TestCase("HG", Market.COMEX, "2023-01-16")]
+        [TestCase("HG", Market.COMEX, "2021-07-05")]
+        [TestCase("PL", Market.NYMEX, "2023-01-16")]
+        [TestCase("PL", Market.NYMEX, "2019-01-21")]
+        [TestCase("VX", Market.CFE, "2023-01-16")]
+        [TestCase("VX", Market.CFE, "2018-01-15")]
+        [TestCase("MGC", Market.COMEX, "2023-01-16")]
+        public void FuturesTradeOnUsHolidaySessions(string ticker, string market, string date)
+        {
+            var exchangeHours = MarketHoursDatabase.FromDataFolder()
+                .GetExchangeHours(market, Symbol.Create(ticker, SecurityType.Future, market), SecurityType.Future);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsTrue(exchangeHours.IsDateOpen(day, true), $"{ticker} {date}");
+        }
+
+        // The grains close at 12:05 Chicago time the day after Thanksgiving and on Christmas Eve
+        [TestCase("ZS", "2015-11-27")]
+        [TestCase("ZS", "2018-11-23")]
+        [TestCase("ZS", "2019-12-24")]
+        [TestCase("ZS", "2021-11-26")]
+        [TestCase("ZS", "2024-11-29")]
+        [TestCase("ZW", "2024-11-29")]
+        [TestCase("ZW", "2021-11-26")]
+        public void GrainsCloseEarlyAfterThanksgivingAndOnChristmasEve(string ticker, string date)
+        {
+            var exchangeHours = MarketHoursDatabase.FromDataFolder()
+                .GetExchangeHours(Market.CBOT, Symbol.Create(ticker, SecurityType.Future, Market.CBOT), SecurityType.Future);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsTrue(exchangeHours.EarlyCloses.TryGetValue(day, out var close), $"{ticker} {date} has no early close");
+            Assert.AreEqual(new TimeSpan(12, 5, 0), close, $"{ticker} {date}");
+        }
+
         [Test]
         public void EarlyClosesAndLateOpensFallOnTradingDays()
         {
