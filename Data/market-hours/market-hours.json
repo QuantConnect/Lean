@@ -5687,17 +5687,13 @@
         "timeZone": "America/Chicago",
         "hours": [
           {
-            "session": [
-              { "start": "02:00:00", "end": "10:30:00", "state": "premarket" }
-            ],
+            "session": [ { "start": "02:00:00", "end": "10:30:00", "state": "premarket" } ],
             "dates": [
               "20140120", "20140217", "20140526"
             ]
           },
           {
-            "session": [
-              { "start": "00:00:00", "end": "10:30:00", "state": "premarket" }
-            ],
+            "session": [ { "start": "00:00:00", "end": "10:30:00", "state": "premarket" } ],
             "dates": [
               "20200703",
               "20250704",
@@ -5726,9 +5722,7 @@
             ]
           },
           {
-            "session": [
-              { "start": "17:00:00", "end": "1.00:00:00", "state": "postmarket" }
-            ],
+            "session": [ { "start": "17:00:00", "end": "1.00:00:00", "state": "postmarket" } ],
             "dates": [
               "20141225",
               "20150101",
@@ -5737,17 +5731,13 @@
             ]
           },
           {
-            "session": [
-              { "start": "00:00:00", "end": "08:15:00", "state": "premarket" }
-            ],
+            "session": [ { "start": "00:00:00", "end": "08:15:00", "state": "premarket" } ],
             "dates": [
               "20150403"
             ]
           },
           {
-            "session": [
-              { "start": "18:00:00", "end": "1.00:00:00", "state": "postmarket" }
-            ],
+            "session": [ { "start": "18:00:00", "end": "1.00:00:00", "state": "postmarket" } ],
             "dates": [
               "20171225",
               "20180101", "20181225",
@@ -5771,9 +5761,7 @@
             ]
           },
           {
-            "session": [
-              { "start": "00:00:00", "end": "08:30:00", "state": "premarket" }
-            ],
+            "session": [ { "start": "00:00:00", "end": "08:30:00", "state": "premarket" } ],
             "dates": [
               "20210402",
               "20230407",

@@ -259,18 +259,18 @@ namespace QuantConnect.Tests.Common.Securities
         /// Whether a date can be one that version 2 got after version 1 stopped being updated: a later date version 1 has nothing for.
         /// What version 1 has for a date still has to match.
         /// </summary>
+        private static bool IsAddedLater(SecurityExchangeHours version1, DateTime date)
+        {
+            return date > Version1LastUpdate && !version1.Holidays.Contains(date)
+                && !version1.EarlyCloses.ContainsKey(date) && !version1.LateOpens.ContainsKey(date);
+        }
+
         /// <summary>
         /// Whether the date is a VX holiday session, which version 2 has and version 1, where it's a holiday, doesn't
         /// </summary>
         private static bool IsVersion2OnlySession(SecurityDatabaseKey key, SecurityExchangeHours version1, SecurityExchangeHours current, DateTime date)
         {
             return key.Equals(VxKey) && version1.Holidays.Contains(date) && current.BankHolidays.Contains(date) && !current.Holidays.Contains(date);
-        }
-
-        private static bool IsAddedLater(SecurityExchangeHours version1, DateTime date)
-        {
-            return date > Version1LastUpdate && !version1.Holidays.Contains(date)
-                && !version1.EarlyCloses.ContainsKey(date) && !version1.LateOpens.ContainsKey(date);
         }
 
         [Test]

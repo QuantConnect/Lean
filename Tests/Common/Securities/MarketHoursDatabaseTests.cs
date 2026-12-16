@@ -230,6 +230,41 @@ namespace QuantConnect.Tests.Common.Securities
         /// carried from one year to the next, and carrying them by calendar date rather than by trading
         /// day strands them on full holidays and on weekends as soon as a holiday shifts weekday.
         /// </summary>
+        [Test]
+        public void EarlyClosesAndLateOpensFallOnTradingDays()
+        {
+            var provider = MarketHoursDatabase.FromDataFolder();
+            var failures = new List<string>();
+
+            foreach (var (key, entry) in provider.ExchangeHoursListing)
+            {
+                var exchangeHours = entry.ExchangeHours;
+                var dateSets = new[]
+                {
+                    ("early close", exchangeHours.EarlyCloses.Keys.AsEnumerable()),
+                    ("late open", exchangeHours.LateOpens.Keys.AsEnumerable())
+                };
+
+                foreach (var (name, dates) in dateSets)
+                {
+                    foreach (var date in dates.Where(date => date.Year >= FirstAuditedCalendarYear))
+                    {
+                        if (exchangeHours.Holidays.Contains(date))
+                        {
+                            failures.Add($"{key}: {name} on {date:d} is also a holiday");
+                        }
+                        else if (exchangeHours.MarketHours.TryGetValue(date.DayOfWeek, out var localMarketHours)
+                            && localMarketHours.IsClosedAllDay)
+                        {
+                            failures.Add($"{key}: {name} on {date:d} is a {date.DayOfWeek}, which never trades");
+                        }
+                    }
+                }
+            }
+
+            Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
+        }
+
         // On a US holiday the grains are closed during the day and reopen in the evening, and the metals and VX trade a
         // shortened session; the market-wide holiday must not close these roots for the whole day
         [TestCase("ZS", Market.CBOT, "2014-01-20")]
@@ -254,11 +289,28 @@ namespace QuantConnect.Tests.Common.Securities
         [TestCase("PA", Market.NYMEX, "2008-01-21")]
         public void FuturesTradeOnUsHolidaySessions(string ticker, string market, string date)
         {
-            var exchangeHours = MarketHoursDatabase.FromDataFolder()
-                .GetExchangeHours(market, Symbol.Create(ticker, SecurityType.Future, market), SecurityType.Future);
+            var exchangeHours = GetFutureExchangeHours(ticker, market);
             var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
 
             Assert.IsTrue(exchangeHours.IsDateOpen(day, true), $"{ticker} {date}");
+        }
+
+        // From 2009 to 2023 the metals closed early on US holidays, at the close of MGC, and reopened at 18:00 New York time
+        [TestCase("GC", Market.COMEX, "2023-01-16", 14, 30)]
+        [TestCase("GC", Market.COMEX, "2020-05-25", 13, 0)]
+        [TestCase("HG", Market.COMEX, "2021-07-05", 13, 0)]
+        [TestCase("PL", Market.NYMEX, "2019-01-21", 13, 0)]
+        public void MetalsCloseEarlyOnUsHolidaysFrom2009(string ticker, string market, string date, int closeHour, int closeMinute)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, market);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+            var close = day.AddHours(closeHour).AddMinutes(closeMinute);
+
+            Assert.IsTrue(exchangeHours.IsOpen(close.AddMinutes(-1), false), $"{ticker} {date} regular before the close");
+            Assert.IsFalse(exchangeHours.IsOpen(close, false), $"{ticker} {date} regular at the close");
+            Assert.IsFalse(exchangeHours.IsOpen(close, true), $"{ticker} {date} extended at the close");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), $"{ticker} {date} 17:30");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(18).AddMinutes(30), true), $"{ticker} {date} 18:30");
         }
 
         // Before 2009 the metals traded on US holidays until the 17:15 break and reopened at 18:00 New York time
@@ -367,47 +419,11 @@ namespace QuantConnect.Tests.Common.Securities
         [TestCase("ZW", "2021-11-26")]
         public void GrainsCloseEarlyAfterThanksgivingAndOnChristmasEve(string ticker, string date)
         {
-            var exchangeHours = MarketHoursDatabase.FromDataFolder()
-                .GetExchangeHours(Market.CBOT, Symbol.Create(ticker, SecurityType.Future, Market.CBOT), SecurityType.Future);
+            var exchangeHours = GetFutureExchangeHours(ticker, Market.CBOT);
             var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
 
             Assert.IsTrue(exchangeHours.EarlyCloses.TryGetValue(day, out var close), $"{ticker} {date} has no early close");
             Assert.AreEqual(new TimeSpan(12, 5, 0), close, $"{ticker} {date}");
-        }
-
-        [Test]
-        public void EarlyClosesAndLateOpensFallOnTradingDays()
-        {
-            var provider = MarketHoursDatabase.FromDataFolder();
-            var failures = new List<string>();
-
-            foreach (var (key, entry) in provider.ExchangeHoursListing)
-            {
-                var exchangeHours = entry.ExchangeHours;
-                var dateSets = new[]
-                {
-                    ("early close", exchangeHours.EarlyCloses.Keys.AsEnumerable()),
-                    ("late open", exchangeHours.LateOpens.Keys.AsEnumerable())
-                };
-
-                foreach (var (name, dates) in dateSets)
-                {
-                    foreach (var date in dates.Where(date => date.Year >= FirstAuditedCalendarYear))
-                    {
-                        if (exchangeHours.Holidays.Contains(date))
-                        {
-                            failures.Add($"{key}: {name} on {date:d} is also a holiday");
-                        }
-                        else if (exchangeHours.MarketHours.TryGetValue(date.DayOfWeek, out var localMarketHours)
-                            && localMarketHours.IsClosedAllDay)
-                        {
-                            failures.Add($"{key}: {name} on {date:d} is a {date.DayOfWeek}, which never trades");
-                        }
-                    }
-                }
-            }
-
-            Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
         }
 
         [TestCase("BIO", Market.CME, true)]
