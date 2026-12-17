@@ -31,7 +31,14 @@ namespace QuantConnect.Algorithm.Framework.Alphas
     [JsonConverter(typeof(InsightJsonConverter))]
     public class Insight
     {
+        /// <summary>
+        /// Maximum length of an insight's tag and source model, longer ones are truncated
+        /// </summary>
+        public const int MaxTagLength = 200;
+
         private readonly IPeriodSpecification _periodSpecification;
+        private string _sourceModel;
+        private string _tag;
 
         /// <summary>
         /// Gets the unique identifier for this insight
@@ -46,7 +53,11 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         /// <summary>
         /// Gets an identifier for the source model that generated this insight.
         /// </summary>
-        public string SourceModel { get; set; }
+        public string SourceModel
+        {
+            get => _sourceModel;
+            set => _sourceModel = value?.Truncate(MaxTagLength);
+        }
 
         /// <summary>
         /// Gets the utc time this insight was generated
@@ -123,7 +134,11 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         /// <summary>
         /// The insight's tag containing additional information
         /// </summary>
-        public string Tag { get; protected set; }
+        public string Tag
+        {
+            get => _tag;
+            protected set => _tag = value?.Truncate(MaxTagLength);
+        }
 
         /// <summary>
         /// Determines whether or not this insight is considered expired at the specified <paramref name="utcTime"/>

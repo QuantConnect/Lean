@@ -999,6 +999,39 @@ namespace QuantConnect.Lean.Engine.Results
             ISeriesPoint value,
             string unit = "$");
 
+        /// <summary>
+        /// Maximum length of the names, units and tooltips of the charts, longer ones are truncated
+        /// </summary>
+        public const int MaxChartTextLength = 200;
+
+        /// <summary>
+        /// Gets the series the update belongs to, adding it to the chart if it isn't there yet, and limits the length of their text
+        /// </summary>
+        /// <param name="chart">The chart the series belongs to</param>
+        /// <param name="name">The name of the series</param>
+        /// <param name="update">The series holding the new points</param>
+        /// <returns>The series of the chart</returns>
+        protected static BaseSeries GetOrAddSeries(Chart chart, string name, BaseSeries update)
+        {
+            foreach (var point in update.Values)
+            {
+                if (point is ScatterChartPoint scatterPoint)
+                {
+                    scatterPoint.Tooltip = scatterPoint.Tooltip?.Truncate(MaxChartTextLength);
+                }
+            }
+
+            if (!chart.Series.TryGetValue(name, out var series))
+            {
+                series = chart.TryAddAndGetSeries(name, update);
+                series.Name = name;
+                series.Unit = series.Unit?.Truncate(MaxChartTextLength);
+                series.IndexName = series.IndexName?.Truncate(MaxChartTextLength);
+                series.Tooltip = series.Tooltip?.Truncate(MaxChartTextLength);
+            }
+            return series;
+        }
+
         private bool _runtimeStatisticRejectedWarningSent;
         private bool _summaryStatisticRejectedWarningSent;
 

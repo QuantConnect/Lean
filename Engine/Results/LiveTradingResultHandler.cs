@@ -739,10 +739,11 @@ namespace QuantConnect.Lean.Engine.Results
                 {
                     //Create the chart if it doesn't exist already:
                     Chart chart;
-                    if (!Charts.TryGetValue(update.Name, out chart))
+                    var chartName = update.Name.Truncate(MaxChartTextLength);
+                    if (!Charts.TryGetValue(chartName, out chart))
                     {
-                        chart = new Chart(update.Name);
-                        Charts.AddOrUpdate(update.Name, chart);
+                        chart = new Chart(chartName);
+                        Charts.AddOrUpdate(chartName, chart);
                     }
 
                     //Add these samples to this chart.
@@ -750,7 +751,7 @@ namespace QuantConnect.Lean.Engine.Results
                     {
                         if (series.Values.Count > 0)
                         {
-                            var thisSeries = chart.TryAddAndGetSeries(series.Name, series, forceAddNew: false);
+                            var thisSeries = GetOrAddSeries(chart, series.Name.Truncate(MaxChartTextLength), series);
                             if (series.SeriesType == SeriesType.Pie)
                             {
                                 var dataPoint = series.ConsolidateChartPoints();
