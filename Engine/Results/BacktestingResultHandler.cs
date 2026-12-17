@@ -713,21 +713,23 @@ namespace QuantConnect.Lean.Engine.Results
                 {
                     //Create the chart if it doesn't exist already:
                     Chart chart;
-                    if (!Charts.TryGetValue(update.Name, out chart))
+                    var chartName = update.Name.Truncate(MaxChartTextLength);
+                    if (!Charts.TryGetValue(chartName, out chart))
                     {
-                        chart = new Chart(update.Name);
-                        Charts.AddOrUpdate(update.Name, chart);
+                        chart = new Chart(chartName);
+                        Charts.AddOrUpdate(chartName, chart);
                     }
 
                     //Add these samples to this chart.
                     foreach (var series in update.Series.Values)
                     {
+                        var seriesName = series.Name.Truncate(MaxChartTextLength);
                         // let's assert we are within series count limit
                         if (_chartSeriesCount.Count < _job.Controls.MaximumChartSeries)
                         {
-                            _chartSeriesCount.Add(series.Name);
+                            _chartSeriesCount.Add(seriesName);
                         }
-                        else if (!_chartSeriesCount.Contains(series.Name))
+                        else if (!_chartSeriesCount.Contains(seriesName))
                         {
                             // above the limit and this is a new series
                             if(!_chartSeriesCountExceededError)
@@ -740,7 +742,7 @@ namespace QuantConnect.Lean.Engine.Results
 
                         if (series.Values.Count > 0)
                         {
-                            var thisSeries = chart.TryAddAndGetSeries(series.Name, series, forceAddNew: false);
+                            var thisSeries = GetOrAddSeries(chart, seriesName, series);
                             if (series.SeriesType == SeriesType.Pie)
                             {
                                 var dataPoint = series.ConsolidateChartPoints();
@@ -757,10 +759,10 @@ namespace QuantConnect.Lean.Engine.Results
                                     //We already have this record, so just the new samples to the end:
                                     values.AddRange(series.Values);
                                 }
-                                else if (!_chartSeriesExceededDataPoints.Contains(chart.Name + series.Name))
+                                else if (!_chartSeriesExceededDataPoints.Contains(chartName + seriesName))
                                 {
-                                    _chartSeriesExceededDataPoints.Add(chart.Name + series.Name);
-                                    DebugMessage($"Exceeded maximum data points per series for organization tier, chart update skipped. Chart Name {update.Name}. Series name {series.Name}. https://qnt.co/docs-charting-quotas" +
+                                    _chartSeriesExceededDataPoints.Add(chartName + seriesName);
+                                    DebugMessage($"Exceeded maximum data points per series for organization tier, chart update skipped. Chart Name {chartName}. Series name {seriesName}. https://qnt.co/docs-charting-quotas" +
                                                  $"Limit is currently set at {_job.Controls.MaximumDataPointsPerChartSeries}");
                                 }
                             }

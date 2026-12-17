@@ -68,6 +68,11 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         // this value is used for determining how confident we are in our cash balance update
         private long _lastFillTimeTicks;
 
+        /// <summary>
+        /// Maximum length of an order event message, longer ones are truncated
+        /// </summary>
+        public const int MaxOrderEventMessageLength = 1000;
+
         private const int MaxCashSyncAttempts = 5;
         private int _failedCashSyncAttempts;
 
@@ -1297,6 +1302,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                     orderEvent.OrderType = order.Type;
                     orderEvent.GroupId = order.GroupId;
                     orderEvent.Tag = order.Tag;
+                    orderEvent.Message = orderEvent.Message?.Truncate(MaxOrderEventMessageLength);
                 }
 
                 var fillsToProcess = new List<OrderEvent>(orderEvents.Count);
