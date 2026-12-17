@@ -914,6 +914,23 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
+        /// Gets the algorithm runtime statistics
+        /// </summary>
+        protected override SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)
+        {
+            var runtimeStatistics = base.GetAlgorithmRuntimeStatistics(summary, capacityEstimate);
+
+            runtimeStatistics[PerformanceMetrics.CompoundingAnnualReturn] = summary.TryGetValue(PerformanceMetrics.CompoundingAnnualReturn, out var cagr) ? cagr : "0%";
+            runtimeStatistics[PerformanceMetrics.AnnualStandardDeviation] = summary.TryGetValue(PerformanceMetrics.AnnualStandardDeviation, out var volatility) ? volatility : "0";
+            runtimeStatistics[PerformanceMetrics.SharpeRatio] = summary.TryGetValue(PerformanceMetrics.SharpeRatio, out var sharpe) ? sharpe : "0";
+            runtimeStatistics[PerformanceMetrics.Drawdown] = summary.TryGetValue(PerformanceMetrics.Drawdown, out var drawdown) ? drawdown : "0%";
+            runtimeStatistics[PerformanceMetrics.SortinoRatio] = summary.TryGetValue(PerformanceMetrics.SortinoRatio, out var sortino) ? sortino : "0";
+            runtimeStatistics[PerformanceMetrics.BenchmarkCorrelation] = summary.TryGetValue(PerformanceMetrics.BenchmarkCorrelation, out var benchmarkCorrelation) ? benchmarkCorrelation : "0";
+
+            return runtimeStatistics;
+        }
+
+        /// <summary>
         /// Sets or updates a custom summary statistic
         /// </summary>
         /// <param name="name">The statistic name</param>

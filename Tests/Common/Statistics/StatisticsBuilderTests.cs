@@ -87,6 +87,57 @@ namespace QuantConnect.Tests.Common.Statistics
                     _tradingDaysPerYear);
             }, "Misaligned values provided, but we still generate statistics");
         }
+
+        [Test]
+        public void GetSummaryIncludesBenchmarkCorrelationFromDailyReturns()
+        {
+            var benchmarkPrices = new decimal[] { 100m, 100m, 102m, 101m, 105m, 103m, 108m };
+            var performanceReturns = new decimal[] { 0m, 0m, 2m, -1m, 3m, -2m, 4m };
+            var equityPoints = new List<ISeriesPoint>();
+            var benchmarkPoints = new List<ISeriesPoint>();
+            var performancePoints = new List<ISeriesPoint>();
+
+            var equity = 100000m;
+            var start = new DateTime(2019, 1, 1, 16, 0, 0, DateTimeKind.Utc);
+            for (var i = 0; i < benchmarkPrices.Length; i++)
+            {
+                var time = start.AddDays(i);
+                equity *= 1 + performanceReturns[i] / 100m;
+                equityPoints.Add(new ChartPoint(time, equity));
+                benchmarkPoints.Add(new ChartPoint(time, benchmarkPrices[i]));
+                performancePoints.Add(new ChartPoint(time, performanceReturns[i]));
+            }
+
+            var results = StatisticsBuilder.Generate(
+                new List<Trade>(),
+                new SortedDictionary<DateTime, decimal>(),
+                equityPoints,
+                performancePoints,
+                benchmarkPoints,
+                new List<ISeriesPoint>(),
+                100000m,
+                0m,
+                0,
+                null,
+                "$",
+                new QuantConnect.Securities.SecurityTransactionManager(
+                    null,
+                    new QuantConnect.Securities.SecurityManager(new TimeKeeper(DateTime.UtcNow))),
+                new InterestRateProvider(),
+                _tradingDaysPerYear);
+
+            var expectedBenchmarkReturns = new List<double>();
+            for (var i = 2; i < benchmarkPrices.Length; i++)
+            {
+                expectedBenchmarkReturns.Add((double)((benchmarkPrices[i] - benchmarkPrices[i - 1]) / benchmarkPrices[i - 1]));
+            }
+            var expectedPerformanceReturns = performanceReturns.Skip(2).Select(x => (double)(x / 100m)).ToList();
+            var expectedCorrelation = MathNet.Numerics.Statistics.Correlation.Pearson(expectedPerformanceReturns, expectedBenchmarkReturns);
+
+            Assert.IsTrue(results.Summary.TryGetValue(PerformanceMetrics.BenchmarkCorrelation, out var summaryValue));
+            Assert.AreEqual(Math.Round(expectedCorrelation, 3).ToStringInvariant(), summaryValue);
+            Assert.AreEqual(Math.Round((decimal)expectedCorrelation, 10), Math.Round(results.TotalPerformance.PortfolioStatistics.BenchmarkCorrelation, 10));
+        }
     }
 }
 

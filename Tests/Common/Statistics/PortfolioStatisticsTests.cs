@@ -206,6 +206,47 @@ namespace QuantConnect.Tests.Common.Statistics
             Assert.AreEqual(decimal.MaxValue, statistics.Alpha);
         }
 
+        [Test]
+        public void BenchmarkCorrelationMatchesExpectedValues()
+        {
+            var identical = GetPortfolioStatistics(true, _tradingDaysPerYear,
+                new List<double> { 0.01, -0.02, 0.03, 0.015, -0.005 },
+                new List<double> { 0.01, -0.02, 0.03, 0.015, -0.005 });
+            Assert.AreEqual(1m, Math.Round(identical.BenchmarkCorrelation, 10));
+
+            var inverse = GetPortfolioStatistics(true, _tradingDaysPerYear,
+                new List<double> { 0.01, -0.02, 0.03, 0.015, -0.005 },
+                new List<double> { -0.01, 0.02, -0.03, -0.015, 0.005 });
+            Assert.AreEqual(-1m, Math.Round(inverse.BenchmarkCorrelation, 10));
+
+            var performance = new List<double> { 0.01, 0.02, -0.01, 0.03, 0.00 };
+            var benchmark = new List<double> { 0.02, 0.01, -0.02, 0.01, 0.03 };
+            var expected = (decimal)MathNet.Numerics.Statistics.Correlation.Pearson(performance, benchmark);
+            var normal = GetPortfolioStatistics(true, _tradingDaysPerYear, performance, benchmark);
+            Assert.AreEqual(expected, normal.BenchmarkCorrelation);
+        }
+
+        [TestCaseSource(nameof(ZeroBenchmarkCorrelationCases))]
+        public void BenchmarkCorrelationDefaultsToZeroForDegenerateSeries(List<double> listPerformance, List<double> listBenchmark)
+        {
+            var statistics = GetPortfolioStatistics(true, _tradingDaysPerYear, listPerformance, listBenchmark);
+            Assert.AreEqual(0m, statistics.BenchmarkCorrelation);
+        }
+
+        private static IEnumerable<TestCaseData> ZeroBenchmarkCorrelationCases
+        {
+            get
+            {
+                yield return new TestCaseData(new List<double>(), new List<double>()).SetName("EmptySeries");
+                yield return new TestCaseData(new List<double> { 0.01 }, new List<double> { 0.01 }).SetName("SingleSample");
+                yield return new TestCaseData(new List<double> { 0, 0, 0 }, new List<double> { 0.01, -0.02, 0.03 }).SetName("ZeroPerformanceVariance");
+                yield return new TestCaseData(new List<double> { 0.1, 0.1, 0.1 }, new List<double> { 0.01, -0.02, 0.03 }).SetName("ConstantPerformance");
+                yield return new TestCaseData(new List<double> { 0.01, -0.02, 0.03 }, new List<double> { 0.05, 0.05, 0.05 }).SetName("ConstantBenchmark");
+                yield return new TestCaseData(new List<double> { 1e-154, 2e-154, 3e-154 }, new List<double> { 1e-154, 2e-154, 3e-154 }).SetName("SubnormalUnderflow");
+                yield return new TestCaseData(new List<double> { 0.01, 0.02, 0.03 }, new List<double> { 0, 0 }).SetName("MismatchedLengthsWithZeroBenchmarkVariance");
+            }
+        }
+
         /// <summary>
         /// Initialize and return Portfolio Statistics depends on input data
         /// </summary>

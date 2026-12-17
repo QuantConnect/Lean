@@ -665,12 +665,130 @@ namespace QuantConnect.Tests.Engine.Results
             }
         }
 
+        [Test]
+        public void BacktestingRuntimeStatisticsEmitsFourteenBuiltInsAndPreservesCustomRules()
+        {
+            using var api = new Api.Api();
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var resultHandler = new TestableBacktestingResultHandler { DisableResultsAnalysis = true };
+            resultHandler.Initialize(new(new BacktestNodePacket(), messaging, api, new BacktestingTransactionHandler(), null));
+
+            var expectedBuiltIns = new[]
+            {
+                "Equity",
+                "Fees",
+                "Holdings",
+                "Net Profit",
+                "Probabilistic Sharpe Ratio",
+                "Return",
+                "Unrealized",
+                "Volume",
+                PerformanceMetrics.CompoundingAnnualReturn,
+                PerformanceMetrics.AnnualStandardDeviation,
+                PerformanceMetrics.SharpeRatio,
+                PerformanceMetrics.Drawdown,
+                PerformanceMetrics.SortinoRatio,
+                PerformanceMetrics.BenchmarkCorrelation
+            };
+
+            try
+            {
+                var algorithm = new AlgorithmStub();
+                algorithm.SetCash(100000);
+                resultHandler.SetAlgorithm(algorithm, 100000);
+
+                // Early run before summary is populated: all 14 built-ins are present with typed zero defaults
+                var emptySummaryStats = resultHandler.PublicGetAlgorithmRuntimeStatistics(new Dictionary<string, string>());
+                CollectionAssert.AreEquivalent(expectedBuiltIns, emptySummaryStats.Keys);
+                Assert.AreEqual("0%", emptySummaryStats[PerformanceMetrics.CompoundingAnnualReturn]);
+                Assert.AreEqual("0", emptySummaryStats[PerformanceMetrics.AnnualStandardDeviation]);
+                Assert.AreEqual("0", emptySummaryStats[PerformanceMetrics.SharpeRatio]);
+                Assert.AreEqual("0%", emptySummaryStats[PerformanceMetrics.Drawdown]);
+                Assert.AreEqual("0", emptySummaryStats[PerformanceMetrics.SortinoRatio]);
+                Assert.AreEqual("0", emptySummaryStats[PerformanceMetrics.BenchmarkCorrelation]);
+                Assert.AreEqual("0%", emptySummaryStats[PerformanceMetrics.ProbabilisticSharpeRatio]);
+
+                // Summary values populate the 6 new backtest KPIs verbatim and override colliding user keys
+                var summary = new Dictionary<string, string>
+                {
+                    { PerformanceMetrics.ProbabilisticSharpeRatio, "67.609%" },
+                    { PerformanceMetrics.CompoundingAnnualReturn, "19.012%" },
+                    { PerformanceMetrics.AnnualStandardDeviation, "0.286" },
+                    { PerformanceMetrics.SharpeRatio, "0.753" },
+                    { PerformanceMetrics.Drawdown, "48.600%" },
+                    { PerformanceMetrics.SortinoRatio, "1.084" },
+                    { PerformanceMetrics.BenchmarkCorrelation, "0.691" }
+                };
+
+                resultHandler.RuntimeStatistic(PerformanceMetrics.SharpeRatio, "user-override");
+                resultHandler.RuntimeStatistic(PerformanceMetrics.BenchmarkCorrelation, "user-corr");
+                resultHandler.RuntimeStatistic("Equity", "user-equity");
+
+                var withSummary = resultHandler.PublicGetAlgorithmRuntimeStatistics(summary);
+                CollectionAssert.AreEquivalent(expectedBuiltIns, withSummary.Keys);
+                Assert.AreEqual("19.012%", withSummary[PerformanceMetrics.CompoundingAnnualReturn]);
+                Assert.AreEqual("0.286", withSummary[PerformanceMetrics.AnnualStandardDeviation]);
+                Assert.AreEqual("0.753", withSummary[PerformanceMetrics.SharpeRatio]);
+                Assert.AreEqual("48.600%", withSummary[PerformanceMetrics.Drawdown]);
+                Assert.AreEqual("1.084", withSummary[PerformanceMetrics.SortinoRatio]);
+                Assert.AreEqual("0.691", withSummary[PerformanceMetrics.BenchmarkCorrelation]);
+                Assert.AreNotEqual("user-equity", withSummary["Equity"]);
+
+                // Custom runtime statistics keep the full MaxRuntimeStatisticsCount capacity alongside built-ins
+                var customHandler = new TestableBacktestingResultHandler { DisableResultsAnalysis = true };
+                customHandler.Initialize(new(new BacktestNodePacket(), messaging, api, new BacktestingTransactionHandler(), null));
+                try
+                {
+                    customHandler.SetAlgorithm(algorithm, 100000);
+                    for (var i = 0; i < BaseResultsHandler.MaxRuntimeStatisticsCount + 5; i++)
+                    {
+                        customHandler.RuntimeStatistic($"Custom {i}", $"{i}");
+                    }
+
+                    var capped = customHandler.PublicGetAlgorithmRuntimeStatistics(summary);
+                    Assert.AreEqual(expectedBuiltIns.Length + BaseResultsHandler.MaxRuntimeStatisticsCount, capped.Count);
+                    Assert.IsTrue(capped.ContainsKey("Custom 0"));
+                    Assert.IsTrue(capped.ContainsKey($"Custom {BaseResultsHandler.MaxRuntimeStatisticsCount - 1}"));
+                    Assert.IsFalse(capped.ContainsKey($"Custom {BaseResultsHandler.MaxRuntimeStatisticsCount}"));
+                }
+                finally
+                {
+                    customHandler.Exit();
+                }
+
+                // In-run stream update path carries all 14 built-ins
+                algorithm.SetLocked();
+                Assert.IsTrue(resultHandler.IntermediateResultStored.Wait(TimeSpan.FromSeconds(10)), "Intermediate result was not stored");
+                CollectionAssert.AreEquivalent(expectedBuiltIns, resultHandler.IntermediateResult.Results.RuntimeStatistics.Keys);
+            }
+            finally
+            {
+                resultHandler.Exit();
+            }
+
+            // Final result packet carries all 14 built-ins
+            Assert.IsNotNull(resultHandler.FinalResult);
+            CollectionAssert.AreEquivalent(expectedBuiltIns, resultHandler.FinalResult.Results.RuntimeStatistics.Keys);
+        }
+
         private class TestableBacktestingResultHandler : BacktestingResultHandler
         {
             public decimal ExposedStartingPortfolioValue => StartingPortfolioValue;
             public decimal ExposedDailyPortfolioValue => DailyPortfolioValue;
             public decimal ExposedCumulativeMaxPortfolioValue => CumulativeMaxPortfolioValue;
             public object ExposedChartLock => ChartLock;
+
+            public bool DisableResultsAnalysis
+            {
+                get => !RunResultsAnalysis;
+                set => RunResultsAnalysis = !value;
+            }
+
+            public ManualResetEventSlim IntermediateResultStored { get; } = new();
+            public BacktestResultPacket IntermediateResult { get; private set; }
+
+            public SortedDictionary<string, string> PublicGetAlgorithmRuntimeStatistics(Dictionary<string, string> summary)
+                => GetAlgorithmRuntimeStatistics(summary);
 
             // Store the first result, which runs the first in-run analysis, on the first update instead of 5 seconds in
             protected override TimeSpan InitialResultStoreDelay => TimeSpan.Zero;
@@ -697,9 +815,17 @@ namespace QuantConnect.Tests.Engine.Results
 
             protected override void StoreResult(Packet packet)
             {
-                if (packet is BacktestResultPacket result && ExitTriggered)
+                if (packet is BacktestResultPacket result)
                 {
-                    FinalResult = result;
+                    if (ExitTriggered)
+                    {
+                        FinalResult = result;
+                    }
+                    else if (IntermediateResult == null)
+                    {
+                        IntermediateResult = result;
+                        IntermediateResultStored.Set();
+                    }
                 }
                 base.StoreResult(packet);
             }

@@ -729,6 +729,52 @@ namespace QuantConnect.Tests.Engine.Results
             }
         }
 
+        [Test]
+        public void LiveRuntimeStatisticsEmitsOnlyOriginalEightBuiltIns()
+        {
+            using var api = new Api.Api();
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var resultHandler = new TestableLiveTradingResultHandler();
+            resultHandler.Initialize(new(new LiveNodePacket(), messaging, api, new BacktestingTransactionHandler(), null));
+
+            try
+            {
+                var algorithm = new AlgorithmStub();
+                algorithm.SetCash(100000);
+                resultHandler.SetAlgorithm(algorithm, 100000);
+
+                var summary = new Dictionary<string, string>
+                {
+                    { Statistics.PerformanceMetrics.ProbabilisticSharpeRatio, "67.609%" },
+                    { Statistics.PerformanceMetrics.CompoundingAnnualReturn, "19.012%" },
+                    { Statistics.PerformanceMetrics.AnnualStandardDeviation, "0.286" },
+                    { Statistics.PerformanceMetrics.SharpeRatio, "0.753" },
+                    { Statistics.PerformanceMetrics.Drawdown, "48.600%" },
+                    { Statistics.PerformanceMetrics.SortinoRatio, "1.084" },
+                    { Statistics.PerformanceMetrics.BenchmarkCorrelation, "0.691" }
+                };
+
+                var runtimeStatistics = resultHandler.PublicGetAlgorithmRuntimeStatistics(summary);
+                var expectedLiveBuiltIns = new[]
+                {
+                    "Equity",
+                    "Fees",
+                    "Holdings",
+                    "Net Profit",
+                    "Probabilistic Sharpe Ratio",
+                    "Return",
+                    "Unrealized",
+                    "Volume"
+                };
+
+                CollectionAssert.AreEquivalent(expectedLiveBuiltIns, runtimeStatistics.Keys);
+            }
+            finally
+            {
+                resultHandler.Exit();
+            }
+        }
+
         private class TestableStoredResultsHandler : LiveTradingResultHandler
         {
             public List<KeyValuePair<string, Result>> StoredResults { get; } = new();
@@ -781,6 +827,9 @@ namespace QuantConnect.Tests.Engine.Results
             public decimal ExposedCumulativeMaxPortfolioValue => CumulativeMaxPortfolioValue;
 
             public void PublicTrimCharts(DateTime utcNow) => TrimCharts(utcNow);
+
+            public SortedDictionary<string, string> PublicGetAlgorithmRuntimeStatistics(Dictionary<string, string> summary)
+                => GetAlgorithmRuntimeStatistics(summary);
         }
 
         private class TestableForceStoreOnSettledHoldingsResultHandler : LiveTradingResultHandler
