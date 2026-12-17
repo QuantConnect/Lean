@@ -253,12 +253,12 @@ namespace QuantConnect.Statistics
 
                 if (tradeProfitLoss > 0)
                 {
-                    totalProfit += tradeProfitLoss / runningCapital;
+                    totalProfit += tradeProfitLoss.SafeDivision(runningCapital);
                     totalWins++;
                 }
                 else
                 {
-                    totalLoss += tradeProfitLoss / runningCapital;
+                    totalLoss += tradeProfitLoss.SafeDivision(runningCapital);
                     totalLosses++;
                 }
 

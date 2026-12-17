@@ -768,6 +768,14 @@ namespace QuantConnect.Tests.Engine.Results
                 };
 
                 CollectionAssert.AreEquivalent(expectedLiveBuiltIns, runtimeStatistics.Keys);
+
+                // Backtest-only KPI names are not reserved in live trading and stay user custom runtime statistics
+                resultHandler.RuntimeStatistic(Statistics.PerformanceMetrics.SharpeRatio, "1.23");
+                resultHandler.RuntimeStatistic(Statistics.PerformanceMetrics.BenchmarkCorrelation, "0.42");
+                var withCustomKpiNames = resultHandler.PublicGetAlgorithmRuntimeStatistics(summary);
+                Assert.AreEqual(expectedLiveBuiltIns.Length + 2, withCustomKpiNames.Count);
+                Assert.AreEqual("1.23", withCustomKpiNames[Statistics.PerformanceMetrics.SharpeRatio]);
+                Assert.AreEqual("0.42", withCustomKpiNames[Statistics.PerformanceMetrics.BenchmarkCorrelation]);
             }
             finally
             {

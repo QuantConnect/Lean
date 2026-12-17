@@ -38,6 +38,11 @@ namespace QuantConnect.Statistics
         public Dictionary<string, string> Summary { get; private set; }
 
         /// <summary>
+        /// Whether <see cref="Summary"/> was populated with engine-calculated performance statistics
+        /// </summary>
+        internal bool HasPerformanceSummary { get; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="StatisticsResults"/> class
         /// </summary>
         /// <param name="totalPerformance">The algorithm total performance</param>
@@ -48,6 +53,7 @@ namespace QuantConnect.Statistics
             TotalPerformance = totalPerformance;
             RollingPerformances = rollingPerformances;
             Summary = summary;
+            HasPerformanceSummary = summary != null && summary.Count > 0;
         }
 
         /// <summary>

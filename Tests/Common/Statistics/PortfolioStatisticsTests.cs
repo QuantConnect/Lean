@@ -247,6 +247,45 @@ namespace QuantConnect.Tests.Common.Statistics
             }
         }
 
+        [Test]
+        public void RetainsPortfolioStatisticsWhenRunningCapitalReachesZero()
+        {
+            var start = new DateTime(2024, 1, 2);
+            var profitLoss = new SortedDictionary<DateTime, decimal>
+            {
+                { start, -100000m },
+                { start.AddDays(1), 100m }
+            };
+            var equity = new SortedDictionary<DateTime, decimal>
+            {
+                { start, 100000m },
+                { start.AddDays(1), 95000m },
+                { start.AddDays(2), 102000m }
+            };
+            var listPerformance = new List<double> { 0.01, -0.05, 0.07 };
+            var listBenchmark = new List<double> { 0.01, -0.02, 0.04 };
+
+            var statistics = new PortfolioStatistics(
+                profitLoss,
+                equity,
+                new SortedDictionary<DateTime, decimal>(),
+                listPerformance,
+                listBenchmark,
+                100000m,
+                new InterestRateProvider(),
+                _tradingDaysPerYear);
+
+            var expectedCorrelation = (decimal)MathNet.Numerics.Statistics.Correlation.Pearson(listPerformance, listBenchmark);
+            Assert.AreEqual(expectedCorrelation, statistics.BenchmarkCorrelation);
+            Assert.Greater(statistics.AnnualStandardDeviation, 0m);
+            Assert.AreNotEqual(0m, statistics.SharpeRatio);
+            Assert.Greater(statistics.Drawdown, 0m);
+            Assert.AreEqual(0.5m, statistics.WinRate);
+            Assert.AreEqual(0.5m, statistics.LossRate);
+            Assert.AreEqual(-1m, statistics.AverageLossRate);
+            Assert.AreEqual(0m, statistics.AverageWinRate);
+        }
+
         /// <summary>
         /// Initialize and return Portfolio Statistics depends on input data
         /// </summary>
