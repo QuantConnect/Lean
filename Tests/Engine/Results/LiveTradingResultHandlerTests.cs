@@ -506,6 +506,46 @@ namespace QuantConnect.Tests.Engine.Results
             Assert.That(debugMessages[0].Message, Does.Contain("Runtime statistic"));
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void SummaryStatisticsAreLimited(bool live)
+        {
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var packet = live ? new LiveNodePacket() : (AlgorithmNodePacket)new BacktestNodePacket();
+            BaseResultsHandler handler = live ? new LiveTradingResultHandler() : new BacktestingResultHandler();
+            var result = (IResultHandler)handler;
+            result.Initialize(new(packet, messaging, null, new BacktestingTransactionHandler(), null));
+
+            var algorithm = new AlgorithmStub();
+            algorithm.SetDateTime(new DateTime(2026, 1, 15, 9, 30, 0));
+            // set before the statistics service is available
+            var longText = string.Join(" ", Enumerable.Repeat("word", 100));
+            algorithm.SetSummaryStatistic("Long", longText);
+            result.SetAlgorithm(algorithm, 10);
+            result.Messages.Clear();
+
+            algorithm.SetSummaryStatistic(longText, 1);
+            algorithm.SetSummaryStatistic("Encoded", "TG9yZW0gaXBzdW0gZG9sb3Igc2l0IGFtZXQ=");
+            for (var i = 0; i < BaseResultsHandler.MaxRuntimeStatisticsCount + 10; i++)
+            {
+                algorithm.SetSummaryStatistic($"Key {i}", i);
+            }
+            // updating an existing statistic is still allowed
+            algorithm.SetSummaryStatistic("Key 0", "updated");
+
+            var expectedText = longText.Substring(0, BaseResultsHandler.MaxRuntimeStatisticLength);
+            var summary = algorithm.Statistics.Summary;
+            Assert.AreEqual(expectedText, summary["Long"]);
+            Assert.AreEqual("1", summary[expectedText]);
+            Assert.IsFalse(summary.ContainsKey("Encoded"));
+            Assert.AreEqual("updated", summary["Key 0"]);
+            Assert.AreEqual(BaseResultsHandler.MaxRuntimeStatisticsCount - 2, summary.Keys.Count(key => key.StartsWith("Key ", StringComparison.Ordinal)));
+
+            var debugMessages = result.Messages.OfType<DebugPacket>().ToList();
+            Assert.AreEqual(1, debugMessages.Count);
+            Assert.That(debugMessages[0].Message, Does.Contain("Summary statistic"));
+        }
+
         [Test]
         public void StoredResultsCarryServerStatistics()
         {
