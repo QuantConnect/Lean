@@ -17,6 +17,7 @@ using System;
 using NodaTime;
 using System.IO;
 using System.Linq;
+using System.Text;
 using Python.Runtime;
 using NUnit.Framework;
 using QuantConnect.Data;
@@ -25,6 +26,7 @@ using QuantConnect.Python;
 using System.Globalization;
 using QuantConnect.Packets;
 using QuantConnect.Algorithm;
+using QuantConnect.Brokerages;
 using QuantConnect.Securities;
 using QuantConnect.Interfaces;
 using QuantConnect.Data.Market;
@@ -993,6 +995,64 @@ class Test(PythonData):
             Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(TradeBar)));
             Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(QuoteBar)));
             Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(OpenInterest)));
+        }
+
+        [Test]
+        public void GetLastKnownPriceCryptoFutureExcludesMarginInterestRate()
+        {
+            var algorithm = GetAlgorithm(new DateTime(2022, 12, 13, 12, 0, 0));
+            algorithm.SetBrokerageModel(BrokerageName.BinanceFutures, AccountType.Margin);
+
+            var cryptoFuture = algorithm.AddCryptoFuture("ADAUSDT", Resolution.Daily);
+
+            var lastKnownPrices = algorithm.GetLastKnownPrices(cryptoFuture).ToList();
+            Assert.AreEqual(3, lastKnownPrices.Count);
+            Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(TradeBar)));
+            Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(QuoteBar)));
+            var marginInterest = lastKnownPrices.OfType<MarginInterestRate>().Single();
+            Assert.AreEqual(0.0001m, marginInterest.InterestRate);
+            Assert.AreEqual(0.0001m, marginInterest.Value);
+
+            var lastKnownPrice = algorithm.GetLastKnownPrice(cryptoFuture);
+            Assert.IsInstanceOf<TradeBar>(lastKnownPrice);
+            Assert.AreEqual(0.3067m, lastKnownPrice.Price);
+        }
+
+        [TestCase("0.0001", 0.0001)]
+        [TestCase("-0.0005", -0.0005)]
+        public void GetLastKnownPriceCryptoFutureReturnsNullWhenOnlyMarginInterestRateAvailable(string rateCsv, decimal expectedRate)
+        {
+            var timeUtc = new DateTime(2022, 12, 13, 12, 0, 0);
+            _algorithm.SetDateTime(timeUtc);
+            _algorithm.SetBrokerageModel(BrokerageName.BinanceFutures, AccountType.Margin);
+
+            var cryptoFuture = _algorithm.AddCryptoFuture("ADAUSDT", Resolution.Daily);
+            var config = new SubscriptionDataConfig(
+                typeof(MarginInterestRate),
+                cryptoFuture.Symbol,
+                Resolution.Daily,
+                TimeZones.Utc,
+                TimeZones.Utc,
+                false,
+                false,
+                false,
+                tickType: TickType.Quote);
+
+            using var stream = new StreamReader(new MemoryStream(Encoding.UTF8.GetBytes($"20221213 00:00:00,{rateCsv}")));
+            var marginInterest = (MarginInterestRate)new MarginInterestRate().Reader(config, stream, timeUtc.Date, isLiveMode: true);
+            Assert.AreEqual(expectedRate, marginInterest.InterestRate);
+            Assert.AreEqual(expectedRate, marginInterest.Value);
+
+            _testHistoryProvider.Slices = new[]
+            {
+                new Slice(marginInterest.Time, new BaseData[] { marginInterest }, marginInterest.Time)
+            }.ToList();
+
+            var lastKnownPrices = _algorithm.GetLastKnownPrices(cryptoFuture).ToList();
+            Assert.AreEqual(1, lastKnownPrices.Count);
+            Assert.IsInstanceOf<MarginInterestRate>(lastKnownPrices[0]);
+
+            Assert.IsNull(_algorithm.GetLastKnownPrice(cryptoFuture));
         }
 
         [TestCase(Language.CSharp)]
