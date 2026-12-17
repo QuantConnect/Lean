@@ -678,6 +678,25 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(earlyClose.Add(new TimeSpan(12, 15, 0)), exchangeHours.GetNextMarketClose(earlyClose, false));
         }
 
+        [TestCase("CXU")]
+        [TestCase("SKEW")]
+        [TestCase("SPRI")]
+        [TestCase("VPN")]
+        public void DailyValueIndexSessionCoversItsPublication(string ticker)
+        {
+            var entry = MarketHoursDatabase.FromDataFolder()
+                .GetEntry(Market.USA, Symbol.Create(ticker, SecurityType.Index, Market.USA), SecurityType.Index);
+            Assert.AreEqual(TimeZones.NewYork, entry.DataTimeZone);
+
+            // their only value of the day is published after the equity close, as late as 19:59 ET, on early close days too
+            foreach (var date in new[] { new DateTime(2026, 9, 17), new DateTime(2025, 11, 28) })
+            {
+                Assert.AreEqual(date.AddHours(8.5), entry.ExchangeHours.GetNextMarketOpen(date, false));
+                Assert.AreEqual(date.AddHours(19), entry.ExchangeHours.GetNextMarketClose(date, false));
+            }
+            Assert.IsFalse(entry.ExchangeHours.IsDateOpen(new DateTime(2025, 11, 27)));
+        }
+
         [TestCase("VIX3M")]
         [TestCase("VVIX")]
         [TestCase("TESTIDX")]
