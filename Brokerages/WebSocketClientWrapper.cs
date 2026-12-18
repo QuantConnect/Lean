@@ -507,10 +507,7 @@ namespace QuantConnect.Brokerages
                             {
                                 break;
                             }
-                            if (!connectionCts.IsCancellationRequested)
-                            {
-                                OnMessage(new WebSocketMessage(this, messageData));
-                            }
+                            OnMessage(new WebSocketMessage(this, messageData));
                         }
                     }
                     catch (OperationCanceledException) { }

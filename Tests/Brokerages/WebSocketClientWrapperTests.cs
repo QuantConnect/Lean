@@ -17,6 +17,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Diagnostics.Tracing;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -711,6 +712,209 @@ namespace QuantConnect.Tests.Brokerages
                 serverCts.Cancel();
                 server.Abort();
                 serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        [Test]
+        public void CloseBetweenReceiveCompletionAndDispatchDeliversCompleteMessageBeforeClosed()
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            using var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+
+            using var serverCts = new CancellationTokenSource();
+            var expectedPayload = "{\"e\":\"executionReport\",\"X\":\"FILLED\"}";
+            TaskCompletionSource<bool> sendPayloadGate = null;
+
+            var serverTask = Task.Run(async () =>
+            {
+                while (!serverCts.IsCancellationRequested)
+                {
+                    HttpListenerContext context;
+                    try
+                    {
+                        context = await server.GetContextAsync().ConfigureAwait(false);
+                    }
+                    catch (HttpListenerException)
+                    {
+                        break;
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+
+                    var gate = Volatile.Read(ref sendPayloadGate);
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            var ws = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                            using (ws)
+                            {
+                                await gate.Task.ConfigureAwait(false);
+                                var payloadBytes = Encoding.UTF8.GetBytes(expectedPayload);
+                                await ws.SendAsync(new ArraySegment<byte>(payloadBytes), WebSocketMessageType.Text, true, serverCts.Token).ConfigureAwait(false);
+
+                                var buffer = new byte[1024];
+                                while (ws.State == WebSocketState.Open && !serverCts.IsCancellationRequested)
+                                {
+                                    var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), serverCts.Token).ConfigureAwait(false);
+                                    if (result.MessageType == WebSocketMessageType.Close)
+                                    {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // expected when client closes or server stops
+                        }
+                    });
+                }
+            });
+
+            var ctsField = typeof(WebSocketClientWrapper).GetField("_cts", BindingFlags.Instance | BindingFlags.NonPublic);
+
+            try
+            {
+                for (var iteration = 0; iteration < 3; iteration++)
+                {
+                    var gate = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+                    Volatile.Write(ref sendPayloadGate, gate);
+
+                    using var listener = new ReceiveWaitEndPauseListener();
+                    var webSocketClient = new WebSocketClientWrapper();
+                    webSocketClient.Initialize($"ws://127.0.0.1:{port}/fill");
+
+                    var events = new ConcurrentQueue<string>();
+                    var receivedPayloads = new ConcurrentQueue<string>();
+                    using var opened = new ManualResetEventSlim();
+
+                    webSocketClient.Open += (_, _) =>
+                    {
+                        events.Enqueue("Open");
+                        // Arm the listener on the exact connection thread right before ReceiveMessage() enters ReceiveAsync()
+                        listener.ArmForCurrentThread();
+                        opened.Set();
+                    };
+
+                    webSocketClient.Message += (_, e) =>
+                    {
+                        events.Enqueue("Message");
+                        receivedPayloads.Enqueue((e.Data as WebSocketClientWrapper.TextMessage)?.Message);
+                    };
+
+                    webSocketClient.Closed += (_, _) => events.Enqueue("Closed");
+
+                    try
+                    {
+                        webSocketClient.Connect();
+                        Assert.IsTrue(opened.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Open did not fire.");
+                        Assert.IsTrue(listener.WaitBeginSeen.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: ReceiveAsync wait did not begin.");
+
+                        // Send one complete executionReport only after ReceiveAsync is waiting
+                        gate.TrySetResult(true);
+                        Assert.IsTrue(listener.PausedAtWaitEnd.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: ReceiveAsync did not pause at TaskWaitEnd.");
+
+                        var activeCts = (CancellationTokenSource)ctsField.GetValue(webSocketClient);
+                        Assert.IsNotNull(activeCts);
+                        using var canceled = new ManualResetEventSlim();
+                        using var registration = activeCts.Token.Register(() => canceled.Set());
+
+                        var closeTask = Task.Run(() => webSocketClient.Close());
+                        Assert.IsTrue(canceled.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Close() did not cancel active session.");
+
+                        // Release the connection thread after session cancellation, before OnMessage dispatch
+                        listener.Release();
+
+                        Assert.IsTrue(closeTask.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Close() did not finish.");
+                        Assert.IsFalse(webSocketClient.IsOpen, $"Iteration {iteration}: socket must be closed after Close().");
+                        Assert.AreEqual(new[] { "Open", "Message", "Closed" }, events.ToArray(),
+                            $"Iteration {iteration}: complete message received before Close() must be delivered once before Closed.");
+                        Assert.AreEqual(new[] { expectedPayload }, receivedPayloads.ToArray(),
+                            $"Iteration {iteration}: unexpected message payload.");
+                    }
+                    finally
+                    {
+                        listener.Release();
+                        gate.TrySetResult(true);
+                        webSocketClient.Close();
+                    }
+                }
+            }
+            finally
+            {
+                serverCts.Cancel();
+                Volatile.Read(ref sendPayloadGate)?.TrySetResult(true);
+                server.Abort();
+                serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        private sealed class ReceiveWaitEndPauseListener : EventListener
+        {
+            private int _targetThreadId;
+            private int _beginArmed;
+            private int _endArmed;
+
+            public ManualResetEventSlim WaitBeginSeen { get; } = new();
+            public ManualResetEventSlim PausedAtWaitEnd { get; } = new();
+            private readonly ManualResetEventSlim _release = new();
+
+            public void ArmForCurrentThread()
+            {
+                Volatile.Write(ref _targetThreadId, Environment.CurrentManagedThreadId);
+                Volatile.Write(ref _beginArmed, 1);
+            }
+
+            public void Release()
+            {
+                _release.Set();
+            }
+
+            protected override void OnEventSourceCreated(EventSource eventSource)
+            {
+                if (eventSource.Name == "System.Threading.Tasks.TplEventSource")
+                {
+                    // Keywords.Tasks (0x2) enables TaskWaitBegin and TaskWaitEnd
+                    EnableEvents(eventSource, EventLevel.Verbose, (EventKeywords)2);
+                }
+            }
+
+            protected override void OnEventWritten(EventWrittenEventArgs eventData)
+            {
+                var targetThreadId = Volatile.Read(ref _targetThreadId);
+                if (targetThreadId == 0 || Environment.CurrentManagedThreadId != targetThreadId)
+                {
+                    return;
+                }
+
+                if (eventData.EventName == "TaskWaitBegin" && Interlocked.Exchange(ref _beginArmed, 0) == 1)
+                {
+                    Volatile.Write(ref _endArmed, 1);
+                    WaitBeginSeen.Set();
+                }
+                else if (eventData.EventName == "TaskWaitEnd" && Interlocked.Exchange(ref _endArmed, 0) == 1)
+                {
+                    PausedAtWaitEnd.Set();
+                    _release.Wait(TimeSpan.FromSeconds(5));
+                }
+            }
+
+            public override void Dispose()
+            {
+                _release.Set();
+                base.Dispose();
+                WaitBeginSeen.Dispose();
+                PausedAtWaitEnd.Dispose();
+                _release.Dispose();
             }
         }
 
