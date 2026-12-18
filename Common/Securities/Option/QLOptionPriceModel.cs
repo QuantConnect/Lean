@@ -155,7 +155,10 @@ namespace QuantConnect.Securities.Option
                     return OptionPriceModelResult.None;
                 }
 
-                var calendar = new UnitedStates();
+                // Use a holiday-free calendar for the 0-settlement-day term structures so QuantLib
+                // keeps their reference date anchored on contract.Time.Date rather than rolling US
+                // bond-market holidays (e.g., Columbus Day, Veterans Day) forward when options trade.
+                var calendar = new NullCalendar();
                 var settlementDate = AddDays(contract.Time.Date, Option.DefaultSettlementDays, securityExchangeHours);
                 var underlyingQuoteValue = new SimpleQuote(spot);
 
