@@ -218,7 +218,7 @@ namespace QuantConnect.Lean.Engine.Results
 
                 //Get the runtime statistics from the user algorithm:
                 var statisticsResult = GenerateStatisticsResults(performanceCharts, estimatedStrategyCapacity: _capacityEstimate);
-                var runtimeStatistics = GetAlgorithmRuntimeStatistics(statisticsResult, _capacityEstimate);
+                var runtimeStatistics = GetAlgorithmRuntimeStatistics(statisticsResult.Summary, _capacityEstimate);
 
                 var progress = _progressMonitor.Progress;
 
@@ -394,7 +394,7 @@ namespace QuantConnect.Lean.Engine.Results
                     var orders = new Dictionary<int, Order>(TransactionHandler.Orders);
                     var profitLoss = new SortedDictionary<DateTime, decimal>(Algorithm.Transactions.TransactionRecord);
                     var statisticsResults = GenerateStatisticsResults(charts, profitLoss, _capacityEstimate);
-                    var runtime = GetAlgorithmRuntimeStatistics(statisticsResults, capacityEstimate: _capacityEstimate);
+                    var runtime = GetAlgorithmRuntimeStatistics(statisticsResults.Summary, capacityEstimate: _capacityEstimate);
 
                     FinalStatistics = statisticsResults.Summary;
 
@@ -911,35 +911,6 @@ namespace QuantConnect.Lean.Engine.Results
         public StatisticsResults StatisticsResults()
         {
             return GenerateStatisticsResults(_capacityEstimate);
-        }
-
-        private static readonly HashSet<string> _backtestBuiltInRuntimeStatistics = new(StringComparer.Ordinal)
-        {
-            PerformanceMetrics.CompoundingAnnualReturn,
-            PerformanceMetrics.AnnualStandardDeviation,
-            PerformanceMetrics.SharpeRatio,
-            PerformanceMetrics.Drawdown,
-            PerformanceMetrics.SortinoRatio,
-            PerformanceMetrics.BenchmarkCorrelation
-        };
-
-        /// <summary>
-        /// Determines whether the given runtime statistic key is reserved for a built-in backtest metric
-        /// </summary>
-        protected override bool IsBuiltInRuntimeStatistic(string key)
-        {
-            return base.IsBuiltInRuntimeStatistic(key) || _backtestBuiltInRuntimeStatistics.Contains(key);
-        }
-
-        /// <summary>
-        /// Gets the algorithm runtime statistics using only engine-calculated summary statistics
-        /// </summary>
-        private SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(StatisticsResults statisticsResults, CapacityEstimate capacityEstimate = null)
-        {
-            var summary = statisticsResults != null && statisticsResults.HasPerformanceSummary
-                ? statisticsResults.Summary
-                : new Dictionary<string, string>();
-            return GetAlgorithmRuntimeStatistics(summary, capacityEstimate);
         }
 
         /// <summary>

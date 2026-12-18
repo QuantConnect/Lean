@@ -1045,26 +1045,6 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         public const int MaxRuntimeStatisticLength = 200;
 
-        private static readonly HashSet<string> _builtInRuntimeStatistics = new(StringComparer.Ordinal)
-        {
-            "Equity",
-            "Fees",
-            "Holdings",
-            "Net Profit",
-            "Probabilistic Sharpe Ratio",
-            "Return",
-            "Unrealized",
-            "Volume"
-        };
-
-        /// <summary>
-        /// Determines whether the given runtime statistic key is reserved for a built-in engine metric
-        /// </summary>
-        protected virtual bool IsBuiltInRuntimeStatistic(string key)
-        {
-            return _builtInRuntimeStatistics.Contains(key);
-        }
-
         /// <summary>
         /// Stores a runtime statistic, enforcing the configured count, length and format limits.
         /// Callers must hold the <see cref="RuntimeStatistics"/> lock.
@@ -1074,10 +1054,6 @@ namespace QuantConnect.Lean.Engine.Results
         /// <returns>True if the statistic was stored</returns>
         protected bool TrySetRuntimeStatistic(string key, string value)
         {
-            if (string.IsNullOrEmpty(key) || IsBuiltInRuntimeStatistic(key))
-            {
-                return false;
-            }
             return TrySetStatistic(RuntimeStatistics, "Runtime", key, value, ref _runtimeStatisticRejectedWarningSent);
         }
 

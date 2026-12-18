@@ -769,7 +769,7 @@ namespace QuantConnect.Tests.Engine.Results
 
                 CollectionAssert.AreEquivalent(expectedLiveBuiltIns, runtimeStatistics.Keys);
 
-                // Backtest-only KPI names are not reserved in live trading and stay user custom runtime statistics
+                // Backtest-only KPI names are not emitted in live trading and stay user custom runtime statistics
                 resultHandler.RuntimeStatistic(Statistics.PerformanceMetrics.SharpeRatio, "1.23");
                 resultHandler.RuntimeStatistic(Statistics.PerformanceMetrics.BenchmarkCorrelation, "0.42");
                 var withCustomKpiNames = resultHandler.PublicGetAlgorithmRuntimeStatistics(summary);
@@ -781,71 +781,6 @@ namespace QuantConnect.Tests.Engine.Results
             {
                 resultHandler.Exit();
             }
-        }
-
-        [Test]
-        public void LiveRuntimeStatisticsPreservesCustomSummaryBeforePerformanceSamples()
-        {
-            using var api = new Api.Api();
-            using var messaging = new QuantConnect.Messaging.Messaging();
-            var deployId = "TestLiveCustomSummary";
-            var resultHandler = new TestableStoredResultsHandler();
-
-            var expectedKeys = new[]
-            {
-                "Equity",
-                "Fees",
-                "Holdings",
-                "Net Profit",
-                "Probabilistic Sharpe Ratio",
-                "Return",
-                "Unrealized",
-                "Volume",
-                Statistics.PerformanceMetrics.SharpeRatio,
-                Statistics.PerformanceMetrics.BenchmarkCorrelation
-            };
-
-            try
-            {
-                var algorithm = new AlgorithmStub();
-                algorithm.SetDateTime(DateTime.UtcNow);
-                algorithm.Settings.TradingDaysPerYear = 365;
-                algorithm.SetFinishedWarmingUp();
-                algorithm.SetSummaryStatistic(Statistics.PerformanceMetrics.ProbabilisticSharpeRatio, "75%");
-                algorithm.SetSummaryStatistic(Statistics.PerformanceMetrics.CompoundingAnnualReturn, "500%");
-
-                var transactionHandler = new BacktestingTransactionHandler();
-                using var brokerage = new BacktestingBrokerage(algorithm);
-                transactionHandler.Initialize(algorithm, brokerage, resultHandler);
-                algorithm.Transactions.SetOrderProcessor(transactionHandler);
-
-                resultHandler.Initialize(new(new LiveNodePacket { DeployId = deployId }, messaging, api, transactionHandler, null));
-                resultHandler.SetAlgorithm(algorithm, 100000);
-                resultHandler.RuntimeStatistic(Statistics.PerformanceMetrics.SharpeRatio, "1.23");
-                resultHandler.RuntimeStatistic(Statistics.PerformanceMetrics.BenchmarkCorrelation, "0.42");
-                algorithm.SetLocked();
-
-                // Periodic Update() path before any performance chart samples exist
-                Assert.IsTrue(resultHandler.WaitForStoredResults(new[] { "_minute.json" }, TimeSpan.FromSeconds(30)), "Initial live result was not stored");
-                var updateRuntime = resultHandler.GetStoredResults("_minute.json").First().RuntimeStatistics;
-                CollectionAssert.AreEquivalent(expectedKeys, updateRuntime.Keys);
-                Assert.AreEqual("75%", updateRuntime[Statistics.PerformanceMetrics.ProbabilisticSharpeRatio]);
-                Assert.AreEqual("1.23", updateRuntime[Statistics.PerformanceMetrics.SharpeRatio]);
-                Assert.AreEqual("0.42", updateRuntime[Statistics.PerformanceMetrics.BenchmarkCorrelation]);
-            }
-            finally
-            {
-                resultHandler.Exit();
-            }
-
-            // SendFinalResult() path on exit before any performance chart samples exist
-            var finalResults = resultHandler.GetStoredResults($"{deployId}.json");
-            Assert.IsNotEmpty(finalResults, "Final live status result was not stored");
-            var finalRuntime = finalResults.Last().RuntimeStatistics;
-            CollectionAssert.AreEquivalent(expectedKeys, finalRuntime.Keys);
-            Assert.AreEqual("75%", finalRuntime[Statistics.PerformanceMetrics.ProbabilisticSharpeRatio]);
-            Assert.AreEqual("1.23", finalRuntime[Statistics.PerformanceMetrics.SharpeRatio]);
-            Assert.AreEqual("0.42", finalRuntime[Statistics.PerformanceMetrics.BenchmarkCorrelation]);
         }
 
         private class TestableStoredResultsHandler : LiveTradingResultHandler

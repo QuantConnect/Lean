@@ -725,15 +725,10 @@ namespace QuantConnect.Tests.Engine.Results
                 resultHandler.RuntimeStatistic(PerformanceMetrics.CompoundingAnnualReturn, "user-cagr");
                 resultHandler.RuntimeStatistic(PerformanceMetrics.Drawdown, "user-dd");
                 resultHandler.RuntimeStatistic("Equity", "user-equity");
-
-                // Colliding built-in names must not consume any of the MaxRuntimeStatisticsCount custom slots
-                for (var i = 0; i < BaseResultsHandler.MaxRuntimeStatisticsCount + 5; i++)
-                {
-                    resultHandler.RuntimeStatistic($"Custom {i}", $"{i}");
-                }
+                resultHandler.RuntimeStatistic("Custom Signal", "42");
 
                 var withSummary = resultHandler.PublicGetAlgorithmRuntimeStatistics(summary);
-                Assert.AreEqual(expectedBuiltIns.Length + BaseResultsHandler.MaxRuntimeStatisticsCount, withSummary.Count);
+                Assert.AreEqual(expectedBuiltIns.Length + 1, withSummary.Count);
                 Assert.AreEqual("19.012%", withSummary[PerformanceMetrics.CompoundingAnnualReturn]);
                 Assert.AreEqual("0.286", withSummary[PerformanceMetrics.AnnualStandardDeviation]);
                 Assert.AreEqual("0.753", withSummary[PerformanceMetrics.SharpeRatio]);
@@ -741,100 +736,31 @@ namespace QuantConnect.Tests.Engine.Results
                 Assert.AreEqual("1.084", withSummary[PerformanceMetrics.SortinoRatio]);
                 Assert.AreEqual("0.691", withSummary[PerformanceMetrics.BenchmarkCorrelation]);
                 Assert.AreNotEqual("user-equity", withSummary["Equity"]);
-                Assert.IsTrue(withSummary.ContainsKey("Custom 0"));
-                Assert.IsTrue(withSummary.ContainsKey($"Custom {BaseResultsHandler.MaxRuntimeStatisticsCount - 1}"));
-                Assert.IsFalse(withSummary.ContainsKey($"Custom {BaseResultsHandler.MaxRuntimeStatisticsCount}"));
+                Assert.AreEqual("42", withSummary["Custom Signal"]);
 
-                // In-run stream update path carries all 14 built-ins plus all 50 custom entries
+                // In-run stream update path carries all 14 built-ins plus custom entries
                 algorithm.SetLocked();
                 Assert.IsTrue(resultHandler.IntermediateResultStored.Wait(TimeSpan.FromSeconds(10)), "Intermediate result was not stored");
-                Assert.AreEqual(expectedBuiltIns.Length + BaseResultsHandler.MaxRuntimeStatisticsCount, resultHandler.IntermediateResult.Results.RuntimeStatistics.Count);
+                Assert.AreEqual(expectedBuiltIns.Length + 1, resultHandler.IntermediateResult.Results.RuntimeStatistics.Count);
                 foreach (var key in expectedBuiltIns)
                 {
                     Assert.IsTrue(resultHandler.IntermediateResult.Results.RuntimeStatistics.ContainsKey(key), $"Missing built-in key {key}");
                 }
-                Assert.IsTrue(resultHandler.IntermediateResult.Results.RuntimeStatistics.ContainsKey($"Custom {BaseResultsHandler.MaxRuntimeStatisticsCount - 1}"));
+                Assert.AreEqual("42", resultHandler.IntermediateResult.Results.RuntimeStatistics["Custom Signal"]);
             }
             finally
             {
                 resultHandler.Exit();
             }
 
-            // Final result packet carries all 14 built-ins plus all 50 custom entries
+            // Final result packet carries all 14 built-ins plus custom entries
             Assert.IsNotNull(resultHandler.FinalResult);
-            Assert.AreEqual(expectedBuiltIns.Length + BaseResultsHandler.MaxRuntimeStatisticsCount, resultHandler.FinalResult.Results.RuntimeStatistics.Count);
+            Assert.AreEqual(expectedBuiltIns.Length + 1, resultHandler.FinalResult.Results.RuntimeStatistics.Count);
             foreach (var key in expectedBuiltIns)
             {
                 Assert.IsTrue(resultHandler.FinalResult.Results.RuntimeStatistics.ContainsKey(key), $"Missing final built-in key {key}");
             }
-            Assert.IsTrue(resultHandler.FinalResult.Results.RuntimeStatistics.ContainsKey($"Custom {BaseResultsHandler.MaxRuntimeStatisticsCount - 1}"));
-        }
-
-        [Test]
-        public void BacktestingRuntimePacketKeepsTypedDefaultsWhenCustomSummaryMatchesBuiltIns()
-        {
-            using var api = new Api.Api();
-            using var messaging = new CapturingMessagingHandler();
-            var resultHandler = new TestableBacktestingResultHandler { DisableResultsAnalysis = true };
-            resultHandler.Initialize(new(new BacktestNodePacket(), messaging, api, new BacktestingTransactionHandler(), null));
-
-            try
-            {
-                var algorithm = new AlgorithmStub();
-                algorithm.SetCash(100000);
-                algorithm.SetSummaryStatistic(PerformanceMetrics.BenchmarkCorrelation, "42");
-                algorithm.SetSummaryStatistic(PerformanceMetrics.SharpeRatio, "99");
-                algorithm.SetSummaryStatistic(PerformanceMetrics.CompoundingAnnualReturn, "500%");
-                algorithm.SetSummaryStatistic(PerformanceMetrics.AnnualStandardDeviation, "12");
-                algorithm.SetSummaryStatistic(PerformanceMetrics.Drawdown, "100%");
-                algorithm.SetSummaryStatistic(PerformanceMetrics.SortinoRatio, "88");
-                algorithm.SetSummaryStatistic(PerformanceMetrics.ProbabilisticSharpeRatio, "77%");
-                algorithm.SetSummaryStatistic("Custom Summary", "keep");
-
-                resultHandler.SetAlgorithm(algorithm, 100000);
-                algorithm.SetLocked();
-
-                Assert.IsTrue(messaging.FirstRuntimePacketReceived.Wait(TimeSpan.FromSeconds(10)), "Runtime packet was not sent");
-                var firstRuntime = messaging.FirstRuntimePacket.Results.RuntimeStatistics;
-                Assert.AreEqual("0", firstRuntime[PerformanceMetrics.BenchmarkCorrelation]);
-                Assert.AreEqual("0", firstRuntime[PerformanceMetrics.SharpeRatio]);
-                Assert.AreEqual("0%", firstRuntime[PerformanceMetrics.CompoundingAnnualReturn]);
-                Assert.AreEqual("0", firstRuntime[PerformanceMetrics.AnnualStandardDeviation]);
-                Assert.AreEqual("0%", firstRuntime[PerformanceMetrics.Drawdown]);
-                Assert.AreEqual("0", firstRuntime[PerformanceMetrics.SortinoRatio]);
-                Assert.AreEqual("0%", firstRuntime[PerformanceMetrics.ProbabilisticSharpeRatio]);
-            }
-            finally
-            {
-                resultHandler.Exit();
-            }
-
-            Assert.IsNotNull(resultHandler.FinalResult);
-            var finalRuntime = resultHandler.FinalResult.Results.RuntimeStatistics;
-            Assert.AreEqual("0", finalRuntime[PerformanceMetrics.BenchmarkCorrelation]);
-            Assert.AreEqual("0", finalRuntime[PerformanceMetrics.SharpeRatio]);
-            Assert.AreEqual("0%", finalRuntime[PerformanceMetrics.CompoundingAnnualReturn]);
-            Assert.AreEqual("0", finalRuntime[PerformanceMetrics.AnnualStandardDeviation]);
-            Assert.AreEqual("0%", finalRuntime[PerformanceMetrics.Drawdown]);
-            Assert.AreEqual("0", finalRuntime[PerformanceMetrics.SortinoRatio]);
-            Assert.AreEqual("0%", finalRuntime[PerformanceMetrics.ProbabilisticSharpeRatio]);
-            Assert.AreEqual("keep", resultHandler.FinalResult.Results.Statistics["Custom Summary"]);
-        }
-
-        private class CapturingMessagingHandler : QuantConnect.Messaging.Messaging
-        {
-            public ManualResetEventSlim FirstRuntimePacketReceived { get; } = new();
-            public BacktestResultPacket FirstRuntimePacket { get; private set; }
-
-            public override void Send(Packet packet)
-            {
-                if (packet is BacktestResultPacket backtestPacket && backtestPacket.Results?.RuntimeStatistics != null && FirstRuntimePacket == null)
-                {
-                    FirstRuntimePacket = backtestPacket;
-                    FirstRuntimePacketReceived.Set();
-                }
-                base.Send(packet);
-            }
+            Assert.AreEqual("42", resultHandler.FinalResult.Results.RuntimeStatistics["Custom Signal"]);
         }
 
         private class TestableBacktestingResultHandler : BacktestingResultHandler
