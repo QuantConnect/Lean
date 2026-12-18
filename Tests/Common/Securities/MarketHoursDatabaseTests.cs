@@ -728,6 +728,39 @@ namespace QuantConnect.Tests.Common.Securities
             });
         }
 
+        [TestCase(Market.CME, "ES", 18)]
+        [TestCase(Market.CME, "NQ", 18)]
+        [TestCase(Market.CME, "IBV", 17)]
+        [TestCase(Market.CBOT, "ZB", 17)]
+        [TestCase(Market.CBOT, "ZN", 17)]
+        [TestCase(Market.CBOT, "EH", 17)]
+        [TestCase(Market.NYMEX, "CL", 18)]
+        [TestCase(Market.NYMEX, "RB", 18)]
+        [TestCase(Market.COMEX, "GC", 18)]
+        public void Christmas2025FuturesClosedUntilEveningReopen(string market, string ticker, int expectedReopenHour)
+        {
+            var christmas2025 = new DateTime(2025, 12, 25);
+            var expectedReopen = TimeSpan.FromHours(expectedReopenHour);
+            var dataDir = Globals.GetDataFolderPath("market-hours");
+
+            foreach (var database in new[]
+            {
+                MarketHoursDatabase.FromDataFolder(),
+                MarketHoursDatabase.FromFile(Path.Combine(dataDir, MarketHoursDatabase.FileNameV1))
+            })
+            {
+                var exchangeHours = database.GetExchangeHours(market, ticker, SecurityType.Future);
+                Assert.IsFalse(exchangeHours.EarlyCloses.ContainsKey(christmas2025));
+                Assert.IsFalse(exchangeHours.IsDateOpen(christmas2025));
+                Assert.IsFalse(exchangeHours.IsOpen(christmas2025.AddHours(10), extendedMarketHours: true));
+
+                var marketHours = exchangeHours.GetMarketHours(christmas2025);
+                Assert.AreEqual(1, marketHours.Segments.Count);
+                Assert.AreEqual(expectedReopen, marketHours.Segments[0].Start);
+                Assert.AreEqual(Time.OneDay, marketHours.Segments[0].End);
+            }
+        }
+
         private static void TestMarketHoursForSymbol(MarketHoursDatabase marketHoursDatabase, string market, Symbol symbol, SecurityType securityType)
         {
             // Define date range (1998-01-01 to today, checking daily)
