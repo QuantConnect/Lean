@@ -926,13 +926,17 @@ class Test(PythonData):
 
             var lastKnownPrices = algorithm.GetLastKnownPrices(symbol).ToList();
             Assert.AreEqual(1, lastKnownPrices.Count);
+            var lastKnownPrice = algorithm.GetLastKnownPrice(symbol);
+            Assert.IsNotNull(lastKnownPrice);
             if (language == Language.CSharp)
             {
                 Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(CustomData)));
+                Assert.AreEqual(typeof(CustomData), lastKnownPrice.GetType());
             }
             else
             {
                 Assert.AreEqual(1, lastKnownPrices.Count(data => data.GetType() == typeof(PythonData)));
+                Assert.AreEqual(typeof(PythonData), lastKnownPrice.GetType());
             }
         }
 
@@ -1053,6 +1057,64 @@ class Test(PythonData):
             Assert.IsInstanceOf<MarginInterestRate>(lastKnownPrices[0]);
 
             Assert.IsNull(_algorithm.GetLastKnownPrice(cryptoFuture));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void GetLastKnownPriceOptionExcludesOpenInterest(bool useOpenInterestSubclass)
+        {
+            var timeUtc = new DateTime(2026, 12, 18, 15, 0, 0);
+            var yesterdayUtc = timeUtc.AddDays(-1);
+            _algorithm.SetDateTime(timeUtc);
+
+            var optionSymbol = Symbol.CreateOption("AAPL", Market.USA, OptionStyle.American, OptionRight.Call, 250m, new DateTime(2050, 1, 21));
+            var option = _algorithm.AddOptionContract(optionSymbol, Resolution.Minute);
+
+            Tick openInterest = useOpenInterestSubclass
+                ? new OpenInterest(yesterdayUtc, optionSymbol, 12345m)
+                : new Tick(yesterdayUtc, optionSymbol, 12345m);
+            Assert.AreEqual(TickType.OpenInterest, openInterest.TickType);
+
+            _testHistoryProvider.Slices =
+            [
+                new Slice(yesterdayUtc, new BaseData[] { openInterest }, yesterdayUtc)
+            ];
+
+            var lastKnownPrices = _algorithm.GetLastKnownPrices(option).ToList();
+            Assert.AreEqual(1, lastKnownPrices.Count);
+            Assert.AreSame(openInterest, lastKnownPrices[0]);
+            Assert.IsNull(_algorithm.GetLastKnownPrice(option));
+            Assert.IsNull(_algorithm.GetLastKnownPrice(optionSymbol));
+
+            var tradeBar = new TradeBar(yesterdayUtc, optionSymbol, 3m, 3m, 3m, 3m, 10m);
+            _testHistoryProvider.Slices =
+            [
+                new Slice(yesterdayUtc, new BaseData[] { tradeBar, openInterest }, yesterdayUtc)
+            ];
+
+            lastKnownPrices = _algorithm.GetLastKnownPrices(option).ToList();
+            Assert.AreEqual(2, lastKnownPrices.Count);
+            Assert.IsTrue(lastKnownPrices.Contains(openInterest));
+            Assert.IsTrue(lastKnownPrices.Contains(tradeBar));
+
+            var lastKnownPrice = _algorithm.GetLastKnownPrice(option);
+            Assert.IsInstanceOf<TradeBar>(lastKnownPrice);
+            Assert.AreEqual(3m, lastKnownPrice.Price);
+            Assert.AreSame(lastKnownPrice, _algorithm.GetLastKnownPrice(optionSymbol));
+
+            var quoteBar = new QuoteBar(yesterdayUtc, optionSymbol, new Bar(3.5m, 3.5m, 3.5m, 3.5m), 10m, new Bar(4.5m, 4.5m, 4.5m, 4.5m), 10m);
+            _testHistoryProvider.Slices =
+            [
+                new Slice(yesterdayUtc, new BaseData[] { tradeBar, quoteBar, openInterest }, yesterdayUtc)
+            ];
+
+            lastKnownPrices = _algorithm.GetLastKnownPrices(option).ToList();
+            Assert.AreEqual(3, lastKnownPrices.Count);
+            Assert.IsTrue(lastKnownPrices.Contains(openInterest));
+
+            lastKnownPrice = _algorithm.GetLastKnownPrice(option);
+            Assert.IsInstanceOf<QuoteBar>(lastKnownPrice);
+            Assert.AreEqual(4m, lastKnownPrice.Price);
         }
 
         [TestCase(Language.CSharp)]

@@ -804,7 +804,7 @@ namespace QuantConnect.Algorithm
         public BaseData GetLastKnownPrice(Symbol symbol)
         {
             return GetLastKnownPrices(symbol)
-                .Where(data => data.DataType != MarketDataType.Auxiliary)
+                .Where(data => data.DataType != MarketDataType.Auxiliary && (data as Tick)?.TickType != TickType.OpenInterest)
                 // since we are returning a single data point let's respect order
                 .OrderByDescending(data => GetTickTypeOrder(data.Symbol.SecurityType, LeanData.GetCommonTickTypeForCommonDataTypes(data.GetType(), data.Symbol.SecurityType)))
                 .LastOrDefault();
