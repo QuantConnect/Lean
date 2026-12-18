@@ -80,6 +80,18 @@ namespace QuantConnect.Lean.Engine.Setup
         // saves ref to algo so we can call quit if runtime error encountered
         private IBrokerageFactory _factory;
         private IBrokerage _dataQueueHandlerBrokerage;
+        private volatile Isolator _initializationIsolator;
+
+        /// <summary>
+        /// Maximum time allowed for algorithm initialization. Settable for tests.
+        /// </summary>
+        internal TimeSpan InitializationTimeout { get; set; } = BaseSetupHandler.InitializationTimeout;
+
+        /// <summary>
+        /// True while the standalone initialization task started by <see cref="Setup"/> is still running
+        /// (for example after timing out).
+        /// </summary>
+        internal virtual bool HasActiveWork => _initializationIsolator?.IsTaskRunning == true;
 
         /// <summary>
         /// Initializes a new BrokerageSetupHandler
@@ -235,7 +247,8 @@ namespace QuantConnect.Lean.Engine.Setup
                 //Execute the initialize code:
                 var controls = liveJob.Controls;
                 var isolator = new Isolator();
-                var initializeComplete = isolator.ExecuteWithTimeLimit(BaseSetupHandler.InitializationTimeout, () =>
+                _initializationIsolator = isolator;
+                var initializeComplete = isolator.ExecuteWithTimeLimit(InitializationTimeout, () =>
                 {
                     try
                     {

@@ -52,6 +52,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         // the shared queue of requests cleared to run. every worker pulls from here so the load stays balanced
         private readonly IBusyCollection<WorkItem> _readyQueue;
         private readonly List<Thread> _threads;
+        private volatile Thread _drainerThread;
         // for each order (or combo group) being processed, the follow up requests waiting their turn in arrival order,
         // or null until a second request actually needs parking. while the key is here the order is already running
         private readonly Dictionary<(int Kind, int Id), Queue<OrderRequest>> _inFlight = new();
@@ -85,6 +86,30 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         /// True while the pool is processing order requests, false once it has been shut down.
         /// </summary>
         public bool IsActive { get; private set; }
+
+        /// <summary>
+        /// True while any worker or shutdown drainer thread in this pool is still alive
+        /// (for example when a stuck worker survives interruption during <see cref="Dispose"/>).
+        /// </summary>
+        internal bool HasAliveWorkers
+        {
+            get
+            {
+                lock (_lock)
+                {
+                    foreach (var thread in _threads)
+                    {
+                        if (thread != null && thread.IsAlive)
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                var drainer = _drainerThread;
+                return drainer != null && drainer.IsAlive;
+            }
+        }
 
         /// <summary>
         /// The number of worker threads currently running.
@@ -292,6 +317,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                 if (_readyQueue.Count > 0)
                 {
                     var drainer = new Thread(Run) { IsBackground = true, Name = "Transaction Thread Drainer" };
+                    _drainerThread = drainer;
                     drainer.Start();
                     if (!drainer.Join(ShutdownTimeout))
                     {

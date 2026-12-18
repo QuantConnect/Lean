@@ -793,14 +793,14 @@ namespace QuantConnect.Securities
         private ref struct PortfolioValueLockScope
         {
             private readonly object _lock;
-            private Py.AllowThreadsIfHeldState _allowThreads;
+            private IDisposable _allowThreads;
             private bool _lockTaken;
 
             public PortfolioValueLockScope(object lockObject)
             {
                 _lock = lockObject;
                 _lockTaken = false;
-                _allowThreads = default;
+                _allowThreads = null;
 
                 Monitor.TryEnter(lockObject, ref _lockTaken);
                 if (_lockTaken)
@@ -832,7 +832,7 @@ namespace QuantConnect.Securities
                 }
                 finally
                 {
-                    _allowThreads.Dispose();
+                    _allowThreads?.Dispose();
                 }
             }
         }
