@@ -66,6 +66,40 @@ namespace QuantConnect.Tests.Python
             SecurityType securityType,
             string pythonPropertyName)
         {
+            IsolatedTestRunner.RunInChildProcess(
+                "portfolio-value-race",
+                TimeSpan.FromSeconds(15),
+                expectedExitCode: 0,
+                securityType.ToString(),
+                pythonPropertyName);
+        }
+
+        [Test]
+        public void ProcessFillsDoesNotDeadlockWithConcurrentPythonReaderAndKeepsBatchAtomic()
+        {
+            IsolatedTestRunner.RunInChildProcess(
+                "process-fills-race",
+                TimeSpan.FromSeconds(15));
+        }
+
+        [Test]
+        public void CSharpWaiterDoesNotBlockOnUnrelatedGilHolder()
+        {
+            IsolatedTestRunner.RunInChildProcess(
+                "csharp-waiter-unrelated-gil",
+                TimeSpan.FromSeconds(15));
+        }
+
+        [Test]
+        public void PortfolioValueLockPreservesReentrancyExceptionUnwindingAndZeroAllocationFastPath()
+        {
+            IsolatedTestRunner.RunInChildProcess(
+                "portfolio-lock-invariants",
+                TimeSpan.FromSeconds(15));
+        }
+
+        internal static void RunTotalPortfolioValueRace(SecurityType securityType, string pythonPropertyName)
+        {
             PythonInitializer.Initialize();
 
             var algorithm = CreateAlgorithmWithInvestedSecurity(securityType, out var security);
@@ -145,8 +179,7 @@ namespace QuantConnect.Tests.Python
             }
         }
 
-        [Test]
-        public void ProcessFillsDoesNotDeadlockWithConcurrentPythonReaderAndKeepsBatchAtomic()
+        internal static void RunProcessFillsRace()
         {
             PythonInitializer.Initialize();
 
@@ -170,97 +203,92 @@ namespace QuantConnect.Tests.Python
                 pythonCallback = scope.Get("on_fill");
             }
 
-            try
+            var legsProcessed = 0;
+            cfd.PortfolioModel = new DelegatingPortfolioModel((portfolio, security, fill) =>
             {
-                var legsProcessed = 0;
-                cfd.PortfolioModel = new DelegatingPortfolioModel((portfolio, security, fill) =>
+                var leg = Interlocked.Increment(ref legsProcessed);
+                if (leg == 1)
                 {
-                    var leg = Interlocked.Increment(ref legsProcessed);
-                    if (leg == 1)
+                    fillEnteredMonitor.Set();
+                    Assert.IsTrue(pythonHoldsGil.Wait(TimeSpan.FromSeconds(5)), "Python reader did not acquire GIL");
+                    using (Py.GIL())
                     {
-                        fillEnteredMonitor.Set();
-                        Assert.IsTrue(pythonHoldsGil.Wait(TimeSpan.FromSeconds(5)), "Python reader did not acquire GIL");
-                        using (Py.GIL())
-                        {
-                            using var _ = pythonCallback.Invoke();
-                        }
+                        using var _ = pythonCallback.Invoke();
                     }
-
-                    // Apply each leg at average price 100 while market price is 110 (+10 unrealized per leg)
-                    security.Holdings.SetHoldings(100m, security.Holdings.Quantity + fill.FillQuantity);
-                });
-
-                var fills = new List<OrderEvent>
-                {
-                    new(1, cfd.Symbol, algorithm.UtcTime, OrderStatus.Filled, OrderDirection.Buy, 100m, 1m, OrderFee.Zero),
-                    new(2, cfd.Symbol, algorithm.UtcTime, OrderStatus.Filled, OrderDirection.Buy, 100m, 1m, OrderFee.Zero)
-                };
-
-                decimal pythonObservedValue = 0m;
-                Exception fillError = null;
-                Exception pythonError = null;
-
-                var fillThread = new Thread(() =>
-                {
-                    try
-                    {
-                        algorithm.Portfolio.ProcessFills(fills);
-                    }
-                    catch (Exception e)
-                    {
-                        fillError = e;
-                    }
-                })
-                {
-                    IsBackground = true
-                };
-
-                var pythonThread = new Thread(() =>
-                {
-                    try
-                    {
-                        Assert.IsTrue(fillEnteredMonitor.Wait(TimeSpan.FromSeconds(5)), "Fill thread did not enter ProcessFills");
-                        using (Py.GIL())
-                        {
-                            pythonHoldsGil.Set();
-                            using var scope = Py.CreateScope();
-                            scope.Set("portfolio", algorithm.Portfolio);
-                            using var result = scope.Eval("portfolio.total_portfolio_value");
-                            pythonObservedValue = result.As<decimal>();
-                        }
-                    }
-                    catch (Exception e)
-                    {
-                        pythonError = e;
-                    }
-                })
-                {
-                    IsBackground = true
-                };
-
-                fillThread.Start();
-                pythonThread.Start();
-
-                Assert.IsTrue(fillThread.Join(TimeSpan.FromSeconds(5)), "Fill thread deadlocked in ProcessFills");
-                Assert.IsTrue(pythonThread.Join(TimeSpan.FromSeconds(5)), "Python reader deadlocked waiting for ProcessFills");
-                Assert.IsNull(fillError);
-                Assert.IsNull(pythonError);
-                Assert.AreEqual(2, legsProcessed);
-                // Must observe the full 2-leg batch (3 total units: 100000 + 30 - 3 = 100027), never the 1-leg intermediate (100017) or stale (100007)
-                Assert.AreEqual(100027m, pythonObservedValue);
-                Assert.AreEqual(100027m, algorithm.Portfolio.TotalPortfolioValue);
-            }
-            finally
-            {
-                using (Py.GIL())
-                {
-                    pythonCallback.Dispose();
                 }
+
+                // Apply each leg at average price 100 while market price is 110 (+10 unrealized per leg)
+                security.Holdings.SetHoldings(100m, security.Holdings.Quantity + fill.FillQuantity);
+            });
+
+            var fills = new List<OrderEvent>
+            {
+                new(1, cfd.Symbol, algorithm.UtcTime, OrderStatus.Filled, OrderDirection.Buy, 100m, 1m, OrderFee.Zero),
+                new(2, cfd.Symbol, algorithm.UtcTime, OrderStatus.Filled, OrderDirection.Buy, 100m, 1m, OrderFee.Zero)
+            };
+
+            decimal pythonObservedValue = 0m;
+            Exception fillError = null;
+            Exception pythonError = null;
+
+            var fillThread = new Thread(() =>
+            {
+                try
+                {
+                    algorithm.Portfolio.ProcessFills(fills);
+                }
+                catch (Exception e)
+                {
+                    fillError = e;
+                }
+            })
+            {
+                IsBackground = true
+            };
+
+            var pythonThread = new Thread(() =>
+            {
+                try
+                {
+                    Assert.IsTrue(fillEnteredMonitor.Wait(TimeSpan.FromSeconds(5)), "Fill thread did not enter ProcessFills");
+                    using (Py.GIL())
+                    {
+                        pythonHoldsGil.Set();
+                        using var scope = Py.CreateScope();
+                        scope.Set("portfolio", algorithm.Portfolio);
+                        using var result = scope.Eval("portfolio.total_portfolio_value");
+                        pythonObservedValue = result.As<decimal>();
+                    }
+                }
+                catch (Exception e)
+                {
+                    pythonError = e;
+                }
+            })
+            {
+                IsBackground = true
+            };
+
+            fillThread.Start();
+            pythonThread.Start();
+
+            Assert.IsTrue(fillThread.Join(TimeSpan.FromSeconds(5)), "Fill thread deadlocked in ProcessFills");
+            Assert.IsTrue(pythonThread.Join(TimeSpan.FromSeconds(5)), "Python reader deadlocked waiting for ProcessFills");
+
+            using (Py.GIL())
+            {
+                pythonCallback.Dispose();
             }
+
+            Assert.IsNull(fillError);
+            Assert.IsNull(pythonError);
+            Assert.AreEqual(2, legsProcessed);
+            // Must observe the full 2-leg batch (3 total units: 100000 + 30 - 3 = 100027), never the 1-leg intermediate (100017) or stale (100007)
+            Assert.AreEqual(100027m, pythonObservedValue);
+            Assert.AreEqual(100027m, algorithm.Portfolio.TotalPortfolioValue);
         }
 
-        [Test]
-        public void CSharpWaiterDoesNotBlockOnUnrelatedGilHolder()
+        internal static void RunCSharpWaiterUnrelatedGil()
         {
             PythonInitializer.Initialize();
 
@@ -366,8 +394,7 @@ namespace QuantConnect.Tests.Python
             Assert.IsNull(gilError);
         }
 
-        [Test]
-        public void PortfolioValueLockPreservesReentrancyExceptionUnwindingAndZeroAllocationFastPath()
+        internal static void RunPortfolioValueLockInvariants()
         {
             PythonInitializer.Initialize();
 

@@ -32,6 +32,7 @@ using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Lean.Engine.HistoricalData;
 using QuantConnect.Lean.Engine.Results;
 using QuantConnect.Lean.Engine.Setup;
+using QuantConnect.Lean.Engine.TransactionHandlers;
 using QuantConnect.Logging;
 using QuantConnect.Orders;
 using QuantConnect.Packets;
@@ -65,6 +66,11 @@ namespace QuantConnect.Lean.Engine
         public LeanEngineAlgorithmHandlers AlgorithmHandlers { get; }
 
         /// <summary>
+        /// True when <see cref="Run"/> observed a live worker still active after shutdown waits.
+        /// </summary>
+        internal bool HasStalledWorker { get; private set; }
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="Engine"/> class using the specified handlers
         /// </summary>
         /// <param name="systemHandlers">The system handlers for controlling acquisition of jobs, messaging, and api calls</param>
@@ -93,6 +99,7 @@ namespace QuantConnect.Lean.Engine
             var algorithmLoopRunning = false;
             var workersShutdownChecked = false;
             var hasStalledWorker = false;
+            HasStalledWorker = false;
 
             try
             {
@@ -490,6 +497,7 @@ namespace QuantConnect.Lean.Engine
 
                 if (!workersShutdownChecked && _liveMode)
                 {
+                    AlgorithmHandlers.Transactions.Exit();
                     AlgorithmHandlers.RealTime.Exit();
                     workerThread?.Dispose();
                     workersShutdownChecked = true;
@@ -517,12 +525,16 @@ namespace QuantConnect.Lean.Engine
 
             var realTimeActive = AlgorithmHandlers.RealTime != null && AlgorithmHandlers.RealTime.IsActive;
             var isolatorActive = workerThread != null ? workerThread.IsAlive : algorithmLoopRunning;
-            if (!realTimeActive && !isolatorActive)
+            var setupActive = AlgorithmHandlers.Setup is BrokerageSetupHandler brokerageSetup && brokerageSetup.HasActiveWork;
+            var transactionsActive = (AlgorithmHandlers.Transactions != null && AlgorithmHandlers.Transactions.IsActive)
+                || (AlgorithmHandlers.Transactions is BrokerageTransactionHandler brokerageTransactions && brokerageTransactions.HasAliveWorkers);
+            if (!realTimeActive && !isolatorActive && !setupActive && !transactionsActive)
             {
                 return false;
             }
 
-            Log.Error($"Engine.Run(): Worker thread still active after shutdown wait (RealTime.IsActive={realTimeActive}, IsolatorActive={isolatorActive}); skipping final result sampling and Python algorithm disposal.");
+            HasStalledWorker = true;
+            Log.Error($"Engine.Run(): Worker thread still active after shutdown wait (RealTime.IsActive={realTimeActive}, IsolatorActive={isolatorActive}, SetupActive={setupActive}, TransactionsActive={transactionsActive}); skipping final result sampling and Python algorithm disposal.");
             if (AlgorithmHandlers.Results is LiveTradingResultHandler liveResultHandler)
             {
                 liveResultHandler.SkipFinalResultOnExit = true;
