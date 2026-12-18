@@ -134,6 +134,12 @@ namespace QuantConnect.Statistics
         public decimal Beta { get; set; }
 
         /// <summary>
+        /// Pearson correlation between the algorithm and benchmark daily returns
+        /// </summary>
+        [JsonConverter(typeof(JsonRoundingConverter))]
+        public decimal BenchmarkCorrelation { get; set; }
+
+        /// <summary>
         /// Annualized standard deviation
         /// </summary>
         [JsonConverter(typeof(JsonRoundingConverter))]
@@ -247,12 +253,12 @@ namespace QuantConnect.Statistics
 
                 if (tradeProfitLoss > 0)
                 {
-                    totalProfit += tradeProfitLoss / runningCapital;
+                    totalProfit += tradeProfitLoss.SafeDivision(runningCapital);
                     totalWins++;
                 }
                 else
                 {
-                    totalLoss += tradeProfitLoss / runningCapital;
+                    totalLoss += tradeProfitLoss.SafeDivision(runningCapital);
                     totalLosses++;
                 }
 
@@ -298,6 +304,16 @@ namespace QuantConnect.Statistics
 
             var benchmarkVariance = listBenchmark.Variance();
             Beta = benchmarkVariance.IsNaNOrZero() ? 0 : (decimal)(listPerformance.Covariance(listBenchmark) / benchmarkVariance);
+
+            var performanceVariance = listPerformance.Variance();
+            if (listPerformance.Count == listBenchmark.Count && !benchmarkVariance.IsNaNOrZero() && !performanceVariance.IsNaNOrZero())
+            {
+                var correlation = Correlation.Pearson(listPerformance, listBenchmark);
+                if (!correlation.IsNaNOrInfinity())
+                {
+                    BenchmarkCorrelation = Math.Clamp(correlation, -1d, 1d).SafeDecimalCast();
+                }
+            }
 
             Alpha = Beta == 0 ? 0 : Extensions.SafeDecimalCast((double)annualPerformance - ((double)riskFreeRate + (double)Beta * ((double)benchmarkAnnualPerformance - (double)riskFreeRate)));
 

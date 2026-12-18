@@ -206,6 +206,86 @@ namespace QuantConnect.Tests.Common.Statistics
             Assert.AreEqual(decimal.MaxValue, statistics.Alpha);
         }
 
+        [Test]
+        public void BenchmarkCorrelationMatchesExpectedValues()
+        {
+            var identical = GetPortfolioStatistics(true, _tradingDaysPerYear,
+                new List<double> { 0.01, -0.02, 0.03, 0.015, -0.005 },
+                new List<double> { 0.01, -0.02, 0.03, 0.015, -0.005 });
+            Assert.AreEqual(1m, Math.Round(identical.BenchmarkCorrelation, 10));
+
+            var inverse = GetPortfolioStatistics(true, _tradingDaysPerYear,
+                new List<double> { 0.01, -0.02, 0.03, 0.015, -0.005 },
+                new List<double> { -0.01, 0.02, -0.03, -0.015, 0.005 });
+            Assert.AreEqual(-1m, Math.Round(inverse.BenchmarkCorrelation, 10));
+
+            var performance = new List<double> { 0.01, 0.02, -0.01, 0.03, 0.00 };
+            var benchmark = new List<double> { 0.02, 0.01, -0.02, 0.01, 0.03 };
+            var expected = (decimal)MathNet.Numerics.Statistics.Correlation.Pearson(performance, benchmark);
+            var normal = GetPortfolioStatistics(true, _tradingDaysPerYear, performance, benchmark);
+            Assert.AreEqual(expected, normal.BenchmarkCorrelation);
+        }
+
+        [TestCaseSource(nameof(ZeroBenchmarkCorrelationCases))]
+        public void BenchmarkCorrelationDefaultsToZeroForDegenerateSeries(List<double> listPerformance, List<double> listBenchmark)
+        {
+            var statistics = GetPortfolioStatistics(true, _tradingDaysPerYear, listPerformance, listBenchmark);
+            Assert.AreEqual(0m, statistics.BenchmarkCorrelation);
+        }
+
+        private static IEnumerable<TestCaseData> ZeroBenchmarkCorrelationCases
+        {
+            get
+            {
+                yield return new TestCaseData(new List<double>(), new List<double>()).SetName("EmptySeries");
+                yield return new TestCaseData(new List<double> { 0.01 }, new List<double> { 0.01 }).SetName("SingleSample");
+                yield return new TestCaseData(new List<double> { 0, 0, 0 }, new List<double> { 0.01, -0.02, 0.03 }).SetName("ZeroPerformanceVariance");
+                yield return new TestCaseData(new List<double> { 0.1, 0.1, 0.1 }, new List<double> { 0.01, -0.02, 0.03 }).SetName("ConstantPerformance");
+                yield return new TestCaseData(new List<double> { 0.01, -0.02, 0.03 }, new List<double> { 0.05, 0.05, 0.05 }).SetName("ConstantBenchmark");
+                yield return new TestCaseData(new List<double> { 1e-154, 2e-154, 3e-154 }, new List<double> { 1e-154, 2e-154, 3e-154 }).SetName("SubnormalUnderflow");
+                yield return new TestCaseData(new List<double> { 0.01, 0.02, 0.03 }, new List<double> { 0, 0 }).SetName("MismatchedLengthsWithZeroBenchmarkVariance");
+            }
+        }
+
+        [Test]
+        public void RetainsPortfolioStatisticsWhenRunningCapitalReachesZero()
+        {
+            var start = new DateTime(2024, 1, 2);
+            var profitLoss = new SortedDictionary<DateTime, decimal>
+            {
+                { start, -100000m },
+                { start.AddDays(1), 100m }
+            };
+            var equity = new SortedDictionary<DateTime, decimal>
+            {
+                { start, 100000m },
+                { start.AddDays(1), 95000m },
+                { start.AddDays(2), 102000m }
+            };
+            var listPerformance = new List<double> { 0.01, -0.05, 0.07 };
+            var listBenchmark = new List<double> { 0.01, -0.02, 0.04 };
+
+            var statistics = new PortfolioStatistics(
+                profitLoss,
+                equity,
+                new SortedDictionary<DateTime, decimal>(),
+                listPerformance,
+                listBenchmark,
+                100000m,
+                new InterestRateProvider(),
+                _tradingDaysPerYear);
+
+            var expectedCorrelation = (decimal)MathNet.Numerics.Statistics.Correlation.Pearson(listPerformance, listBenchmark);
+            Assert.AreEqual(expectedCorrelation, statistics.BenchmarkCorrelation);
+            Assert.Greater(statistics.AnnualStandardDeviation, 0m);
+            Assert.AreNotEqual(0m, statistics.SharpeRatio);
+            Assert.Greater(statistics.Drawdown, 0m);
+            Assert.AreEqual(0.5m, statistics.WinRate);
+            Assert.AreEqual(0.5m, statistics.LossRate);
+            Assert.AreEqual(-1m, statistics.AverageLossRate);
+            Assert.AreEqual(0m, statistics.AverageWinRate);
+        }
+
         /// <summary>
         /// Initialize and return Portfolio Statistics depends on input data
         /// </summary>
