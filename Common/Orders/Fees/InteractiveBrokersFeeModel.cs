@@ -149,7 +149,8 @@ namespace QuantConnect.Orders.Fees
                             equityFee = new EquityFee(Currencies.USD, feePerShare: 0.005m, minimumFee: 1, maximumFeeRate: 0.01m);
                             break;
                         case Market.India:
-                            equityFee = new EquityFee(Currencies.INR, feePerShare: 0.01m, minimumFee: 6, maximumFeeRate: 20);
+                            // 1 basis point of the trade value, INR 6 minimum and INR 20 maximum per order
+                            equityFee = new EquityFee(Currencies.INR, feePerShare: 0, minimumFee: 6, maximumFeeRate: 0, feeRate: 0.0001m, maximumFee: 20);
                             break;
                         default:
                             throw new KeyNotFoundException(Messages.InteractiveBrokersFeeModel.UnexpectedEquityMarket(market));
@@ -173,11 +174,11 @@ namespace QuantConnect.Orders.Fees
                     }
 
                     //Per share fees
-                    var tradeFee = equityFee.FeePerShare * quantity;
+                    var tradeFee = equityFee.FeePerShare * quantity + equityFee.FeeRate * tradeValue;
 
                     //Maximum Per Order: equityFee.MaximumFeeRate
                     //Minimum per order. $equityFee.MinimumFee
-                    var maximumPerOrder = equityFee.MaximumFeeRate * tradeValue;
+                    var maximumPerOrder = equityFee.MaximumFee ?? equityFee.MaximumFeeRate * tradeValue;
                     if (tradeFee < equityFee.MinimumFee)
                     {
                         // IBKR Pro Fixed charges the US maximum per order when it is below the minimum per order
@@ -518,16 +519,22 @@ namespace QuantConnect.Orders.Fees
             public decimal FeePerShare { get; }
             public decimal MinimumFee { get; }
             public decimal MaximumFeeRate { get; }
+            public decimal FeeRate { get; }
+            public decimal? MaximumFee { get; }
 
             public EquityFee(string currency,
                 decimal feePerShare,
                 decimal minimumFee,
-                decimal maximumFeeRate)
+                decimal maximumFeeRate,
+                decimal feeRate = 0,
+                decimal? maximumFee = null)
             {
                 Currency = currency;
                 FeePerShare = feePerShare;
                 MinimumFee = minimumFee;
                 MaximumFeeRate = maximumFeeRate;
+                FeeRate = feeRate;
+                MaximumFee = maximumFee;
             }
         }
     }

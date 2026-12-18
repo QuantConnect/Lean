@@ -153,6 +153,10 @@ namespace QuantConnect.Tests.Common.Orders.Fees
 
         [TestCase(1, 0.20, 6)]
         [TestCase(1000, 100, 10)]
+        // 1 basis point of the trade value, not a fee per share: INR 1 per share would be raised to the INR 6 minimum
+        [TestCase(100, 1000, 10)]
+        // 1 basis point of INR 1,000,000 is capped at the INR 20 maximum per order
+        [TestCase(10000, 100, 20)]
         public void IndiaEquityFeeInINR(int quantity, decimal price, decimal expectedFee)
         {
             var security = new QuantConnect.Securities.Equity.Equity(
