@@ -30,6 +30,7 @@ using QuantConnect.Indicators;
 using QuantConnect.Interfaces;
 using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Lean.Engine.HistoricalData;
+using QuantConnect.Lean.Engine.Results;
 using QuantConnect.Lean.Engine.Setup;
 using QuantConnect.Logging;
 using QuantConnect.Orders;
@@ -88,6 +89,10 @@ namespace QuantConnect.Lean.Engine
         {
             var algorithm = default(IAlgorithm);
             var algorithmManager = manager;
+            var initializeComplete = false;
+            var algorithmLoopRunning = false;
+            var workersShutdownChecked = false;
+            var hasStalledWorker = false;
 
             try
             {
@@ -97,9 +102,6 @@ namespace QuantConnect.Lean.Engine
                 Messages.SetAlgorithmLanguage(job.Language);
                 Log.Trace($"Engine.Run(): Resource limits '{job.Controls.CpuAllocation}' CPUs. {job.Controls.RamAllocation} MB RAM.");
                 TextSubscriptionDataSourceReader.SetCacheSize((int)(job.RamAllocation * 0.4));
-
-                //Reset thread holders.
-                var initializeComplete = false;
 
                 //-> Initialize messaging system
                 SystemHandlers.Notify.SetAuthentication(job);
@@ -354,6 +356,7 @@ namespace QuantConnect.Lean.Engine
                         // Execute the Algorithm Code:
                         var complete = isolator.ExecuteWithTimeLimit(AlgorithmHandlers.Setup.MaximumRuntime, algorithmManager.TimeLimit.IsWithinLimit, () =>
                         {
+                            Volatile.Write(ref algorithmLoopRunning, true);
                             try
                             {
                                 //Run Algorithm Job:
@@ -366,6 +369,10 @@ namespace QuantConnect.Lean.Engine
                             {
                                 algorithm.SetRuntimeError(err, "AlgorithmManager.Run");
                                 return;
+                            }
+                            finally
+                            {
+                                Volatile.Write(ref algorithmLoopRunning, false);
                             }
 
                             Log.Trace("Engine.Run(): Exiting Algorithm Manager");
@@ -420,6 +427,14 @@ namespace QuantConnect.Lean.Engine
                     AlgorithmHandlers.RealTime.Exit();
                     dataManager?.RemoveAllSubscriptions();
                     workerThread?.Dispose();
+                    workersShutdownChecked = true;
+                    hasStalledWorker = FlagStalledWorkersIfActive(workerThread, Volatile.Read(ref algorithmLoopRunning));
+                }
+                else if (_liveMode)
+                {
+                    workerThread?.Dispose();
+                    workersShutdownChecked = true;
+                    hasStalledWorker = FlagStalledWorkersIfActive(workerThread, Volatile.Read(ref algorithmLoopRunning));
                 }
 
                 synchronizer.DisposeSafely();
@@ -473,13 +488,47 @@ namespace QuantConnect.Lean.Engine
                 if (_liveMode && algorithmManager.State != AlgorithmStatus.Running && algorithmManager.State != AlgorithmStatus.RuntimeError)
                     SystemHandlers.Api.SetAlgorithmStatus(job.AlgorithmId, algorithmManager.State);
 
+                if (!workersShutdownChecked && _liveMode)
+                {
+                    AlgorithmHandlers.RealTime.Exit();
+                    workerThread?.Dispose();
+                    workersShutdownChecked = true;
+                    hasStalledWorker = FlagStalledWorkersIfActive(workerThread, Volatile.Read(ref algorithmLoopRunning));
+                }
+
                 AlgorithmHandlers.Results.Exit();
                 AlgorithmHandlers.DataFeed.Exit();
                 AlgorithmHandlers.Transactions.Exit();
                 AlgorithmHandlers.RealTime.Exit();
                 AlgorithmHandlers.DataMonitor.Exit();
-                (algorithm as AlgorithmPythonWrapper)?.DisposeSafely();
+                if (!hasStalledWorker)
+                {
+                    (algorithm as AlgorithmPythonWrapper)?.DisposeSafely();
+                }
             }
+        }
+
+        internal bool FlagStalledWorkersIfActive(WorkerThread workerThread, bool algorithmLoopRunning)
+        {
+            if (!_liveMode)
+            {
+                return false;
+            }
+
+            var realTimeActive = AlgorithmHandlers.RealTime != null && AlgorithmHandlers.RealTime.IsActive;
+            var isolatorActive = workerThread != null ? workerThread.IsAlive : algorithmLoopRunning;
+            if (!realTimeActive && !isolatorActive)
+            {
+                return false;
+            }
+
+            Log.Error($"Engine.Run(): Worker thread still active after shutdown wait (RealTime.IsActive={realTimeActive}, IsolatorActive={isolatorActive}); skipping final result sampling and Python algorithm disposal.");
+            if (AlgorithmHandlers.Results is LiveTradingResultHandler liveResultHandler)
+            {
+                liveResultHandler.SkipFinalResultOnExit = true;
+            }
+
+            return true;
         }
 
         /// <summary>

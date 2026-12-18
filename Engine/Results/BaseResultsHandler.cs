@@ -682,7 +682,15 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         protected void StopUpdateRunner()
         {
-            _updateRunner.StopSafely(TimeSpan.FromMinutes(10));
+            StopUpdateRunner(TimeSpan.FromMinutes(10));
+        }
+
+        /// <summary>
+        /// Stops the update runner task with the specified timeout
+        /// </summary>
+        internal void StopUpdateRunner(TimeSpan timeout)
+        {
+            _updateRunner.StopSafely(timeout);
             _updateRunner = null;
         }
 

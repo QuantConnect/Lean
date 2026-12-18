@@ -17,6 +17,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Python.Runtime;
 using QuantConnect.Data.Market;
 using QuantConnect.Interfaces;
@@ -435,7 +436,7 @@ namespace QuantConnect.Securities
         {
             get
             {
-                lock (_totalPortfolioValueLock)
+                using (new PortfolioValueLockScope(_totalPortfolioValueLock))
                 {
                     if (!_isTotalPortfolioValueValid)
                     {
@@ -477,9 +478,9 @@ namespace QuantConnect.Securities
 
                         _isTotalPortfolioValueValid = true;
                     }
-                }
 
-                return _totalPortfolioValue;
+                    return _totalPortfolioValue;
+                }
             }
         }
 
@@ -770,7 +771,7 @@ namespace QuantConnect.Securities
         /// </remarks>
         public virtual void ProcessFills(List<OrderEvent> fills)
         {
-            lock (_totalPortfolioValueLock)
+            using (new PortfolioValueLockScope(_totalPortfolioValueLock))
             {
                 for (var i = 0; i < fills.Count; i++)
                 {
@@ -781,7 +782,59 @@ namespace QuantConnect.Securities
 
                 InvalidateTotalPortfolioValue();
             }
+        }
 
+        /// <summary>
+        /// Acquires <see cref="_totalPortfolioValueLock"/> without causing an AB-BA deadlock with the Python GIL.
+        /// The uncontended and reentrant paths take the monitor immediately with zero allocations; only when
+        /// another thread already holds the monitor does the caller release its GIL (if owned) before waiting,
+        /// then exit the monitor before restoring the GIL on dispose.
+        /// </summary>
+        private ref struct PortfolioValueLockScope
+        {
+            private readonly object _lock;
+            private Py.AllowThreadsIfHeldState _allowThreads;
+            private bool _lockTaken;
+
+            public PortfolioValueLockScope(object lockObject)
+            {
+                _lock = lockObject;
+                _lockTaken = false;
+                _allowThreads = default;
+
+                Monitor.TryEnter(lockObject, ref _lockTaken);
+                if (_lockTaken)
+                {
+                    return;
+                }
+
+                _allowThreads = Py.AllowThreadsIfHeld();
+                try
+                {
+                    Monitor.Enter(lockObject, ref _lockTaken);
+                }
+                catch
+                {
+                    Dispose();
+                    throw;
+                }
+            }
+
+            public void Dispose()
+            {
+                try
+                {
+                    if (_lockTaken)
+                    {
+                        _lockTaken = false;
+                        Monitor.Exit(_lock);
+                    }
+                }
+                finally
+                {
+                    _allowThreads.Dispose();
+                }
+            }
         }
 
         /// <summary>
