@@ -822,6 +822,79 @@ namespace QuantConnect.Tests.Engine.Setup
             }
         }
 
+        [TestCase(true, false, false, 0)]
+        [TestCase(false, false, false, 0)]
+        [TestCase(true, true, false, 3)]
+        [TestCase(false, true, false, 3)]
+        [TestCase(true, true, true, 4)]
+        [TestCase(false, true, true, 4)]
+        public void SetupDoesNotSeedOptionHoldingFromOpenInterest(bool useOpenInterestSubclass, bool includeTrade, bool includeQuote, decimal expectedPrice)
+        {
+            var symbol = Symbol.CreateOption("AAPL", Market.USA, OptionStyle.American, OptionRight.Call, 250m, new DateTime(2050, 1, 21));
+            var yesterdayUtc = DateTime.UtcNow.Date.AddDays(-1);
+
+            Tick openInterest = useOpenInterestSubclass
+                ? new OpenInterest(yesterdayUtc, symbol, 12345m)
+                : new Tick(yesterdayUtc, symbol, 12345m);
+            Assert.AreEqual(TickType.OpenInterest, openInterest.TickType);
+
+            var data = new List<BaseData> { openInterest };
+            if (includeTrade)
+            {
+                data.Add(new TradeBar(yesterdayUtc, symbol, 3m, 3m, 3m, 3m, 10m));
+            }
+            if (includeQuote)
+            {
+                data.Add(new QuoteBar(yesterdayUtc, symbol, new Bar(3.5m, 3.5m, 3.5m, 3.5m), 10m, new Bar(4.5m, 4.5m, 4.5m, 4.5m), 10m));
+            }
+
+            var slices = new List<Slice>
+            {
+                new Slice(yesterdayUtc, data, yesterdayUtc)
+            };
+
+            var algorithm = new TestAlgorithm();
+            algorithm.AddOptionContract(symbol, Resolution.Minute);
+            algorithm.SetHistoryProvider(new CustomSlicesHistoryProvider(symbol, slices));
+
+            var job = GetJob();
+            var resultHandler = new Mock<IResultHandler>();
+            var transactionHandler = new Mock<ITransactionHandler>();
+            var realTimeHandler = new Mock<IRealTimeHandler>();
+            var brokerage = new Mock<IBrokerage>();
+
+            brokerage.Setup(x => x.IsConnected).Returns(true);
+            brokerage.Setup(x => x.AccountBaseCurrency).Returns(Currencies.USD);
+            brokerage.Setup(x => x.GetCashBalance()).Returns(new List<CashAmount>());
+            brokerage.Setup(x => x.GetAccountHoldings()).Returns(new List<Holding>
+            {
+                new Holding { Symbol = symbol, Quantity = 1, AveragePrice = 2m, MarketPrice = 0m }
+            });
+            brokerage.Setup(x => x.GetOpenOrders()).Returns(new List<Order>());
+
+            using var setupHandler = new BrokerageSetupHandler();
+
+            IBrokerageFactory factory;
+            setupHandler.CreateBrokerage(job, algorithm, out factory);
+            factory.Dispose();
+
+            Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(algorithm.DataManager.UniverseSelection, algorithm, brokerage.Object, job, resultHandler.Object,
+                transactionHandler.Object, realTimeHandler.Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
+
+            Assert.IsTrue(algorithm.Portfolio.Securities.TryGetValue(symbol, out var security));
+            Assert.AreEqual(expectedPrice, security.Price);
+            if (expectedPrice == 0)
+            {
+                Assert.IsNull(security.GetLastData());
+                Assert.IsFalse(security.HasData);
+            }
+            else
+            {
+                Assert.IsNotNull(security.GetLastData());
+                Assert.IsTrue(security.HasData);
+            }
+        }
+
         [Test]
         public void AlgorithmTimeIsSetToUtcNowBeforePostInitialize()
         {
