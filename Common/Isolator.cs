@@ -27,12 +27,27 @@ namespace QuantConnect
     /// </summary>
     public class Isolator
     {
+        private volatile Task _workTask;
+
         /// <summary>
         /// Algo cancellation controls - cancel source.
         /// </summary>
         public CancellationTokenSource CancellationTokenSource
         {
             get; private set;
+        }
+
+        /// <summary>
+        /// True while a standalone task started without a <see cref="WorkerThread"/> has not yet completed
+        /// (for example after timing out).
+        /// </summary>
+        internal bool IsTaskRunning
+        {
+            get
+            {
+                var task = _workTask;
+                return task != null && !task.IsCompleted;
+            }
         }
 
         /// <summary>
@@ -59,11 +74,18 @@ namespace QuantConnect
         {
             workerThread?.Add(codeBlock);
 
-            var task = workerThread == null
+            Task task;
+            if (workerThread == null)
+            {
                 //Launch task
-                ? Task.Factory.StartNew(codeBlock, CancellationTokenSource.Token)
+                task = Task.Factory.StartNew(codeBlock, CancellationTokenSource.Token);
+                _workTask = task;
+            }
+            else
+            {
                 // wrapper task so we can reuse MonitorTask
-                : Task.Factory.StartNew(() => workerThread.FinishedWorkItem.WaitOne(), CancellationTokenSource.Token);
+                task = Task.Factory.StartNew(() => workerThread.FinishedWorkItem.WaitOne(), CancellationTokenSource.Token);
+            }
             try
             {
                 return MonitorTask(task, timeSpan, withinCustomLimits, memoryCap, sleepIntervalMillis);

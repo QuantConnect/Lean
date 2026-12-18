@@ -15,7 +15,9 @@
 */
 
 using System;
+using System.Runtime.InteropServices;
 using System.Threading;
+using Python.Runtime;
 using QuantConnect.Configuration;
 using QuantConnect.Lean.Engine;
 using QuantConnect.Logging;
@@ -32,6 +34,8 @@ namespace QuantConnect.Lean.Launcher
         private static LeanEngineAlgorithmHandlers leanEngineAlgorithmHandlers;
         private static AlgorithmNodePacket job;
         private static AlgorithmManager algorithmManager;
+        internal static bool HasStalledWorker { get; set; }
+        internal static TimeSpan PythonShutdownTimeout { get; set; } = TimeSpan.FromSeconds(10);
 
         static Program()
         {
@@ -98,6 +102,7 @@ namespace QuantConnect.Lean.Launcher
                 Exit(1);
             }
 
+            Engine.Engine engine = null;
             try
             {
                 // Set our exit handler for the algorithm
@@ -110,11 +115,12 @@ namespace QuantConnect.Lean.Launcher
 
                 OS.Initialize();
 
-                var engine = new Engine.Engine(leanEngineSystemHandlers, leanEngineAlgorithmHandlers, Globals.LiveMode);
+                engine = new Engine.Engine(leanEngineSystemHandlers, leanEngineAlgorithmHandlers, Globals.LiveMode);
                 engine.Run(job, algorithmManager, assemblyPath, WorkerThread.Instance);
             }
             finally
             {
+                HasStalledWorker = engine?.HasStalledWorker ?? false;
                 var algorithmStatus = algorithmManager?.State ?? AlgorithmStatus.DeployError;
 
                 Exit(algorithmStatus != AlgorithmStatus.Completed ? 1 : 0);
@@ -145,19 +151,75 @@ namespace QuantConnect.Lean.Launcher
             leanEngineSystemHandlers.DisposeSafely();
             leanEngineAlgorithmHandlers.DisposeSafely();
             OS.Dispose();
-            try
+
+            var skipPythonShutdown = HasStalledWorker && PythonEngine.IsInitialized;
+            var terminateImmediately = skipPythonShutdown;
+            if (!skipPythonShutdown)
             {
-                var isolator = new Isolator();
-                isolator.ExecuteWithTimeLimit(TimeSpan.FromSeconds(10), PythonInitializer.Shutdown, -1);
+                try
+                {
+                    var isolator = new Isolator();
+                    terminateImmediately = !isolator.ExecuteWithTimeLimit(PythonShutdownTimeout, PythonInitializer.Shutdown, -1)
+                        && PythonEngine.IsInitialized;
+                }
+                catch (Exception ex)
+                {
+                    terminateImmediately = PythonEngine.IsInitialized;
+                    Log.Error(ex, $"Failed to shutdown python");
+                }
             }
-            catch (Exception ex)
+            else
             {
-                Log.Error(ex, $"Failed to shutdown python");
+                Log.Error("Program.Exit(): Skipping Python shutdown because a worker thread is still active.");
             }
 
             Log.Trace("Program.Main(): Exiting Lean...");
             Log.LogHandler.DisposeSafely();
+            if (terminateImmediately)
+            {
+                // PythonEngine.Shutdown did not complete, so its AppDomain.ProcessExit handler is still
+                // registered and Environment.Exit would block indefinitely waiting for the same GIL.
+                TerminateImmediately(exitCode);
+            }
             Environment.Exit(exitCode);
+        }
+
+        private static void TerminateImmediately(int exitCode)
+        {
+            try
+            {
+                Console.Out.Flush();
+                Console.Error.Flush();
+            }
+            catch
+            {
+                // Best-effort flush before immediate termination
+            }
+
+            if (OperatingSystem.IsWindows())
+            {
+                NativeMethods.TerminateProcess(NativeMethods.GetCurrentProcess(), unchecked((uint)exitCode));
+            }
+            else
+            {
+                NativeMethods.Exit(exitCode);
+            }
+        }
+
+        private static class NativeMethods
+        {
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [DllImport("kernel32.dll")]
+            public static extern IntPtr GetCurrentProcess();
+
+            [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+            [DllImport("kernel32.dll")]
+            [return: MarshalAs(UnmanagedType.Bool)]
+            public static extern bool TerminateProcess(IntPtr processHandle, uint exitCode);
+
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+            [DllImport("libc", EntryPoint = "_exit")]
+            public static extern void Exit(int status);
         }
     }
 }

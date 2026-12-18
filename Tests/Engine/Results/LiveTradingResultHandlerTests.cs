@@ -36,6 +36,13 @@ using QuantConnect.Lean.Engine.TransactionHandlers;
 using QuantConnect.Tests.Common.Data.UniverseSelection;
 using QuantConnect.Data.Custom.IconicTypes;
 using System.Collections.Generic;
+using Moq;
+using Python.Runtime;
+using QuantConnect.Lean.Engine;
+using QuantConnect.Lean.Engine.RealTime;
+using QuantConnect.Lean.Engine.Server;
+using QuantConnect.Lean.Engine.Setup;
+using QuantConnect.Python;
 using QuantConnect.Util;
 
 namespace QuantConnect.Tests.Engine.Results
@@ -819,6 +826,605 @@ namespace QuantConnect.Tests.Engine.Results
             {
                 return string.Empty;
             }
+        }
+
+        [Test]
+        public void RepeatedExitWithStalledWorkerHoldingPortfolioLockFlushesLogsWithoutHanging()
+        {
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var transactionHandler = new BacktestingTransactionHandler();
+            var resultHandler = new TestableStalledExitResultHandler();
+            resultHandler.Initialize(new(new LiveNodePacket(), messaging, null, transactionHandler, null));
+
+            var algorithm = new AlgorithmStub();
+            var utcNow = new DateTime(2025, 1, 2, 15, 0, 0);
+            algorithm.SetDateTime(utcNow);
+            algorithm.SetLiveMode(true);
+            var cfd = algorithm.AddCfd("SPX500USD", Resolution.Minute, Market.Oanda);
+            cfd.SetMarketPrice(new Tick(utcNow, cfd.Symbol, 110m, 110m, 110m));
+            cfd.Holdings.SetHoldings(100m, 1m);
+            algorithm.Portfolio.InvalidateTotalPortfolioValue();
+
+            resultHandler.SetAlgorithm(algorithm, 100000m);
+
+            using var workerHoldingMonitor = new ManualResetEventSlim(false);
+            using var releaseWorker = new ManualResetEventSlim(false);
+
+            cfd.PortfolioModel = new BlockingPortfolioModel(workerHoldingMonitor, releaseWorker);
+
+            var stalledWorker = new Thread(() =>
+            {
+                algorithm.Portfolio.ProcessFills(new List<OrderEvent>
+                {
+                    new(1, cfd.Symbol, utcNow, OrderStatus.Filled, OrderDirection.Buy, 100m, 0m, OrderFee.Zero)
+                });
+            })
+            {
+                IsBackground = true
+            };
+
+            try
+            {
+                stalledWorker.Start();
+                Assert.IsTrue(workerHoldingMonitor.Wait(TimeSpan.FromSeconds(5)), "Worker did not acquire portfolio lock");
+
+                algorithm.Log("buffered algorithm log");
+                resultHandler.LogMessage("runtime timeout");
+                resultHandler.SkipFinalResultOnExit = true;
+
+                // Simulate Engine.Run calling Exit() normally and again in finally while the worker still holds the monitor
+                var exitCompleted = System.Threading.Tasks.Task.Run(() =>
+                {
+                    resultHandler.Exit();
+                    resultHandler.Exit();
+                }).Wait(TimeSpan.FromSeconds(5));
+
+                Assert.IsTrue(exitCompleted, "Repeated LiveTradingResultHandler.Exit() hung while worker held portfolio lock");
+                Assert.AreEqual(0, resultHandler.ProcessSynchronousEventsCount);
+                Assert.AreEqual(0, resultHandler.StoreResultCount);
+                Assert.IsFalse(resultHandler.IsActive);
+                Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("buffered algorithm log")));
+                Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("runtime timeout")));
+            }
+            finally
+            {
+                releaseWorker.Set();
+                stalledWorker.Join(TimeSpan.FromSeconds(5));
+                transactionHandler.Exit();
+            }
+        }
+
+        [Test]
+        public void NormalExitWithoutStalledWorkerPreservesFinalSamplingAndResult()
+        {
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var transactionHandler = new BacktestingTransactionHandler();
+            var resultHandler = new TestableStalledExitResultHandler();
+            resultHandler.Initialize(new(new LiveNodePacket(), messaging, null, transactionHandler, null));
+
+            var algorithm = new AlgorithmStub();
+            algorithm.SetDateTime(new DateTime(2025, 1, 2, 15, 0, 0));
+            algorithm.AddEquity("SPY");
+            resultHandler.SetAlgorithm(algorithm, 100000m);
+
+            resultHandler.LogMessage("normal shutdown");
+            resultHandler.Exit();
+            resultHandler.Exit();
+
+            Assert.AreEqual(1, resultHandler.ProcessSynchronousEventsCount);
+            Assert.AreEqual(1, resultHandler.StoreResultCount);
+            Assert.IsFalse(resultHandler.IsActive);
+            Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("normal shutdown")));
+
+            transactionHandler.Exit();
+        }
+
+        [TestCase(true, true, false, false, true)]
+        [TestCase(true, false, true, false, true)]
+        [TestCase(true, false, false, true, true)]
+        [TestCase(true, false, false, false, false)]
+        [TestCase(false, true, true, true, false)]
+        public void EngineFlagsStalledWorkersInLiveModeOnly(
+            bool liveMode,
+            bool realTimeActive,
+            bool workerThreadAlive,
+            bool algorithmLoopRunning,
+            bool expectedFlagged)
+        {
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var resultHandler = new TestableStalledExitResultHandler();
+            var realTimeHandler = new StubRealTimeHandler(realTimeActive);
+            var systemHandlers = new LeanEngineSystemHandlers(
+                Mock.Of<IJobQueueHandler>(),
+                Mock.Of<IApi>(),
+                messaging,
+                Mock.Of<ILeanManager>());
+            var algorithmHandlers = new LeanEngineAlgorithmHandlers(
+                resultHandler,
+                Mock.Of<ISetupHandler>(),
+                Mock.Of<IDataFeed>(),
+                Mock.Of<ITransactionHandler>(),
+                realTimeHandler,
+                Mock.Of<IMapFileProvider>(),
+                Mock.Of<IFactorFileProvider>(),
+                Mock.Of<IDataProvider>(),
+                Mock.Of<IObjectStore>(),
+                Mock.Of<IDataPermissionManager>(),
+                liveMode);
+
+            var engine = new QuantConnect.Lean.Engine.Engine(systemHandlers, algorithmHandlers, liveMode);
+
+            using var workerStarted = new ManualResetEventSlim(false);
+            using var releaseWorker = new ManualResetEventSlim(false);
+            StubWorkerThread workerThread = null;
+
+            try
+            {
+                if (workerThreadAlive)
+                {
+                    workerThread = new StubWorkerThread();
+                    workerThread.Add(() =>
+                    {
+                        workerStarted.Set();
+                        releaseWorker.Wait(TimeSpan.FromSeconds(10));
+                    });
+                    Assert.IsTrue(workerStarted.Wait(TimeSpan.FromSeconds(5)));
+                    workerThread.Dispose();
+                    Assert.IsTrue(workerThread.IsAlive);
+                }
+                else if (!algorithmLoopRunning)
+                {
+                    workerThread = new StubWorkerThread();
+                    workerThread.Dispose();
+                    Assert.IsFalse(workerThread.IsAlive);
+                }
+
+                var flagged = engine.FlagStalledWorkersIfActive(workerThread, algorithmLoopRunning);
+
+                Assert.AreEqual(expectedFlagged, flagged);
+                Assert.AreEqual(expectedFlagged, engine.HasStalledWorker);
+                Assert.AreEqual(expectedFlagged, resultHandler.SkipFinalResultOnExit);
+            }
+            finally
+            {
+                releaseWorker.Set();
+                workerThread?.Dispose();
+            }
+        }
+
+        [Test]
+        public void TimedOutSetupInitializationTaskFlagsStalledWorkerAndAvoidsExitHang()
+        {
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            using var feeModelEntered = new ManualResetEventSlim(false);
+            using var releaseFeeModel = new ManualResetEventSlim(false);
+
+            var utcNow = new DateTime(2025, 1, 2, 15, 0, 0);
+            var blockingAlgorithm = new SetupBlockingAlgorithm(utcNow, new UninterruptibleBlockingFeeModel(feeModelEntered, releaseFeeModel));
+            var setupHandler = new BrokerageSetupHandler
+            {
+                InitializationTimeout = TimeSpan.FromMilliseconds(200)
+            };
+            var resultHandler = new TestableStalledExitResultHandler();
+            var transactionHandler = new BacktestingTransactionHandler();
+            var realTimeHandler = new StubRealTimeHandler(isActive: false);
+            var liveJob = new LiveNodePacket { Brokerage = "PaperBrokerage", Controls = new Controls { RamAllocation = 1024 } };
+            resultHandler.Initialize(new(liveJob, messaging, null, transactionHandler, null));
+            resultHandler.SetAlgorithm(blockingAlgorithm, 100000m);
+
+            var brokerage = setupHandler.CreateBrokerage(liveJob, blockingAlgorithm, out _);
+            var systemHandlers = new LeanEngineSystemHandlers(
+                Mock.Of<IJobQueueHandler>(),
+                Mock.Of<IApi>(),
+                messaging,
+                Mock.Of<ILeanManager>());
+            var algorithmHandlers = new LeanEngineAlgorithmHandlers(
+                resultHandler,
+                setupHandler,
+                Mock.Of<IDataFeed>(),
+                transactionHandler,
+                realTimeHandler,
+                Mock.Of<IMapFileProvider>(),
+                Mock.Of<IFactorFileProvider>(),
+                Mock.Of<IDataProvider>(),
+                Mock.Of<IObjectStore>(),
+                Mock.Of<IDataPermissionManager>(),
+                liveMode: true);
+            var engine = new QuantConnect.Lean.Engine.Engine(systemHandlers, algorithmHandlers, liveMode: true);
+
+            using var disposedWorker = new StubWorkerThread();
+            disposedWorker.Dispose();
+            Assert.IsFalse(disposedWorker.IsAlive);
+
+            try
+            {
+                var setupResult = setupHandler.Setup(new SetupHandlerParameters(
+                    blockingAlgorithm.DataManager.UniverseSelection, blockingAlgorithm, brokerage, liveJob, resultHandler, transactionHandler,
+                    realTimeHandler, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider));
+
+                Assert.IsFalse(setupResult);
+                Assert.IsTrue(feeModelEntered.Wait(TimeSpan.FromSeconds(5)), "Setup task did not enter blocking fee model");
+                Assert.IsTrue(setupHandler.HasActiveWork);
+
+                Assert.IsTrue(engine.FlagStalledWorkersIfActive(disposedWorker, algorithmLoopRunning: false));
+                Assert.IsTrue(engine.HasStalledWorker);
+                Assert.IsTrue(resultHandler.SkipFinalResultOnExit);
+
+                blockingAlgorithm.Log("buffered setup timeout log");
+                resultHandler.LogMessage("setup timed out");
+
+                var exitCompleted = System.Threading.Tasks.Task.Run(() =>
+                {
+                    resultHandler.Exit();
+                    resultHandler.Exit();
+                }).Wait(TimeSpan.FromSeconds(5));
+
+                Assert.IsTrue(exitCompleted, "LiveTradingResultHandler.Exit() hung while timed-out setup task held portfolio lock");
+                Assert.AreEqual(0, resultHandler.ProcessSynchronousEventsCount);
+                Assert.AreEqual(0, resultHandler.StoreResultCount);
+                Assert.IsFalse(resultHandler.IsActive);
+                Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("buffered setup timeout log")));
+                Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("setup timed out")));
+            }
+            finally
+            {
+                releaseFeeModel.Set();
+                SpinWait.SpinUntil(() => !setupHandler.HasActiveWork, TimeSpan.FromSeconds(5));
+                brokerage?.Dispose();
+                setupHandler.Dispose();
+                transactionHandler.Exit();
+            }
+
+            Assert.IsFalse(setupHandler.HasActiveWork);
+
+            // Clean setup stop must NOT skip final results
+            var cleanResultHandler = new TestableStalledExitResultHandler();
+            var cleanSetupHandler = new BrokerageSetupHandler();
+            var cleanTransactionHandler = new BacktestingTransactionHandler();
+            var cleanAlgorithm = new SetupBlockingAlgorithm(utcNow, new ConstantFeeModel(0m));
+            cleanResultHandler.Initialize(new(liveJob, messaging, null, cleanTransactionHandler, null));
+            cleanResultHandler.SetAlgorithm(cleanAlgorithm, 100000m);
+
+            var cleanBrokerage = cleanSetupHandler.CreateBrokerage(liveJob, cleanAlgorithm, out _);
+            try
+            {
+                var cleanHandlers = new LeanEngineAlgorithmHandlers(
+                    cleanResultHandler,
+                    cleanSetupHandler,
+                    Mock.Of<IDataFeed>(),
+                    cleanTransactionHandler,
+                    new StubRealTimeHandler(isActive: false),
+                    Mock.Of<IMapFileProvider>(),
+                    Mock.Of<IFactorFileProvider>(),
+                    Mock.Of<IDataProvider>(),
+                    Mock.Of<IObjectStore>(),
+                    Mock.Of<IDataPermissionManager>(),
+                    liveMode: true);
+                var cleanEngine = new QuantConnect.Lean.Engine.Engine(systemHandlers, cleanHandlers, liveMode: true);
+
+                var cleanSetupResult = cleanSetupHandler.Setup(new SetupHandlerParameters(
+                    cleanAlgorithm.DataManager.UniverseSelection, cleanAlgorithm, cleanBrokerage, liveJob, cleanResultHandler, cleanTransactionHandler,
+                    new StubRealTimeHandler(isActive: false), TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider));
+                Assert.IsTrue(cleanSetupResult, string.Join("; ", cleanSetupHandler.Errors));
+                Assert.IsFalse(cleanSetupHandler.HasActiveWork);
+                Assert.IsFalse(cleanEngine.FlagStalledWorkersIfActive(disposedWorker, algorithmLoopRunning: false));
+                Assert.IsFalse(cleanResultHandler.SkipFinalResultOnExit);
+
+                cleanResultHandler.Exit();
+                Assert.AreEqual(1, cleanResultHandler.ProcessSynchronousEventsCount);
+                Assert.AreEqual(1, cleanResultHandler.StoreResultCount);
+            }
+            finally
+            {
+                cleanBrokerage?.Dispose();
+                cleanSetupHandler.Dispose();
+                cleanTransactionHandler.Exit();
+            }
+        }
+
+        [Test]
+        public void OrderRequestProcessingPoolWorkerSurvivingInterruptFlagsStalledWorkerAndAvoidsExitHang()
+        {
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            using var feeModelEntered = new ManualResetEventSlim(false);
+            using var releaseFeeModel = new ManualResetEventSlim(false);
+
+            var utcNow = new DateTime(2025, 1, 2, 15, 0, 0);
+            var algorithm = new AlgorithmStub();
+            algorithm.SetDateTime(utcNow);
+            algorithm.SetLiveMode(true);
+            var cfd = algorithm.AddCfd("SPX500USD", Resolution.Minute, Market.Oanda);
+            cfd.SetMarketPrice(new Tick(utcNow, cfd.Symbol, 110m, 110m, 110m));
+            cfd.Holdings.SetHoldings(100m, 1m);
+            cfd.SetFeeModel(new UninterruptibleBlockingFeeModel(feeModelEntered, releaseFeeModel));
+            algorithm.Portfolio.InvalidateTotalPortfolioValue();
+
+            var resultHandler = new TestableStalledExitResultHandler();
+            var transactionHandler = new MarginReadingBrokerageTransactionHandler(algorithm);
+            var realTimeHandler = new StubRealTimeHandler(isActive: false);
+            var liveJob = new LiveNodePacket();
+            resultHandler.Initialize(new(liveJob, messaging, null, transactionHandler, null));
+            resultHandler.SetAlgorithm(algorithm, 100000m);
+
+            using var brokerage = new BacktestingBrokerage(algorithm);
+            transactionHandler.Initialize(algorithm, brokerage, resultHandler);
+            transactionHandler.ProcessingPool.ShutdownTimeout = TimeSpan.FromMilliseconds(100);
+            transactionHandler.ProcessingPool.InterruptTimeout = TimeSpan.FromMilliseconds(100);
+
+            var systemHandlers = new LeanEngineSystemHandlers(
+                Mock.Of<IJobQueueHandler>(),
+                Mock.Of<IApi>(),
+                messaging,
+                Mock.Of<ILeanManager>());
+            var algorithmHandlers = new LeanEngineAlgorithmHandlers(
+                resultHandler,
+                Mock.Of<ISetupHandler>(),
+                Mock.Of<IDataFeed>(),
+                transactionHandler,
+                realTimeHandler,
+                Mock.Of<IMapFileProvider>(),
+                Mock.Of<IFactorFileProvider>(),
+                Mock.Of<IDataProvider>(),
+                Mock.Of<IObjectStore>(),
+                Mock.Of<IDataPermissionManager>(),
+                liveMode: true);
+            var engine = new QuantConnect.Lean.Engine.Engine(systemHandlers, algorithmHandlers, liveMode: true);
+
+            using var disposedWorker = new StubWorkerThread();
+            disposedWorker.Dispose();
+            Assert.IsFalse(disposedWorker.IsAlive);
+
+            try
+            {
+                var orderRequest = new SubmitOrderRequest(OrderType.Market, cfd.Symbol.SecurityType, cfd.Symbol, 1m, 0m, 0m, utcNow, string.Empty);
+                orderRequest.SetOrderId(1);
+                var order = Order.CreateOrder(orderRequest);
+                transactionHandler.ProcessingPool.Dispatch(orderRequest, order);
+
+                Assert.IsTrue(feeModelEntered.Wait(TimeSpan.FromSeconds(5)), "Transaction worker did not enter MarginRemaining fee model");
+
+                // Pool shuts down past ShutdownTimeout + InterruptTimeout and marks IsActive = false even though the worker survived
+                transactionHandler.Exit();
+                Assert.IsFalse(transactionHandler.IsActive);
+                Assert.IsTrue(transactionHandler.HasAliveWorkers);
+
+                Assert.IsTrue(engine.FlagStalledWorkersIfActive(disposedWorker, algorithmLoopRunning: false));
+                Assert.IsTrue(engine.HasStalledWorker);
+                Assert.IsTrue(resultHandler.SkipFinalResultOnExit);
+
+                algorithm.Log("buffered transaction timeout log");
+                resultHandler.LogMessage("transaction worker survived interrupt");
+
+                var exitCompleted = System.Threading.Tasks.Task.Run(() =>
+                {
+                    resultHandler.Exit();
+                    resultHandler.Exit();
+                }).Wait(TimeSpan.FromSeconds(5));
+
+                Assert.IsTrue(exitCompleted, "LiveTradingResultHandler.Exit() hung while surviving transaction worker held portfolio lock");
+                Assert.AreEqual(0, resultHandler.ProcessSynchronousEventsCount);
+                Assert.AreEqual(0, resultHandler.StoreResultCount);
+                Assert.IsFalse(resultHandler.IsActive);
+                Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("buffered transaction timeout log")));
+                Assert.IsTrue(resultHandler.SavedLogs.Any(line => line.Contains("transaction worker survived interrupt")));
+            }
+            finally
+            {
+                releaseFeeModel.Set();
+                SpinWait.SpinUntil(() => !transactionHandler.HasAliveWorkers, TimeSpan.FromSeconds(5));
+            }
+
+            Assert.IsFalse(transactionHandler.HasAliveWorkers);
+
+            // Clean transaction pool stop must NOT skip final results
+            var cleanResultHandler = new TestableStalledExitResultHandler();
+            var cleanTransactionHandler = new MarginReadingBrokerageTransactionHandler(algorithm);
+            cleanResultHandler.Initialize(new(liveJob, messaging, null, cleanTransactionHandler, null));
+            cleanResultHandler.SetAlgorithm(algorithm, 100000m);
+            cleanTransactionHandler.Initialize(algorithm, brokerage, cleanResultHandler);
+            cleanTransactionHandler.Exit();
+
+            var cleanHandlers = new LeanEngineAlgorithmHandlers(
+                cleanResultHandler,
+                Mock.Of<ISetupHandler>(),
+                Mock.Of<IDataFeed>(),
+                cleanTransactionHandler,
+                new StubRealTimeHandler(isActive: false),
+                Mock.Of<IMapFileProvider>(),
+                Mock.Of<IFactorFileProvider>(),
+                Mock.Of<IDataProvider>(),
+                Mock.Of<IObjectStore>(),
+                Mock.Of<IDataPermissionManager>(),
+                liveMode: true);
+            var cleanEngine = new QuantConnect.Lean.Engine.Engine(systemHandlers, cleanHandlers, liveMode: true);
+
+            Assert.IsFalse(cleanTransactionHandler.HasAliveWorkers);
+            Assert.IsFalse(cleanEngine.FlagStalledWorkersIfActive(disposedWorker, algorithmLoopRunning: false));
+            Assert.IsFalse(cleanResultHandler.SkipFinalResultOnExit);
+
+            cleanResultHandler.Exit();
+            Assert.AreEqual(1, cleanResultHandler.ProcessSynchronousEventsCount);
+            Assert.AreEqual(1, cleanResultHandler.StoreResultCount);
+        }
+
+        [TestCase(false, 0)]
+        [TestCase(true, 1)]
+        public void ProgramExitTerminatesWithinTimeoutWhenStalledWorkerHoldsGil(bool hasStalledWorkerFlag, int exitCode)
+        {
+            var timeout = hasStalledWorkerFlag ? TimeSpan.FromSeconds(10) : TimeSpan.FromSeconds(20);
+            var (stdout, stderr) = IsolatedTestRunner.RunInChildProcess(
+                "launcher-exit-stalled-gil",
+                timeout,
+                expectedExitCode: exitCode,
+                hasStalledWorkerFlag.ToString(),
+                exitCode.ToStringInvariant());
+
+            StringAssert.DoesNotContain("PYTHON_SHUTDOWN_HANDLER_CALLED", stdout);
+            StringAssert.DoesNotContain("PYTHON_SHUTDOWN_HANDLER_CALLED", stderr);
+        }
+
+        internal static void RunProgramExitStalledGilChild(bool hasStalledWorkerFlag, int exitCode)
+        {
+            PythonInitializer.Initialize();
+
+            PythonEngine.AddShutdownHandler(() =>
+            {
+                Console.Error.WriteLine("PYTHON_SHUTDOWN_HANDLER_CALLED");
+            });
+
+            using var workerEnteredGil = new ManualResetEventSlim(false);
+            WorkerThread.Instance.Add(() =>
+            {
+                using (Py.GIL())
+                {
+                    workerEnteredGil.Set();
+                    Thread.Sleep(Timeout.Infinite);
+                }
+            });
+
+            Assert.IsTrue(workerEnteredGil.Wait(TimeSpan.FromSeconds(5)), "WorkerThread did not acquire GIL");
+            WorkerThread.Instance.Dispose();
+            Assert.IsTrue(WorkerThread.Instance.IsAlive);
+
+            QuantConnect.Lean.Launcher.Program.HasStalledWorker = hasStalledWorkerFlag;
+            QuantConnect.Lean.Launcher.Program.Exit(exitCode);
+        }
+
+        private sealed class SetupBlockingAlgorithm : AlgorithmStub
+        {
+            private readonly DateTime _utcNow;
+            private readonly IFeeModel _feeModel;
+
+            public SetupBlockingAlgorithm(DateTime utcNow, IFeeModel feeModel)
+                : base(createDataManager: false)
+            {
+                _utcNow = utcNow;
+                _feeModel = feeModel;
+                DataManager = new DataManagerStub(new TestDataFeed(), this);
+                SubscriptionManager.SetDataManager(DataManager);
+            }
+
+            public override void Initialize()
+            {
+                SetDateTime(_utcNow);
+                var cfd = AddCfd("SPX500USD", Resolution.Minute, Market.Oanda);
+                cfd.SetMarketPrice(new Tick(_utcNow, cfd.Symbol, 110m, 110m, 110m));
+                cfd.Holdings.SetHoldings(100m, 1m);
+                cfd.SetFeeModel(_feeModel);
+                Portfolio.InvalidateTotalPortfolioValue();
+                _ = Portfolio.TotalPortfolioValue;
+            }
+        }
+
+        private sealed class UninterruptibleBlockingFeeModel : FeeModel
+        {
+            private readonly ManualResetEventSlim _entered;
+            private readonly ManualResetEventSlim _release;
+
+            public UninterruptibleBlockingFeeModel(ManualResetEventSlim entered, ManualResetEventSlim release)
+            {
+                _entered = entered;
+                _release = release;
+            }
+
+            public override OrderFee GetOrderFee(OrderFeeParameters parameters)
+            {
+                _entered.Set();
+                while (!_release.IsSet)
+                {
+                    try
+                    {
+                        _release.Wait(TimeSpan.FromSeconds(10));
+                    }
+                    catch (ThreadInterruptedException)
+                    {
+                        // Simulate a worker that survives interruption (for example blocked in native code)
+                    }
+                }
+                return OrderFee.Zero;
+            }
+        }
+
+        private sealed class MarginReadingBrokerageTransactionHandler : BrokerageTransactionHandler
+        {
+            private readonly IAlgorithm _algorithm;
+
+            public MarginReadingBrokerageTransactionHandler(IAlgorithm algorithm)
+            {
+                _algorithm = algorithm;
+            }
+
+            protected override bool SynchronousProcessing => false;
+
+            protected override bool ConcurrencyEnabled => false;
+
+            public override void HandleOrderRequest(OrderRequest request)
+            {
+                _ = _algorithm.Portfolio.MarginRemaining;
+            }
+        }
+
+        private sealed class BlockingPortfolioModel : SecurityPortfolioModel
+        {
+            private readonly ManualResetEventSlim _entered;
+            private readonly ManualResetEventSlim _release;
+
+            public BlockingPortfolioModel(ManualResetEventSlim entered, ManualResetEventSlim release)
+            {
+                _entered = entered;
+                _release = release;
+            }
+
+            public override void ProcessFill(SecurityPortfolioManager portfolio, Security security, OrderEvent fill)
+            {
+                _entered.Set();
+                _release.Wait(TimeSpan.FromSeconds(10));
+            }
+        }
+
+        private sealed class TestableStalledExitResultHandler : LiveTradingResultHandler
+        {
+            private int _processSynchronousEventsCount;
+            private int _storeResultCount;
+            private readonly List<string> _savedLogs = new();
+
+            public int ProcessSynchronousEventsCount => Volatile.Read(ref _processSynchronousEventsCount);
+            public int StoreResultCount => Volatile.Read(ref _storeResultCount);
+            public IReadOnlyList<string> SavedLogs => _savedLogs;
+
+            internal override TimeSpan StalledWorkerExitTimeout => TimeSpan.FromMilliseconds(300);
+
+            public override void ProcessSynchronousEvents(bool forceProcess = false)
+            {
+                Interlocked.Increment(ref _processSynchronousEventsCount);
+                base.ProcessSynchronousEvents(forceProcess);
+            }
+
+            protected override void StoreResult(Packet packet)
+            {
+                Interlocked.Increment(ref _storeResultCount);
+            }
+
+            public override string SaveLogs(string id, List<LogEntry> logs)
+            {
+                lock (_savedLogs)
+                {
+                    _savedLogs.AddRange(logs.Select(entry => entry.Message));
+                }
+                return string.Empty;
+            }
+        }
+
+        private sealed class StubRealTimeHandler : BacktestingRealTimeHandler
+        {
+            public StubRealTimeHandler(bool isActive)
+            {
+                IsActive = isActive;
+            }
+        }
+
+        private sealed class StubWorkerThread : WorkerThread
+        {
         }
 
         private class TestDataFeed : IDataFeed

@@ -42,6 +42,11 @@ namespace QuantConnect.Util
         public AutoResetEvent FinishedWorkItem { get; }
 
         /// <summary>
+        /// True while the underlying worker thread is still running
+        /// </summary>
+        internal virtual bool IsAlive => _workerThread.IsAlive;
+
+        /// <summary>
         /// Creates a new instance, which internally launches a new worker thread
         /// </summary>
         /// <remarks><see cref="Dispose"/></remarks>

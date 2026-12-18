@@ -273,6 +273,16 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         public bool IsActive => _threadPool?.IsActive ?? false;
 
         /// <summary>
+        /// True while any transaction worker thread is still alive (including one that survived interruption during shutdown).
+        /// </summary>
+        internal bool HasAliveWorkers => _threadPool?.HasAliveWorkers ?? false;
+
+        /// <summary>
+        /// Exposes the underlying request processing pool for tests.
+        /// </summary>
+        internal OrderRequestProcessingPool ProcessingPool => _threadPool;
+
+        /// <summary>
         /// Create and start the transaction thread, who will be in charge of processing
         /// the order requests
         /// </summary>
