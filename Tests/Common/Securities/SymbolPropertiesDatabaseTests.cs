@@ -50,6 +50,19 @@ namespace QuantConnect.Tests.Common.Securities
         }
 
         [Test]
+        public void LoadsE3GFutureSymbolProperties()
+        {
+            var db = SymbolPropertiesDatabase.FromDataFolder();
+            var symbol = Symbol.Create("E3G", SecurityType.Future, Market.CME);
+            var properties = db.GetSymbolProperties(Market.CME, symbol, SecurityType.Future, Currencies.USD);
+
+            Assert.AreEqual("EUR", properties.QuoteCurrency);
+            Assert.AreEqual("E-mini S&P Europe 350 ESG Index Futures", properties.Description);
+            Assert.AreEqual(500m, properties.ContractMultiplier);
+            Assert.AreEqual(0.05m, properties.MinimumPriceVariation);
+        }
+
+        [Test]
         public void LoadsMinimumOrderSize()
         {
             var db = SymbolPropertiesDatabase.FromDataFolder();
