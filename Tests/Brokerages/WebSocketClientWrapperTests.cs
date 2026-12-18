@@ -14,7 +14,10 @@
 */
 
 using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Net.WebSockets;
@@ -135,6 +138,11 @@ namespace QuantConnect.Tests.Brokerages
                                 stalledRequestArrived.Set();
                                 // Withhold the HTTP 101 upgrade response until explicitly released after recovery
                                 await releaseStalledHandshake.Task.ConfigureAwait(false);
+                                if (serverCts.IsCancellationRequested)
+                                {
+                                    context.Response.Abort();
+                                    return;
+                                }
                                 var stalledWs = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
                                 stalledWs.Dispose();
                                 return;
@@ -223,9 +231,485 @@ namespace QuantConnect.Tests.Brokerages
             }
             finally
             {
-                releaseStalledHandshake.TrySetResult(true);
                 serverCts.Cancel();
-                server.Stop();
+                releaseStalledHandshake.TrySetResult(true);
+                server.Abort();
+                serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        [Test]
+        public void SendImmediatelyAfterConnectWaitsForSlowHandshakeAndDeliversOnSameConnection()
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            using var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+
+            using var serverCts = new CancellationTokenSource();
+            var receivedMessages = new ConcurrentQueue<string>();
+            using var twoMessagesReceived = new ManualResetEventSlim();
+            var acceptedConnections = 0;
+
+            var serverTask = Task.Run(async () =>
+            {
+                while (!serverCts.IsCancellationRequested)
+                {
+                    HttpListenerContext context;
+                    try
+                    {
+                        context = await server.GetContextAsync().ConfigureAwait(false);
+                    }
+                    catch (HttpListenerException)
+                    {
+                        break;
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            // Delay HTTP 101 upgrade so caller's Send() arrives while ConnectAsync is still in flight
+                            await Task.Delay(300, serverCts.Token).ConfigureAwait(false);
+                            var ws = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                            Interlocked.Increment(ref acceptedConnections);
+                            using (ws)
+                            {
+                                var buffer = new byte[1024];
+                                while (ws.State == WebSocketState.Open && !serverCts.IsCancellationRequested)
+                                {
+                                    var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), serverCts.Token).ConfigureAwait(false);
+                                    if (result.MessageType == WebSocketMessageType.Close)
+                                    {
+                                        break;
+                                    }
+
+                                    receivedMessages.Enqueue(Encoding.UTF8.GetString(buffer, 0, result.Count));
+                                    if (receivedMessages.Count >= 2)
+                                    {
+                                        twoMessagesReceived.Set();
+                                    }
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // expected on shutdown
+                        }
+                    });
+                }
+            });
+
+            try
+            {
+                var webSocketClient = new WebSocketClientWrapper();
+                webSocketClient.Initialize($"ws://127.0.0.1:{port}/slow");
+
+                webSocketClient.Connect();
+                Assert.DoesNotThrow(() => webSocketClient.Send("TRADE"));
+                Assert.DoesNotThrow(() => webSocketClient.Send("QUOTE"));
+
+                Assert.IsTrue(twoMessagesReceived.Wait(TimeSpan.FromSeconds(5)), "Server did not receive both messages.");
+                Assert.AreEqual(new[] { "TRADE", "QUOTE" }, receivedMessages.ToArray());
+                Assert.AreEqual(1, Volatile.Read(ref acceptedConnections));
+                Assert.IsTrue(webSocketClient.IsOpen);
+
+                webSocketClient.Close();
+            }
+            finally
+            {
+                serverCts.Cancel();
+                server.Abort();
+                serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        [Test]
+        public void SendDuringStalledHandshakeUnblocksOnCloseAndDoesNotDeliverToReplacement()
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            using var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+
+            using var serverCts = new CancellationTokenSource();
+            using var stalledRequestArrived = new ManualResetEventSlim();
+            var releaseStalledHandshake = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var replacementMessages = new ConcurrentQueue<string>();
+            using var replacementMessageReceived = new ManualResetEventSlim();
+
+            var serverTask = Task.Run(async () =>
+            {
+                while (!serverCts.IsCancellationRequested)
+                {
+                    HttpListenerContext context;
+                    try
+                    {
+                        context = await server.GetContextAsync().ConfigureAwait(false);
+                    }
+                    catch (HttpListenerException)
+                    {
+                        break;
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            if (context.Request.Url.AbsolutePath.EndsWith("/stalled", StringComparison.Ordinal))
+                            {
+                                stalledRequestArrived.Set();
+                                await releaseStalledHandshake.Task.ConfigureAwait(false);
+                                if (serverCts.IsCancellationRequested)
+                                {
+                                    context.Response.Abort();
+                                    return;
+                                }
+                                var stalledWs = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                                stalledWs.Dispose();
+                                return;
+                            }
+
+                            var ws = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                            using (ws)
+                            {
+                                var buffer = new byte[1024];
+                                while (ws.State == WebSocketState.Open && !serverCts.IsCancellationRequested)
+                                {
+                                    var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), serverCts.Token).ConfigureAwait(false);
+                                    if (result.MessageType == WebSocketMessageType.Close)
+                                    {
+                                        break;
+                                    }
+
+                                    replacementMessages.Enqueue(Encoding.UTF8.GetString(buffer, 0, result.Count));
+                                    replacementMessageReceived.Set();
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // expected when stalled handshake aborts or server shuts down
+                        }
+                    });
+                }
+            });
+
+            try
+            {
+                var webSocketClient = new WebSocketClientWrapper();
+                webSocketClient.Initialize($"ws://127.0.0.1:{port}/stalled");
+                webSocketClient.Connect();
+                Assert.IsTrue(stalledRequestArrived.Wait(TimeSpan.FromSeconds(5)));
+
+                using var sendStarted = new ManualResetEventSlim();
+                Exception sendException = null;
+                var sendTask = Task.Run(() =>
+                {
+                    sendStarted.Set();
+                    try
+                    {
+                        webSocketClient.Send("STALE");
+                    }
+                    catch (Exception ex)
+                    {
+                        sendException = ex;
+                    }
+                });
+
+                Assert.IsTrue(sendStarted.Wait(TimeSpan.FromSeconds(5)));
+                Thread.Sleep(50);
+
+                var stopwatch = Stopwatch.StartNew();
+                webSocketClient.Close();
+                stopwatch.Stop();
+
+                Assert.Less(stopwatch.Elapsed, TimeSpan.FromSeconds(2), "Close() waited for stalled peer during in-flight Send().");
+                Assert.IsTrue(sendTask.Wait(TimeSpan.FromSeconds(2)), "Send() did not unblock on Close().");
+                Assert.IsNotNull(sendException, "Send() on canceled stalled handshake must fail.");
+
+                using var replacementOpened = new ManualResetEventSlim();
+                webSocketClient.Open += (_, _) => replacementOpened.Set();
+                webSocketClient.Initialize($"ws://127.0.0.1:{port}/replacement");
+                webSocketClient.Connect();
+                Assert.IsTrue(replacementOpened.Wait(TimeSpan.FromSeconds(5)));
+
+                webSocketClient.Send("FRESH");
+                Assert.IsTrue(replacementMessageReceived.Wait(TimeSpan.FromSeconds(5)));
+                Thread.Sleep(100);
+                Assert.AreEqual(new[] { "FRESH" }, replacementMessages.ToArray());
+
+                webSocketClient.Close();
+            }
+            finally
+            {
+                serverCts.Cancel();
+                releaseStalledHandshake.TrySetResult(true);
+                server.Abort();
+                serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        [Test]
+        public void SendDuringFailedHandshakeFailsWithoutDeliveringToAutoReconnectReplacement()
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            using var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+
+            using var serverCts = new CancellationTokenSource();
+            var requestCount = 0;
+            var receivedMessages = new ConcurrentQueue<string>();
+            using var freshReceived = new ManualResetEventSlim();
+
+            var serverTask = Task.Run(async () =>
+            {
+                while (!serverCts.IsCancellationRequested)
+                {
+                    HttpListenerContext context;
+                    try
+                    {
+                        context = await server.GetContextAsync().ConfigureAwait(false);
+                    }
+                    catch (HttpListenerException)
+                    {
+                        break;
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+
+                    var attempt = Interlocked.Increment(ref requestCount);
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            if (attempt == 1)
+                            {
+                                await Task.Delay(150, serverCts.Token).ConfigureAwait(false);
+                                context.Response.StatusCode = 500;
+                                context.Response.Close();
+                                return;
+                            }
+
+                            var ws = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                            using (ws)
+                            {
+                                var buffer = new byte[1024];
+                                while (ws.State == WebSocketState.Open && !serverCts.IsCancellationRequested)
+                                {
+                                    var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), serverCts.Token).ConfigureAwait(false);
+                                    if (result.MessageType == WebSocketMessageType.Close)
+                                    {
+                                        break;
+                                    }
+
+                                    receivedMessages.Enqueue(Encoding.UTF8.GetString(buffer, 0, result.Count));
+                                    freshReceived.Set();
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // expected on shutdown
+                        }
+                    });
+                }
+            });
+
+            try
+            {
+                var webSocketClient = new WebSocketClientWrapper();
+                using var opened = new ManualResetEventSlim();
+                webSocketClient.Open += (_, _) => opened.Set();
+                webSocketClient.Initialize($"ws://127.0.0.1:{port}/flaky");
+
+                webSocketClient.Connect();
+                var stopwatch = Stopwatch.StartNew();
+                Assert.Throws<InvalidOperationException>(() => webSocketClient.Send("STALE"));
+                stopwatch.Stop();
+                Assert.Less(stopwatch.Elapsed, TimeSpan.FromSeconds(1.5), "Send() waited through reconnect backoff instead of failing promptly.");
+
+                // Wait for the wrapper's automatic reconnect to open the second socket
+                Assert.IsTrue(opened.Wait(TimeSpan.FromSeconds(6)), "Wrapper did not auto-reconnect after failed handshake.");
+                webSocketClient.Send("FRESH");
+                Assert.IsTrue(freshReceived.Wait(TimeSpan.FromSeconds(5)));
+                Thread.Sleep(100);
+                Assert.AreEqual(new[] { "FRESH" }, receivedMessages.ToArray());
+
+                webSocketClient.Close();
+            }
+            finally
+            {
+                serverCts.Cancel();
+                server.Abort();
+                serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
+        [Test]
+        public void ConcurrentConnectDuringClosePreservesOpenClosedOpenOrderingAndHeartbeat()
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            using var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+
+            using var serverCts = new CancellationTokenSource();
+            var connectionCounter = 0;
+
+            var serverTask = Task.Run(async () =>
+            {
+                while (!serverCts.IsCancellationRequested)
+                {
+                    HttpListenerContext context;
+                    try
+                    {
+                        context = await server.GetContextAsync().ConfigureAwait(false);
+                    }
+                    catch (HttpListenerException)
+                    {
+                        break;
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+
+                    var connId = Interlocked.Increment(ref connectionCounter);
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            var ws = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                            using (ws)
+                            {
+                                if (connId % 2 == 1)
+                                {
+                                    var payload = Encoding.UTF8.GetBytes("hold");
+                                    await ws.SendAsync(new ArraySegment<byte>(payload), WebSocketMessageType.Text, true, serverCts.Token).ConfigureAwait(false);
+                                }
+
+                                var buffer = new byte[1024];
+                                while (ws.State == WebSocketState.Open && !serverCts.IsCancellationRequested)
+                                {
+                                    var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), serverCts.Token).ConfigureAwait(false);
+                                    if (result.MessageType == WebSocketMessageType.Close)
+                                    {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // expected when client closes or server stops
+                        }
+                    });
+                }
+            });
+
+            var ctsField = typeof(WebSocketClientWrapper).GetField("_cts", BindingFlags.Instance | BindingFlags.NonPublic);
+
+            try
+            {
+                for (var iteration = 0; iteration < 3; iteration++)
+                {
+                    var webSocketClient = new WebSocketClientWrapper();
+                    webSocketClient.Initialize($"ws://127.0.0.1:{port}/ws");
+
+                    var events = new ConcurrentQueue<string>();
+                    var openCount = 0;
+                    var heartbeatActive = false;
+                    using var firstOpen = new ManualResetEventSlim();
+                    using var secondOpen = new ManualResetEventSlim();
+                    using var messageEntered = new ManualResetEventSlim();
+
+                    webSocketClient.Open += (_, _) =>
+                    {
+                        events.Enqueue("Open");
+                        Volatile.Write(ref heartbeatActive, true);
+                        var count = Interlocked.Increment(ref openCount);
+                        if (count == 1)
+                        {
+                            firstOpen.Set();
+                        }
+                        else if (count == 2)
+                        {
+                            secondOpen.Set();
+                        }
+                    };
+
+                    webSocketClient.Closed += (_, _) =>
+                    {
+                        events.Enqueue("Closed");
+                        Volatile.Write(ref heartbeatActive, false);
+                    };
+
+                    webSocketClient.Message += (_, _) =>
+                    {
+                        messageEntered.Set();
+                        // Mirror Bybit repro: hold Message handler until second Open fires or 500 ms elapses
+                        secondOpen.Wait(TimeSpan.FromMilliseconds(500));
+                    };
+
+                    webSocketClient.Connect();
+                    Assert.IsTrue(firstOpen.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: first Open did not fire.");
+                    Assert.IsTrue(messageEntered.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Message handler was not entered.");
+
+                    var activeCts = (CancellationTokenSource)ctsField.GetValue(webSocketClient);
+                    Assert.IsNotNull(activeCts);
+
+                    using var canceled = new ManualResetEventSlim();
+                    using var registration = activeCts.Token.Register(() => canceled.Set());
+
+                    var closeTask = Task.Run(() => webSocketClient.Close());
+                    Assert.IsTrue(canceled.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Close() did not cancel active session.");
+
+                    // Call Connect() concurrently right after Close() cancels the first session while Message is still blocked
+                    var connectTask = Task.Run(() => webSocketClient.Connect());
+
+                    Assert.IsTrue(closeTask.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Close() did not finish.");
+                    Assert.IsTrue(connectTask.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: Connect() did not finish.");
+                    Assert.IsTrue(secondOpen.Wait(TimeSpan.FromSeconds(5)), $"Iteration {iteration}: second Open did not fire.");
+
+                    Assert.AreEqual(new[] { "Open", "Closed", "Open" }, events.ToArray(), $"Iteration {iteration}: unexpected event ordering.");
+                    Assert.IsTrue(webSocketClient.IsOpen, $"Iteration {iteration}: replacement socket must remain open.");
+                    Assert.IsTrue(Volatile.Read(ref heartbeatActive), $"Iteration {iteration}: old Closed callback must not tear down replacement heartbeat.");
+
+                    webSocketClient.Close();
+                }
+            }
+            finally
+            {
+                serverCts.Cancel();
+                server.Abort();
                 serverTask.Wait(TimeSpan.FromSeconds(2));
             }
         }

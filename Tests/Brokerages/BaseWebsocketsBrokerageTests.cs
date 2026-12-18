@@ -125,6 +125,11 @@ namespace QuantConnect.Tests.Brokerages
                             {
                                 // Stall the first handshake by withholding the HTTP 101 upgrade response
                                 await releaseStalledHandshake.Task.ConfigureAwait(false);
+                                if (serverCts.IsCancellationRequested)
+                                {
+                                    context.Response.Abort();
+                                    return;
+                                }
                                 var stalledWs = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
                                 stalledWs.Dispose();
                                 return;
@@ -203,9 +208,9 @@ namespace QuantConnect.Tests.Brokerages
             }
             finally
             {
-                releaseStalledHandshake.TrySetResult(true);
                 serverCts.Cancel();
-                server.Stop();
+                releaseStalledHandshake.TrySetResult(true);
+                server.Abort();
                 serverTask.Wait(TimeSpan.FromSeconds(2));
             }
         }
