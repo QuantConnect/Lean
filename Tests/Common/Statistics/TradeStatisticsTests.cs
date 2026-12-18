@@ -15,6 +15,8 @@
 
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using QuantConnect.Statistics;
 
@@ -25,6 +27,40 @@ namespace QuantConnect.Tests.Common.Statistics
     {
         private const decimal TradeFee = 2;
         private readonly DateTime _startTime = new DateTime(2015, 08, 06, 15, 30, 0);
+
+        [Test]
+        public void SmallAccountCurrencyAmountsSurviveJsonRoundTrip()
+        {
+            var statistics = new TradeStatistics(new[]
+            {
+                new Trade { ProfitLoss = 0.000025m, TotalFees = 0.00000001m, IsWin = true },
+                new Trade { ProfitLoss = -0.000015m, MAE = -0.000018m }
+            });
+
+            var json = JsonConvert.SerializeObject(statistics);
+            var fields = JObject.Parse(json);
+            Assert.AreEqual(JTokenType.String, fields[nameof(TradeStatistics.TotalProfit)].Type);
+
+            var restored = JsonConvert.DeserializeObject<TradeStatistics>(json);
+            Assert.AreEqual(0.000010m, restored.TotalProfitLoss);
+            Assert.AreEqual(0.000025m, restored.TotalProfit);
+            Assert.AreEqual(-0.000015m, restored.TotalLoss);
+            Assert.AreEqual(0.000005m, restored.AverageProfitLoss);
+            Assert.AreEqual(0.00000001m, restored.TotalFees);
+            Assert.AreEqual(-0.000018m, restored.LargestMAE);
+            Assert.AreEqual(-0.000015m, restored.MaximumClosedTradeDrawdown);
+            Assert.AreEqual(1.6667m, restored.ProfitLossRatio);
+        }
+
+        [Test]
+        public void ReadsPreviouslyRoundedTradeAmounts()
+        {
+            var statistics = JsonConvert.DeserializeObject<TradeStatistics>(
+                @"{""TotalProfit"":""12.3400"",""TotalLoss"":""-0.0002""}");
+
+            Assert.AreEqual(12.34m, statistics.TotalProfit);
+            Assert.AreEqual(-0.0002m, statistics.TotalLoss);
+        }
 
         [Test]
         public void NoTrades()
