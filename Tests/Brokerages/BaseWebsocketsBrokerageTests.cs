@@ -15,6 +15,13 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Net;
+using System.Net.Sockets;
+using System.Net.WebSockets;
+using System.Reflection;
+using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
 using QuantConnect.Brokerages;
@@ -75,11 +82,143 @@ namespace QuantConnect.Tests.Brokerages
             Assert.AreEqual(baselineSubscribers, webSocket.OpenSubscriberCount);
         }
 
+        [Test]
+        public void ConnectSyncTimeoutWithRealWrapperCancelsStalledHandshakeAndRecovers()
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            using var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+
+            using var serverCts = new CancellationTokenSource();
+            var requestCount = 0;
+            var releaseStalledHandshake = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            var serverTask = Task.Run(async () =>
+            {
+                while (!serverCts.IsCancellationRequested)
+                {
+                    HttpListenerContext context;
+                    try
+                    {
+                        context = await server.GetContextAsync().ConfigureAwait(false);
+                    }
+                    catch (HttpListenerException)
+                    {
+                        break;
+                    }
+                    catch (ObjectDisposedException)
+                    {
+                        break;
+                    }
+
+                    var attempt = Interlocked.Increment(ref requestCount);
+                    _ = Task.Run(async () =>
+                    {
+                        try
+                        {
+                            if (attempt == 1)
+                            {
+                                // Stall the first handshake by withholding the HTTP 101 upgrade response
+                                await releaseStalledHandshake.Task.ConfigureAwait(false);
+                                var stalledWs = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                                stalledWs.Dispose();
+                                return;
+                            }
+
+                            var ws = (await context.AcceptWebSocketAsync(null).ConfigureAwait(false)).WebSocket;
+                            using (ws)
+                            {
+                                var payload = Encoding.UTF8.GetBytes("ok");
+                                await ws.SendAsync(new ArraySegment<byte>(payload), WebSocketMessageType.Text, true, serverCts.Token).ConfigureAwait(false);
+
+                                var buffer = new byte[1024];
+                                while (ws.State == WebSocketState.Open && !serverCts.IsCancellationRequested)
+                                {
+                                    var result = await ws.ReceiveAsync(new ArraySegment<byte>(buffer), serverCts.Token).ConfigureAwait(false);
+                                    if (result.MessageType == WebSocketMessageType.Close)
+                                    {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        catch
+                        {
+                            // expected when the client aborts the stalled handshake or shuts down
+                        }
+                    });
+                }
+            });
+
+            try
+            {
+                var webSocket = new WebSocketClientWrapper();
+                using var messageReceived = new ManualResetEventSlim();
+                string receivedText = null;
+                using var brokerage = new TestWebsocketsBrokerage(
+                    webSocket,
+                    $"ws://127.0.0.1:{port}/ws",
+                    message =>
+                    {
+                        receivedText = (message.Data as WebSocketClientWrapper.TextMessage)?.Message;
+                        messageReceived.Set();
+                    })
+                {
+                    ConnectionTimeout = 200
+                };
+
+                var openField = typeof(WebSocketClientWrapper).GetField("Open", BindingFlags.Instance | BindingFlags.NonPublic);
+                var baselineSubscribers = ((EventHandler)openField.GetValue(webSocket))?.GetInvocationList().Length ?? 0;
+
+                Assert.Throws<TimeoutException>(() => brokerage.Connect());
+                Assert.AreEqual(baselineSubscribers, ((EventHandler)openField.GetValue(webSocket))?.GetInvocationList().Length ?? 0);
+
+                // Closing after timeout must return promptly while the server is still withholding the upgrade response
+                var stopwatch = Stopwatch.StartNew();
+                brokerage.Disconnect();
+                stopwatch.Stop();
+
+                Assert.Less(stopwatch.Elapsed, TimeSpan.FromSeconds(2), "Disconnect() blocked on a timed-out handshake.");
+                Assert.IsFalse(brokerage.IsConnected);
+
+                // Reconnect succeeds and receives messages while the first handshake is still withheld
+                brokerage.ConnectionTimeout = 5000;
+                brokerage.Connect();
+                Assert.IsTrue(brokerage.IsConnected);
+                Assert.IsTrue(messageReceived.Wait(TimeSpan.FromSeconds(5)));
+                Assert.AreEqual("ok", receivedText);
+                Assert.AreEqual(baselineSubscribers, ((EventHandler)openField.GetValue(webSocket))?.GetInvocationList().Length ?? 0);
+
+                // Releasing the withheld handshake must not affect the recovered connection
+                releaseStalledHandshake.TrySetResult(true);
+                Thread.Sleep(200);
+                Assert.IsTrue(brokerage.IsConnected);
+
+                brokerage.Disconnect();
+            }
+            finally
+            {
+                releaseStalledHandshake.TrySetResult(true);
+                serverCts.Cancel();
+                server.Stop();
+                serverTask.Wait(TimeSpan.FromSeconds(2));
+            }
+        }
+
         private sealed class TestWebsocketsBrokerage : BaseWebsocketsBrokerage
         {
-            public TestWebsocketsBrokerage(IWebSocket webSocket) : base(nameof(TestWebsocketsBrokerage))
+            private readonly Action<WebSocketMessage> _onMessage;
+
+            public TestWebsocketsBrokerage(IWebSocket webSocket, string wssUrl = "wss://localhost/ws", Action<WebSocketMessage> onMessage = null)
+                : base(nameof(TestWebsocketsBrokerage))
             {
-                Initialize("wss://localhost/ws", webSocket, httpClient: null, apiKey: string.Empty, apiSecret: string.Empty);
+                _onMessage = onMessage;
+                Initialize(wssUrl, webSocket, httpClient: null, apiKey: string.Empty, apiSecret: string.Empty);
             }
 
             public override bool IsConnected => WebSocket.IsOpen;
@@ -90,7 +229,7 @@ namespace QuantConnect.Tests.Brokerages
             public override bool PlaceOrder(Order order) => false;
             public override bool UpdateOrder(Order order) => false;
             public override bool CancelOrder(Order order) => false;
-            protected override void OnMessage(object sender, WebSocketMessage e) { }
+            protected override void OnMessage(object sender, WebSocketMessage e) => _onMessage?.Invoke(e);
             protected override bool Subscribe(IEnumerable<Symbol> symbols) => true;
         }
 
@@ -103,7 +242,7 @@ namespace QuantConnect.Tests.Brokerages
             public bool IsOpen { get; private set; }
 
             public event EventHandler<WebSocketMessage> Message { add { } remove { } }
-            public event EventHandler<WebSocketError> Error { add { } remove { } }
+            public event EventHandler<QuantConnect.Brokerages.WebSocketError> Error { add { } remove { } }
             public event EventHandler<WebSocketCloseData> Closed { add { } remove { } }
             public event EventHandler Open
             {

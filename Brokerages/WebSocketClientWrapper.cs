@@ -37,7 +37,8 @@ namespace QuantConnect.Brokerages
         private CancellationTokenSource _cts;
         private ClientWebSocket _client;
         private Task _taskConnect;
-        private object _connectLock = new object();
+        private readonly object _connectLock = new object();
+        private readonly object _sendLock = new object();
         private readonly object _locker = new object();
 
         /// <summary>
@@ -52,8 +53,11 @@ namespace QuantConnect.Brokerages
         /// <param name="sessionToken">The websocket session token</param>
         public void Initialize(string url, string sessionToken = null)
         {
-            _url = url;
-            _sessionToken = sessionToken;
+            lock (_locker)
+            {
+                _url = url;
+                _sessionToken = sessionToken;
+            }
         }
 
         /// <summary>
@@ -62,10 +66,18 @@ namespace QuantConnect.Brokerages
         /// <param name="data"></param>
         public void Send(string data)
         {
+            ClientWebSocket client;
+            CancellationToken token;
             lock (_locker)
             {
+                client = _client;
+                token = _cts?.Token ?? new CancellationToken(canceled: true);
+            }
+
+            lock (_sendLock)
+            {
                 var buffer = new ArraySegment<byte>(Encoding.UTF8.GetBytes(data));
-                _client.SendAsync(buffer, WebSocketMessageType.Text, true, _cts.Token).SynchronouslyAwaitTask();
+                client.SendAsync(buffer, WebSocketMessageType.Text, true, token).SynchronouslyAwaitTask();
             }
         }
 
@@ -76,14 +88,16 @@ namespace QuantConnect.Brokerages
         {
             lock (_connectLock)
             {
+                CancellationTokenSource sessionCts;
                 lock (_locker)
                 {
                     if (_cts == null)
                     {
-                        _cts = new CancellationTokenSource();
+                        sessionCts = _cts = new CancellationTokenSource();
 
                         _client = null;
 
+                        var localCts = sessionCts;
                         _taskConnect = Task.Factory.StartNew(
                             () =>
                             {
@@ -91,7 +105,7 @@ namespace QuantConnect.Brokerages
 
                                 try
                                 {
-                                    HandleConnection();
+                                    HandleConnection(localCts);
                                 }
                                 catch (Exception e)
                                 {
@@ -100,7 +114,11 @@ namespace QuantConnect.Brokerages
 
                                 Log.Trace($"WebSocketClientWrapper connection task ended: {_url}");
                             },
-                            _cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+                            CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+                    }
+                    else
+                    {
+                        sessionCts = _cts;
                     }
                 }
 
@@ -108,7 +126,24 @@ namespace QuantConnect.Brokerages
                 do
                 {
                     // wait for _client to be not null, we need to release the '_locker' lock used by 'HandleConnection'
-                    if (_client != null || _cts.Token.WaitHandle.WaitOne(50))
+                    bool ready;
+                    lock (_locker)
+                    {
+                        ready = _client != null || _cts != sessionCts || sessionCts.IsCancellationRequested;
+                    }
+                    if (ready)
+                    {
+                        break;
+                    }
+
+                    try
+                    {
+                        if (sessionCts.Token.WaitHandle.WaitOne(50))
+                        {
+                            break;
+                        }
+                    }
+                    catch (ObjectDisposedException)
                     {
                         break;
                     }
@@ -123,32 +158,76 @@ namespace QuantConnect.Brokerages
         public void Close()
         {
             ClientWebSocket client;
+            CancellationTokenSource cts;
+            Task taskConnect;
+            string url;
             lock (_locker)
             {
-                try
-                {
-                    _cts?.Cancel();
+                cts = _cts;
+                client = _client;
+                taskConnect = _taskConnect;
+                url = _url;
+                _cts = null;
+                _taskConnect = null;
+            }
 
+            try
+            {
+                cts?.Cancel();
+
+                if (client != null)
+                {
                     try
                     {
-                        _client?.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "", _cts.Token).SynchronouslyAwaitTask();
+                        if (client.State == WebSocketState.Open || client.State == WebSocketState.CloseReceived)
+                        {
+                            client.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "", cts?.Token ?? CancellationToken.None).SynchronouslyAwaitTask();
+                        }
+                        else
+                        {
+                            client.Abort();
+                        }
                     }
                     catch
                     {
                         // ignored
                     }
-
-                    _taskConnect?.Wait(TimeSpan.FromSeconds(5));
-
-                    _cts.DisposeSafely();
                 }
-                catch (Exception e)
+
+                if (taskConnect != null && Task.CurrentId != taskConnect.Id)
                 {
-                    Log.Error($"WebSocketClientWrapper.Close({_url}): {e}");
+                    taskConnect.Wait(TimeSpan.FromSeconds(5));
                 }
 
-                _cts = null;
-                client = _client;
+                if (client != null && (taskConnect == null || !taskConnect.IsCompleted))
+                {
+                    try
+                    {
+                        client.Abort();
+                    }
+                    catch
+                    {
+                        // ignored
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                Log.Error($"WebSocketClientWrapper.Close({url}): {e}");
+            }
+            finally
+            {
+                if (cts != null)
+                {
+                    if (taskConnect == null || taskConnect.IsCompleted)
+                    {
+                        cts.DisposeSafely();
+                    }
+                    else
+                    {
+                        taskConnect.ContinueWith(_ => cts.DisposeSafely(), TaskScheduler.Default);
+                    }
+                }
             }
 
             // a concurrent Connect() can replace '_client' once '_locker' is released, so check the client this call closed
@@ -197,7 +276,7 @@ namespace QuantConnect.Brokerages
         /// <param name="e"></param>
         protected virtual void OnError(WebSocketError e)
         {
-            Log.Error(e.Exception, $"WebSocketClientWrapper.OnError(): (IsOpen:{IsOpen}, State:{_client.State}): {_url}: {e.Message}");
+            Log.Error(e.Exception, $"WebSocketClientWrapper.OnError(): (IsOpen:{IsOpen}, State:{_client?.State}): {_url}: {e.Message}");
             Error?.Invoke(this, e);
         }
 
@@ -206,7 +285,7 @@ namespace QuantConnect.Brokerages
         /// </summary>
         protected virtual void OnOpen()
         {
-            Log.Trace($"WebSocketClientWrapper.OnOpen(): Connection opened (IsOpen:{IsOpen}, State:{_client.State}): {_url}");
+            Log.Trace($"WebSocketClientWrapper.OnOpen(): Connection opened (IsOpen:{IsOpen}, State:{_client?.State}): {_url}");
             Open?.Invoke(this, EventArgs.Empty);
         }
 
@@ -219,7 +298,7 @@ namespace QuantConnect.Brokerages
             Closed?.Invoke(this, e);
         }
 
-        private void HandleConnection()
+        private void HandleConnection(CancellationTokenSource sessionCts)
         {
             var receiveBuffer = new byte[ReceiveBufferSize];
 
@@ -227,41 +306,79 @@ namespace QuantConnect.Brokerages
             const int minimumWaitTimeOnError = 2 * 1000;
             var waitTimeOnError = minimumWaitTimeOnError;
             ClientWebSocket client = null;
-            while (_cts is { IsCancellationRequested: false })
+            while (!sessionCts.IsCancellationRequested)
             {
-                Log.Trace($"WebSocketClientWrapper.HandleConnection({_url}): Connecting...");
-                using (var connectionCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token))
+                string url;
+                string sessionToken;
+                lock (_locker)
+                {
+                    if (_cts != sessionCts || sessionCts.IsCancellationRequested)
+                    {
+                        break;
+                    }
+
+                    url = _url;
+                    sessionToken = _sessionToken;
+                }
+
+                Log.Trace($"WebSocketClientWrapper.HandleConnection({url}): Connecting...");
+                using (var connectionCts = CancellationTokenSource.CreateLinkedTokenSource(sessionCts.Token))
                 {
                     try
                     {
+                        var nextClient = new ClientWebSocket();
+                        if (sessionToken != null)
+                        {
+                            nextClient.Options.SetRequestHeader("x-session-token", sessionToken);
+                        }
+                        if (DeflateOptions != null)
+                        {
+                            nextClient.Options.DangerousDeflateOptions = DeflateOptions;
+                        }
+
+                        ClientWebSocket previousClient;
                         lock (_locker)
                         {
-                            _client.DisposeSafely();
-                            _client = client = new ClientWebSocket();
-                            if (_sessionToken != null)
+                            if (_cts != sessionCts || sessionCts.IsCancellationRequested)
                             {
-                                _client.Options.SetRequestHeader("x-session-token", _sessionToken);
+                                nextClient.DisposeSafely();
+                                break;
                             }
-                            if (DeflateOptions != null)
-                            {
-                                _client.Options.DangerousDeflateOptions = DeflateOptions;
-                            }
-                            _client.ConnectAsync(new Uri(_url), connectionCts.Token).SynchronouslyAwaitTask();
+
+                            previousClient = _client;
+                            _client = client = nextClient;
                         }
+
+                        previousClient.DisposeSafely();
+
+                        // ConnectAsync runs outside _locker so Close() can cancel a stalled handshake immediately
+                        client.ConnectAsync(new Uri(url), connectionCts.Token).SynchronouslyAwaitTask();
+
+                        lock (_locker)
+                        {
+                            if (_cts != sessionCts || sessionCts.IsCancellationRequested)
+                            {
+                                break;
+                            }
+                        }
+
                         OnOpen();
 
-                        while ((_client.State == WebSocketState.Open || _client.State == WebSocketState.CloseSent) &&
+                        while ((client.State == WebSocketState.Open || client.State == WebSocketState.CloseSent) &&
                             !connectionCts.IsCancellationRequested)
                         {
                             // reset wait time
                             waitTimeOnError = minimumWaitTimeOnError;
-                            var messageData = ReceiveMessage(_client, connectionCts.Token, receiveBuffer);
+                            var messageData = ReceiveMessage(client, connectionCts.Token, receiveBuffer);
 
                             if (messageData == null)
                             {
                                 break;
                             }
-                            OnMessage(new WebSocketMessage(this, messageData));
+                            if (!connectionCts.IsCancellationRequested)
+                            {
+                                OnMessage(new WebSocketMessage(this, messageData));
+                            }
                         }
                     }
                     catch (OperationCanceledException) { }
