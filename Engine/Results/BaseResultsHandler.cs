@@ -1187,17 +1187,6 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Gets the algorithm runtime statistics using only engine-calculated summary statistics
-        /// </summary>
-        protected SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(StatisticsResults statisticsResults, CapacityEstimate capacityEstimate = null)
-        {
-            var summary = statisticsResults != null && statisticsResults.HasPerformanceSummary
-                ? statisticsResults.Summary
-                : new Dictionary<string, string>();
-            return GetAlgorithmRuntimeStatistics(summary, capacityEstimate);
-        }
-
-        /// <summary>
         /// Gets the algorithm runtime statistics
         /// </summary>
         protected virtual SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)

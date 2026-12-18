@@ -222,7 +222,7 @@ namespace QuantConnect.Lean.Engine.Results
                     //Add the algorithm statistics first.
 
                     var statistics = GenerateStatisticsResults(performanceCharts);
-                    var runtimeStatistics = GetAlgorithmRuntimeStatistics(statistics);
+                    var runtimeStatistics = GetAlgorithmRuntimeStatistics(statistics.Summary);
 
                     AlgorithmPerformance algorithmPerformance;
                     {
@@ -847,7 +847,7 @@ namespace QuantConnect.Lean.Engine.Results
                     var profitLoss = new SortedDictionary<DateTime, decimal>(Algorithm.Transactions.TransactionRecord);
                     var holdings = GetHoldings(Algorithm.Securities.Values, Algorithm.SubscriptionManager.SubscriptionDataConfigService, onlyInvested: true);
                     var statisticsResults = GenerateStatisticsResults(charts, profitLoss);
-                    var runtime = GetAlgorithmRuntimeStatistics(statisticsResults);
+                    var runtime = GetAlgorithmRuntimeStatistics(statisticsResults.Summary);
 
                     StoreStatusFile(runtime, holdings, charts, endState, profitLoss, serverStatistics, statisticsResults);
 
