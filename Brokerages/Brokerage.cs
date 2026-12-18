@@ -23,6 +23,7 @@ using QuantConnect.Logging;
 using System.Threading.Tasks;
 using QuantConnect.Interfaces;
 using QuantConnect.Securities;
+using QuantConnect.Securities.Future;
 using QuantConnect.Orders.Fees;
 using System.Collections.Generic;
 using System.Collections.Concurrent;
@@ -460,12 +461,67 @@ namespace QuantConnect.Brokerages
                     return new List<Holding>();
                 }
                 Log.Trace($"Brokerage.GetAccountHoldings(): sourcing holdings from provided brokerage data, found {result.Count} entries");
-                return result;
+                return MoveToCorrectedExpiries(result, securities);
             }
 
             return securities?.Where(security => security.Holdings.AbsoluteQuantity > 0)
                 .OrderBy(security => security.Symbol)
                 .Select(security => new Holding(security)).ToList() ?? new List<Holding>();
+        }
+
+        /// <summary>
+        /// Moves saved future holdings whose identifier an expiry fix changed to the corrected contract.
+        /// A holding keeps its saved identifier when the algorithm already requested that security, or when another
+        /// saved holding with a quantity already is, or also moves to, the corrected contract: the setup would set the
+        /// same security's holdings twice and lose one of them. When a holding with a quantity moves, flat saved rows
+        /// of the corrected contract are dropped, so they can't overwrite it. A custom name saved with a moved holding keeps
+        /// resolving to its security
+        /// </summary>
+        private static List<Holding> MoveToCorrectedExpiries(List<Holding> holdings, IEnumerable<Security> securities)
+        {
+            var requested = securities?.Select(security => security.Symbol).ToHashSet() ?? new HashSet<Symbol>();
+            var saved = holdings.Select(holding => holding.Symbol).ToList();
+            var corrected = saved.Select(symbol => requested.Contains(symbol)
+                ? symbol
+                : FuturesExpiryUtilityFunctions.WithCorrectedExpiry(symbol)).ToList();
+
+            var dropped = new HashSet<Holding>();
+            for (var i = 0; i < holdings.Count; i++)
+            {
+                var target = corrected[i];
+                if (target == saved[i]
+                    // another saved holding moves to the same contract
+                    || Enumerable.Range(0, holdings.Count).Any(j => j != i && saved[j] != target && corrected[j] == target))
+                {
+                    continue;
+                }
+
+                var onTarget = Enumerable.Range(0, holdings.Count).Where(j => saved[j] == target).ToList();
+                var moves = holdings[i].Quantity != 0
+                    // flat rows of the corrected contract don't block a position
+                    ? onTarget.All(j => holdings[j].Quantity == 0)
+                    : onTarget.Count == 0;
+                if (!moves)
+                {
+                    continue;
+                }
+
+                foreach (var j in onTarget)
+                {
+                    Log.Trace($"Brokerage.GetAccountHoldings(): dropping flat saved holding {saved[j].Value} ({saved[j].ID}), {saved[i].Value} moves to it");
+                    dropped.Add(holdings[j]);
+                }
+                Log.Trace($"Brokerage.GetAccountHoldings(): saved future {saved[i].Value} ({saved[i].ID}) has an outdated expiry, using {target.Value} ({target.ID})");
+                holdings[i].Symbol = target;
+                if (requested.TryGetValue(target, out var existing) && existing.Value != target.Value)
+                {
+                    // the algorithm already has the corrected contract, so the setup won't add it under the saved custom name:
+                    // let that name resolve to the existing security, which keeps its own
+                    SymbolCache.Set(target.Value, existing);
+                    SymbolCache.Set(existing.Value, existing);
+                }
+            }
+            return holdings.Where(holding => !dropped.Contains(holding)).ToList();
         }
 
         /// <summary>

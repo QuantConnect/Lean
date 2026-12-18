@@ -371,6 +371,57 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
+        /// The Brent Last Day Financial (BZ) expiries the UK bank holiday and February fixes changed, from the old expiry to the new one,
+        /// and the expiry BZG28 had before a calendar update.
+        /// Only these identifiers are stale: any other BZ expiry, even one the current rule doesn't give, is kept as stored
+        /// </summary>
+        internal static readonly Dictionary<DateTime, DateTime> BrentLastDayFinancialCorrectedExpiries = new()
+        {
+            { new DateTime(2016, 12, 30), new DateTime(2016, 12, 29) },
+            { new DateTime(2017, 12, 29), new DateTime(2017, 12, 28) },
+            { new DateTime(2018, 12, 31), new DateTime(2018, 12, 28) },
+            { new DateTime(2019, 12, 31), new DateTime(2019, 12, 30) },
+            { new DateTime(2020, 8, 31), new DateTime(2020, 8, 28) },
+            { new DateTime(2020, 12, 31), new DateTime(2020, 12, 30) },
+            { new DateTime(2022, 12, 30), new DateTime(2022, 12, 29) },
+            { new DateTime(2023, 12, 29), new DateTime(2023, 12, 28) },
+            { new DateTime(2024, 12, 31), new DateTime(2024, 12, 30) },
+            { new DateTime(2025, 12, 31), new DateTime(2025, 12, 30) },
+            { new DateTime(2026, 8, 31), new DateTime(2026, 8, 28) },
+            { new DateTime(2026, 12, 31), new DateTime(2026, 12, 30) },
+            // BZG28: its identifier until the 2027 holidays were added to the calendar, which made December 31, 2027 a holiday
+            { new DateTime(2027, 12, 31), new DateTime(2027, 12, 30) },
+            { new DateTime(2028, 12, 29), new DateTime(2028, 12, 28) },
+            { new DateTime(2029, 12, 31), new DateTime(2029, 12, 28) },
+            { new DateTime(2030, 12, 31), new DateTime(2030, 12, 30) },
+            { new DateTime(2031, 12, 31), new DateTime(2031, 12, 30) },
+            { new DateTime(2032, 12, 31), new DateTime(2032, 12, 30) },
+            { new DateTime(2033, 12, 30), new DateTime(2033, 12, 29) },
+            { new DateTime(2034, 12, 29), new DateTime(2034, 12, 28) },
+        };
+
+        private static readonly Symbol BrentLastDayFinancial = Symbol.Create(Futures.Energy.BrentLastDayFinancial, SecurityType.Future, Market.NYMEX);
+
+        /// <summary>
+        /// Gets the contract a stored future symbol stands for after an expiry fix changed its identifier.
+        /// A stored symbol keeps the expiry it was created with
+        /// </summary>
+        /// <param name="future">The future contract, such as a saved holding's symbol</param>
+        /// <returns>The symbol with the corrected expiry if its expiry was changed by a fix, else the same symbol</returns>
+        internal static Symbol WithCorrectedExpiry(Symbol future)
+        {
+            if (future.SecurityType == SecurityType.Future && future.Canonical == BrentLastDayFinancial
+                && BrentLastDayFinancialCorrectedExpiries.TryGetValue(future.ID.Date, out var corrected))
+            {
+                var sid = SecurityIdentifier.GenerateFuture(corrected, future.ID.Symbol, future.ID.Market);
+                // a saved symbol can carry a custom name: keep it, and generate the default one again for the corrected expiry
+                var value = future.Value != Symbol.GetAlias(future.ID) ? future.Value : Symbol.GetAlias(sid);
+                return new Symbol(sid, value, null);
+            }
+            return future;
+        }
+
+        /// <summary>
         /// This function returns the third Friday of the month, adjusted for holidays and weekends.
         /// </summary>
         public static DateTime ThirdFriday(DateTime time, Symbol contract)

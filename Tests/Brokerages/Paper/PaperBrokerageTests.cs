@@ -16,9 +16,11 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using NUnit.Framework;
+using Newtonsoft.Json;
 using QuantConnect.Orders;
 using QuantConnect.Brokerages;
 using QuantConnect.Orders.Fees;
@@ -46,6 +48,97 @@ namespace QuantConnect.Tests.Brokerages.Paper
     [TestFixture]
     public class PaperBrokerageTests
     {
+        // each holding is "ticker,market,expiry,quantity"
+        // BZG27 saved before the February expiry fix: stored with 2026-12-31, the current rule gives 2026-12-30
+        [TestCase(new[] { "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,2" })]
+        // an expiry that didn't change is restored as it is
+        [TestCase(new[] { "ES,cme,20261218,2" }, new[] { "ES,cme,20261218,2" })]
+        // 6L expires the month before its contract month: the April 2026 contract is restored as it is
+        [TestCase(new[] { "6L,cme,20260331,2" }, new[] { "6L,cme,20260331,2" })]
+        // a VX weekly is not the monthly of its contract month: only the corrected futures (BZ) are moved
+        [TestCase(new[] { "VX,cfe,20261209,2" }, new[] { "VX,cfe,20261209,2" })]
+        // a VX weekly and the monthly of the same month are different contracts: both are restored as they are
+        [TestCase(new[] { "VX,cfe,20261209,2", "VX,cfe,20261216,-1" }, new[] { "VX,cfe,20261209,2", "VX,cfe,20261216,-1" })]
+        // the old and the new BZG27 identifiers are both saved: both are kept, so neither overwrites the other
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,-1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,-1" })]
+        [TestCase(new[] { "BZ,nymex,20261230,-1", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,-1", "BZ,nymex,20261231,2" })]
+        // a flat row on the corrected identifier is dropped, so it can't block the move or overwrite the moved position
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,0" }, new[] { "BZ,nymex,20261230,2" })]
+        [TestCase(new[] { "BZ,nymex,20261230,0", "BZ,nymex,20261231,2" }, new[] { "BZ,nymex,20261230,2" })]
+        // a BZ expiry this fix didn't change is kept, even one the rule gets wrong (2029-03-30 is Good Friday, #10260)
+        [TestCase(new[] { "BZ,nymex,20290329,2" }, new[] { "BZ,nymex,20290329,2" })]
+        // BZG28 saved before the 2027 holidays were added to the calendar, and saved after: both end on 2027-12-30
+        [TestCase(new[] { "BZ,nymex,20271231,2" }, new[] { "BZ,nymex,20271230,2" })]
+        [TestCase(new[] { "BZ,nymex,20271230,2" }, new[] { "BZ,nymex,20271230,2" })]
+        // a short position moves like a long one
+        [TestCase(new[] { "BZ,nymex,20261231,-2" }, new[] { "BZ,nymex,20261230,-2" })]
+        // two contracts this fix changed move in the same restart, next to holdings that stay
+        [TestCase(new[] { "ES,cme,20261218,1", "BZ,nymex,20261231,2", "BZ,nymex,20260831,-1" }, new[] { "ES,cme,20261218,1", "BZ,nymex,20261230,2", "BZ,nymex,20260828,-1" })]
+        // the same old identifier saved twice is left as it is, as on master
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261231,1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261231,1" })]
+        // a flat row on the old identifier doesn't touch a position already on the corrected one
+        [TestCase(new[] { "BZ,nymex,20261231,0", "BZ,nymex,20261230,2" }, new[] { "BZ,nymex,20261231,0", "BZ,nymex,20261230,2" })]
+        // a flat row is only dropped when the move happens: here another position blocks it, so all rows stay
+        [TestCase(new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,0", "BZ,nymex,20261230,-1" }, new[] { "BZ,nymex,20261231,2", "BZ,nymex,20261230,0", "BZ,nymex,20261230,-1" })]
+        public void RestoresSavedFutureHoldingsWithTheCurrentExpiry(string[] saved, string[] expected)
+        {
+            static (Symbol Symbol, decimal Quantity) Parse(string holding)
+            {
+                var parts = holding.Split(',');
+                return (Symbol.CreateFuture(parts[0], parts[1], Time.ParseDate(parts[2])), decimal.Parse(parts[3], CultureInfo.InvariantCulture));
+            }
+
+            var job = new LiveNodePacket();
+            // the saved holdings as the live results store them
+            job.BrokerageData["live-holdings"] = "[" + string.Join(",", saved.Select(Parse)
+                .Select(x => $"{{\"symbol\":{JsonConvert.SerializeObject(x.Symbol)},\"q\":{x.Quantity.ToStringInvariant()},\"a\":60}}")) + "]";
+
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            var holdings = brokerage.GetAccountHoldings();
+
+            CollectionAssert.AreEqual(expected.Select(Parse).ToList(), holdings.Select(x => (x.Symbol, x.Quantity)).ToList());
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void KeepsASavedFutureHoldingTheAlgorithmRequested(bool requestOldIdentifier)
+        {
+            var saved = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31));
+            var corrected = Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 30));
+            var job = new LiveNodePacket();
+            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(saved)},\"q\":2,\"a\":60}}]";
+
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            // the algorithm asked for one of the two identifiers in its initialization
+            algorithm.AddFutureContract(requestOldIdentifier ? saved : corrected);
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            var holdings = brokerage.GetAccountHoldings();
+
+            Assert.AreEqual(1, holdings.Count);
+            Assert.AreEqual(requestOldIdentifier ? saved : corrected, holdings[0].Symbol);
+            Assert.AreEqual(2, holdings[0].Quantity);
+        }
+
+        [Test]
+        public void KeepsACustomAliasOnAMovedFutureHolding()
+        {
+            // a saved symbol can carry a custom name, which only the deserialized symbol keeps
+            var saved = new Symbol(Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 31)).ID, "MY-BRENT", null);
+            var job = new LiveNodePacket();
+            job.BrokerageData["live-holdings"] = $"[{{\"symbol\":{JsonConvert.SerializeObject(saved)},\"q\":2,\"a\":60}}]";
+
+            var algorithm = new AlgorithmStub(new MockDataFeed());
+            using var brokerage = new PaperBrokerage(algorithm, job);
+
+            var holding = brokerage.GetAccountHoldings().Single();
+
+            Assert.AreEqual(Symbol.CreateFuture("BZ", Market.NYMEX, new DateTime(2026, 12, 30)), holding.Symbol);
+            Assert.AreEqual("MY-BRENT", holding.Symbol.Value);
+        }
+
         [Test]
         public void AppliesDividendDistributionDirectlyToPortfolioCashBook()
         {
