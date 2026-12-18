@@ -40,6 +40,10 @@ namespace QuantConnect.Securities
             _seedFunction = security =>
             {
                 var dataObject = result(security);
+                if (dataObject == null)
+                {
+                    return Array.Empty<BaseData>();
+                }
                 var dataPoint = dataObject as BaseData;
                 if (dataPoint != null)
                 {
@@ -55,7 +59,11 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <param name="seedFunction">The seed function to use</param>
         public FuncSecuritySeeder(Func<Security, BaseData> seedFunction)
-         : this(security => { return new []{ seedFunction(security) }; })
+            : this(security =>
+            {
+                var data = seedFunction(security);
+                return data != null ? new[] { data } : Array.Empty<BaseData>();
+            })
         {
         }
 
@@ -81,8 +89,12 @@ namespace QuantConnect.Securities
                 if (!security.Symbol.IsCanonical())
                 {
                     var gotData = false;
-                    foreach (var seedData in _seedFunction(security))
+                    foreach (var seedData in _seedFunction(security) ?? Array.Empty<BaseData>())
                     {
+                        if (seedData == null)
+                        {
+                            continue;
+                        }
                         gotData = true;
                         security.SetMarketPrice(seedData);
                         Log.Debug("FuncSecuritySeeder.SeedSecurity(): " + Messages.FuncSecuritySeeder.SeededSecurityInfo(seedData));
