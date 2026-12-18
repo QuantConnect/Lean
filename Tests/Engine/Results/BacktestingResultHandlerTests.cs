@@ -763,12 +763,64 @@ namespace QuantConnect.Tests.Engine.Results
             Assert.AreEqual("42", resultHandler.FinalResult.Results.RuntimeStatistics["Custom Signal"]);
         }
 
+        [Test]
+        public void SampleKeepsBenchmarkAndPerformanceAlignedForConcurrentReaders()
+        {
+            using var api = new Api.Api();
+            using var messaging = new QuantConnect.Messaging.Messaging();
+            var resultHandler = new TestableBacktestingResultHandler { DisableResultsAnalysis = true };
+            resultHandler.Initialize(new(new BacktestNodePacket(), messaging, api, new BacktestingTransactionHandler(), null));
+
+            try
+            {
+                var algorithm = new AlgorithmStub();
+                algorithm.SetFinishedWarmingUp();
+                algorithm.SetCash(100000);
+                resultHandler.SetAlgorithm(algorithm, 100000);
+
+                var benchmarkPoints = -1;
+                var performancePoints = -1;
+                Task reader = null;
+                // A reader that takes the chart lock right after the benchmark is sampled, like the streaming update does
+                resultHandler.BeforeSamplePerformance = () =>
+                {
+                    reader = Task.Run(() =>
+                    {
+                        lock (resultHandler.ExposedChartLock)
+                        {
+                            benchmarkPoints = CountPoints(resultHandler, "Benchmark", "Benchmark");
+                            performancePoints = CountPoints(resultHandler, "Strategy Equity", "Return");
+                        }
+                    });
+                    reader.Wait(TimeSpan.FromMilliseconds(200));
+                };
+
+                resultHandler.Sample(new DateTime(2020, 1, 2));
+
+                Assert.IsTrue(reader.Wait(TimeSpan.FromSeconds(10)), "The reader did not get the chart lock");
+                Assert.AreEqual(1, benchmarkPoints, "Benchmark points");
+                Assert.AreEqual(benchmarkPoints, performancePoints, "Performance points");
+            }
+            finally
+            {
+                resultHandler.Exit();
+            }
+        }
+
+        private static int CountPoints(BacktestingResultHandler resultHandler, string chartName, string seriesName)
+        {
+            return resultHandler.Charts.TryGetValue(chartName, out var chart) && chart.Series.TryGetValue(seriesName, out var series)
+                ? series.Values.Count
+                : 0;
+        }
+
         private class TestableBacktestingResultHandler : BacktestingResultHandler
         {
             public decimal ExposedStartingPortfolioValue => StartingPortfolioValue;
             public decimal ExposedDailyPortfolioValue => DailyPortfolioValue;
             public decimal ExposedCumulativeMaxPortfolioValue => CumulativeMaxPortfolioValue;
             public object ExposedChartLock => ChartLock;
+            public Action BeforeSamplePerformance { get; set; }
 
             public bool DisableResultsAnalysis
             {
@@ -803,6 +855,12 @@ namespace QuantConnect.Tests.Engine.Results
                 InRunAnalysisFindings = base.RunInRunResultsAnalysis(completeResult, totalPerformance);
                 InRunAnalysisRan.Set();
                 return InRunAnalysisFindings;
+            }
+
+            protected override void SamplePerformance(DateTime time, decimal value)
+            {
+                BeforeSamplePerformance?.Invoke();
+                base.SamplePerformance(time, value);
             }
 
             protected override void StoreResult(Packet packet)

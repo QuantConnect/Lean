@@ -768,8 +768,12 @@ namespace QuantConnect.Lean.Engine.Results
             // Sample all our default charts
             UpdateAlgorithmEquity();
             SampleEquity(time);
-            SampleBenchmark(time, GetBenchmarkValue());
-            SamplePerformance(time, portfolioPerformance);
+            // The statistics need both series aligned, so a reader must never see one sampled without the other
+            lock (ChartLock)
+            {
+                SampleBenchmark(time, GetBenchmarkValue());
+                SamplePerformance(time, portfolioPerformance);
+            }
             SampleDrawdown(time, currentPortfolioValue);
             SampleSalesVolume(time);
             SampleExposure(time, currentPortfolioValue);
