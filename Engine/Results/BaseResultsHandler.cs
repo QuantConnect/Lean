@@ -768,8 +768,12 @@ namespace QuantConnect.Lean.Engine.Results
             // Sample all our default charts
             UpdateAlgorithmEquity();
             SampleEquity(time);
-            SampleBenchmark(time, GetBenchmarkValue());
-            SamplePerformance(time, portfolioPerformance);
+            // The statistics need both series aligned, so a reader must never see one sampled without the other
+            lock (ChartLock)
+            {
+                SampleBenchmark(time, GetBenchmarkValue());
+                SamplePerformance(time, portfolioPerformance);
+            }
             SampleDrawdown(time, currentPortfolioValue);
             SampleSalesVolume(time);
             SampleExposure(time, currentPortfolioValue);
@@ -1165,7 +1169,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <summary>
         /// Gets the algorithm runtime statistics
         /// </summary>
-        protected SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)
+        protected virtual SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)
         {
             var runtimeStatistics = new SortedDictionary<string, string>();
             lock (RuntimeStatistics)

@@ -46,6 +46,11 @@ namespace QuantConnect.Statistics
         public const string AverageWin = "Average Win";
 
         /// <summary>
+        /// Pearson correlation between the algorithm and benchmark daily returns
+        /// </summary>
+        public const string BenchmarkCorrelation = "Benchmark Correlation";
+
+        /// <summary>
         /// Algorithm "beta" statistic - the covariance between the algorithm and benchmark performance, divided by benchmark's variance
         /// </summary>
         public const string Beta = "Beta";
