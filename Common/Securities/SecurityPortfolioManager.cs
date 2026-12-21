@@ -40,7 +40,7 @@ namespace QuantConnect.Securities
         private bool _baseCashSymbolSetExplicitly;
         private decimal _totalPortfolioValue;
         private bool _isTotalPortfolioValueValid;
-        private object _totalPortfolioValueLock = new();
+        private readonly Lock _totalPortfolioValueLock = new();
         private bool _setAccountCurrencyWasCalled;
         private decimal _freePortfolioValue;
         private SecurityPositionGroupModel _positions;
@@ -786,24 +786,20 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Acquires <see cref="_totalPortfolioValueLock"/> without causing an AB-BA deadlock with the Python GIL.
-        /// The uncontended and reentrant paths take the monitor immediately with zero allocations; only when
-        /// another thread already holds the monitor does the caller release its GIL (if owned) before waiting,
-        /// then exit the monitor before restoring the GIL on dispose.
+        /// The uncontended and reentrant paths take the lock immediately with zero allocations; only when
+        /// another thread already holds the lock does the caller release its GIL (if owned) before waiting,
+        /// then exit the lock before restoring the GIL on dispose.
         /// </summary>
         private ref struct PortfolioValueLockScope
         {
-            private readonly object _lock;
-            private IDisposable _allowThreads;
-            private bool _lockTaken;
+            private readonly Lock _lock;
+            private readonly IDisposable _allowThreads;
 
-            public PortfolioValueLockScope(object lockObject)
+            public PortfolioValueLockScope(Lock portfolioValueLock)
             {
-                _lock = lockObject;
-                _lockTaken = false;
+                _lock = portfolioValueLock;
                 _allowThreads = null;
-
-                Monitor.TryEnter(lockObject, ref _lockTaken);
-                if (_lockTaken)
+                if (portfolioValueLock.TryEnter())
                 {
                     return;
                 }
@@ -811,11 +807,11 @@ namespace QuantConnect.Securities
                 _allowThreads = Py.AllowThreadsIfHeld();
                 try
                 {
-                    Monitor.Enter(lockObject, ref _lockTaken);
+                    portfolioValueLock.Enter();
                 }
                 catch
                 {
-                    Dispose();
+                    _allowThreads.Dispose();
                     throw;
                 }
             }
@@ -824,11 +820,7 @@ namespace QuantConnect.Securities
             {
                 try
                 {
-                    if (_lockTaken)
-                    {
-                        _lockTaken = false;
-                        Monitor.Exit(_lock);
-                    }
+                    _lock.Exit();
                 }
                 finally
                 {

@@ -62,43 +62,7 @@ namespace QuantConnect.Tests.Python
         [TestCase(SecurityType.Cfd, "margin_remaining")]
         [TestCase(SecurityType.Future, "total_portfolio_value")]
         [TestCase(SecurityType.Future, "margin_remaining")]
-        public void TotalPortfolioValueDoesNotDeadlockWithPythonFeeModelAndConcurrentPythonReader(
-            SecurityType securityType,
-            string pythonPropertyName)
-        {
-            IsolatedTestRunner.RunInChildProcess(
-                "portfolio-value-race",
-                TimeSpan.FromSeconds(15),
-                expectedExitCode: 0,
-                securityType.ToString(),
-                pythonPropertyName);
-        }
-
-        [Test]
-        public void ProcessFillsDoesNotDeadlockWithConcurrentPythonReaderAndKeepsBatchAtomic()
-        {
-            IsolatedTestRunner.RunInChildProcess(
-                "process-fills-race",
-                TimeSpan.FromSeconds(15));
-        }
-
-        [Test]
-        public void CSharpWaiterDoesNotBlockOnUnrelatedGilHolder()
-        {
-            IsolatedTestRunner.RunInChildProcess(
-                "csharp-waiter-unrelated-gil",
-                TimeSpan.FromSeconds(15));
-        }
-
-        [Test]
-        public void PortfolioValueLockPreservesReentrancyExceptionUnwindingAndZeroAllocationFastPath()
-        {
-            IsolatedTestRunner.RunInChildProcess(
-                "portfolio-lock-invariants",
-                TimeSpan.FromSeconds(15));
-        }
-
-        internal static void RunTotalPortfolioValueRace(SecurityType securityType, string pythonPropertyName)
+        public void TotalPortfolioValueDoesNotDeadlockWithPythonFeeModelAndConcurrentPythonReader(SecurityType securityType, string pythonPropertyName)
         {
             PythonInitializer.Initialize();
 
@@ -179,7 +143,8 @@ namespace QuantConnect.Tests.Python
             }
         }
 
-        internal static void RunProcessFillsRace()
+        [Test]
+        public void ProcessFillsDoesNotDeadlockWithConcurrentPythonReaderAndKeepsBatchAtomic()
         {
             PythonInitializer.Initialize();
 
@@ -288,7 +253,8 @@ namespace QuantConnect.Tests.Python
             Assert.AreEqual(100027m, algorithm.Portfolio.TotalPortfolioValue);
         }
 
-        internal static void RunCSharpWaiterUnrelatedGil()
+        [Test]
+        public void CSharpWaiterDoesNotBlockOnUnrelatedGilHolder()
         {
             PythonInitializer.Initialize();
 
@@ -372,7 +338,7 @@ namespace QuantConnect.Tests.Python
                 Assert.IsTrue(monitorHeld.Wait(TimeSpan.FromSeconds(5)));
 
                 csharpWaiterThread.Start();
-                // Give the waiter a moment to contend on Monitor.TryEnter and enter Monitor.Enter
+                // Give the waiter a moment to fail TryEnter and block in Enter
                 SpinWait.SpinUntil(() => csharpWaiterThread.ThreadState.HasFlag(ThreadState.WaitSleepJoin), TimeSpan.FromSeconds(2));
 
                 // Release only the portfolio monitor while the unrelated thread STILL holds the GIL
@@ -394,7 +360,8 @@ namespace QuantConnect.Tests.Python
             Assert.IsNull(gilError);
         }
 
-        internal static void RunPortfolioValueLockInvariants()
+        [Test]
+        public void PortfolioValueLockPreservesReentrancyExceptionUnwindingAndZeroAllocationFastPath()
         {
             PythonInitializer.Initialize();
 

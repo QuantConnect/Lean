@@ -1022,17 +1022,6 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// When true, <see cref="Exit"/> skips forced synchronous sampling and final result generation so a stalled
-        /// worker thread holding portfolio or Python locks cannot block shutdown indefinitely
-        /// </summary>
-        internal bool SkipFinalResultOnExit { get; set; }
-
-        /// <summary>
-        /// Maximum time <see cref="Exit"/> waits for the result thread to finish when a worker thread failed to stop
-        /// </summary>
-        internal virtual TimeSpan StalledWorkerExitTimeout => TimeSpan.FromSeconds(5);
-
-        /// <summary>
         /// Terminate the result thread and apply any required exit procedures like sending final results
         /// </summary>
         public override void Exit()
@@ -1043,16 +1032,8 @@ namespace QuantConnect.Lean.Engine.Results
 
                 if (Algorithm != null)
                 {
-                    if (SkipFinalResultOnExit)
-                    {
-                        // Flush buffered algorithm logs without resampling holdings or portfolio value
-                        ProcessAlgorithmLogs(messageQueueLimit: 500);
-                    }
-                    else
-                    {
-                        // first process synchronous events so we add any new message or log
-                        ProcessSynchronousEvents(true);
-                    }
+                    // first process synchronous events so we add any new message or log
+                    ProcessSynchronousEvents(true);
                 }
 
                 // Set exit flag, update task will send any message before stopping
@@ -1065,15 +1046,9 @@ namespace QuantConnect.Lean.Engine.Results
                     LogStore.Clear();
                 }
 
-                if (SkipFinalResultOnExit)
-                {
-                    StopUpdateRunner(StalledWorkerExitTimeout);
-                }
-                else
-                {
-                    StopUpdateRunner();
-                    SendFinalResult();
-                }
+                StopUpdateRunner();
+
+                SendFinalResult();
 
                 base.Exit();
 
