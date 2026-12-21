@@ -519,6 +519,47 @@ namespace QuantConnect.Tests.Common.Storage
         }
 
         [Test]
+        public void PersistsOtherKeysAndRetriesFailedWrites()
+        {
+            var prefix = nameof(PersistsOtherKeysAndRetriesFailedWrites);
+            var directory = Directory.CreateDirectory(Path.Combine(TestStorageRoot, prefix));
+            try
+            {
+                using var store = new TestLocalObjectStore();
+                store.Initialize(0, 0, "", new Controls { PersistenceIntervalSeconds = 3600 });
+                var errors = new List<Exception>();
+                store.ErrorRaised += (_, args) => errors.Add(args.Error);
+
+                // A regular file in place of a parent directory prevents both child writes on any platform.
+                var blocker = Path.Combine(directory.FullName, "blocked");
+                File.WriteAllBytes(blocker, []);
+                Assert.IsTrue(store.SaveBytes($"{prefix}/blocked/a", [1]));
+                Assert.IsTrue(store.SaveBytes($"{prefix}/blocked/b", [2]));
+                var goodKey = $"{prefix}/ok";
+                Assert.IsTrue(store.SaveBytes(goodKey, [3]));
+
+                // GetFilePath flushes all pending changes for an existing key.
+                var goodPath = store.GetFilePath(goodKey);
+                CollectionAssert.AreEqual(new byte[] { 3 }, File.ReadAllBytes(goodPath));
+                Assert.That(errors, Has.Count.EqualTo(2));
+                Assert.That(errors, Is.All.InstanceOf<IOException>());
+
+                File.Delete(blocker);
+                File.WriteAllBytes(goodPath, [4]);
+                store.GetFilePath(goodKey);
+
+                CollectionAssert.AreEqual(new byte[] { 1 }, File.ReadAllBytes(Path.Combine(blocker, "a")));
+                CollectionAssert.AreEqual(new byte[] { 2 }, File.ReadAllBytes(Path.Combine(blocker, "b")));
+                CollectionAssert.AreEqual(new byte[] { 4 }, File.ReadAllBytes(goodPath));
+                Assert.That(errors, Has.Count.EqualTo(2));
+            }
+            finally
+            {
+                directory.Delete(true);
+            }
+        }
+
+        [Test]
         public void PersistCalledSynchronously()
         {
             using var store = new TestLocalObjectStore();
