@@ -634,7 +634,7 @@ namespace QuantConnect.Lean.Engine.Storage
                 catch (Exception err)
                 {
                     success = false;
-                    Log.Error(err, $"Failed to persist key '{kvp.Key}'.");
+                    Log.Error(err, $"LocalObjectStore.PersistData(): Failed to persist key '{kvp.Key}'.");
                     OnErrorRaised(err);
                 }
             }
