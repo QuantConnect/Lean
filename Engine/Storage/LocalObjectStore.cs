@@ -263,12 +263,12 @@ namespace QuantConnect.Lean.Engine.Storage
             {
                 throw new InvalidOperationException($"LocalObjectStore.ContainsKey(): {NoReadPermissionsError}");
             }
+
+            path = NormalizePath(path);
             if (!ResolvesInsideStorageRoot(path))
             {
                 return false;
             }
-
-            path = NormalizePath(path);
             if (_storage.ContainsKey(path))
             {
                 return true;
@@ -453,12 +453,12 @@ namespace QuantConnect.Lean.Engine.Storage
             {
                 throw new InvalidOperationException($"LocalObjectStore.Delete(): {NoDeletePermissionsError}");
             }
+
+            path = NormalizePath(path);
             if (!ResolvesInsideStorageRoot(path))
             {
                 return false;
             }
-
-            path = NormalizePath(path);
 
             var wasInCache = _storage.TryRemove(path, out var _);
 
@@ -565,12 +565,11 @@ namespace QuantConnect.Lean.Engine.Storage
         /// </summary>
         protected string PathForKey(string path)
         {
-            var normalizedPath = NormalizePath(path);
-            if (!ResolvesInsideStorageRoot(normalizedPath))
+            if (!ResolvesInsideStorageRoot(path))
             {
                 throw new ArgumentException($"LocalObjectStore: path '{path}' resolves outside the storage root");
             }
-            return Path.Combine(AlgorithmStorageRoot, normalizedPath);
+            return Path.Combine(AlgorithmStorageRoot, NormalizePath(path));
         }
 
         /// <summary>
@@ -681,12 +680,12 @@ namespace QuantConnect.Lean.Engine.Storage
         }
 
         /// <summary>
-        /// Whether the key names a path under the storage root: it has no '..' component, with either separator,
-        /// and is not rooted once normalized. Checked before normalizing, which trims leading dots
+        /// Whether the file <see cref="PathForKey"/> gives for the path is under the storage root
         /// </summary>
-        private static bool ResolvesInsideStorageRoot(string path)
+        private bool ResolvesInsideStorageRoot(string path)
         {
-            return !path.Split('/', '\\').Contains("..") && !Path.IsPathRooted(NormalizePath(path));
+            return Path.GetFullPath(Path.Combine(AlgorithmStorageRoot, NormalizePath(path)))
+                .StartsWith(Path.TrimEndingDirectorySeparator(AlgorithmStorageRoot) + Path.DirectorySeparatorChar, StringComparison.Ordinal);
         }
 
         private bool TryCreateObjectStoreEntry(string filePath, string path, out ObjectStoreEntry objectStoreEntry)

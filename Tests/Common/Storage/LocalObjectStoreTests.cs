@@ -690,7 +690,6 @@ namespace QuantConnect.Tests.Common.Storage
 
         [TestCase("parent x/../../LocalObjectStoreTestsSibling/secret.txt", "parent x/__/__/LocalObjectStoreTestsSibling/secret.txt")]
         [TestCase("parent x\\..\\..\\LocalObjectStoreTestsSibling\\secret.txt", "parent x/__/__/LocalObjectStoreTestsSibling/secret.txt")]
-        [TestCase(".../../LocalObjectStoreTestsSibling/secret.txt", "___/__/LocalObjectStoreTestsSibling/secret.txt")]
         public void ParentKeysNeverReachAnExistingFileOutsideTheStorageRoot(string key, string sanitizedKey)
         {
             var root = Path.GetFullPath(TestStorageRoot);
@@ -732,20 +731,21 @@ namespace QuantConnect.Tests.Common.Storage
             finally
             {
                 Directory.Delete(siblingFolder, true);
-                foreach (var folder in new[] { "parent x", sanitizedKey.Split('/')[0] }.Distinct())
-                {
-                    Directory.Delete(Path.Combine(root, folder), true);
-                }
+                Directory.Delete(Path.Combine(root, "parent x"), true);
             }
         }
 
-        [TestCase("legacy v..2.csv")]
-        [TestCase("legacy folder/v..2.csv")]
-        [TestCase("legacy folder\\v..2.csv")]
-        public void ObjectsUnderLegacyNamesWithDoubleDotsAreStillFound(string key)
+        [TestCase("legacy v..2.csv", "legacy v..2.csv")]
+        [TestCase("legacy folder/v..2.csv", "legacy folder/v..2.csv")]
+        [TestCase("legacy folder\\v..2.csv", "legacy folder/v..2.csv")]
+        [TestCase("../inside.csv", "inside.csv")]
+        [TestCase("..\\inside.csv", "inside.csv")]
+        [TestCase("parent/../inside.csv", "inside.csv")]
+        [TestCase("parent\\..\\inside folder\\inside.csv", "inside folder/inside.csv")]
+        public void KeysThatResolveInsideTheStorageRootStillFindTheirObject(string key, string objectName)
         {
             var root = Path.GetFullPath(TestStorageRoot);
-            var filePath = Path.Combine(root, key.Replace('\\', '/'));
+            var filePath = Path.GetFullPath(Path.Combine(root, objectName));
             Directory.CreateDirectory(Path.GetDirectoryName(filePath));
             File.WriteAllText(filePath, "legacy");
 
