@@ -17,6 +17,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Python.Runtime;
 using QuantConnect.Data.Market;
 using QuantConnect.Interfaces;
@@ -39,7 +40,7 @@ namespace QuantConnect.Securities
         private bool _baseCashSymbolSetExplicitly;
         private decimal _totalPortfolioValue;
         private bool _isTotalPortfolioValueValid;
-        private object _totalPortfolioValueLock = new();
+        private readonly Lock _totalPortfolioValueLock = new();
         private bool _setAccountCurrencyWasCalled;
         private decimal _freePortfolioValue;
         private SecurityPositionGroupModel _positions;
@@ -435,7 +436,7 @@ namespace QuantConnect.Securities
         {
             get
             {
-                lock (_totalPortfolioValueLock)
+                using (new PortfolioValueLockScope(_totalPortfolioValueLock))
                 {
                     if (!_isTotalPortfolioValueValid)
                     {
@@ -477,9 +478,9 @@ namespace QuantConnect.Securities
 
                         _isTotalPortfolioValueValid = true;
                     }
-                }
 
-                return _totalPortfolioValue;
+                    return _totalPortfolioValue;
+                }
             }
         }
 
@@ -770,7 +771,7 @@ namespace QuantConnect.Securities
         /// </remarks>
         public virtual void ProcessFills(List<OrderEvent> fills)
         {
-            lock (_totalPortfolioValueLock)
+            using (new PortfolioValueLockScope(_totalPortfolioValueLock))
             {
                 for (var i = 0; i < fills.Count; i++)
                 {
@@ -781,7 +782,51 @@ namespace QuantConnect.Securities
 
                 InvalidateTotalPortfolioValue();
             }
+        }
 
+        /// <summary>
+        /// Acquires <see cref="_totalPortfolioValueLock"/> without causing an AB-BA deadlock with the Python GIL.
+        /// The uncontended and reentrant paths take the lock immediately with zero allocations; only when
+        /// another thread already holds the lock does the caller release its GIL (if owned) before waiting,
+        /// then exit the lock before restoring the GIL on dispose.
+        /// </summary>
+        private ref struct PortfolioValueLockScope
+        {
+            private readonly Lock _lock;
+            private readonly IDisposable _allowThreads;
+
+            public PortfolioValueLockScope(Lock portfolioValueLock)
+            {
+                _lock = portfolioValueLock;
+                _allowThreads = null;
+                if (portfolioValueLock.TryEnter())
+                {
+                    return;
+                }
+
+                _allowThreads = Py.AllowThreadsIfHeld();
+                try
+                {
+                    portfolioValueLock.Enter();
+                }
+                catch
+                {
+                    _allowThreads.Dispose();
+                    throw;
+                }
+            }
+
+            public void Dispose()
+            {
+                try
+                {
+                    _lock.Exit();
+                }
+                finally
+                {
+                    _allowThreads?.Dispose();
+                }
+            }
         }
 
         /// <summary>
