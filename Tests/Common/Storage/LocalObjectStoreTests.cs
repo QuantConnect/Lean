@@ -688,6 +688,79 @@ namespace QuantConnect.Tests.Common.Storage
             Assert.IsFalse(store.ContainsKey(sanitizedKey));
         }
 
+        [TestCase("parent x/../../LocalObjectStoreTestsSibling/secret.txt", "parent x/__/__/LocalObjectStoreTestsSibling/secret.txt")]
+        [TestCase("parent x\\..\\..\\LocalObjectStoreTestsSibling\\secret.txt", "parent x/__/__/LocalObjectStoreTestsSibling/secret.txt")]
+        [TestCase(".../../LocalObjectStoreTestsSibling/secret.txt", "___/__/LocalObjectStoreTestsSibling/secret.txt")]
+        public void ParentKeysNeverReachAnExistingFileOutsideTheStorageRoot(string key, string sanitizedKey)
+        {
+            var root = Path.GetFullPath(TestStorageRoot);
+            Directory.CreateDirectory(Path.Combine(root, "parent x"));
+            var siblingFolder = Path.Combine(Path.GetDirectoryName(root), "LocalObjectStoreTestsSibling");
+            Directory.CreateDirectory(siblingFolder);
+            var sibling = Path.Combine(siblingFolder, "secret.txt");
+            File.WriteAllText(sibling, "sibling");
+            try
+            {
+                var fileHandler = new PathRecordingFileHandler();
+                var localStore = new TestLocalObjectStore();
+                using var store = new ObjectStore(localStore, _ => { });
+                localStore.Initialize(0, 0, "", new Controls() { PersistenceIntervalSeconds = -1 }, fileHandler);
+
+                // the store itself misses the key
+                Assert.IsFalse(localStore.ContainsKey(key));
+                Assert.IsFalse(localStore.Delete(key));
+                Assert.Throws<KeyNotFoundException>(() => localStore.ReadBytes(key));
+                Assert.Throws<ArgumentException>(() => localStore.GetFilePath(key));
+
+                // so the wrapper uses the sanitized key, missing until a file is saved there
+                Assert.IsFalse(store.ContainsKey(key));
+                Assert.Throws<KeyNotFoundException>(() => store.ReadBytes(key));
+                Assert.IsFalse(store.Delete(key));
+                Assert.Throws<ArgumentException>(() => store.Save(key));
+
+                var filePath = store.GetFilePath(key);
+                Assert.AreEqual(Path.GetFullPath(Path.Combine(root, sanitizedKey)), Path.GetFullPath(filePath));
+                File.WriteAllText(filePath, "local");
+                Assert.IsTrue(store.Save(key));
+                Assert.AreEqual("local", store.Read(key));
+                Assert.IsTrue(store.Delete(key));
+
+                Assert.AreEqual("sibling", File.ReadAllText(sibling));
+                var outside = fileHandler.Paths.Where(path => !Path.GetFullPath(path).StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal) && Path.GetFullPath(path) != root).ToList();
+                Assert.IsEmpty(outside, string.Join(", ", outside));
+            }
+            finally
+            {
+                Directory.Delete(siblingFolder, true);
+                foreach (var folder in new[] { "parent x", sanitizedKey.Split('/')[0] }.Distinct())
+                {
+                    Directory.Delete(Path.Combine(root, folder), true);
+                }
+            }
+        }
+
+        [TestCase("legacy v..2.csv")]
+        [TestCase("legacy folder/v..2.csv")]
+        [TestCase("legacy folder\\v..2.csv")]
+        public void ObjectsUnderLegacyNamesWithDoubleDotsAreStillFound(string key)
+        {
+            var root = Path.GetFullPath(TestStorageRoot);
+            var filePath = Path.Combine(root, key.Replace('\\', '/'));
+            Directory.CreateDirectory(Path.GetDirectoryName(filePath));
+            File.WriteAllText(filePath, "legacy");
+
+            var localStore = new TestLocalObjectStore();
+            using var store = new ObjectStore(localStore, _ => { });
+            store.Initialize(0, 0, "", new Controls() { PersistenceIntervalSeconds = -1 }, AlgorithmMode.Backtesting);
+
+            Assert.IsTrue(localStore.ContainsKey(key));
+            Assert.IsTrue(store.ContainsKey(key));
+            Assert.AreEqual("legacy", store.Read(key));
+            Assert.AreEqual(filePath, Path.GetFullPath(store.GetFilePath(key)));
+            Assert.IsTrue(store.Delete(key));
+            Assert.IsFalse(File.Exists(filePath));
+        }
+
         [Test]
         public void GetFilePathOfAnUnsupportedKeyIsTheFileTheSaveThatFollowsReads()
         {
@@ -2006,6 +2079,53 @@ def assert_raises_key_not_found(action):
             {
                 Listings++;
                 return base.EnumerateFiles(path, pattern, searchOption, out rootfolder);
+            }
+        }
+
+        private sealed class PathRecordingFileHandler : FileHandler
+        {
+            public List<string> Paths { get; } = new();
+
+            public override bool Exists(string path)
+            {
+                Paths.Add(path);
+                return base.Exists(path);
+            }
+
+            public override void Delete(string path)
+            {
+                Paths.Add(path);
+                base.Delete(path);
+            }
+
+            public override void WriteAllBytes(string path, byte[] data)
+            {
+                Paths.Add(path);
+                base.WriteAllBytes(path, data);
+            }
+
+            public override byte[] ReadAllBytes(string path)
+            {
+                Paths.Add(path);
+                return base.ReadAllBytes(path);
+            }
+
+            public override long TryGetFileLength(string path)
+            {
+                Paths.Add(path);
+                return base.TryGetFileLength(path);
+            }
+
+            public override bool DirectoryExists(string path)
+            {
+                Paths.Add(path);
+                return base.DirectoryExists(path);
+            }
+
+            public override DirectoryInfo CreateDirectory(string path)
+            {
+                Paths.Add(path);
+                return base.CreateDirectory(path);
             }
         }
 

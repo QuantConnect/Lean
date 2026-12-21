@@ -263,6 +263,10 @@ namespace QuantConnect.Lean.Engine.Storage
             {
                 throw new InvalidOperationException($"LocalObjectStore.ContainsKey(): {NoReadPermissionsError}");
             }
+            if (!ResolvesInsideStorageRoot(path))
+            {
+                return false;
+            }
 
             path = NormalizePath(path);
             if (_storage.ContainsKey(path))
@@ -449,6 +453,10 @@ namespace QuantConnect.Lean.Engine.Storage
             {
                 throw new InvalidOperationException($"LocalObjectStore.Delete(): {NoDeletePermissionsError}");
             }
+            if (!ResolvesInsideStorageRoot(path))
+            {
+                return false;
+            }
 
             path = NormalizePath(path);
 
@@ -557,7 +565,12 @@ namespace QuantConnect.Lean.Engine.Storage
         /// </summary>
         protected string PathForKey(string path)
         {
-            return Path.Combine(AlgorithmStorageRoot, NormalizePath(path));
+            var normalizedPath = NormalizePath(path);
+            if (!ResolvesInsideStorageRoot(normalizedPath))
+            {
+                throw new ArgumentException($"LocalObjectStore: path '{path}' resolves outside the storage root");
+            }
+            return Path.Combine(AlgorithmStorageRoot, normalizedPath);
         }
 
         /// <summary>
@@ -665,6 +678,15 @@ namespace QuantConnect.Lean.Engine.Storage
                 return path;
             }
             return path.TrimStart('.').TrimStart('/', '\\').Replace('\\', '/');
+        }
+
+        /// <summary>
+        /// Whether the key names a path under the storage root: it has no '..' component, with either separator,
+        /// and is not rooted once normalized. Checked before normalizing, which trims leading dots
+        /// </summary>
+        private static bool ResolvesInsideStorageRoot(string path)
+        {
+            return !path.Split('/', '\\').Contains("..") && !Path.IsPathRooted(NormalizePath(path));
         }
 
         private bool TryCreateObjectStoreEntry(string filePath, string path, out ObjectStoreEntry objectStoreEntry)
