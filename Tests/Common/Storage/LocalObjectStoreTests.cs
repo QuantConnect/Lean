@@ -738,11 +738,7 @@ namespace QuantConnect.Tests.Common.Storage
         [TestCase("legacy v..2.csv", "legacy v..2.csv")]
         [TestCase("legacy folder/v..2.csv", "legacy folder/v..2.csv")]
         [TestCase("legacy folder\\v..2.csv", "legacy folder/v..2.csv")]
-        [TestCase("../inside.csv", "inside.csv")]
-        [TestCase("..\\inside.csv", "inside.csv")]
-        [TestCase("parent/../inside.csv", "inside.csv")]
-        [TestCase("parent\\..\\inside folder\\inside.csv", "inside folder/inside.csv")]
-        public void KeysThatResolveInsideTheStorageRootStillFindTheirObject(string key, string objectName)
+        public void ObjectsUnderLegacyNamesWithDoubleDotsAreStillFound(string key, string objectName)
         {
             var root = Path.GetFullPath(TestStorageRoot);
             var filePath = Path.GetFullPath(Path.Combine(root, objectName));
