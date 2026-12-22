@@ -81,12 +81,12 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Encapsulates a python method with an <see cref="System.Func{T1, T2}"/>
+        /// Encapsulates a python method with a <see cref="System.Func{T1, T2}"/>
         /// </summary>
         /// <typeparam name="T1">The data type</typeparam>
         /// <typeparam name="T2">The output type</typeparam>
         /// <param name="pyObject">The python method</param>
-        /// <returns>An <see cref="System.Func{T1, T2}"/> that encapsulates the python method</returns>
+        /// <returns>A <see cref="System.Func{T1, T2}"/> that encapsulates the python method</returns>
         public static Func<T1, T2> ToFunc<T1, T2>(PyObject pyObject)
         {
             using (Py.GIL())
@@ -102,13 +102,13 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Encapsulates a python method with an <see cref="System.Func{T1, T2, T3}"/>
+        /// Encapsulates a python method with a <see cref="System.Func{T1, T2, T3}"/>
         /// </summary>
         /// <typeparam name="T1">The first argument's type</typeparam>
         /// <typeparam name="T2">The first argument's type</typeparam>
         /// <typeparam name="T3">The output type</typeparam>
         /// <param name="pyObject">The python method</param>
-        /// <returns>An <see cref="System.Func{T1, T2, T3}"/> that encapsulates the python method</returns>
+        /// <returns>A <see cref="System.Func{T1, T2, T3}"/> that encapsulates the python method</returns>
         public static Func<T1, T2, T3> ToFunc<T1, T2, T3>(PyObject pyObject)
         {
             using (Py.GIL())

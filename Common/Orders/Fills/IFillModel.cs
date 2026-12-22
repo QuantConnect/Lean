@@ -25,7 +25,7 @@ namespace QuantConnect.Orders.Fills
         /// <summary>
         /// Return an order event with the fill details
         /// </summary>
-        /// <param name="parameters">An <see cref="FillModelParameters"/> object containing the security and order</param>
+        /// <param name="parameters">A <see cref="FillModelParameters"/> object containing the security and order</param>
         /// <returns>Order fill information detailing the average price and quantity filled.</returns>
         Fill Fill(FillModelParameters parameters);
     }

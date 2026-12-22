@@ -4166,7 +4166,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates an <see cref="FuturesChainUniverse"/> for a given symbol
+        /// Creates a <see cref="FuturesChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the future</param>
@@ -4180,7 +4180,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates an <see cref="FuturesChainUniverse"/> for a given symbol
+        /// Creates a <see cref="FuturesChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the future</param>
@@ -4194,7 +4194,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates an <see cref="FuturesChainUniverse"/> for a given symbol
+        /// Creates a <see cref="FuturesChainUniverse"/> for a given symbol
         /// </summary>
         private static IEnumerable<Universe> CreateFutureChain(this IAlgorithm algorithm, Symbol symbol, out Future future, UniverseSettings universeSettings = null)
         {

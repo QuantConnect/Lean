@@ -1032,7 +1032,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// <summary>
         /// Sets the implementation used to handle messages from the brokerage.
         /// The default implementation will forward messages to debug or error
-        /// and when an <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
+        /// and when a <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
         /// is stopped.
         /// </summary>
         /// <param name="handler">The message handler to use</param>
