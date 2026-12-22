@@ -147,7 +147,7 @@ namespace QuantConnect.Securities.Positions
         /// </summary>
         public static void RemoveSinglePointSeries(Chart portfolioChart)
         {
-            // let's remove series which have a single value, since it's a area chart they can't be drawn
+            // let's remove series which have a single value, since it's an area chart they can't be drawn
             portfolioChart.Series = portfolioChart.Series.Values
                 .Where(x =>
                 {

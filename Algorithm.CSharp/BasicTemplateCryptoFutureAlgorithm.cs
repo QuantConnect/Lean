@@ -129,7 +129,7 @@ namespace QuantConnect.Algorithm.CSharp
                     marginUsed = Portfolio.TotalMarginUsed - marginUsed;
                     var adaUsdtHoldings = _adaUsdt.Holdings;
 
-                    // USDT/BUSD futures value is based on it's price
+                    // USDT/BUSD futures value is based on its price
                     var holdingsValueUsdt = _adaUsdt.Price * _adaUsdt.SymbolProperties.ContractMultiplier * 1000;
 
                     if (Math.Abs(adaUsdtHoldings.TotalSaleVolume - holdingsValueUsdt) > 1)
@@ -176,7 +176,7 @@ namespace QuantConnect.Algorithm.CSharp
 
                     var adaUsdtHoldings = _adaUsdt.Holdings;
 
-                    // USDT/BUSD futures value is based on it's price
+                    // USDT/BUSD futures value is based on its price
                     var holdingsValueUsdt = _adaUsdt.Price * _adaUsdt.SymbolProperties.ContractMultiplier * 2000;
 
                     if (Math.Abs(adaUsdtHoldings.AbsoluteHoldingsCost - holdingsValueUsdt) > 1)

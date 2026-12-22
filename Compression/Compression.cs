@@ -907,7 +907,7 @@ namespace QuantConnect
             }
             catch
             {
-                // lets catch the exception just to log some information about the zip file
+                // let's catch the exception just to log some information about the zip file
                 Log.Error($"Compression.UnzipToFolder(): Failure: outFolder: {outFolder} - zip bytes: {dataStream.Length} - files: {string.Join(",", files)}");
                 throw;
             }
@@ -949,7 +949,7 @@ namespace QuantConnect
         /// </summary>
         /// <param name="stream">The input tar stream</param>
         /// <param name="isTarGz">True if the input stream is a .tar.gz or .tgz</param>
-        /// <returns>An enumerable containing each tar entry and it's contents</returns>
+        /// <returns>An enumerable containing each tar entry and its contents</returns>
         public static IEnumerable<KeyValuePair<string, byte[]>> UnTar(Stream stream, bool isTarGz)
         {
             using (var tar = new TarInputStream(isTarGz ? (Stream)new GZipInputStream(stream) : stream))

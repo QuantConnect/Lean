@@ -59,7 +59,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             _spx = AddIndex("SPX", Resolution.Minute).Symbol;
 
-            // Select a index option expiring ITM, and adds it to the algorithm.
+            // Select an index option expiring ITM, and adds it to the algorithm.
             _esOption = AddIndexOptionContract(OptionChain(_spx)
                 .Where(contractData => contractData.ID.StrikePrice <= 3200m && contractData.ID.OptionRight == OptionRight.Call && contractData.ID.Date.Year == 2021 && contractData.ID.Date.Month == 1)
                 .OrderByDescending(contractData => contractData.ID.StrikePrice)

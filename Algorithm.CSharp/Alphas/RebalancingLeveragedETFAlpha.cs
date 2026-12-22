@@ -126,7 +126,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
 
     /// <summary>
     /// If the underlying ETF has experienced a return >= 1% since the previous day's close up to the current time at 14:15,
-    /// then buy it's ultra ETF right away, and exit at the close. If the return is &lt;= -1%, sell it's ultra-short ETF.
+    /// then buy its ultra ETF right away, and exit at the close. If the return is &lt;= -1%, sell its ultra-short ETF.
     /// </summary>
     class RebalancingLeveragedETFAlphaModel : AlphaModel
     {
@@ -198,7 +198,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
         public decimal YesterdayClose;
 
         /// <summary>
-        /// Group the underlying ETF and it's ultra ETFs
+        /// Group the underlying ETF and its ultra ETFs
         /// </summary>
         /// <param name="underlying">The underlying indexETF</param>
         /// <param name="ultraLong">The long-leveraged version of underlying ETF</param>

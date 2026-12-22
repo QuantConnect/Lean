@@ -46,7 +46,7 @@ class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
         self.register_indicator(_symbol, indicator2, consolidator, lambda bar: self.set_selector_called(0) and bar)
         self._indicators.append(indicator2)
 
-        # We use a IndicatorBase<IndicatorDataPoint> with QuoteBar data and a custom selector
+        # We use an IndicatorBase<IndicatorDataPoint> with QuoteBar data and a custom selector
         indicator3 = SimpleMovingAverage(10)
         consolidator = self.resolve_consolidator(_symbol, timedelta(minutes=1), QuoteBar)
         self.register_indicator(_symbol, indicator3, consolidator, lambda bar: self.set_selector_called(1) and (bar.ask.high - bar.bid.low))
@@ -100,7 +100,7 @@ class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
 
     def on_end_of_algorithm(self):
         if any(not was_called for was_called in self._selector_called):
-            raise ValueError("All selectors should of been called")
+            raise ValueError("All selectors should have been called")
         if any(not indicator.is_ready for indicator in self._indicators):
             raise ValueError("All indicators should be ready")
         self.log(f'Total of {len(self._indicators)} are ready')

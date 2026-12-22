@@ -1404,7 +1404,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         [Test]
         public void PyObjectTryConvertATR()
         {
-            // Wrap a AverageTrueRange around a PyObject and convert it back
+            // Wrap an AverageTrueRange around a PyObject and convert it back
             var value = ConvertToPyObject(new AverageTrueRange(14, MovingAverageType.Simple));
 
             IndicatorBase<IBaseDataBar> indicatorBaseDataBar;
@@ -1417,7 +1417,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         [Test]
         public void PyObjectTryConvertAD()
         {
-            // Wrap a AccumulationDistribution around a PyObject and convert it back
+            // Wrap an AccumulationDistribution around a PyObject and convert it back
             var value = ConvertToPyObject(new AccumulationDistribution("AD"));
 
             IndicatorBase<TradeBar> indicatorBaseTradeBar;
@@ -1481,7 +1481,7 @@ class Test(PythonData):
         [Test]
         public void PyObjectTryConvertFailCSharp()
         {
-            // Try to convert a AccumulationDistribution as a QuoteBar
+            // Try to convert an AccumulationDistribution as a QuoteBar
             var value = ConvertToPyObject(new AccumulationDistribution("AD"));
 
             QuoteBar quoteBar;
@@ -1495,7 +1495,7 @@ class Test(PythonData):
         {
             using (Py.GIL())
             {
-                // Try to convert a python object as a IndicatorBase<TradeBar>
+                // Try to convert a python object as an IndicatorBase<TradeBar>
                 using var locals = new PyDict();
                 PythonEngine.Exec("class A:\n    pass", null, locals);
                 var value = locals.GetItem("A").Invoke();

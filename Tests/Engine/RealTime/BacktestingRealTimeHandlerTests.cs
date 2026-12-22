@@ -87,7 +87,7 @@ namespace QuantConnect.Tests.Engine.RealTime
             realTimeHandler.Exit();
 
             Assert.IsTrue(secondCalled);
-            // 'first' should of been called and should be moved behind 'second' after setup
+            // 'first' should have been called and should be moved behind 'second' after setup
             Assert.IsFalse(firstCalled);
         }
 

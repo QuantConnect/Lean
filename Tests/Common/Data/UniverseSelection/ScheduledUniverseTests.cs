@@ -139,7 +139,7 @@ namespace QuantConnect.Tests.Common.Data.UniverseSelection
             var triggerTimesUtc = universe.GetTriggerTimes(start.ConvertToUtc(timezone), end.ConvertToUtc(timezone),
                 MarketHoursDatabase.AlwaysOpen);
 
-            // Assert that its empty
+            // Assert that it's empty
             Assert.IsTrue(!triggerTimesUtc.Any());
         }
     }

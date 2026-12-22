@@ -64,7 +64,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 if (_trin.IsReady)
                 {
-                    throw new RegressionTestException("Indicator should of stop getting updates!");
+                    throw new RegressionTestException("Indicator should have stopped getting updates!");
                 }
 
                 if(!Portfolio.Invested)

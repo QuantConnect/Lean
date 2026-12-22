@@ -133,7 +133,7 @@ namespace QuantConnect
         /// <typeparam name="T">The property type</typeparam>
         /// <param name="jObject">The jobject source</param>
         /// <param name="name">The property name</param>
-        /// <returns>The property value if present or it's default value</returns>
+        /// <returns>The property value if present or its default value</returns>
         public static T TryGetPropertyValue<T>(this JObject jObject, string name)
         {
             T result = default;
@@ -1465,7 +1465,7 @@ namespace QuantConnect
         /// <returns>New instance with just 3 decimal places</returns>
         public static decimal TruncateTo3DecimalPlaces(this decimal value)
         {
-            // we will multiply by 1k below, if its bigger it will stack overflow
+            // we will multiply by 1k below, if it's bigger it will stack overflow
             if (value >= decimal.MaxValue / 1000
                 || value <= decimal.MinValue / 1000
                 || value == 0)
@@ -1714,7 +1714,7 @@ namespace QuantConnect
         /// </summary>
         public static bool ImplementsStreamReader(this Type baseDataType)
         {
-            // we know these type implement the streamReader interface lets avoid dynamic reflection call to figure it out
+            // we know these types implement the streamReader interface let's avoid dynamic reflection call to figure it out
             if (baseDataType == typeof(TradeBar) || baseDataType == typeof(QuoteBar) || baseDataType == typeof(Tick))
             {
                 return true;
@@ -2250,7 +2250,7 @@ namespace QuantConnect
         /// Gets a type's name with the generic parameters filled in the way they would look when
         /// defined in code, such as converting Dictionary&lt;`1,`2&gt; to Dictionary&lt;string,int&gt;
         /// </summary>
-        /// <param name="type">The type who's name we seek</param>
+        /// <param name="type">The type whose name we seek</param>
         /// <returns>A better type name</returns>
         public static string GetBetterTypeName(this Type type)
         {
@@ -3076,7 +3076,7 @@ namespace QuantConnect
         /// <summary>
         /// Safely convert PyObject to ManagedObject using Py.GIL Lock
         /// If no type is given it will convert the PyObject's Python Type to a ManagedObject Type
-        /// in a attempt to resolve the target type to convert to.
+        /// in an attempt to resolve the target type to convert to.
         /// </summary>
         /// <param name="pyObject">PyObject to convert to managed</param>
         /// <param name="typeToConvertTo">The target type to convert to</param>
@@ -3333,7 +3333,7 @@ namespace QuantConnect
         /// Converts the numeric value of one or more enumerated constants to an equivalent enumerated string.
         /// </summary>
         /// <param name="value">Numeric value</param>
-        /// <param name="pyObject">Python object that encapsulated a Enum Type</param>
+        /// <param name="pyObject">Python object that encapsulated an Enum Type</param>
         /// <returns>String that represents the enumerated object</returns>
         [Obsolete("Deprecated as of 2025-07. Please use `str()`.")]
         public static string GetEnumString(this int value, PyObject pyObject)
@@ -3346,7 +3346,7 @@ namespace QuantConnect
         /// Converts the numeric value of one or more enumerated constants to an equivalent enumerated string.
         /// </summary>
         /// <param name="value">Numeric value</param>
-        /// <param name="pyObject">Python object that encapsulated a Enum Type</param>
+        /// <param name="pyObject">Python object that encapsulated an Enum Type</param>
         /// <returns>String that represents the enumerated object</returns>
         [Obsolete("Deprecated as of 2025-07. Please use `str()`.")]
         public static string GetEnumString(this Enum value, PyObject pyObject)
@@ -4424,7 +4424,7 @@ namespace QuantConnect
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static bool ShouldEmitData(this SubscriptionDataConfig config, BaseData data, bool isUniverse = false)
         {
-            // For now we are only filtering Auxiliary data; so if its another type just return true or if it's a margin interest rate which we want to emit always
+            // For now we are only filtering Auxiliary data; so if it's another type just return true or if it's a margin interest rate which we want to emit always
             if (data.DataType != MarketDataType.Auxiliary)
             {
                 return true;
@@ -4464,7 +4464,7 @@ namespace QuantConnect
                 return true;
             }
 
-            // If we made it here then only filter it if its an InternalFeed
+            // If we made it here then only filter it if it's an InternalFeed
             return !config.IsInternalFeed;
         }
 

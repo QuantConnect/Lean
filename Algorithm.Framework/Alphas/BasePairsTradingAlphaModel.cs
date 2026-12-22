@@ -245,7 +245,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
             /// <summary>
             /// Gets the insights group for the pair
             /// </summary>
-            /// <returns>Insights grouped by an unique group id</returns>
+            /// <returns>Insights grouped by a unique group id</returns>
             public IEnumerable<Insight> GetInsightGroup()
             {
                 if (!_mean.IsReady)

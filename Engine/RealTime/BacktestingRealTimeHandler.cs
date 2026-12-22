@@ -156,7 +156,7 @@ namespace QuantConnect.Lean.Engine.RealTime
                     // we order by next event time
                     .OrderBy(x => x.Key.NextEventUtcTime)
                     // then by unique id so that for scheduled events in the same time
-                    // respect their creation order, so its deterministic
+                    // respect their creation order, so it's deterministic
                     .ThenBy(x => x.Value)
                     .Select(x => x.Key).ToList();
             }

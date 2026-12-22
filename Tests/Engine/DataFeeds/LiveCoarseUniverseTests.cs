@@ -118,7 +118,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                     algorithm.SetDateTime(timeProvider.GetUtcNow());
                     if (coarseTimes.Contains(time))
                     {
-                        // lets wait for coarse to emit
+                        // let's wait for coarse to emit
                         if (!emitted.WaitOne(TimeSpan.FromMilliseconds(15000)))
                         {
                             throw new TimeoutException($"Timeout waiting for coarse to emit at {time}");

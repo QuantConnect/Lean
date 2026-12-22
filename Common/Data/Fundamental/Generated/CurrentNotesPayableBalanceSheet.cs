@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Written promises to pay a stated sum at one or more specified dates in the future, within the accounting PeriodAsByte.
+    /// Written promises to pay a stated sum at one or more specified dates in the future, within the accounting period.
     /// </summary>
     public class CurrentNotesPayableBalanceSheet : MultiPeriodField
     {

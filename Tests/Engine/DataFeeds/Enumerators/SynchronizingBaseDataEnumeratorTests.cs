@@ -52,7 +52,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
         {
             var time = new DateTime(2016, 03, 03, 12, 05, 00);
             var stream1 = Enumerable.Range(0, 20)
-                // return null except the last value and check if its emitted
+                // return null except the last value and check if it's emitted
                 .Select(x => x == 19 ? new Tick {Time = time.AddSeconds(x * 100), Quantity = 998877} : null
             ).GetEnumerator();
             var stream2 = Enumerable.Range(0, 5).Select(x => new Tick { Time = time.AddSeconds(x * 2) }).GetEnumerator();

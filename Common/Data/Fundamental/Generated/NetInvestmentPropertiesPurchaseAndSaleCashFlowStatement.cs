@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Net increase or decrease in cash due to purchases or sales of investment properties during the accounting PeriodAsByte.
+    /// Net increase or decrease in cash due to purchases or sales of investment properties during the accounting period.
     /// </summary>
     public class NetInvestmentPropertiesPurchaseAndSaleCashFlowStatement : MultiPeriodField
     {

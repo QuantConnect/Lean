@@ -126,7 +126,7 @@ namespace QuantConnect.Tests.Common
 
             Action code = () =>
             {
-                // lets give the monitor time to register the initial time
+                // let's give the monitor time to register the initial time
                 _timeMonitorEvent.WaitOne();
                 for (int i = 0; i < 4; i++)
                 {
@@ -161,7 +161,7 @@ namespace QuantConnect.Tests.Common
 
                 Action code = () =>
                 {
-                    // lets give the monitor time to register the initial time
+                    // let's give the monitor time to register the initial time
                     _timeMonitorEvent.WaitOne();
                     timeProvider.Advance(TimeSpan.FromSeconds(65));
                     // give the monitoring task time to request more time

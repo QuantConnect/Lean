@@ -438,7 +438,7 @@ namespace QuantConnect.Python
                 if (result.TryConvert(out dict))
                 {
                     // this is required if the python implementation is actually returning a C# dict, not common,
-                    // but could happen if its actually calling a base C# implementation
+                    // but could happen if it's actually calling a base C# implementation
                     return dict;
                 }
 

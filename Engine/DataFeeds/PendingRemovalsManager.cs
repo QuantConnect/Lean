@@ -202,7 +202,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                         _pendingRemovals[universeRemoving].Remove(member);
 
-                        // if there are no more pending removals for this universe lets remove it
+                        // if there are no more pending removals for this universe let's remove it
                         if (!_pendingRemovals[universeRemoving].Any())
                         {
                             _pendingRemovals.Remove(universeRemoving);

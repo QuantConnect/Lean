@@ -1660,7 +1660,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -1673,7 +1673,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -1700,7 +1700,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -1713,7 +1713,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -1740,7 +1740,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -1777,7 +1777,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>

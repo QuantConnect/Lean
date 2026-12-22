@@ -462,7 +462,7 @@ namespace QuantConnect.Tests.ToolBox
             var reader = new LeanDataReader(filePath);
             var dataFromFile = reader.Parse().ToList();
 
-            // Ensure its not empty and it is actually for this symbol
+            // Ensure it's not empty and it is actually for this symbol
             Assert.IsNotEmpty(dataFromFile);
             Assert.IsTrue(dataFromFile.All(x => x.Symbol == symbol));
 

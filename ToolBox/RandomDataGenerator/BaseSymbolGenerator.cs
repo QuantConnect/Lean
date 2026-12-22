@@ -66,7 +66,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         }
 
         /// <summary>
-        /// Creates a ad-hoc symbol generator depending on settings
+        /// Creates an ad-hoc symbol generator depending on settings
         /// </summary>
         /// <param name="settings">random data generator settings</param>
         /// <param name="random">produces random values for use in random data generation</param>

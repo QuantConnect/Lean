@@ -2082,7 +2082,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             var transactionHandler = new BrokerageTransactionHandler();
             using var brokerage = new BacktestingBrokerage(_algorithm);
             transactionHandler.Initialize(algorithm, brokerage, new BacktestingResultHandler());
-            // lets wait until the transactionHandler starts running
+            // let's wait until the transactionHandler starts running
             Thread.Sleep(250);
 
             try

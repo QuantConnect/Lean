@@ -168,7 +168,7 @@ namespace QuantConnect.Tests.Algorithm
             var bitcoinSubscription = qcAlgorithm.SubscriptionManager.Subscriptions.FirstOrDefault(x => x.Type == typeof(Bitcoin));
             Assert.AreEqual(bitcoinSubscription.Type, typeof(Bitcoin));
 
-            // Add a unlinkedData subscription
+            // Add an unlinkedData subscription
             qcAlgorithm.AddData<UnlinkedData>("EURCAD");
             var unlinkedDataSubscription = qcAlgorithm.SubscriptionManager.Subscriptions.FirstOrDefault(x => x.Type == typeof(UnlinkedData));
             Assert.AreEqual(unlinkedDataSubscription.Type, typeof(UnlinkedData));

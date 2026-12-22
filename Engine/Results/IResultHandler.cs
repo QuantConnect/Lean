@@ -122,14 +122,14 @@ namespace QuantConnect.Lean.Engine.Results
         void Sample(DateTime time);
 
         /// <summary>
-        /// Set the algorithm of the result handler after its been initialized.
+        /// Set the algorithm of the result handler after it's been initialized.
         /// </summary>
         /// <param name="algorithm">Algorithm object matching IAlgorithm interface</param>
         /// <param name="startingPortfolioValue">Algorithm starting capital for statistics calculations</param>
         void SetAlgorithm(IAlgorithm algorithm, decimal startingPortfolioValue);
 
         /// <summary>
-        /// Send a algorithm status update to the user of the algorithms running state.
+        /// Send an algorithm status update to the user of the algorithms running state.
         /// </summary>
         /// <param name="status">Status enum of the algorithm.</param>
         /// <param name="message">Optional string message describing reason for status change.</param>

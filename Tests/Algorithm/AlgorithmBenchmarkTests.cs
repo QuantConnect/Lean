@@ -83,9 +83,9 @@ namespace QuantConnect.Tests.Algorithm
             // Verify that if we have algorithm:
             // - subscribed to a daily resolution via universe or directly
             // - a benchmark with timezone that is not algorithm time zone
-            // that we post an warning via log that statistics will be affected
+            // that we post a warning via log that statistics will be affected
 
-            // Setup a empty algorithm for the test
+            // Setup an empty algorithm for the test
             var algorithm = new QCAlgorithm();
             var dataManager = new DataManagerStub(algorithm, new MockDataFeed(), liveMode: true);
             algorithm.SubscriptionManager.SetDataManager(dataManager);

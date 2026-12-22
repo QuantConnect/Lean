@@ -36,7 +36,7 @@ class VIXDualThrustAlpha(QCAlgorithm):
         self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE, AccountType.MARGIN)
 
         # Universe Selection
-        self.universe_settings.resolution = Resolution.MINUTE   # it's minute by default, but lets leave this param here
+        self.universe_settings.resolution = Resolution.MINUTE   # it's minute by default, but let's leave this param here
         symbols = [Symbol.create("SPY", SecurityType.EQUITY, Market.USA)]
         self.set_universe_selection(ManualUniverseSelectionModel(symbols))
 
@@ -77,7 +77,7 @@ class DualThrustAlphaModel(AlphaModel):
             range_period: Amount of last bars to calculate the range
             resolution: The resolution of data sent into the EMA indicators
             bars_to_consolidate: If we want alpha to work on trade bars whose length is different
-                from the standard resolution - 1m 1h etc. - we need to pass this parameters along
+                from the standard resolution - 1m 1h etc. - we need to pass these parameters along
                 with proper data resolution'''
 
         # coefficient that used to determine upper and lower borders of a breakout channel

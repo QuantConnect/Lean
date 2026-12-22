@@ -251,7 +251,7 @@ namespace QuantConnect.Brokerages.Backtesting
                 var stillNeedsScan = false;
 
                 // process each pending order to produce fills/fire events, by id. When more than one member of the same OCO/OUO contingency
-                // could fill with the same data we can't know which one would of happen first, so we make the pessimistic assumption:
+                // could fill with the same data we can't know which one would have happened first, so we make the pessimistic assumption:
                 // stop orders, like the stop loss, go first and the rest of the members, like the take profit, are processed last
                 foreach (var kvp in _pending.SafeEnumeration().OrderBy(x => x.Value != null && !x.Value.Type.IsStopOrder() && x.Value.GetSiblingLink() != null
                     ? x.Key + (long)int.MaxValue

@@ -32,19 +32,19 @@ namespace QuantConnect.Data.Auxiliary
         public DateTime Date { get; set; }
 
         /// <summary>
-        /// Backwards ratio price scaling factors for the front month [index 0] and it's 'i' back months [index 0 + i]
+        /// Backwards ratio price scaling factors for the front month [index 0] and its 'i' back months [index 0 + i]
         /// <see cref="DataNormalizationMode.BackwardsRatio"/>
         /// </summary>
         public IReadOnlyList<decimal> BackwardsRatioScale { get; set;  } = new List<decimal>();
 
         /// <summary>
-        /// Backwards Panama Canal price scaling factors for the front month [index 0] and it's 'i' back months [index 0 + i]
+        /// Backwards Panama Canal price scaling factors for the front month [index 0] and its 'i' back months [index 0 + i]
         /// <see cref="DataNormalizationMode.BackwardsPanamaCanal"/>
         /// </summary>
         public IReadOnlyList<decimal> BackwardsPanamaCanalScale { get; set;  } = new List<decimal>();
 
         /// <summary>
-        /// Forward Panama Canal price scaling factors for the front month [index 0] and it's 'i' back months [index 0 + i]
+        /// Forward Panama Canal price scaling factors for the front month [index 0] and its 'i' back months [index 0 + i]
         /// <see cref="DataNormalizationMode.ForwardPanamaCanal"/>
         /// </summary>
         public IReadOnlyList<decimal> ForwardPanamaCanalScale { get; set;  } = new List<decimal>();
@@ -62,7 +62,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Writes factor file row into it's file format
+        /// Writes factor file row into its file format
         /// </summary>
         /// <remarks>Json formatted</remarks>
         public string GetFileFormat(string source = null)

@@ -38,7 +38,7 @@ class UniverseSelectedRegressionAlgorithm(QCAlgorithm):
 
     def on_data(self, data):
         if Symbol.create("TSLA", SecurityType.EQUITY, Market.USA) in self._universe.selected:
-            raise ValueError(f"TSLA shouldn't of been selected")
+            raise ValueError(f"TSLA shouldn't have been selected")
 
         self.buy(next(iter(self._universe.selected)), 1)
 

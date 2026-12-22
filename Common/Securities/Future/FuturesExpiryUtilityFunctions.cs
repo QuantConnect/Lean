@@ -353,7 +353,7 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Helper method to resolve a future expiration from it's contract month
+        /// Helper method to resolve a future expiration from its contract month
         /// </summary>
         public static DateTime GetFutureExpirationFromContractMonth(string symbol, string market, DateTime contractMonth)
         {
@@ -361,7 +361,7 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Helper method to resolve a future expiration from it's contract month
+        /// Helper method to resolve a future expiration from its contract month
         /// </summary>
         public static DateTime GetFutureExpirationFromContractMonth(Symbol future, DateTime contractMonth)
         {

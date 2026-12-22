@@ -35,4 +35,4 @@ class QuitInInitializationRegressionAlgorithm(QCAlgorithm):
         Arguments:
             data: Slice object keyed by symbol containing the stock data
         '''
-        raise ValueError("Algorithm should of stopped!")
+        raise ValueError("Algorithm should have stopped!")

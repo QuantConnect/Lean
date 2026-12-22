@@ -21,7 +21,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Allows to setup a real time scheduled event, internally using a <see cref="Thread"/>,
+    /// Allows setting up a real time scheduled event, internally using a <see cref="Thread"/>,
     /// that is guaranteed to trigger at or after the requested time, never before.
     /// </summary>
     /// <remarks>This class is of value because <see cref="Timer"/> could fire the

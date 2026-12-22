@@ -44,7 +44,7 @@ class MacdAlphaModel(AlphaModel):
 
 
     def Update(self, algorithm, data):
-        ''' Determines an insight for each security based on it's current MACD signal
+        ''' Determines an insight for each security based on its current MACD signal
         Args:
             algorithm: The algorithm instance
             data: The new data available

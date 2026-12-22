@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm.CSharp
                         $" Expected: {totalPortfolioValueSnapshot * 1.1m}");
                 }
 
-                // lets remove part of what we added
+                // let's remove part of what we added
                 Portfolio.CashBook[AccountCurrency].AddAmount(-existingAmount * 0.05m);
 
                 if (totalPortfolioValueSnapshot * 1.05m != Portfolio.TotalPortfolioValue)
@@ -89,7 +89,7 @@ namespace QuantConnect.Algorithm.CSharp
                         $" Expected: {totalPortfolioValueSnapshot * 1.05m}");
                 }
 
-                // lets set amount back to original value
+                // let's set amount back to original value
                 Portfolio.CashBook[AccountCurrency].SetAmount(existingAmount);
                 if (totalPortfolioValueSnapshot != Portfolio.TotalPortfolioValue)
                 {

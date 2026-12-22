@@ -24,7 +24,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regression algorithm has examples of how to add an securities indicating the <see cref="DataNormalizationMode"/>
+    /// This regression algorithm has examples of how to add securities indicating the <see cref="DataNormalizationMode"/>
     /// with the <see cref="QCAlgorithm.AddSecurity"/> method.
     /// </summary>
     public class SetDataNormalizationModeOnAddSecurityAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

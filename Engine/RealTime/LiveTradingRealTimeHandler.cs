@@ -72,7 +72,7 @@ namespace QuantConnect.Lean.Engine.RealTime
 
             var utcNow = TimeProvider.GetUtcNow();
 
-            // set up an scheduled event to refresh market hours and symbol properties every certain period of time
+            // set up a scheduled event to refresh market hours and symbol properties every certain period of time
             var times = Time.DateTimeRange(utcNow.Date, Time.EndOfTime, Algorithm.Settings.DatabasesRefreshPeriod).Where(date => date > utcNow);
 
             Add(new ScheduledEvent("RefreshMarketHoursAndSymbolProperties", times, (name, triggerTime) =>

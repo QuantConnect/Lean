@@ -62,7 +62,7 @@ namespace QuantConnect.Securities
         internal bool IsInitialized { get; set; }
 
         /// <summary>
-        /// This securities <see cref="IShortableProvider"/>
+        /// This security's <see cref="IShortableProvider"/>
         /// </summary>
         public IShortableProvider ShortableProvider { get; private set; }
 

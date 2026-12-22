@@ -331,7 +331,7 @@ namespace QuantConnect.Research
         [Obsolete("Please use the 'UniverseHistory()' API")]
         public dynamic GetFundamental(string ticker, string selector = null, DateTime? start = null, DateTime? end = null)
         {
-            //Check if its Python; PythonNet likes to convert the strings, but for python we want the DataFrame as the return object
+            //Check if it's Python; PythonNet likes to convert the strings, but for python we want the DataFrame as the return object
             //So we must route the function call to the Python version.
             if (_isPythonNotebook)
             {
@@ -408,7 +408,7 @@ namespace QuantConnect.Research
             IEnumerable<Symbol> symbols;
             if (symbol.IsCanonical())
             {
-                // canonical symbol, lets find the contracts
+                // canonical symbol, let's find the contracts
                 var option = Securities[symbol] as Option;
                 if (!Securities.ContainsKey(symbol.Underlying))
                 {
@@ -506,7 +506,7 @@ namespace QuantConnect.Research
             var allSymbols = new HashSet<Symbol>();
             if (symbol.IsCanonical())
             {
-                // canonical symbol, lets find the contracts
+                // canonical symbol, let's find the contracts
                 var future = Securities[symbol] as Future;
 
                 foreach (var (date, chainData, _) in GetChainHistory<FutureUniverse>(future, start, end.Value, extendedMarketHours))

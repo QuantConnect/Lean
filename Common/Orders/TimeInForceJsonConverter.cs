@@ -58,7 +58,7 @@ namespace QuantConnect.Orders
             var jo = new JObject();
 
             var type = value.GetType();
-            // don't add if its the default value used by the reader
+            // don't add if it's the default value used by the reader
             if (type != typeof(GoodTilCanceledTimeInForce))
             {
                 jo.Add("$type", type.FullName);

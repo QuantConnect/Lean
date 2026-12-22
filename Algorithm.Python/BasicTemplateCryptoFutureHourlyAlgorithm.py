@@ -72,7 +72,7 @@ class BasicTemplateCryptoFutureHourlyAlgorithm(QCAlgorithm):
 
                 self.ada_usdt_holdings = self.ada_usdt.holdings
 
-                # USDT/BUSD futures value is based on it's price
+                # USDT/BUSD futures value is based on its price
                 self.holdings_value_usdt = self.ada_usdt.price * self.ada_usdt.symbol_properties.contract_multiplier * 1000
 
                 if abs(self.ada_usdt_holdings.total_sale_volume - self.holdings_value_usdt) > 1:
@@ -100,7 +100,7 @@ class BasicTemplateCryptoFutureHourlyAlgorithm(QCAlgorithm):
 
                 self.ada_usdt_holdings = self.ada_usdt.holdings
 
-                # USDT/BUSD futures value is based on it's price
+                # USDT/BUSD futures value is based on its price
                 self.holdings_value_usdt = self.ada_usdt.price * self.ada_usdt.symbol_properties.contract_multiplier * 2000
 
                 if abs(self.ada_usdt_holdings.absolute_holdings_cost - self.holdings_value_usdt) > 1:

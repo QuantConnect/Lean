@@ -134,7 +134,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
                             using PyObject endOfDayMethod = Instance.GetPythonMethod("OnEndOfDay");
                             if (endOfDayMethod != null)
                             {
-                                // Since we have a EOD method implemented
+                                // Since we have an EOD method implemented
                                 // Determine which one it is by inspecting its arg count
                                 var argCount = endOfDayMethod.GetPythonArgCount();
                                 switch (argCount)
@@ -147,7 +147,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
                                         break;
                                 }
 
-                                // Its important to note that even if both are implemented
+                                // It's important to note that even if both are implemented
                                 // python will only use the last implemented, meaning only one will
                                 // be used and seen.
                             }
@@ -483,7 +483,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         public void SetFutureChainProvider(IFutureChainProvider futureChainProvider) => _baseAlgorithm.SetFutureChainProvider(futureChainProvider);
 
         /// <summary>
-        /// Event fired when an algorithm generates a insight
+        /// Event fired when an algorithm generates an insight
         /// </summary>
         public event AlgorithmEvent<GeneratedInsightsCollection> InsightsGenerated
         {
@@ -577,7 +577,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         public StatisticsResults Statistics => _baseAlgorithm.Statistics;
 
         /// <summary>
-        /// SignalExport - Allows sending export signals to different 3rd party API's. For example, it allows to send signals
+        /// SignalExport - Allows sending export signals to different 3rd party API's. For example, it allows sending signals
         /// to Collective2, CrunchDAO and Numerai API's
         /// </summary>
         public SignalExportManager SignalExport => ((QCAlgorithm)_baseAlgorithm).SignalExport;
@@ -1099,7 +1099,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         public BaseData GetLastKnownPrice(Symbol symbol) => _baseAlgorithm.GetLastKnownPrice(symbol);
 
         /// <summary>
-        /// Yields data to warmup a security for all it's subscribed data types
+        /// Yields data to warmup a security for all its subscribed data types
         /// </summary>
         /// <param name="symbol">Symbol for which to retrieve historical data</param>
         /// <returns>Securities historical data</returns>
@@ -1239,7 +1239,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// <param name="symbol">Symbol to check if shortable</param>
         /// <param name="shortQuantity">Order's quantity to check if it is currently shortable, taking into account current holdings and open orders</param>
         /// <param name="updateOrderId">Optionally the id of the order being updated. When updating an order
-        /// we want to ignore it's submitted short quantity and use the new provided quantity to determine if we
+        /// we want to ignore its submitted short quantity and use the new provided quantity to determine if we
         /// can perform the update</param>
         /// <returns>True if the symbol can be shorted by the requested quantity</returns>
         public bool Shortable(Symbol symbol, decimal shortQuantity, int? updateOrderId = null)

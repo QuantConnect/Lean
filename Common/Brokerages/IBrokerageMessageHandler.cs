@@ -16,7 +16,7 @@
 namespace QuantConnect.Brokerages
 {
     /// <summary>
-    /// Provides an plugin point to allow algorithms to directly handle the messages
+    /// Provides a plugin point to allow algorithms to directly handle the messages
     /// that come from their brokerage
     /// </summary>
     public interface IBrokerageMessageHandler

@@ -36,6 +36,6 @@ class QuitAfterInitializationRegressionAlgorithm(QCAlgorithm):
             data: Slice object keyed by symbol containing the stock data
         '''
         if self._stopped:
-            raise ValueError("Algorithm should of stopped!")
+            raise ValueError("Algorithm should have stopped!")
         self._stopped = True
         self.quit()

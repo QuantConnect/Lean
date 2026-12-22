@@ -85,7 +85,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                                 {
                                     // bad luck, thread race condition
                                     // it was disposed and removed after we got it
-                                    // so lets create it again and add it
+                                    // so let's create it again and add it
                                     stream = CacheAndCreateEntryStream(filename, entryName);
                                 }
                                 else
@@ -146,7 +146,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             // Only allow one thread at a time to modify our cache
             lock (_zipFileCache)
             {
-                // If its not in the cache, and can not be cached we need to create it
+                // If it's not in the cache, and can not be cached we need to create it
                 if (!_zipFileCache.TryGetValue(fileName, out var cachedZip) && !Cache(fileName, out cachedZip))
                 {
                     // Create the zip, if successful, cache it for later use
@@ -288,7 +288,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                     if (!_zipFileCache.TryAdd(filename, newItem))
                     {
-                        // some other thread could of added it already, lets dispose ours
+                        // some other thread could have added it already, let's dispose ours
                         newItem.Dispose();
                     }
                 }
@@ -410,7 +410,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                     if (!_zipFileCache.TryAdd(filename, cachedZip))
                     {
-                        // some other thread could of added it already, lets dispose ours
+                        // some other thread could have added it already, let's dispose ours
                         cachedZip.Dispose();
                         return _zipFileCache.TryGetValue(filename, out cachedZip);
                     }

@@ -88,7 +88,7 @@ class MeanVarianceOptimizationPortfolioConstructionModel(PortfolioConstructionMo
 
         symbols = [insight.symbol for insight in active_insights]
 
-        # Create a dictionary keyed by the symbols in the insights with an pandas.series as value to create a data frame
+        # Create a dictionary keyed by the symbols in the insights with a pandas.series as value to create a data frame
         returns = { str(symbol.id) : data.return_ for symbol, data in self.symbol_data_by_symbol.items() if symbol in symbols }
         returns = pd.DataFrame(returns)
 

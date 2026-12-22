@@ -43,11 +43,11 @@ class NumeraiSignalExportDemonstrationAlgorithm(QCAlgorithm):
 
         # Set Numerai signal export provider
         # Numerai Public ID: This value is provided by Numerai Signals in their main webpage once you've logged in
-        # and created a API key. See (https://signals.numer.ai/account)
+        # and created an API key. See (https://signals.numer.ai/account)
         numerai_public_id = ""
 
         # Numerai Secret ID: This value is provided by Numerai Signals in their main webpage once you've logged in
-        # and created a API key. See (https://signals.numer.ai/account)
+        # and created an API key. See (https://signals.numer.ai/account)
         numerai_secret_id = ""
 
         # Numerai Model ID: This value is provided by Numerai Signals in their main webpage once you've logged in

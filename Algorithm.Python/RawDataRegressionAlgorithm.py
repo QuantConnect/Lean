@@ -57,7 +57,7 @@ class RawDataRegressionAlgorithm(QCAlgorithm):
             # Assert our volume matches what we expected
             expected_raw_price = _expected_raw_prices.pop(0)
             if expected_raw_price != googl_data.close:
-                # Our values don't match lets try and give a reason why
+                # Our values don't match let's try and give a reason why
                 day_factor = self._factor_file.get_price_factor(googl_data.time, DataNormalizationMode.ADJUSTED)
                 probable_raw_price = googl_data.close / day_factor  # Undo adjustment
 

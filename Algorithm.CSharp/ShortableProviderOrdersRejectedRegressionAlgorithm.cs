@@ -63,7 +63,7 @@ namespace QuantConnect.Algorithm.CSharp
                 var response = orderTicket.UpdateQuantity(-999); // should be allowed, we are reducing the quantity we want to short
                 if(!response.IsSuccess)
                 {
-                    throw new RegressionTestException("Order update should of succeeded!");
+                    throw new RegressionTestException("Order update should have succeeded!");
                 }
                 _initialize = true;
                 return;

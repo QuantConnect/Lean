@@ -708,7 +708,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Yields data to warmup a security for all it's subscribed data types
+        /// Yields data to warmup a security for all its subscribed data types
         /// </summary>
         /// <param name="security"><see cref="Security"/> object for which to retrieve historical data</param>
         /// <returns>Securities historical data</returns>
@@ -1199,7 +1199,7 @@ namespace QuantConnect.Algorithm
                 .GetSubscriptionDataConfigs(symbol, includeInternalConfigs: true)
                 // find all subscriptions matching the requested type with a higher resolution than requested
                 .OrderByDescending(s => s.Resolution)
-                // lets make sure to respect the order of the data types
+                // let's make sure to respect the order of the data types
                 .ThenByDescending(config => GetTickTypeOrder(config.SecurityType, config.TickType));
 
             var matchingSubscriptions = Enumerable.Empty<SubscriptionDataConfig>();
@@ -1379,7 +1379,7 @@ namespace QuantConnect.Algorithm
                             configDataMappingMode,
                             contractDepthOffset);
                     })
-                    // lets make sure to respect the order of the data types, if used on a history request will affect outcome when using pushthrough for example
+                    // let's make sure to respect the order of the data types, if used on a history request will affect outcome when using pushthrough for example
                     .OrderByDescending(config => GetTickTypeOrder(config.SecurityType, config.TickType));
             }
         }

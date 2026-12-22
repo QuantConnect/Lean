@@ -277,7 +277,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 if (universe.Securities.ContainsKey(symbol))
                 {
-                    // if its already part of the universe no need to re add it
+                    // if it's already part of the universe no need to re add it
                     continue;
                 }
 
@@ -318,8 +318,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
             if (securityChanges != SecurityChanges.None && Log.DebuggingEnabled)
             {
-                // for performance lets not create the message string if debugging is not enabled
-                // this can be executed many times and its in the algorithm thread
+                // for performance let's not create the message string if debugging is not enabled
+                // this can be executed many times and it's in the algorithm thread
                 Log.Debug("UniverseSelection.ApplyUniverseSelection(): " + dateTimeUtc + ": " + securityChanges);
             }
 
@@ -626,7 +626,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     continue;
                 }
 
-                if (security.Symbol == request.Configuration.Symbol // Just in case check its the same symbol, else AddData will throw.
+                if (security.Symbol == request.Configuration.Symbol // Just in case check it's the same symbol, else AddData will throw.
                     && !security.Subscriptions.Contains(request.Configuration))
                 {
                     // For now this is required for retro compatibility with usages of security.Subscriptions

@@ -350,8 +350,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             }
             else if (Log.DebuggingEnabled)
             {
-                // for performance lets not create the message string if debugging is not enabled
-                // this can be executed many times and its in the algorithm thread
+                // for performance let's not create the message string if debugging is not enabled
+                // this can be executed many times and it's in the algorithm thread
                 Log.Debug($"DataManager.AddSubscription(): Added {request.Configuration}." +
                     $" Start: {request.StartTimeUtc}. End: {request.EndTimeUtc}");
             }
@@ -377,7 +377,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <param name="configuration">The <see cref="SubscriptionDataConfig"/> of the subscription to remove</param>
         /// <param name="universe">Universe requesting to remove <see cref="Subscription"/>.
         /// Default value, null, will remove all universes</param>
-        /// <param name="forceSubscriptionRemoval">We force the subscription removal by marking it as removed from universe, so that all it's data is dropped</param>
+        /// <param name="forceSubscriptionRemoval">We force the subscription removal by marking it as removed from universe, so that all its data is dropped</param>
         /// <returns>True if the subscription was successfully removed, false otherwise</returns>
         private bool RemoveSubscriptionInternal(SubscriptionDataConfig configuration, Universe universe, bool forceSubscriptionRemoval)
         {
@@ -417,8 +417,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     }
                     else if (Log.DebuggingEnabled)
                     {
-                        // for performance lets not create the message string if debugging is not enabled
-                        // this can be executed many times and its in the algorithm thread
+                        // for performance let's not create the message string if debugging is not enabled
+                        // this can be executed many times and it's in the algorithm thread
                         Log.Debug($"DataManager.RemoveSubscription(): Removed {configuration}");
                     }
 
@@ -515,8 +515,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             // if the reference is not the same, means it was already there and we did not add anything new
             if (!ReferenceEquals(config, newConfig))
             {
-                // for performance lets not create the message string if debugging is not enabled
-                // this can be executed many times and its in the algorithm thread
+                // for performance let's not create the message string if debugging is not enabled
+                // this can be executed many times and it's in the algorithm thread
                 if (Log.DebuggingEnabled)
                 {
                     Log.Debug("DataManager.SubscriptionManagerGetOrAdd(): subscription already added: " + config);
@@ -538,7 +538,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <param name="subscription">The <see cref="Subscription"/> owning the configuration to remove</param>
         private void RemoveSubscriptionDataConfig(Subscription subscription)
         {
-            // the subscription could of ended but might still be part of the universe
+            // the subscription could have ended but might still be part of the universe
             if (subscription.RemovedFromUniverse.Value)
             {
                 lock (_subscriptionManagerSubscriptions)
@@ -662,7 +662,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     if (resolution.HasValue && resolution != defaultResolution)
                     {
                         // we are here because there are multiple 'dataTypes'.
-                        // if we get different default resolutions lets throw, this shouldn't happen
+                        // if we get different default resolutions let's throw, this shouldn't happen
                         throw new InvalidOperationException(
                             $"Different data types ({string.Join(",", dataTypes.Select(tuple => tuple.Item1))})" +
                             $" provided different default resolutions {defaultResolution} and {resolution}, this is an unexpected invalid operation.");

@@ -105,7 +105,7 @@ namespace QuantConnect.Algorithm.CSharp
                 throw new RegressionTestException("New securities added after ETF constituents were delisted");
             }
 
-            // if we added the etf subscription it will get added and delisted and send us a addition/removal event
+            // if we added the etf subscription it will get added and delisted and send us an addition/removal event
             var expectedChangesCount = _universeSymbolCount;
 
             if (_universeSelectionDone)

@@ -72,7 +72,7 @@ def should_ignore(line: str, prev_line_ignored: bool) -> bool:
         'Too many arguments for "update" of "IndicatorBase"',
         'Signature of "update" incompatible with supertype "IndicatorBase"',
         'Signature of "update" incompatible with supertype "QuantConnect.Indicators.IndicatorBase"',
-        # This methods take an indicator and consolidator which might be instances of custom
+        # This method takes an indicator and consolidator which might be instances of custom
         # indicator/consolidator Python classes that don't inherit from PythonIndicator or IDataConsolidator
         'No overload variant of "register_indicator" of "QCAlgorithm" matches argument types',
         'No overload variant of "warm_up_indicator" of "QCAlgorithm" matches argument types'

@@ -52,7 +52,7 @@ namespace QuantConnect.Interfaces
     public interface IAlgorithm : ISecurityInitializerProvider, IAccountCurrencyProvider
     {
         /// <summary>
-        /// Event fired when an algorithm generates a insight
+        /// Event fired when an algorithm generates an insight
         /// </summary>
         event AlgorithmEvent<GeneratedInsightsCollection> InsightsGenerated;
 
@@ -492,7 +492,7 @@ namespace QuantConnect.Interfaces
         /// <param name="symbol">Symbol to check if shortable</param>
         /// <param name="shortQuantity">Order's quantity to check if it is currently shortable, taking into account current holdings and open orders</param>
         /// <param name="updateOrderId">Optionally the id of the order being updated. When updating an order
-        /// we want to ignore it's submitted short quantity and use the new provided quantity to determine if we
+        /// we want to ignore its submitted short quantity and use the new provided quantity to determine if we
         /// can perform the update</param>
         /// <returns>True if the symbol can be shorted by the requested quantity</returns>
         bool Shortable(Symbol symbol, decimal shortQuantity, int? updateOrderId = null);
@@ -857,7 +857,7 @@ namespace QuantConnect.Interfaces
         BaseData GetLastKnownPrice(Symbol symbol);
 
         /// <summary>
-        /// Yields data to warmup a security for all it's subscribed data types
+        /// Yields data to warmup a security for all its subscribed data types
         /// </summary>
         /// <param name="symbol">The symbol for which to retrieve historical data</param>
         /// <returns>Securities historical data</returns>

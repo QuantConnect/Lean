@@ -620,7 +620,7 @@ namespace QuantConnect
 
 
         /// <summary>
-        /// Could of the number of tradeable dates within this period.
+        /// Count of the number of tradeable dates within this period.
         /// </summary>
         /// <param name="securities">Securities we're trading</param>
         /// <param name="start">Start of Date Loop</param>

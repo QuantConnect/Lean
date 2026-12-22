@@ -328,7 +328,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// SignalExport - Allows sending export signals to different 3rd party API's. For example, it allows to send signals
+        /// SignalExport - Allows sending export signals to different 3rd party API's. For example, it allows sending signals
         /// to Collective2, CrunchDAO and Numerai API's
         /// </summary>
         [DocumentationAttribute(SecuritiesAndPortfolio)]
@@ -3047,7 +3047,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Send a int error message to the Console.
+        /// Send an int error message to the Console.
         /// </summary>
         /// <param name="message">Message to display in errors grid</param>
         /// <seealso cref="Debug(int)"/>
@@ -3341,7 +3341,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">Symbol to check if shortable</param>
         /// <param name="shortQuantity">Order's quantity to check if it is currently shortable, taking into account current holdings and open orders</param>
         /// <param name="updateOrderId">Optionally the id of the order being updated. When updating an order
-        /// we want to ignore it's submitted short quantity and use the new provided quantity to determine if we
+        /// we want to ignore its submitted short quantity and use the new provided quantity to determine if we
         /// can perform the update</param>
         /// <returns>True if the symbol can be shorted by the requested quantity</returns>
         [DocumentationAttribute(TradingAndOrders)]

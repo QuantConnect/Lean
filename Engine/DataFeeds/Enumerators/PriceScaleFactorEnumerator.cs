@@ -115,7 +115,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     _nextTradableDate = priceScaleFrontier.Date.AddDays(1);
                     if (_liveMode)
                     {
-                        // in live trading we add a offset to make sure new factor files are available
+                        // in live trading we add an offset to make sure new factor files are available
                         _nextTradableDate = _nextTradableDate.Add(Time.LiveAuxiliaryDataOffset);
                     }
                 }

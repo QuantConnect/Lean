@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Costs paid to use the facilities necessary to generate revenue during the accounting PeriodAsByte.
+    /// Costs paid to use the facilities necessary to generate revenue during the accounting period.
     /// </summary>
     public class RentandLandingFeesCostofRevenueIncomeStatement : MultiPeriodField
     {

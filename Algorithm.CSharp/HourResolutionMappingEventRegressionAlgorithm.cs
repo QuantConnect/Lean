@@ -67,7 +67,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
             if (_changedEvent == null)
             {
-                throw new RegressionTestException("We got not symbol change event! 'SPWR' should of been mapped");
+                throw new RegressionTestException("We got not symbol change event! 'SPWR' should have been mapped");
             }
         }
 

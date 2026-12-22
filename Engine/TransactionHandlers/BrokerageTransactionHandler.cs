@@ -834,7 +834,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
 
         /// <summary>
-        /// Signal a end of thread request to stop monitoring the transactions.
+        /// Signal an end of thread request to stop monitoring the transactions.
         /// </summary>
         public void Exit()
         {
@@ -1325,7 +1325,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
                 var fillsToProcess = new List<OrderEvent>(orderEvents.Count);
 
-                // now lets update the orders
+                // now let's update the orders
                 for (var i = 0; i < orderEvents.Count; i++)
                 {
                     var orderEvent = orderEvents[i];
@@ -1374,7 +1374,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                             break;
                     }
 
-                    // lets always set current Quantity, Limit and Stop prices in the order event so that it's easier for consumers
+                    // let's always set current Quantity, Limit and Stop prices in the order event so that it's easier for consumers
                     // to know the current state and detect any update
                     orderEvent.Quantity = order.Quantity;
                     switch (order.Type)

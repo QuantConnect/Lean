@@ -77,7 +77,7 @@ namespace QuantConnect.Api
         public DateTime Launched { get; set; }
 
         /// <summary>
-        /// Datetime the algorithm was stopped in UTC, null if its still running.
+        /// Datetime the algorithm was stopped in UTC, null if it's still running.
         /// </summary>
         public DateTime? Stopped { get; set; }
 

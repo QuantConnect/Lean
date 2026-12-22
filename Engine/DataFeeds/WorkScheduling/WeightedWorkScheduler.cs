@@ -24,7 +24,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
 {
     /// <summary>
     /// This singleton class will create a thread pool to processes work
-    /// that will be prioritized based on it's weight
+    /// that will be prioritized based on its weight
     /// </summary>
     /// <remarks>The threads in the pool will take ownership of the
     /// <see cref="WorkItem"/> and not share it with another thread.

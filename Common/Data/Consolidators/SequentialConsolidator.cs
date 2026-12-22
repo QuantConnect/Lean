@@ -19,7 +19,7 @@ namespace QuantConnect.Data.Consolidators
 {
     /// <summary>
     /// This consolidator wires up the events on its First and Second consolidators
-    /// such that data flows from the First to Second consolidator. It's output comes
+    /// such that data flows from the First to Second consolidator. Its output comes
     /// from the Second.
     /// </summary>
     public class SequentialConsolidator : ConsolidatorBase

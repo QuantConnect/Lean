@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The cash outflow to repay lease financing during the PeriodAsByte.
+    /// The cash outflow to repay lease financing during the period.
     /// </summary>
     public class RepaymentInLeaseFinancingCashFlowStatement : MultiPeriodField
     {

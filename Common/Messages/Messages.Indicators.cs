@@ -40,7 +40,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Parses a IndicatorDataPoint instance into a string message containing basic information about it
+            /// Parses an IndicatorDataPoint instance into a string message containing basic information about it
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string ToString(Indicators.IndicatorDataPoint instance)

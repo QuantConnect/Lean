@@ -117,7 +117,7 @@ namespace QuantConnect.Orders.Fills
             var utcTime = asset.LocalTime.ConvertToUtc(asset.Exchange.TimeZone);
             var fill = new OrderEvent(order, utcTime, OrderFee.Zero);
 
-            //If its cancelled don't need anymore checks:
+            //If it's cancelled don't need anymore checks:
             if (order.Status == OrderStatus.Canceled) return fill;
 
             // Fill only if open or extended

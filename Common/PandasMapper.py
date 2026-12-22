@@ -106,7 +106,7 @@ def wrap_keyerror_function(f):
 
 def wrap_bool_function(f):
     '''Wraps function f with wrapped_function, used for functions that reply true/false if key is found.
-    wrapped_function attempts with the original args, if its false, it converts the args / kwargs to use
+    wrapped_function attempts with the original args, if it's false, it converts the args / kwargs to use
     alternative index keys and then attempts with the mapped args.
     '''
     def wrapped_function(*args, **kwargs):

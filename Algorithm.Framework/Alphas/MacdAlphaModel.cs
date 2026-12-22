@@ -69,7 +69,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Determines an insight for each security based on it's current MACD signal
+        /// Determines an insight for each security based on its current MACD signal
         /// </summary>
         /// <param name="algorithm">The algorithm instance</param>
         /// <param name="data">The new data available</param>

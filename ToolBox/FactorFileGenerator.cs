@@ -194,7 +194,7 @@ namespace QuantConnect.ToolBox
         }
 
         /// <summary>
-        /// Generates the <see cref="CorporateFactorRow"/> that represents a intraday dividend split.
+        /// Generates the <see cref="CorporateFactorRow"/> that represents an intraday dividend split.
         /// Applies the dividend first.
         /// </summary>
         /// <param name="intraDayDividendSplit"><see cref="IntraDayDividendSplit"/> instance that holds the intraday dividend and split information</param>

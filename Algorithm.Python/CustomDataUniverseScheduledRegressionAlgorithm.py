@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Custom data universe selection regression algorithm asserting it's behavior. Similar to CustomDataUniverseRegressionAlgorithm but with a custom schedule
+### Custom data universe selection regression algorithm asserting its behavior. Similar to CustomDataUniverseRegressionAlgorithm but with a custom schedule
 ### </summary>
 class CustomDataUniverseScheduledRegressionAlgorithm(QCAlgorithm):
     def initialize(self):

@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm asserting the behavior of canceling contingent orders:
-    ///  - canceling a parent order cancels the orders it would of triggered, including the ones those would trigger in turn
+    ///  - canceling a parent order cancels the orders it would have triggered, including the ones those would trigger in turn
     ///  - canceling a member of a one cancels other contingency cancels its siblings too, the contingency is canceled as a whole
     ///    like brokerages do, whether the members are working or still held waiting for their parent
     /// </summary>

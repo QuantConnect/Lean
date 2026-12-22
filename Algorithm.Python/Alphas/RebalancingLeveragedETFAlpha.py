@@ -60,7 +60,7 @@ class RebalancingLeveragedETFAlphaModel(AlphaModel):
 
     '''
         If the underlying ETF has experienced a return >= 1% since the previous day's close up to the current time at 14:15,
-        then buy it's ultra ETF right away, and exit at the close. If the return is <= -1%, sell it's ultra-short ETF.
+        then buy its ultra ETF right away, and exit at the close. If the return is <= -1%, sell its ultra-short ETF.
     '''
 
     def __init__(self, ETFgroups):
@@ -100,7 +100,7 @@ class RebalancingLeveragedETFAlphaModel(AlphaModel):
 
 class ETFGroup:
     '''
-    Group the underlying ETF and it's ultra ETFs
+    Group the underlying ETF and its ultra ETFs
     Args:
         underlying: The underlying index ETF
         ultra_long: The long-leveraged version of underlying ETF

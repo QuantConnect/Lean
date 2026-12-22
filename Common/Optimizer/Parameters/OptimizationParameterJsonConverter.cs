@@ -27,7 +27,7 @@ namespace QuantConnect.Optimizer.Parameters
     public class OptimizationParameterJsonConverter : JsonConverter
     {
         /// <summary>
-        /// Writes a JSON object from a OptimizationParameter object
+        /// Writes a JSON object from an OptimizationParameter object
         /// </summary>        
         public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
         {
@@ -50,7 +50,7 @@ namespace QuantConnect.Optimizer.Parameters
         }
 
         /// <summary>
-        /// Creates a Optimization Parameter object from a JSON object
+        /// Creates an Optimization Parameter object from a JSON object
         /// </summary>
         public override object ReadJson(
             JsonReader reader,

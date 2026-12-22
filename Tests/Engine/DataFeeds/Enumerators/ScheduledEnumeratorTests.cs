@@ -306,7 +306,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             // the underlying enumerator hold the next data point
             Assert.AreEqual(new DateTime(2020, 1, 1), underlyingEnumerator.Current.Time);
 
-            // now lets test fetching the last data point
+            // now let's test fetching the last data point
             timeProvider.SetCurrentTimeUtc(new DateTime(2021, 3, 1));
 
             // the underlying will end but should still emit the data point it has

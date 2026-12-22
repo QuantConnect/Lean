@@ -183,7 +183,7 @@ namespace QuantConnect.Tests.Common.Data
             // Update this consolidator with minute tradebars but one less than 60, which would trigger emit
             PushBarsThrough(59, Time.OneMinute, consolidator, ref time);
 
-            // No bars should be emitted, lets assert the current time and count
+            // No bars should be emitted, let's assert the current time and count
             Assert.IsTrue(time == new DateTime(2015, 04, 13, 0, 59, 0));
             Assert.AreEqual(0, consolidatedBarsCount);
 
@@ -221,7 +221,7 @@ namespace QuantConnect.Tests.Common.Data
             // Push through one bar at 12:00AM to create the consolidators working bar
             PushBarsThrough(1, Time.OneMinute, consolidator, ref time);
 
-            // There should be no emit, lets assert the current time and count
+            // There should be no emit, let's assert the current time and count
             Assert.IsTrue(time == new DateTime(2015, 04, 13, 0, 1, 0));
             Assert.AreEqual(0, consolidatedBarsCount);
 

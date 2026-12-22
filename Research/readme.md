@@ -71,7 +71,7 @@ You notebook is ready to use; take a look at our reference notebook `KitchenSink
 <br>
 
 ## Using the Web Api from Notebook
-Both of our setup scripts for Python & C# include a instantiated `Api` object under the variable name `api`. Before you can use this api object to interact with the cloud you must edit your config in the **root** of your Notebook directory. Once this has been done once, it does not need to be done again.
+Both of our setup scripts for Python & C# include an instantiated `Api` object under the variable name `api`. Before you can use this api object to interact with the cloud you must edit your config in the **root** of your Notebook directory. Once this has been done once, it does not need to be done again.
 
 In `config.json` add the following entries with your respective values
 ```

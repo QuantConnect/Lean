@@ -134,7 +134,7 @@ namespace QuantConnect.Data
                 if (data.Time < lastTime) throw new Exception("The data must be pre-sorted from oldest to newest");
 
                 // Update our output file
-                // Only do this on date change, because we know we don't have a any data zips smaller than a day, saves time
+                // Only do this on date change, because we know we don't have any data zips smaller than a day, saves time
                 if (data.Time.Date != lastTime.Date)
                 {
                     var mappedSymbol = GetMappedSymbol(data.Time, data.Symbol);
@@ -321,7 +321,7 @@ namespace QuantConnect.Data
                 // Check disk once for this file ahead of time, reuse where possible
                 var fileExists = File.Exists(filePath);
 
-                // If our file doesn't exist its possible the directory doesn't exist, make sure at least the directory exists
+                // If our file doesn't exist it's possible the directory doesn't exist, make sure at least the directory exists
                 if (!fileExists)
                 {
                     Directory.CreateDirectory(Path.GetDirectoryName(filePath));

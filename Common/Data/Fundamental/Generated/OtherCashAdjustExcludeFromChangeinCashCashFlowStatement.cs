@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Other changes to cash and cash equivalents during the accounting PeriodAsByte.
+    /// Other changes to cash and cash equivalents during the accounting period.
     /// </summary>
     public class OtherCashAdjustExcludeFromChangeinCashCashFlowStatement : MultiPeriodField
     {

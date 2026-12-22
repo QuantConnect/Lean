@@ -30,7 +30,7 @@ namespace QuantConnect.Util
     {
         private readonly IEnumerator<T> _emptyEnumerator = Enumerable.Empty<T>().GetEnumerator();
         private readonly OrderedDictionary _set = new OrderedDictionary();
-        // for performance we will keep a enumerator list which we will refresh only if required
+        // for performance we will keep an enumerator list which we will refresh only if required
         private readonly List<T> _enumerator = new List<T>();
         private bool _refreshEnumerator;
 
@@ -96,7 +96,7 @@ namespace QuantConnect.Util
             lock (_set)
             {
                 // remove items in '_set' that are not in 'other'
-                // enumerating this and not '_set' so its safe to modify
+                // enumerating this and not '_set' so it's safe to modify
                 foreach (var item in this)
                 {
                     if (!otherSet.Contains(item))

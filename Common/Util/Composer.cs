@@ -48,7 +48,7 @@ namespace QuantConnect.Util
         /// <summary>
         /// Gets the singleton instance
         /// </summary>
-        /// <remarks>Intentionally using a property so that when its gotten it will
+        /// <remarks>Intentionally using a property so that when it's gotten it will
         /// trigger the lazy construction which will be after the right configuration
         /// is loaded. See GH issue 3258</remarks>
         public static Composer Instance => LazyComposer.Value;

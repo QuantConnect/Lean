@@ -88,7 +88,7 @@ class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstruction
         if p is not None:
             returns = dict()
             # Updates the BlackLittermanSymbolData with insights
-            # Create a dictionary keyed by the symbols in the insights with an pandas.Series as value to create a data frame
+            # Create a dictionary keyed by the symbols in the insights with a pandas.Series as value to create a data frame
             for insight in last_active_insights:
                 symbol = insight.symbol
                 symbol_data = self.symbol_data_by_symbol.get(symbol, self.BlackLittermanSymbolData(symbol, self.lookback, self.period))

@@ -121,7 +121,7 @@ namespace QuantConnect.Securities.Positions
                     //   -----
                     //   When attempting revert the bull call position group, the bear put group
                     //   will be selected as impacted group, so the group will contain the put positions
-                    //   but not the call ones. In this case, we return an valid empty group because the
+                    //   but not the call ones. In this case, we return a valid empty group because the
                     //   liquidation is happening.
                     return PositionGroup.Empty(new OptionStrategyPositionGroupBuyingPowerModel(null));
                 })

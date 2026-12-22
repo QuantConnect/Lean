@@ -28,7 +28,7 @@ namespace QuantConnect.Interfaces
     {
         /// <summary>
         /// Gets a wait handle that can be used to wait until this instance is done
-        /// processing all of it's item
+        /// processing all of its item
         /// </summary>
         WaitHandle WaitHandle { get; }
 

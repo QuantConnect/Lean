@@ -64,7 +64,7 @@ namespace QuantConnect.Tests.Python
 
             using (Py.GIL())
             {
-                //Filter function that returns a OptionFilterUniverse
+                //Filter function that returns an OptionFilterUniverse
                 var module = PyModule.FromString(Guid.NewGuid().ToString(),
                     "def filter(universe):\n" +
                     "   universe = universe.WeeklysOnly().Expiration(0, 5)\n" +

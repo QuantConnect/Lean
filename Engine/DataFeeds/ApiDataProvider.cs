@@ -162,7 +162,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 return false;
             }
 
-            // Some security types can't be downloaded, lets attempt to extract that information
+            // Some security types can't be downloaded, let's attempt to extract that information
             if (LeanData.TryParseSecurityType(filePath, out SecurityType securityType, out var market) &&
                 _unsupportedSecurityType.Contains(securityType) &&
                 // We do support universe data for some security types (options and futures)

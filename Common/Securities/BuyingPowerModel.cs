@@ -365,7 +365,7 @@ namespace QuantConnect.Securities
         /// the target final margin value and the target holdings margin.</remarks>
         public virtual GetMaximumOrderQuantityResult GetMaximumOrderQuantityForTargetBuyingPower(GetMaximumOrderQuantityForTargetBuyingPowerParameters parameters)
         {
-            // this is expensive so lets fetch it once
+            // this is expensive so let's fetch it once
             var totalPortfolioValue = parameters.Portfolio.TotalPortfolioValue;
 
             // adjust target buying power to comply with required Free Buying Power Percent
@@ -517,7 +517,7 @@ namespace QuantConnect.Securities
                 finalMargin = this.GetInitialMarginRequirement(security,
                     orderSize + security.Holdings.Quantity);
 
-                // Safety check, does not occur in any of our testing, but to be sure we don't enter a endless loop
+                // Safety check, does not occur in any of our testing, but to be sure we don't enter an endless loop
                 // have this guy check that the difference between the two is not growing.
                 var newDifference = finalMargin - targetMargin;
                 if (Math.Abs(newDifference) > Math.Abs(marginDifference) && Math.Sign(newDifference) == Math.Sign(marginDifference))

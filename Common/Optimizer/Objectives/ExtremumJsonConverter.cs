@@ -29,7 +29,7 @@ namespace QuantConnect.Optimizer.Objectives
         protected override bool PopulateProperties => false;
 
         /// <summary>
-        /// Converts a Extremum object into a string
+        /// Converts an Extremum object into a string
         /// </summary>
         protected override string Convert(Extremum value)
         {

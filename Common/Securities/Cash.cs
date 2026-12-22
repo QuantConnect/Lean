@@ -229,7 +229,7 @@ namespace QuantConnect.Securities
             )
         {
             // this gets called every time we add securities using universe selection,
-            // so must of the time we've already resolved the value and don't need to again
+            // so most of the time we've already resolved the value and don't need to again
             if (CurrencyConversion.DestinationCurrency != null)
             {
                 return null;

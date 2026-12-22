@@ -108,7 +108,7 @@ class DailyTimeQuoteBarConsolidator(QuoteBarConsolidator):
         if self.working_bar is None:
             return
 
-        #If its our desired bar end time take the steps to 
+        #If it's our desired bar end time take the steps to 
         if time.hour == self.close_time.hour and time.minute == self.close_time.minute:
 
             #Set end time

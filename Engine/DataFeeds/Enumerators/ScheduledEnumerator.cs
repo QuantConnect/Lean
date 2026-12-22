@@ -78,7 +78,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 return false;
             }
 
-            // lets get our candidate data point to emit
+            // let's get our candidate data point to emit
             if (_underlyingCandidateDataPoint == null)
             {
                 if (_underlyingEnumerator.Current != null && _underlyingEnumerator.Current.EndTime <= _scheduledTimes.Current)
@@ -93,7 +93,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 }
             }
 
-            // lets try to get a better candidate
+            // let's try to get a better candidate
             if (_underlyingEnumerator.Current == null
                 || _underlyingEnumerator.Current.EndTime < _scheduledTimes.Current)
             {
@@ -116,7 +116,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     {
                         if (_underlyingEnumerator.Current.EndTime <= _scheduledTimes.Current)
                         {
-                            // lets try again
+                            // let's try again
                             pullAgain = true;
                             // we got another data point which is a newer candidate to emit so let use it instead
                             // and drop the previous

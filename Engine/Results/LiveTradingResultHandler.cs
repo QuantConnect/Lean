@@ -772,7 +772,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Set the algorithm of the result handler after its been initialized.
+        /// Set the algorithm of the result handler after it's been initialized.
         /// </summary>
         /// <param name="algorithm">Algorithm object matching IAlgorithm interface</param>
         /// <param name="startingPortfolioValue">Algorithm starting capital for statistics calculations</param>
@@ -791,7 +791,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Send a algorithm status update to the user of the algorithms running state.
+        /// Send an algorithm status update to the user of the algorithms running state.
         /// </summary>
         /// <param name="status">Status enum of the algorithm.</param>
         /// <param name="message">Optional string message describing reason for status change.</param>
@@ -928,7 +928,7 @@ namespace QuantConnect.Lean.Engine.Results
                     {
                         // we store order events separately
                         StoreOrderEvents(_currentUtcDate, live.Results.OrderEvents);
-                        // lets null the orders events so that they aren't stored again and generate a giant file
+                        // let's null the orders events so that they aren't stored again and generate a giant file
                         live.Results.OrderEvents = null;
                     }
 
@@ -1320,7 +1320,7 @@ namespace QuantConnect.Lean.Engine.Results
             foreach (var security in securities
                 // If we are invested we send it always, if not, we send non internal, non canonical and tradable securities. When securities are removed they are marked as non tradable.
                 .Where(s => s.Invested || !onlyInvested && (!s.IsInternalFeed() && s.IsTradable && !s.Symbol.IsCanonical()
-                    // Continuous futures are different because it's mapped securities are internal and the continuous contract is canonical and non tradable but we want to send them anyways
+                    // Continuous futures are different because its mapped securities are internal and the continuous contract is canonical and non tradable but we want to send them anyways
                     // but we don't want to sent non canonical, non tradable futures, these would be the future chain assets, or continuous mapped contracts that have been removed
                     || s.Symbol.SecurityType == QuantConnect.SecurityType.Future && (s.IsTradable || s.Symbol.IsCanonical() && subscriptionDataConfigService.GetSubscriptionDataConfigs(s.Symbol).Any())))
                 .OrderBy(x => x.Symbol.Value))

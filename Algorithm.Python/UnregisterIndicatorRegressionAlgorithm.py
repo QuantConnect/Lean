@@ -44,7 +44,7 @@ class UnregisterIndicatorRegressionAlgorithm(QCAlgorithm):
 
         if not self._trin2 is None and self._trin2.is_ready:
             if self._trin.is_ready:
-                raise ValueError("Indicator should of stop getting updates!")
+                raise ValueError("Indicator should have stopped getting updates!")
 
             if not self.portfolio.invested:
                 self.set_holdings(self._symbols[0], 0.5)

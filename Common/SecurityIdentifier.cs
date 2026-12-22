@@ -238,7 +238,7 @@ namespace QuantConnect
                     throw new InvalidOperationException(Messages.SecurityIdentifier.StrikePriceNotSupportedBySecurityType);
                 }
 
-                // performance: lets calculate strike price once
+                // performance: let's calculate strike price once
                 var scale = ExtractFromProperties(StrikeScaleOffset, StrikeScaleWidth);
                 var unscaled = ExtractFromProperties(StrikeOffset, StrikeWidth);
                 var pow = Math.Pow(10, (int)scale - StrikeDefaultScale);
@@ -629,7 +629,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Generates a new <see cref="SecurityIdentifier"/> for a INDEX security
+        /// Generates a new <see cref="SecurityIdentifier"/> for an INDEX security
         /// </summary>
         /// <param name="symbol">The Index contract symbol</param>
         /// <param name="market">The security's market</param>
@@ -683,7 +683,7 @@ namespace QuantConnect
 
             var result = new SecurityIdentifier(symbol, otherData, underlying ?? Empty);
 
-            // we already have these so lets set them. Massive performance improvement!
+            // we already have these so let's set them. Massive performance improvement!
             switch (securityType)
             {
                 case SecurityType.Base:

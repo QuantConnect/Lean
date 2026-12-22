@@ -243,7 +243,7 @@ namespace QuantConnect.Lean.Engine
                 //Set the algorithm and real time handler's time
                 algorithm.SetDateTime(time);
 
-                // the time pulse are just to advance algorithm time, lets shortcut the loop here
+                // the time pulse are just to advance algorithm time, let's shortcut the loop here
                 if (timeSlice.IsTimePulse)
                 {
                     // a time pulse might have been emitted just to align the algorithm time with the end of
@@ -596,7 +596,7 @@ namespace QuantConnect.Lean.Engine
                 }
 
                 performanceTrackingTool.Start(PerformanceTarget.Transactions);
-                //If its the historical/paper trading models, wait until market orders have been "filled"
+                //If it's the historical/paper trading models, wait until market orders have been "filled"
                 // Manually trigger the event handler to prevent thread switch.
                 transactions.ProcessSynchronousEvents();
                 performanceTrackingTool.Stop(PerformanceTarget.Transactions);
@@ -915,13 +915,13 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Liquidate option contact holdings who's underlying security has split
+        /// Liquidate option contact holdings whose underlying security has split
         /// </summary>
         private void ProcessSplitSymbols(IAlgorithm algorithm, List<Split> splitWarnings, List<Delisting> pendingDelistings)
         {
             // NOTE: This method assumes option contracts have the same core trading hours as their underlying contract
             //       This is a small performance optimization to prevent scanning every contract on every time step,
-            //       instead we scan just the underlyings, thereby reducing the time footprint of this methods by a factor
+            //       instead we scan just the underlyings, thereby reducing the time footprint of this method by a factor
             //       of N, the number of derivative subscriptions
             for (int i = splitWarnings.Count - 1; i >= 0; i--)
             {

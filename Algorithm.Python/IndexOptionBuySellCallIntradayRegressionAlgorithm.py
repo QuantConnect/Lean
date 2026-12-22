@@ -35,7 +35,7 @@ class IndexOptionBuySellCallIntradayRegressionAlgorithm(QCAlgorithm):
 
         spx = self.add_index("SPX", Resolution.MINUTE).symbol
 
-        # Select a index option expiring ITM, and adds it to the algorithm.
+        # Select an index option expiring ITM, and adds it to the algorithm.
         spx_options = list(sorted([
             self.add_index_option_contract(i, Resolution.MINUTE).symbol \
                 for i in self.option_chain(spx)\

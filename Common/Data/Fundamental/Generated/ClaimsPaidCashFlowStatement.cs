@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Cash paid out for claims by a insurance company during the period in operating cash flow, using the direct method. This item is usually only available for insurance industry
+    /// Cash paid out for claims by an insurance company during the period in operating cash flow, using the direct method. This item is usually only available for insurance industry
     /// </summary>
     public class ClaimsPaidCashFlowStatement : MultiPeriodField
     {

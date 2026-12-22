@@ -164,7 +164,7 @@ class BasePairsTradingAlphaModel(AlphaModel):
         def get_insight_group(self):
             '''Gets the insights group for the pair
             Returns:
-                Insights grouped by an unique group id'''
+                Insights grouped by a unique group id'''
 
             if not self.mean.is_ready:
                 return []

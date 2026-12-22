@@ -635,7 +635,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <remarks>
         /// Bit of a hack -- but using datetime as dictionary key is dangerous as you can process multiple orders within a second.
-        /// For the accounting / statistics generating purposes its not really critical to know the precise time, so just add a millisecond while there's an identical key.
+        /// For the accounting / statistics generating purposes it's not really critical to know the precise time, so just add a millisecond while there's an identical key.
         /// </remarks>
         /// <param name="time">Time of order processed </param>
         /// <param name="transactionProfitLoss">Profit Loss.</param>

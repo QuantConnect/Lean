@@ -287,7 +287,7 @@ namespace QuantConnect.Optimizer
                 // always notify the strategy
                 Strategy.PushNewResults(result);
 
-                // strategy could of added more
+                // strategy could have added more
                 if (RunningParameterSetForBacktest.Count == 0)
                 {
                     TriggerOnEndEvent();

@@ -52,7 +52,7 @@ namespace QuantConnect.AlgorithmFactory
             /// <summary>
             ///  Python Tool for Visual Studio Debugger for remote python debugging.
             /// <see cref="Language.Python"/>. Deprecated, routes to DebugPy which
-            /// is it's replacement. Used in the same way.
+            /// is its replacement. Used in the same way.
             /// </summary>
             PTVSD,
 
@@ -174,7 +174,7 @@ while count <= 10:
         }
 
         /// <summary>
-        /// For each thread we need to create it's python state, we do this by taking the GIL and we later release it by calling 'BeginAllowThreads'
+        /// For each thread we need to create its python state, we do this by taking the GIL and we later release it by calling 'BeginAllowThreads'
         /// but we do not dispose of it. If we did, the state of the debugpy calls we do here are lost. So we keep a reference of the GIL we've
         /// created so it's not picked up the C# garbage collector and disposed off, which would clear the py thread state.
         /// </summary>

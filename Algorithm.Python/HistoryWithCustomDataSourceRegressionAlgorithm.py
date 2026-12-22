@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Regression test illustrating how history from custom data sources can be requested. The <see cref="QCAlgorithm.history"/> method used in this
-### example also allows to specify other parameters than just the resolution, such as the data normalization mode, the data mapping mode, etc.
+### example also allows specifying other parameters than just the resolution, such as the data normalization mode, the data mapping mode, etc.
 ### </summary>
 class HistoryWithCustomDataSourceRegressionAlgorithm(QCAlgorithm):
     def initialize(self):

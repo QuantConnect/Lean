@@ -128,7 +128,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     // since we change the resolution, let's validate it's still valid configuration (example daily equity quotes are not!)
                     && LeanData.IsValidConfiguration(warmupRequest.Configuration.SecurityType, warmupRequest.Configuration.Resolution, warmupRequest.Configuration.TickType))
                 {
-                    // let them overlap a day if possible to avoid data gaps since each request will FFed it's own since they are different resolutions
+                    // let them overlap a day if possible to avoid data gaps since each request will FFed its own since they are different resolutions
                     pivotTimeUtc = Time.GetStartTimeForTradeBars(request.Security.Exchange.Hours,
                         _algorithm.StartDate.ConvertTo(_algorithm.TimeZone, request.Security.Exchange.TimeZone),
                         Time.OneDay,

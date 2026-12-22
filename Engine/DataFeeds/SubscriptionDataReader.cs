@@ -343,7 +343,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                         && (
                             // After a mapping for every resolution except daily:
                             // For other resolutions, the instance that triggered the exchange date change should be skipped,
-                            // it's end time will be either midnight or for a future date. The new source might have a data point with this times.
+                            // its end time will be either midnight or for a future date. The new source might have a data point with this times.
                             (_config.MappedSymbol != previousMappedSymbol && _config.Resolution != Resolution.Daily)
                             // Skip if the exchange time zone is behind of the data time zone:
                             // The new source might have data for these same times, we want data for the new symbol

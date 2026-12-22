@@ -24,7 +24,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm showing how to implement a custom universe selection model and asserting it's behavior
+    /// Regression algorithm showing how to implement a custom universe selection model and asserting its behavior
     /// </summary>
     public class CustomUniverseSelectionModelRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

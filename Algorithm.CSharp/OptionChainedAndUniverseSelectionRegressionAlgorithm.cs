@@ -23,7 +23,7 @@ using QuantConnect.Algorithm.Framework.Selection;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm making sure that the added universe selection does not remove the option chain during it's daily refresh
+    /// Regression algorithm making sure that the added universe selection does not remove the option chain during its daily refresh
     /// </summary>
     public class OptionChainedAndUniverseSelectionRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

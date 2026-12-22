@@ -111,11 +111,11 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
             _lastPointTracker = lastPointTracker;
             UseStrictEndTime = dailyStrictEndTimeEnabled;
             // OI data is fill-forwarded to the market close time when strict end times is enabled.
-            // Open interest data can arrive at any time and this would allow to synchronize it with trades and quotes when daily
+            // Open interest data can arrive at any time and this would allow synchronizing it with trades and quotes when daily
             // strict end times is enabled
             _strictEndTimeIntraDayFillForward = dailyStrictEndTimeEnabled && dataType != null && dataType == typeof(OpenInterest);
 
-            // '_dataResolution' and '_subscriptionEndTime' are readonly they won't change, so lets calculate this once here since it's expensive.
+            // '_dataResolution' and '_subscriptionEndTime' are readonly they won't change, so let's calculate this once here since it's expensive.
             // if UseStrictEndTime and also _strictEndTimeIntraDayFillForward, this is a subscription with data that is not adjusted
             // for the strict end time (like open interest) but require fill forward to synchronize with other data.
             // Use the non strict end time calendar for the last day of data so that all data for that date is emitted.
@@ -410,7 +410,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 // We have 00:00:00 + 1 day = 1.00:00:00, so both are in Standard TZ, but we expect endTime in Daylight, i.e. 1.01:00:00
 
                 // further down double Convert (Exchange TZ => data TZ => Exchange TZ)
-                // allows us to calculate Time using it's own TZ (aka reapply)
+                // allows us to calculate Time using its own TZ (aka reapply)
                 // and don't rely on TZ of bar start/end time
                 // i.e. 00:00:00 + 1 day = 1.01:00:00, both start and end are in their own TZ
                 // it's interesting that NodaTime  consider next
@@ -631,7 +631,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         private CalendarInfo GetDailyCalendar(DateTime localReferenceTime)
         {
             // daily data does not have extended market hours, even if requested
-            // and it's times are always market hours if using strict end times see 'SetStrictEndTimes'
+            // and its times are always market hours if using strict end times see 'SetStrictEndTimes'
             return LeanData.GetDailyCalendar(localReferenceTime, Exchange.Hours, extendedMarketHours: false);
         }
     }

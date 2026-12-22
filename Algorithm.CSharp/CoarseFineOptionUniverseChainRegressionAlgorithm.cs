@@ -48,7 +48,7 @@ namespace QuantConnect.Algorithm.CSharp
             UniverseSettings.Resolution = Resolution.Minute;
 
             // Let's disable initial price seeding, the algorithm will wait until both equity
-            // and options are added an have prices to do the tests, we don't want the equity
+            // and options are added and have prices to do the tests, we don't want the equity
             // having prices before the options are added.
             Settings.SeedInitialPrices = false;
 

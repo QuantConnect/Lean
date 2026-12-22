@@ -282,7 +282,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Writes factor file row into it's file format
+        /// Writes factor file row into its file format
         /// </summary>
         /// <remarks>CSV formatted</remarks>
         public string GetFileFormat(string source = null)

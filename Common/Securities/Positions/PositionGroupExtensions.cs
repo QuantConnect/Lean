@@ -62,7 +62,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Creates a new <see cref="IPositionGroup"/> with each position's quantity equaling it's unit quantity
+        /// Creates a new <see cref="IPositionGroup"/> with each position's quantity equaling its unit quantity
         /// </summary>
         /// <param name="template">The group template</param>
         /// <returns>A position group with the same position ratios as the template but with the specified group quantity</returns>

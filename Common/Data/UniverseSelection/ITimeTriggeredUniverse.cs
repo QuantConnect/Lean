@@ -20,7 +20,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Data.UniverseSelection
 {
     /// <summary>
-    /// A universe implementing this interface will NOT use it's SubscriptionDataConfig to generate data
+    /// A universe implementing this interface will NOT use its SubscriptionDataConfig to generate data
     /// that is used to 'pulse' the universe selection function -- instead, the times output by
     /// GetTriggerTimes are used to 'pulse' the universe selection function WITHOUT data.
     /// </summary>

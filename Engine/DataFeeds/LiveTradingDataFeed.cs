@@ -279,7 +279,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             // make our subscriptions aware of the frontier of the data feed, prevents future data from spewing into the feed
             enumerator = new FrontierAwareEnumerator(enumerator, _frontierTimeProvider, timeZoneOffsetProvider);
 
-            // define market hours and user filters to incoming data after the frontier enumerator so during warmup we avoid any realtime data making it's way into the securities
+            // define market hours and user filters to incoming data after the frontier enumerator so during warmup we avoid any realtime data making its way into the securities
             if (request.Configuration.IsFilteredSubscription)
             {
                 enumerator = new SubscriptionFilterEnumerator(enumerator, request.Security, localEndTime, request.Configuration.ExtendedMarketHours, true, request.ExchangeHours);

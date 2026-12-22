@@ -96,7 +96,7 @@ namespace QuantConnect.Securities.Option
 
         /// <summary>
         /// Gets the margin requirement for a future option based on the underlying future margin requirement and the position side to trade.
-        /// FOPs margin requirement is an 'S' curve based on the underlying requirement around it's current price, see https://en.wikipedia.org/wiki/Logistic_function
+        /// FOPs margin requirement is an 'S' curve based on the underlying requirement around its current price, see https://en.wikipedia.org/wiki/Logistic_function
         /// </summary>
         /// <param name="option">The future option contract to trade</param>
         /// <param name="underlyingRequirement">The underlying future associated margin requirement</param>

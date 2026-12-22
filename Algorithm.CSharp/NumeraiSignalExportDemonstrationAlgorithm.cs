@@ -52,11 +52,11 @@ namespace QuantConnect.Algorithm.CSharp
 
             // Add the Numerai signal export provider
             // Numerai Public ID: This value is provided by Numerai Signals in their main webpage once you've logged in
-            // and created a API key. See (https://signals.numer.ai/account)
+            // and created an API key. See (https://signals.numer.ai/account)
             var numeraiPublicId = "";
 
             // Numerai Secret ID: This value is provided by Numerai Signals in their main webpage once you've logged in
-            // and created a API key. See (https://signals.numer.ai/account)
+            // and created an API key. See (https://signals.numer.ai/account)
             var numeraiSecretId = "";
 
             // Numerai Model ID: This value is provided by Numerai Signals in their main webpage once you've logged in

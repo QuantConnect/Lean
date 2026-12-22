@@ -255,7 +255,7 @@ class BadCustomIndicator(PythonIndicator):
         [Test]
         public void AllPythonRegisterIndicatorCases()
         {
-            //This test covers all three cases of registering a indicator through Python
+            //This test covers all three cases of registering an indicator through Python
 
             //Setup algorithm and Equity
             var algorithm = new QCAlgorithm();
@@ -313,7 +313,7 @@ class BadCustomIndicator(PythonIndicator):
         [TestCase("InvalidConsolidator", true, "Invalid third argument, should be either a valid consolidator or timedelta object. The following exception was thrown: ")]
         public void AllPythonRegisterIndicatorBadCases(string consolidatorName, bool needsInvoke, string expectedMessage)
         {
-            //This test covers all three bad cases of registering a indicator through Python
+            //This test covers all three bad cases of registering an indicator through Python
 
             //Setup algorithm and Equity
             var algorithm = new QCAlgorithm();

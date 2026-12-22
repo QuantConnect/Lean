@@ -1589,7 +1589,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Helper method that if appropriate, will set the Time and EndTime of the given data point to it's daily strict times
+        /// Helper method that if appropriate, will set the Time and EndTime of the given data point to its daily strict times
         /// </summary>
         /// <param name="baseData">The target data point</param>
         /// <param name="exchange">The associated exchange hours</param>

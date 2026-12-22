@@ -684,7 +684,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             protected override Prices GetPrices(Security asset, OrderDirection direction)
             {
                 GetPricesWasCalled = true;
-                // call base.GetPrices() just to test it show its possible
+                // call base.GetPrices() just to test it show it's possible
                 base.GetPrices(asset, direction);
                 return new Prices(orderDateTime, orderDateTime, 12345, 12345, 12345, 12345, 12345);
             }

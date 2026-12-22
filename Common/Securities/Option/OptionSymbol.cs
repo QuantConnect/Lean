@@ -70,7 +70,7 @@ namespace QuantConnect.Securities.Option
         }
 
         /// <summary>
-        /// Maps the option ticker to it's underlying
+        /// Maps the option ticker to its underlying
         /// </summary>
         /// <param name="optionTicker">The option ticker to map</param>
         /// <param name="securityType">The security type of the option or underlying</param>

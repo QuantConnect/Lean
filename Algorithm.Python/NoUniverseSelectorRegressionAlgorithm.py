@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Custom data universe selection regression algorithm asserting it's behavior. See GH issue #6396
+### Custom data universe selection regression algorithm asserting its behavior. See GH issue #6396
 ### </summary>
 class NoUniverseSelectorRegressionAlgorithm(QCAlgorithm):
     def initialize(self):

@@ -59,7 +59,7 @@ class PriceGapMeanReversionAlpha(QCAlgorithm):
             return Universe.UNCHANGED
         self.week = current_week
 
-        ## If its a new week, then re-filter stocks by Dollar Volume
+        ## If it's a new week, then re-filter stocks by Dollar Volume
         sorted_by_dollar_volume = sorted(coarse, key=lambda x: x.dollar_volume, reverse=True)
 
         return [ x.symbol for x in sorted_by_dollar_volume[:25] ]

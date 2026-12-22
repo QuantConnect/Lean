@@ -147,7 +147,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates a Alpha indicator for the given target symbol in relation with the reference used.
+        /// Creates an Alpha indicator for the given target symbol in relation with the reference used.
         /// The indicator will be automatically updated on the given resolution.
         /// </summary>
         /// <param name="target">The target symbol whose Alpha value we want</param>
@@ -3428,7 +3428,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Will unregister an indicator and it's associated consolidator instance so they stop receiving data updates
+        /// Will unregister an indicator and its associated consolidator instance so they stop receiving data updates
         /// </summary>
         /// <param name="indicator">The indicator instance to unregister</param>
         [DocumentationAttribute(ConsolidatingData)]
@@ -3439,7 +3439,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Will deregister an indicator and it's associated consolidator instance so they stop receiving data updates
+        /// Will deregister an indicator and its associated consolidator instance so they stop receiving data updates
         /// </summary>
         /// <param name="indicator">The indicator instance to deregister</param>
         [DocumentationAttribute(ConsolidatingData)]
@@ -3871,7 +3871,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3884,7 +3884,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3897,7 +3897,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3910,7 +3910,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3924,7 +3924,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3943,7 +3943,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -3959,7 +3959,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -3974,7 +3974,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3987,7 +3987,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -4001,7 +4001,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -4020,7 +4020,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -4251,7 +4251,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Gets the historical data of an bar indicator and convert it into pandas.DataFrame
+        /// Gets the historical data of a bar indicator and convert it into pandas.DataFrame
         /// </summary>
         /// <param name="indicator">Bar indicator</param>
         /// <param name="history">Historical data used to calculate the indicator</param>

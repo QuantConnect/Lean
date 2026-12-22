@@ -723,7 +723,7 @@ namespace QuantConnect.Orders
         /// Reference wrapper for decimal average fill price and quantity filled.
         /// In order to update the average fill price and quantity filled, we create a new instance of this class
         /// so we avoid potential race conditions when accessing these properties
-        /// (e.g. the decimals might be being updated and in a invalid state when being read)
+        /// (e.g. the decimals might be being updated and in an invalid state when being read)
         /// </summary>
         private class FillState
         {

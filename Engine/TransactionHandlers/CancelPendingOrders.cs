@@ -42,7 +42,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         /// <summary>
         /// Updates an order that is pending to be canceled.
         /// </summary>
-        /// <param name="newStatus">The new status of the order. If its OrderStatus.Canceled or OrderStatus.Filled it will be removed</param>
+        /// <param name="newStatus">The new status of the order. If it's OrderStatus.Canceled or OrderStatus.Filled it will be removed</param>
         /// <param name="orderId">The id of the order</param>
         public void UpdateOrRemove(int orderId, OrderStatus newStatus)
         {
@@ -60,7 +60,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                     }
                     else if (newStatus != OrderStatus.CancelPending)
                     {
-                        // check again because it might of been removed by the failed to cancel event
+                        // check again because it might have been removed by the failed to cancel event
                         if (_cancelPendingOrders.ContainsKey(orderId))
                         {
                             _cancelPendingOrders[orderId].Status = newStatus;

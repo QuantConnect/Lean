@@ -23,7 +23,7 @@ namespace QuantConnect.Data.Custom.Tiingo
     public static class TiingoSymbolMapper
     {
         /// <summary>
-        /// Maps a given <see cref="Symbol"/> instance to it's Tiingo equivalent
+        /// Maps a given <see cref="Symbol"/> instance to its Tiingo equivalent
         /// </summary>
         public static string GetTiingoTicker(Symbol symbol)
         {

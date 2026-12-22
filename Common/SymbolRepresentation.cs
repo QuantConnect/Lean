@@ -387,7 +387,7 @@ namespace QuantConnect
                 underlyingSid = SecurityIdentifier.GenerateEquity(optionTicker, market);
                 // We have the mapped symbol in the OSI ticker
                 underlyingSymbolValue = optionTicker;
-                // let it fallback to it's default handling, which include mapping
+                // let it fallback to its default handling, which include mapping
                 optionTicker = null;
             }
             else if (securityType == SecurityType.IndexOption)

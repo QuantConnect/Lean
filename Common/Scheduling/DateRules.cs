@@ -537,7 +537,7 @@ namespace QuantConnect.Scheduling
             // By default the scheduled date is the given day
             var scheduledDate = baseDay;
 
-            // If its not a trading day find the next one by searching in the given direction. A day that only holds the start
+            // If it's not a trading day find the next one by searching in the given direction. A day that only holds the start
             // of the next day's session, like the evening before, is not a trading day itself
             if (!securityExchangeHours.IsTradingDay(scheduledDate, extendedMarketHours))
             {

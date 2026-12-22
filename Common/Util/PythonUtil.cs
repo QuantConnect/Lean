@@ -341,7 +341,7 @@ namespace QuantConnect.Util
                 }
                 else
                 {
-                    //Check if its a single string, and try and convert it
+                    //Check if it's a single string, and try and convert it
                     string symbolString;
                     if (PyString.IsStringType(input) && input.TryConvert(out symbolString))
                     {

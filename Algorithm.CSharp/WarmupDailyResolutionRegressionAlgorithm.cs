@@ -127,7 +127,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 if (_warmedUpQuoteBars)
                 {
-                    throw new RegressionTestException("We should of not gotten any quote bar during warmup for daily resolution!");
+                    throw new RegressionTestException("We should not have gotten any quote bar during warmup for daily resolution!");
                 }
             }
             else if (!_warmedUpQuoteBars)

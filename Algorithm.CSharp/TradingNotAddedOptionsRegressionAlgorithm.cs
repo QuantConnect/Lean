@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm asserting that options can be traded even if they are not added to the algorithm.
-    /// They will be automatically added as tradable securities an seeded when an order is placed for them.
+    /// They will be automatically added as tradable securities and seeded when an order is placed for them.
     /// </summary>
     public class TradingNotAddedOptionsRegressionAlgorithm : TradingNotAddedEquitiesRegressionAlgorithm
     {

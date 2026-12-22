@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Cash outflow for purchases of investment properties during the accounting PeriodAsByte.
+    /// Cash outflow for purchases of investment properties during the accounting period.
     /// </summary>
     public class PurchaseOfInvestmentPropertiesCashFlowStatement : MultiPeriodField
     {

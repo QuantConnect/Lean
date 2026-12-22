@@ -85,12 +85,12 @@ class ConstantAlphaModel(AlphaModel):
         generated_time_utc = self.insights_time_by_symbol.get(symbol)
 
         if generated_time_utc is not None:
-            # we previously emitted a insight for this symbol, check it's period to see
+            # we previously emitted an insight for this symbol, check its period to see
             # if we should emit another insight
             if utc_time - generated_time_utc < self.period:
                 return False
 
-        # we either haven't emitted a insight for this symbol or the previous
+        # we either haven't emitted an insight for this symbol or the previous
         # insight's period has expired, so emit a new insight now for this symbol
         self.insights_time_by_symbol[symbol] = utc_time
         return True

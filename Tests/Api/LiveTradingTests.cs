@@ -555,7 +555,7 @@ namespace QuantConnect.Tests.API
                             { "environment", account.Substring(0, 2) == "DU" ? "paper" : "live" },
                             { "user", user },
                             { "password", password },
-                            { "acount", account }
+                            { "account", account }
                         };
 
                         Assert.IsTrue(settings["id"] == BrokerageName.InteractiveBrokersBrokerage.ToString());

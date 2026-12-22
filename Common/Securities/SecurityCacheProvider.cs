@@ -97,12 +97,12 @@ namespace QuantConnect.Securities
                     var underlyingSecurity = _securityProvider.GetSecurity(symbol.Underlying);
                     if (underlyingSecurity != null)
                     {
-                        // we found the underlying, lets use its data type cache
+                        // we found the underlying, let's use its data type cache
                         SecurityCache.ShareTypeCacheInstance(underlyingSecurity.Cache, securityCache);
                     }
                     else
                     {
-                        // we didn't find the underlying, lets keep track of the underlying symbol which might get added in the future.
+                        // we didn't find the underlying, let's keep track of the underlying symbol which might get added in the future.
                         // else when it is added, we would have to go through existing Securities and find any which use it as underlying
                         if (!_relatedSymbols.TryGetValue(symbol.Underlying, out var relatedSymbols))
                         {

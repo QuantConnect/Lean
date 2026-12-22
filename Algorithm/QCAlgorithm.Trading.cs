@@ -878,7 +878,7 @@ namespace QuantConnect.Algorithm
 
             var price = security.Price;
 
-            //Check the exchange is open before sending a exercise orders
+            //Check the exchange is open before sending an exercise orders
             if (request.OrderType == OrderType.OptionExercise && !security.Exchange.ExchangeOpen)
             {
                 return OrderResponse.Error(request, OrderResponseErrorCode.ExchangeNotOpen,
@@ -1436,7 +1436,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Obsolete implementation of Order method accepting a OrderType. This was deprecated since it
+        /// Obsolete implementation of Order method accepting an OrderType. This was deprecated since it
         /// was impossible to generate other orders via this method. Any calls to this method will always default to a Market Order.
         /// </summary>
         /// <param name="symbol">Symbol we want to purchase</param>

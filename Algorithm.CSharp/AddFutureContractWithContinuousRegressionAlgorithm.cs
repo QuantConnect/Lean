@@ -60,7 +60,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             if (_ended)
             {
-                throw new RegressionTestException($"Algorithm should of ended!");
+                throw new RegressionTestException($"Algorithm should have ended!");
             }
             if (slice.Keys.Count > 2)
             {

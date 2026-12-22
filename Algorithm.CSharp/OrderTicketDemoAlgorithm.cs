@@ -349,7 +349,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// TrailingStopOrders work the same way as StopMarketOrders, except
         /// their stop price is adjusted to a certain amount, keeping it a certain
         /// fixed distance from/to the market price, depending on the order direction,
-        /// which allows to preserve profits and protecting against losses.
+        /// which allows preserving profits and protecting against losses.
         /// The stop price can be accessed just as with StopMarketOrders, and
         /// the trailing amount can be accessed with the OrderTicket.Get(OrderField), for example:
         /// <code>

@@ -54,7 +54,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
             SetBrokerageModel(BrokerageName.InteractiveBrokersBrokerage, AccountType.Margin);
 
             // Universe Selection
-            UniverseSettings.Resolution = Resolution.Minute;   // it's minute by default, but lets leave this param here
+            UniverseSettings.Resolution = Resolution.Minute;   // it's minute by default, but let's leave this param here
             var symbols = new[] { QuantConnect.Symbol.Create("UVXY", SecurityType.Equity, Market.USA) };
             SetUniverseSelection(new ManualUniverseSelectionModel(symbols));
 
@@ -99,7 +99,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
         /// <param name="rangePeriod">Amount of last bars to calculate the range</param>
         /// <param name="resolution">The resolution of data sent into the EMA indicators</param>
         /// <param name="barsToConsolidate">If we want alpha o work on trade bars whose length is
-        /// different from the standard resolution - 1m 1h etc. - we need to pass this parameters along
+        /// different from the standard resolution - 1m 1h etc. - we need to pass these parameters along
         /// with proper data resolution</param>
         public DualThrustAlphaModel(
             decimal k1,

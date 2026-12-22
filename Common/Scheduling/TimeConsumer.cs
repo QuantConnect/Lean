@@ -23,7 +23,7 @@ namespace QuantConnect.Scheduling
     public class TimeConsumer
     {
         /// <summary>
-        /// True if the consumer already finished it's work and no longer consumes time
+        /// True if the consumer already finished its work and no longer consumes time
         /// </summary>
         public bool Finished { get; set; }
 
