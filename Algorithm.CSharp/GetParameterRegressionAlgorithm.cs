@@ -20,7 +20,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm for testing parameterized regression algorithms get valid parameters.
+    /// Regression algorithm for testing that parameterized regression algorithms get valid parameters.
     /// </summary>
     public class GetParameterRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

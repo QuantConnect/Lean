@@ -99,7 +99,7 @@ namespace QuantConnect.Data.Auxiliary
         /// Memory overload search method for finding the mapped symbol for this date.
         /// </summary>
         /// <param name="searchDate">date for symbol we need to find.</param>
-        /// <param name="defaultReturnValue">Default return value if search was got no result.</param>
+        /// <param name="defaultReturnValue">Default return value if search got no result.</param>
         /// <param name="dataMappingMode">The mapping mode to use if any.</param>
         /// <returns>Symbol on this date.</returns>
         public string GetMappedSymbol(DateTime searchDate, string defaultReturnValue = "", DataMappingMode? dataMappingMode = null)
@@ -183,7 +183,7 @@ namespace QuantConnect.Data.Auxiliary
         /// Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
+        /// An<see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
         /// </returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<MapFileRow> GetEnumerator()

@@ -34,7 +34,7 @@ namespace QuantConnect.Orders
 
         /// <summary>
         /// New option exercise order constructor. We model option exercising as an underlying asset long/short order with strike equal to limit price.
-        /// This means that by exercising a call we get into long asset position, by exercising a put we get into short asset position.
+        /// This means that by exercising a call we get into a long asset position, by exercising a put we get into a short asset position.
         /// </summary>
         /// <param name="symbol">Option symbol we're seeking to exercise</param>
         /// <param name="quantity">Quantity of the option we're seeking to exercise. Must be a positive value.</param>
@@ -55,7 +55,7 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
-        /// Gets the order value in option contracts quoted in options's currency
+        /// Gets the order value in option contracts quoted in option's currency
         /// </summary>
         /// <param name="security">The security matching this order's symbol</param>
         protected override decimal GetValueImpl(Security security)

@@ -35,8 +35,8 @@ namespace QuantConnect.Logging
         /// Initializes a new instance of the <see cref="FileLogHandler"/> class to write messages to the specified file path.
         /// The file will be opened using <see cref="FileMode.Append"/>
         /// </summary>
-        /// <param name="filepath">The file path use to save the log messages</param>
-        /// <param name="useTimestampPrefix">True to prefix each line in the log which the UTC timestamp, false otherwise</param>
+        /// <param name="filepath">The file path used to save the log messages</param>
+        /// <param name="useTimestampPrefix">True to prefix each line in the log with the UTC timestamp, false otherwise</param>
         public FileLogHandler(string filepath, bool useTimestampPrefix = true)
         {
             _useTimestampPrefix = useTimestampPrefix;
@@ -109,7 +109,7 @@ namespace QuantConnect.Logging
         /// Creates the message to be logged
         /// </summary>
         /// <param name="text">The text to be logged</param>
-        /// <param name="level">The logging leel</param>
+        /// <param name="level">The logging level</param>
         /// <returns></returns>
         protected virtual string CreateMessage(string text, string level)
         {

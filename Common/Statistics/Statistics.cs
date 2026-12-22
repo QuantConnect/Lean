@@ -52,7 +52,7 @@ namespace QuantConnect.Statistics
         /// </summary>
         /// <param name="performance">Dictionary collection of double performance values</param>
         /// <param name="tradingDaysPerYear">Trading days per year for the assets in portfolio</param>
-        /// <remarks>May be unaccurate for forex algorithms with more trading days in a year</remarks>
+        /// <remarks>May be inaccurate for forex algorithms with more trading days in a year</remarks>
         /// <returns>Double annual performance percentage</returns>
         public static double AnnualPerformance(List<double> performance, double tradingDaysPerYear)
         {
@@ -76,10 +76,10 @@ namespace QuantConnect.Statistics
         /// Annualized standard deviation
         /// </summary>
         /// <param name="performance">Collection of double values for daily performance</param>
-        /// <param name="tradingDaysPerYear">Number of trading days for the assets in portfolio to get annualize standard deviation.</param>
+        /// <param name="tradingDaysPerYear">Number of trading days for the assets in portfolio to get annualized standard deviation.</param>
         /// <remarks>
         ///     Invokes the variance extension in the MathNet Statistics class.
-        ///     Feasibly the trading days per year can be fetched from the dictionary of performance which includes the date-times to get the range; if is more than 1 year data.
+        ///     Feasibly the trading days per year can be fetched from the dictionary of performance which includes the date-times to get the range; if it is more than 1 year of data.
         /// </remarks>
         /// <returns>Value for annual standard deviation</returns>
         public static double AnnualStandardDeviation(List<double> performance, double tradingDaysPerYear)
@@ -104,7 +104,7 @@ namespace QuantConnect.Statistics
         /// Annualized downside standard deviation
         /// </summary>
         /// <param name="performance">Collection of double values for daily performance</param>
-        /// <param name="tradingDaysPerYear">Number of trading days for the assets in portfolio to get annualize standard deviation.</param>
+        /// <param name="tradingDaysPerYear">Number of trading days for the assets in portfolio to get annualized standard deviation.</param>
         /// <param name="minimumAcceptableReturn">Minimum acceptable return</param>
         /// <returns>Value for annual downside standard deviation</returns>
         public static double AnnualDownsideStandardDeviation(List<double> performance, double tradingDaysPerYear, double minimumAcceptableReturn = 0)
@@ -241,7 +241,7 @@ namespace QuantConnect.Statistics
         /// </summary>
         /// <param name="current">Current value</param>
         /// <param name="high">Latest maximum</param>
-        /// <param name="roundingDecimals">Digits to round the result too</param>
+        /// <param name="roundingDecimals">Digits to round the result to</param>
         /// <returns>Drawdown percentage</returns>
         public static decimal DrawdownPercent(decimal current, decimal high, int roundingDecimals = 2)
         {

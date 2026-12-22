@@ -105,7 +105,7 @@ namespace QuantConnect.Algorithm.CSharp
                 if (Time.DayOfWeek == DayOfWeek.Sunday
                     || Time.DayOfWeek == DayOfWeek.Monday)
                 {
-                    // we generate files from Tue to Saturday using current selected securities
+                    // we generate files from Tue to Saturday using currently selected securities
                     return;
                 }
                 // files are for Mon to Friday

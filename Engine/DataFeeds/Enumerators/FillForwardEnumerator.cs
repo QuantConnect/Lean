@@ -117,7 +117,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 
             // '_dataResolution' and '_subscriptionEndTime' are readonly they won't change, so let's calculate this once here since it's expensive.
             // if UseStrictEndTime and also _strictEndTimeIntraDayFillForward, this is a subscription with data that is not adjusted
-            // for the strict end time (like open interest) but require fill forward to synchronize with other data.
+            // for the strict end time (like open interest) but requires fill forward to synchronize with other data.
             // Use the non strict end time calendar for the last day of data so that all data for that date is emitted.
             if (UseStrictEndTime && !_strictEndTimeIntraDayFillForward)
             {
@@ -186,7 +186,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 
             if (_delistedTime.HasValue)
             {
-                // don't fill forward after data after the delisted date
+                // don't fill forward data after the delisted date
                 if (_previous == null || _previous.EndTime >= _delistedTime.Value)
                 {
                     return false;
@@ -240,7 +240,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     }
 
                     if (Current != null && Current.EndTime == endOfSubscription.EndTime
-                        // TODO this changes stats, why would the FF enumerator emit a data point beyond the end time he was requested
+                        // TODO this changes stats, why would the FF enumerator emit a data point beyond the end time it was requested
                         //|| endOfSubscription.EndTime > _subscriptionEndTime
                         )
                     {
@@ -352,7 +352,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 }
 
                 // Double check!
-                // This might be the last FF bar before the next data point, and it might not be to be
+                // This might be the last FF bar before the next data point, and it might not need to be
                 // emitted because it will overlap with the next point.
                 // If the previous point was fill forwarded, its time might have been rounded down,
                 // we need to compare apples to apples.
@@ -402,7 +402,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 // Standard TimeZone    00:00:00 + 1 day = 1.00:00:00
                 // Daylight Time        01:00:00 + 1 day = 1.01:00:00
 
-                // daylight saving time starts/end at 2 a.m. on Sunday
+                // daylight saving time starts/ends at 2 a.m. on Sunday
                 // Having this information we find that the specific bar of Sunday
                 // Starts in one TZ (Standard TZ), but finishes in another (Daylight TZ) (consider winter => summer)
                 // During simple arithmetic operations like +/- we shift the time, but not the time zone
@@ -411,17 +411,17 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 
                 // further down double Convert (Exchange TZ => data TZ => Exchange TZ)
                 // allows us to calculate Time using its own TZ (aka reapply)
-                // and don't rely on TZ of bar start/end time
+                // and not rely on TZ of bar start/end time
                 // i.e. 00:00:00 + 1 day = 1.01:00:00, both start and end are in their own TZ
-                // it's interesting that NodaTime  consider next
-                // if time great or equal than 01:00 AM it's considered as "moved" (Standard, not Daylight)
-                // when time less than 01:00 AM it's considered as previous TZ (Standard, not Daylight)
-                // it's easy to fix this behavior by subtract 1 tick  before first convert, and then return it back.
+                // it's interesting that NodaTime  considers next
+                // if time is greater than or equal to 01:00 AM it's considered as "moved" (Standard, not Daylight)
+                // when time is less than 01:00 AM it's considered as previous TZ (Standard, not Daylight)
+                // it's easy to fix this behavior by subtracting 1 tick  before first convert, and then return it back.
                 // so we work with 0:59:59.. AM instead.
                 // but now follow native behavior
 
                 // all above means, that all Time values, calculated using simple +/- operations
-                // sticks to original Time Zone, swallowing its own TZ and movement i.e.
+                // stick to original Time Zone, swallowing their own TZ and movement i.e.
                 // EndTime = Time + resolution, both Time and EndTime in the TZ of Time (Standard/Daylight)
                 // Time = EndTime - resolution, both Time and EndTime in the TZ of EndTime (Standard/Daylight)
 
@@ -436,7 +436,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 // and both should be based on the same TZ (for example UTC)
                 if (potentialBarEndTime < nextCalculatedEndTimeUtc
                     // let's fill forward based on previous (which isn't auxiliary) if next is auxiliary and they share the end time
-                    // we do allow emitting both an auxiliary data point and a Filled Forward data for the same end time
+                    // we do allow emitting both an auxiliary data point and Filled Forward data for the same end time
                     || next != null && next.DataType == MarketDataType.Auxiliary && potentialBarEndTime == nextCalculatedEndTimeUtc)
                 {
                     // to check open hours we need to convert potential
@@ -449,7 +449,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     {
                         fillForward = previous.Clone(true);
 
-                        // bar are ALWAYS of the data resolution
+                        // bars are ALWAYS of the data resolution
                         var expectedPeriod = _dataResolution;
                         if (UseStrictEndTime)
                         {
@@ -521,7 +521,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
             // say daily bar goes from 9:30 to 16:00, if resolution is 1 day, IsOpenDuringBar can return true but it's not what we want
             if (!UseStrictEndTime && Exchange.IsOpenDuringBar(previousEndTime, previousEndTime + resolution, _isExtendedMarketHours))
             {
-                // if next in market us it
+                // if next in market use it
                 yield return new (previousEndTime, resolution);
             }
 

@@ -44,7 +44,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         private readonly IEnumerator<BaseData> _enumerator;
 
         /// <summary>
-        /// Convenience method to wrap the enumerator and attach the data filter event to log and alery users of errors
+        /// Convenience method to wrap the enumerator and attach the data filter event to log and alert users of errors
         /// </summary>
         /// <param name="resultHandler">Result handler reference used to send errors</param>
         /// <param name="enumerator">The source enumerator to be wrapped</param>
@@ -183,7 +183,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         }
 
         /// <summary>
-        /// Event invocated for the <see cref="DataFilterError"/> event
+        /// Event invocator for the <see cref="DataFilterError"/> event
         /// </summary>
         /// <param name="exception">The exception that was thrown when trying to perform data filtering</param>
         private void OnDataFilterError(Exception exception)

@@ -18,7 +18,7 @@ import itertools
 from OptionStrategyFactoryMethodsBaseAlgorithm import *
 
 ### <summary>
-### This algorithm demonstrate how to use OptionStrategies helper class to batch send orders for common strategies.
+### This algorithm demonstrates how to use OptionStrategies helper class to batch send orders for common strategies.
 ### In this case, the algorithm tests the Put Calendar Spread and Short Put Calendar Spread strategies.
 ### </summary>
 class LongAndShortPutCalendarSpreadStrategiesAlgorithm(OptionStrategyFactoryMethodsBaseAlgorithm):

@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
         private SecurityChanges _changes = SecurityChanges.None;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         /// <seealso cref="QCAlgorithm.SetStartDate(System.DateTime)"/>
         /// <seealso cref="QCAlgorithm.SetEndDate(System.DateTime)"/>
@@ -45,7 +45,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             UniverseSettings.Resolution = Resolution.Daily;
 
-            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
             // Commented so regression algorithm is more sensitive
             //Settings.MinimumOrderMarginPortfolioPercentage = 0.005m;
 
@@ -107,7 +107,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes"></param>
         public override void OnSecuritiesChanged(SecurityChanges changes)

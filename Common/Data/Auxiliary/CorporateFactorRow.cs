@@ -92,7 +92,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Parses the lines as factor files rows while properly handling inf entries
+        /// Parses the lines as factor file rows while properly handling inf entries
         /// </summary>
         /// <param name="lines">The lines from the factor file to be parsed</param>
         /// <param name="factorFileMinimumDate">The minimum date from the factor file</param>
@@ -106,8 +106,8 @@ namespace QuantConnect.Data.Auxiliary
             // parse factor file lines
             foreach (var line in lines)
             {
-                // Exponential notation is treated as inf is because of the loss of precision. In
-                // all cases, the significant part has fewer decimals than the needed for a correct
+                // Exponential notation is treated as inf because of the loss of precision. In
+                // all cases, the significant part has fewer decimals than needed for a correct
                 // representation, E.g., 1.6e+6 when the correct factor is 1562500.
                 if (line.Contains("inf") || line.Contains("e+"))
                 {

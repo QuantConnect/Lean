@@ -178,7 +178,7 @@ namespace QuantConnect.Python
             /// <summary>
             /// Generates the data frame
             /// </summary>
-            /// <param name="levels">The number of level the index should have. If not provided, it will be inferred from the data</param>
+            /// <param name="levels">The number of levels the index should have. If not provided, it will be inferred from the data</param>
             /// <param name="sort">Whether to sort the data frames on concatenation</param>
             /// <param name="filterMissingValueColumns">Whether to filter missing values. See <see cref="PandasData.ToPandasDataFrame(int, bool)"/></param>
             /// <param name="symbolOnlyIndex">Whether to assume the data has multiple symbols and also one data point per symbol.

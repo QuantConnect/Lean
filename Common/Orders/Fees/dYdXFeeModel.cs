@@ -38,7 +38,7 @@ public class dYdXFeeModel : FeeModel
     private readonly decimal _takerFee;
 
     /// <summary>
-    /// Creates Binance fee model setting fees values
+    /// Creates Binance fee model setting fee values
     /// </summary>
     /// <param name="mFee">Maker fee value</param>
     /// <param name="tFee">Taker fee value</param>
@@ -51,7 +51,7 @@ public class dYdXFeeModel : FeeModel
     /// <summary>
     /// Gets the order fee associated with the specified order.
     /// </summary>
-    /// <param name="parameters">A <see cref="OrderFeeParameters"/> object
+    /// <param name="parameters">An <see cref="OrderFeeParameters"/> object
     /// containing the security and order</param>
     /// <returns>The cost of the order in a <see cref="CashAmount"/> instance</returns>
     public override OrderFee GetOrderFee(OrderFeeParameters parameters)

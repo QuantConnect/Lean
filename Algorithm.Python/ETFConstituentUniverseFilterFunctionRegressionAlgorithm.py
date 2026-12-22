@@ -75,7 +75,7 @@ class ETFConstituentUniverseFilterFunctionRegressionAlgorithm(QCAlgorithm):
             constituent_data = self.etf_constituent_data.get(bar.symbol)
             if constituent_data is not None and constituent_data.weight is not None and constituent_data.weight >= 0.0001:
                 # If the weight of the constituent is less than 1%, then it will be set to 1%
-                # If the weight of the constituent exceeds more than 5%, then it will be capped to 5%
+                # If the weight of the constituent exceeds 5%, then it will be capped to 5%
                 # Otherwise, if the weight falls in between, then we use that value.
                 bounded_weight = max(0.01, min(constituent_data.weight, 0.05))
 

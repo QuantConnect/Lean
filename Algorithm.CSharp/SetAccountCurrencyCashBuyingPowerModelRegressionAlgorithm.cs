@@ -42,7 +42,7 @@ namespace QuantConnect.Algorithm.CSharp
         private decimal _initialCapital;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -130,7 +130,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             _expectedOrderQuantity = (Portfolio.TotalPortfolioValueLessFreeBuffer * target - _btcUsd.Holdings.HoldingsValue)
                 / (_btcUsd.Price * _btcUsd.QuoteCurrency.ConversionRate);
-            _expectedOrderQuantity--; // minus 1 per fees
+            _expectedOrderQuantity--; // minus 1 for fees
             _expectedOrderQuantity -= _expectedOrderQuantity % _btcUsd.SymbolProperties.LotSize;
             _expectedOrderQuantity = _expectedOrderQuantity.Normalize();
         }
@@ -173,7 +173,7 @@ namespace QuantConnect.Algorithm.CSharp
                 var orderFeeInAccountCurrency = Portfolio.CashBook.ConvertToAccountCurrency(orderEvent.OrderFee.Value).Amount;
                 var expectedOrderFee = _btcUsd.Holdings.TotalFees - _previousHoldingsFees;
 
-                // just to verify let calculate the order fee using taker fee
+                // just to verify let's calculate the order fee using taker fee
                 var calculatedOrderFee = Portfolio.CashBook.ConvertToAccountCurrency(
                     orderEvent.AbsoluteFillQuantity * 0.003m * orderEvent.FillPrice,
                     orderEvent.OrderFee.Value.Currency);
@@ -202,7 +202,7 @@ namespace QuantConnect.Algorithm.CSharp
                             $"Expected {expectedProfitLoss}");
                     }
 
-                    // There is a difference in what does Holdings and TradeBuilder consider LastTrade
+                    // There is a difference in what Holdings and TradeBuilder consider LastTrade
                     if (TradeBuilder.ClosedTrades.Count - _previousClosedTradesCount > 1)
                     {
                         var trade = TradeBuilder.ClosedTrades[_previousClosedTradesCount];

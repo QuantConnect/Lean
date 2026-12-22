@@ -548,7 +548,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Get the chart updates by fetch the recent points added and return for dynamic Charting.
+        /// Get the chart updates by fetching the recent points added and return for dynamic Charting.
         /// </summary>
         /// <param name="clearChartData"></param>
         /// <returns>List of chart updates since the last request</returns>

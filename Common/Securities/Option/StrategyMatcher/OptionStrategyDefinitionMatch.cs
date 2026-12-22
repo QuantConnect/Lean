@@ -20,7 +20,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Securities.Option.StrategyMatcher
 {
     /// <summary>
-    /// Defines a match of <see cref="OptionPosition"/> to a <see cref="OptionStrategyDefinition"/>
+    /// Defines a match of <see cref="OptionPosition"/> to an <see cref="OptionStrategyDefinition"/>
     /// </summary>
     public class OptionStrategyDefinitionMatch : IEquatable<OptionStrategyDefinitionMatch>
     {
@@ -161,7 +161,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
             {
                 // we want to ensure that the ordering of legs does not impact equality operators in
                 // pursuit of this, we compute the hash codes of each leg, placing them into an array
-                // and then sort the array. using the sorted array, aggregates the hash codes
+                // and then sort the array. using the sorted array, aggregate the hash codes
 
                 var hashCode = Definition.GetHashCode();
                 var arr = new int[Legs.Count];

@@ -119,7 +119,7 @@ namespace QuantConnect.Tests.Engine.Results
             // Note: The `<missing>` values at the start of the "bench" series (10/7/2013 12:00:00 AM) would
             // be represented as a `0` due to the `CreateBenchmarkDifferences(...)` method in StatisticsBuilder.
             // The `EnsureSameLength(...)` method in StatisticsBuilder pads the result with
-            // additional zeroes by appending if the length of the two series are not equal, but that is not the case here.
+            // additional zeroes by appending if the lengths of the two series are not equal, but that is not the case here.
             //
             // We'll be calculating statistics for the daily algorithm using these two series:
             //        Bench, Performance
@@ -185,7 +185,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedBenchmarkPerformance = new List<double>
             {
-                0,                          // First sample at start, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start, seen as missing since percent change won't exist for that day
                 -0.0087038817532125255,     // 10/7 - 10/8
                 -0.011587791300935823,      // 10/8 - 10/9
                 0.00054375782787635836,     // 10/9 - 10/10
@@ -221,7 +221,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedEquityPerformance = new List<double>
             {
-                0,                          // First sample at start, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start, seen as missing since percent change won't exist for that day
                 -0.00021285900000002583,    // 10/7 - 10/8 <- we buy at open here
                 -0.011542800989075775,      // 10/8 - 10/9
                 0.00054174422990819744,     // 10/9 - 10/10
@@ -268,7 +268,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedBenchmarkPerformance = new List<double>
             {
-                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exist for that day
                 -0.0087038817532125255,     // 10/7 - 10/8
                 -0.011587791300935823,      // 10/8 - 10/9
                 0.00054375782787635836,     // 10/9 - 10/10
@@ -288,7 +288,7 @@ namespace QuantConnect.Tests.Engine.Results
             {
                 0,                      // First sample at start 10/7 12AM, zero because no change has occurred yet
                 0,                      // 10/7 - 10/8 <- We get first data at 12AM on 10/8
-                -0.011770290000000001,  // 10/8 - 10/9 <- We buy at with OnMarketOpen order
+                -0.011770290000000001,  // 10/8 - 10/9 <- We buy with OnMarketOpen order
                 0.0005425408,           // 10/9 - 10/10
                 0.02211161,             // 10/10 - 10/11
                 0.0062483               // 10/11 12AM - 10/11 8PM
@@ -303,9 +303,9 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedEquityPerformance = new List<double>
             {
-                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exist for that day
                 0,                          // 10/7 - 10/8 <- We get first data at 12AM on 10/8
-                -0.011770286000000052,      // 10/8 - 10/9 <- We buy at with OnMarketOpen order
+                -0.011770286000000052,      // 10/8 - 10/9 <- We buy with OnMarketOpen order
                 0.000542540861101854,       // 10/9 - 10/10
                 0.022111611742941455,       // 10/10 - 10/11
             };
@@ -348,7 +348,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedBenchmarkPerformance = new List<double>
             {
-                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exist for that day
                 -0.0087038817532125255,     // 10/7 - 10/8
                 -0.011587791300935823,      // 10/8 - 10/9
                 0.00054375782787635836,     // 10/9 - 10/10
@@ -384,7 +384,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedEquityPerformance = new List<double>
             {
-                0,                          // First sample at start, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start, seen as missing since percent change won't exist for that day
                 -0.00021285900000002583,    // 10/7 - 10/8 <- we buy at open here
                 -0.011909110961450057,      // 10/8 - 10/9
                 0.00054194506802551345,     // 10/9 - 10/10
@@ -432,7 +432,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedBenchmarkPerformance = new List<double>
             {
-                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exist for that day
                 -0.0087038817532125255,     // 10/7 - 10/8
                 -0.011587791300935823,      // 10/8 - 10/9
                 0.00054375782787635836,     // 10/9 - 10/10
@@ -467,7 +467,7 @@ namespace QuantConnect.Tests.Engine.Results
 
             var expectedEquityPerformance = new List<double>
             {
-                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exists for that day
+                0,                          // First sample at start 10/7 12AM, seen as missing since percent change won't exist for that day
                 0,                          // 10/7 - 10/8 <- We get first data at 12AM on 10/8
                 -0.011121126999999979,      // 10/8 - 10/9 <- We buy with a MarketOnOpen order (submitted while the market is closed)
                 0.0005122821549045775,      // 10/9 - 10/10 <- RemoveSecurity at the end of 10/9 and re-add at Minute resolution

@@ -21,7 +21,7 @@ using QuantConnect.Data;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Option Delta indicator that calculate the delta of an option
+    /// Option Delta indicator that calculates the delta of an option
     /// </summary>
     /// <remarks>sensitivity of option price relative to $1 of underlying change</remarks>
     public class Delta : OptionGreeksIndicatorBase

@@ -16,7 +16,7 @@
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Represents a simple margining model where margin/leverage depends on market state (open or close).
+    /// Represents a simple margining model where margin/leverage depends on market state (open or closed).
     /// During regular market hours, leverage is 4x, otherwise 2x
     /// </summary>
     public class PatternDayTradingMarginModel : SecurityMarginModel

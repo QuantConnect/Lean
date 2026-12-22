@@ -1508,7 +1508,7 @@ namespace QuantConnect.Tests.Algorithm
                 if (s < 0 && isAsynchronous)
                 {
                     // This means that the method `Transactions.WaitForOrder()` was called, since the
-                    // negative ID's, in these case, come from the cancel orders, this is, from the
+                    // negative IDs, in this case, come from the cancel orders, that is, from the
                     // liquidate method
                     throw new RegressionTestException("The orders were supposed to be liquidated asynchronously, but instead" +
                         "they were liquidated synchronously");

@@ -443,7 +443,7 @@ namespace QuantConnect.Tests.Engine.RealTime
                 null,
                 new TestTimeLimitManager());
             
-            // Because neither implement EOD() deprecated it should be zero
+            // Because neither implements EOD() deprecated it should be zero
             Assert.AreEqual(0, realTimeHandler.GetScheduledEventsCount);
 
             realTimeHandler.OnSecuritiesChanged(

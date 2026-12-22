@@ -37,7 +37,7 @@ namespace QuantConnect.Orders.Fills
         protected FillModelParameters Parameters { get; set; }
 
         /// <summary>
-        /// This is required due to a limitation in PythonNet to resolved overridden methods.
+        /// This is required due to a limitation in PythonNet to resolve overridden methods.
         /// When Python calls a C# method that calls a method that's overridden in python it won't
         /// run the python implementation unless the call is performed through python too.
         /// </summary>
@@ -54,7 +54,7 @@ namespace QuantConnect.Orders.Fills
         /// <summary>
         /// Return an order event with the fill details
         /// </summary>
-        /// <param name="parameters">A <see cref="FillModelParameters"/> object containing the security and order</param>
+        /// <param name="parameters">An <see cref="FillModelParameters"/> object containing the security and order</param>
         /// <returns>Order fill information detailing the average price and quantity filled.</returns>
         public virtual Fill Fill(FillModelParameters parameters)
         {
@@ -374,7 +374,7 @@ namespace QuantConnect.Orders.Fills
                     if (prices.Low < order.StopPrice)
                     {
                         fill.Status = OrderStatus.Filled;
-                        // Assuming worse case scenario fill - fill at lowest of the stop & asset price.
+                        // Assuming worst case scenario fill - fill at lowest of the stop & asset price.
                         fill.FillPrice = Math.Min(order.StopPrice, prices.Current - slip);
                         // assume the order completely filled
                         fill.FillQuantity = order.Quantity;
@@ -386,7 +386,7 @@ namespace QuantConnect.Orders.Fills
                     if (prices.High > order.StopPrice)
                     {
                         fill.Status = OrderStatus.Filled;
-                        // Assuming worse case scenario fill - fill at highest of the stop & asset price.
+                        // Assuming worst case scenario fill - fill at highest of the stop & asset price.
                         fill.FillPrice = Math.Max(order.StopPrice, prices.Current + slip);
                         // assume the order completely filled
                         fill.FillQuantity = order.Quantity;
@@ -432,7 +432,7 @@ namespace QuantConnect.Orders.Fills
                     if (prices.Low <= order.StopPrice)
                     {
                         fill.Status = OrderStatus.Filled;
-                        // Assuming worse case scenario fill - fill at lowest of the stop & asset price.
+                        // Assuming worst case scenario fill - fill at lowest of the stop & asset price.
                         fill.FillPrice = Math.Min(order.StopPrice, prices.Current - slip);
                         // assume the order completely filled
                         fill.FillQuantity = order.Quantity;
@@ -444,7 +444,7 @@ namespace QuantConnect.Orders.Fills
                     if (prices.High >= order.StopPrice)
                     {
                         fill.Status = OrderStatus.Filled;
-                        // Assuming worse case scenario fill - fill at highest of the stop & asset price.
+                        // Assuming worst case scenario fill - fill at highest of the stop & asset price.
                         fill.FillPrice = Math.Max(order.StopPrice, prices.Current + slip);
                         // assume the order completely filled
                         fill.FillQuantity = order.Quantity;
@@ -777,7 +777,7 @@ namespace QuantConnect.Orders.Fills
 
             // MOO should never fill on the same bar or on stale data
             // Imagine the case where we have a thinly traded equity, ASUR, and another liquid
-            // equity, say SPY, SPY gets data every minute but ASUR, if not on fill forward, maybe
+            // equity, say SPY, SPY gets data every minute but ASUR, if not on fill forward, may
             // have large gaps, in which case the currentBar.EndTime will be in the past
             // ASUR  | | |      [order]        | | | | | | |
             //  SPY  | | | | | | | | | | | | | | | | | | | |
@@ -785,7 +785,7 @@ namespace QuantConnect.Orders.Fills
             var localOrderTime = order.Time.ConvertFromUtc(asset.Exchange.TimeZone);
             if (currentBar == null || localOrderTime >= currentBar.EndTime) return fill;
 
-            // if the MOO was submitted during market the previous day, wait for a day to turn over
+            // if the MOO was submitted during market hours the previous day, wait for a day to turn over
             if (asset.Exchange.DateTimeIsOpen(localOrderTime) && localOrderTime.Date == asset.LocalTime.Date)
             {
                 return fill;
@@ -991,7 +991,7 @@ namespace QuantConnect.Orders.Fills
         /// <summary>
         /// Gets the subscription data configs for the security, including internal configurations. Even though data
         /// from internal configurations is not sent to the algorithm.OnData, it still drives the security cache and the
-        /// data used for the fill. This is specially relevant for the continuous contract underlying mapped contracts,
+        /// data used for the fill. This is especially relevant for the continuous contract underlying mapped contracts,
         /// which are internal configurations.
         /// </summary>
         /// <param name="asset">Security to get the subscription configs for</param>
@@ -1094,7 +1094,7 @@ namespace QuantConnect.Orders.Fills
         }
 
         /// <summary>
-        /// Gets the fill price for a market order. A hour/daily market order that was resting before the current bar
+        /// Gets the fill price for a market order. An hour/daily market order that was resting before the current bar
         /// opened - it predates the bar, e.g. it was placed after the previous close or while waiting for fresh data -
         /// fills at the bar open (the price when trading resumed, like a <see cref="MarketOnOpenOrder"/>) instead of the
         /// bar close. An order placed during the bar still fills at the current price.
@@ -1157,7 +1157,7 @@ namespace QuantConnect.Orders.Fills
         }
 
         /// <summary>
-        /// This is required due to a limitation in PythonNet to resolved
+        /// This is required due to a limitation in PythonNet to resolve
         /// overridden methods. <see cref="GetPrices"/>
         /// </summary>
         protected virtual Prices GetPricesCheckingPythonWrapper(Security asset, OrderDirection direction)
@@ -1238,7 +1238,7 @@ namespace QuantConnect.Orders.Fills
         {
             if (!asset.Exchange.Hours.IsOpen(asset.LocalTime, isExtendedMarketHours))
             {
-                // if we're not open at the current time exactly, check the bar size, this handle large sized bars (hours/days)
+                // if we're not open at the current time exactly, check the bar size, this handles large sized bars (hours/days)
                 var currentBar = asset.GetLastData();
                 if (currentBar == null)
                 {

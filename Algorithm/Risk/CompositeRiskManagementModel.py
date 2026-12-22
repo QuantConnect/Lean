@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 class CompositeRiskManagementModel(RiskManagementModel):
     '''Provides an implementation of IRiskManagementModel that combines multiple risk models
-    into a single risk management model and properly sets each insights 'SourceModel' property.'''
+    into a single risk management model and properly sets each insight's 'SourceModel' property.'''
 
     def __init__(self, *risk_management_models):
         '''Initializes a new instance of the CompositeRiskManagementModel class
@@ -48,8 +48,8 @@ class CompositeRiskManagementModel(RiskManagementModel):
         return targets
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed.
-        This method patches this call through the each of the wrapped models.
+        '''Event fired each time we add/remove securities from the data feed.
+        This method patches this call through each of the wrapped models.
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

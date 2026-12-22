@@ -320,7 +320,7 @@ namespace QuantConnect.Algorithm.CSharp
             var updateProjectFileContent = ApiClient.UpdateProjectFileContent(project.Projects.First().ProjectId, file.Name, file.Code);
             Assert.IsTrue(updateProjectFileContent.Success);
 
-            // Download the project again to validate its got the new file
+            // Download the project again to validate it's got the new file
             var verifyRead = ApiClient.ReadProject(project.Projects.First().ProjectId);
             Assert.IsTrue(verifyRead.Success);
 

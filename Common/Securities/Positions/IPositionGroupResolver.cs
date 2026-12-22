@@ -41,7 +41,7 @@ namespace QuantConnect.Securities.Positions
         PositionGroupCollection Resolve(PositionCollection positions);
 
         /// <summary>
-        /// Determines the position groups that would be evaluated for grouping of the specified
+        /// Determines the position groups that would be evaluated for grouping if the specified
         /// positions were passed into the <see cref="Resolve"/> method.
         /// </summary>
         /// <remarks>

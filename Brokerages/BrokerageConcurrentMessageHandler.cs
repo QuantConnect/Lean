@@ -66,7 +66,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// Will process or enqueue a message for later processing it
+        /// Will process or enqueue a message for later processing
         /// </summary>
         /// <param name="message">The new message</param>
         public void HandleNewMessage(T message)
@@ -87,7 +87,7 @@ namespace QuantConnect.Brokerages
                 else if (message != default)
                 {
                     // if someone has the lock just enqueue the new message they will process any remaining messages
-                    // if by chance they are about to free the lock, no worries, we will always process first any remaining message first see 'ProcessMessages'
+                    // if by chance they are about to free the lock, no worries, we will always process any remaining message first see 'ProcessMessages'
                     _messageBuffer.Enqueue(message);
                 }
             }
@@ -118,7 +118,7 @@ namespace QuantConnect.Brokerages
             }
             finally
             {
-                // once we finish our 'code' we will process any message that come through,
+                // once we finish our 'code' we will process any message that comes through,
                 // to make sure no message gets left behind (race condition between us finishing 'ProcessMessages'
                 // and some message being enqueued to it, we just take a lock on the buffer
                 lock (_messageBuffer)
@@ -139,7 +139,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Process any pending message and the provided one if any
         /// </summary>
-        /// <remarks>To be called owing the stream lock</remarks>
+        /// <remarks>To be called owning the stream lock</remarks>
         private void ProcessMessages(T message = null)
         {
             try
@@ -188,7 +188,7 @@ namespace QuantConnect.Brokerages
         /// We want to allow multiple producers so, for example, a brokerage can be placing multiple orders concurrently,
         /// since the transaction handler can have multiple threads processing orders.
         /// But, on the other side, we need to ensure that messages are processed only when no producers are writing
-        /// to the stream (hence only one reader). For example, a brokerage needs the to lock the stream and
+        /// to the stream (hence only one reader). For example, a brokerage needs to lock the stream and
         /// only handle incoming order event messages after it releases the lock, but we now support multiple streams
         /// (so multiple orders) so we wait for all the current producers to release the lock before processing any messages.
         /// </summary>

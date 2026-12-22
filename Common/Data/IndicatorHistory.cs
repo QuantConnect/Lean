@@ -29,15 +29,15 @@ namespace QuantConnect.Data
         private readonly Dictionary<string, List<IndicatorDataPoint>> _pointsPerName;
 
         /// <summary>
-        /// The indicators historical values
+        /// The indicator's historical values
         /// </summary>
         public List<IndicatorDataPoint> Current => this["current"];
 
         /// <summary>
         /// Creates a new instance
         /// </summary>
-        /// <param name="indicatorsDataPointsByTime">Indicators data points by time</param>
-        /// <param name="indicatorsDataPointPerProperty">Indicators data points by property name</param>
+        /// <param name="indicatorsDataPointsByTime">Indicator's data points by time</param>
+        /// <param name="indicatorsDataPointPerProperty">Indicator's data points by property name</param>
         /// <param name="dataframe">The lazy data frame constructor</param>
         public IndicatorHistory(List<IndicatorDataPoints> indicatorsDataPointsByTime, List<InternalIndicatorValues> indicatorsDataPointPerProperty, Lazy<PyObject> dataframe)
             : base(indicatorsDataPointsByTime, dataframe)

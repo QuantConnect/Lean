@@ -113,7 +113,7 @@ namespace QuantConnect.Data.UniverseSelection
 
         /// <summary>
         /// Each tradeable day of the future we trigger a new selection.
-        /// Allows use to select the current contract
+        /// Allows us to select the current contract
         /// </summary>
         public IEnumerable<DateTime> GetTriggerTimes(DateTime startTimeUtc, DateTime endTimeUtc, MarketHoursDatabase marketHoursDatabase)
         {
@@ -140,7 +140,7 @@ namespace QuantConnect.Data.UniverseSelection
                     universeSettings.FillForward,
                     universeSettings.ExtendedMarketHours,
                     dataNormalizationMode: universeSettings.DataNormalizationMode,
-                    // we need to provider the data types we want, else since it's canonical it would assume the default ZipEntry type used in universe chain
+                    // we need to provide the data types we want, else since it's canonical it would assume the default ZipEntry type used in universe chain
                     subscriptionDataTypes: new List<Tuple<Type, TickType>> { pair },
                     dataMappingMode: universeSettings.DataMappingMode,
                     contractDepthOffset: (uint)Math.Abs(universeSettings.ContractDepthOffset),

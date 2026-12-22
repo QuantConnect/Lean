@@ -61,7 +61,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly HashSet<int> _immediateCancellations = new HashSet<int>();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -91,7 +91,7 @@ namespace QuantConnect.Algorithm.CSharp
                 return;
             }
 
-            // each month make an action
+            // each month take an action
             if (Time.Minute != _lastMinute && Time.Second == 0)
             {
                 Log("");

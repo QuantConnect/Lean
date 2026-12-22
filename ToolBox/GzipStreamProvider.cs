@@ -25,7 +25,7 @@ namespace QuantConnect.ToolBox
         private readonly Dictionary<string, Stream> _openedStreams = new Dictionary<string, Stream>(2);
         
         /// <summary>
-        /// Opens the specified source as read to be consumed stream
+        /// Opens the specified source as a ready to be consumed stream
         /// </summary>
         /// <param name="source">The source file to be opened</param>
         /// <returns>The stream representing the specified source</returns>

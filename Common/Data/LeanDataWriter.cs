@@ -170,7 +170,7 @@ namespace QuantConnect.Data
                 lastTime = data.Time;
             }
 
-            // Finish off my processing the last file as well
+            // Finish off by processing the last file as well
             if (!currentFileData.IsNullOrEmpty())
             {
                 // we want to finish ASAP so let's do it ourselves

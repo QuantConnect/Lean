@@ -237,9 +237,9 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="time">DateTime Timestamp of the bar</param>
         /// <param name="symbol">Market MarketType Symbol</param>
-        /// <param name="bid">Bid OLHC bar</param>
+        /// <param name="bid">Bid OHLC bar</param>
         /// <param name="lastBidSize">Last bid size of the period</param>
-        /// <param name="ask">Ask OLHC bar</param>
+        /// <param name="ask">Ask OHLC bar</param>
         /// <param name="lastAskSize">Last ask size of the period</param>
         /// <param name="period">The period of this bar, specify null for default of 1 minute</param>
         public QuoteBar(DateTime time, Symbol symbol, IBar bid, decimal lastBidSize, IBar ask, decimal lastAskSize, TimeSpan? period = null)
@@ -530,7 +530,7 @@ namespace QuantConnect.Data.Market
 
             if (config.Resolution == Resolution.Daily || config.Resolution == Resolution.Hour)
             {
-                // hourly and daily have different time format, and can use slow, robust c# parser.
+                // hourly and daily have a different time format, and can use slow, robust c# parser.
                 quoteBar.Time = streamReader.GetDateTime().ConvertTo(config.DataTimeZone, config.ExchangeTimeZone);
             }
             else
@@ -547,7 +547,7 @@ namespace QuantConnect.Data.Market
             // only create the bid if it exists in the file
             if (open != 0 || high != 0 || low != 0 || close != 0)
             {
-                // the Bid/Ask bars were already create above, we don't need to recreate them but just set their values
+                // the Bid/Ask bars were already created above, we don't need to recreate them but just set their values
                 quoteBar.Bid.Open = open * scaleFactor;
                 quoteBar.Bid.High = high * scaleFactor;
                 quoteBar.Bid.Low = low * scaleFactor;
@@ -567,7 +567,7 @@ namespace QuantConnect.Data.Market
             // only create the ask if it exists in the file
             if (open != 0 || high != 0 || low != 0 || close != 0)
             {
-                // the Bid/Ask bars were already create above, we don't need to recreate them but just set their values
+                // the Bid/Ask bars were already created above, we don't need to recreate them but just set their values
                 quoteBar.Ask.Open = open * scaleFactor;
                 quoteBar.Ask.High = high * scaleFactor;
                 quoteBar.Ask.Low = low * scaleFactor;
@@ -585,7 +585,7 @@ namespace QuantConnect.Data.Market
 
         /// <summary>
         /// "Scaffold" code - If the data being read is formatted as a QuoteBar, use this method to deserialize it
-        /// TODO: Once all Forex data refactored to use QuoteBar formatted data, use only this method
+        /// TODO: Once all Forex data is refactored to use QuoteBar formatted data, use only this method
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
@@ -607,7 +607,7 @@ namespace QuantConnect.Data.Market
             var csv = line.ToCsv(11);
             if (config.Resolution == Resolution.Daily || config.Resolution == Resolution.Hour)
             {
-                // hourly and daily have different time format, and can use slow, robust c# parser.
+                // hourly and daily have a different time format, and can use slow, robust c# parser.
                 quoteBar.Time = DateTime.ParseExact(csv[0], DateFormat.TwelveCharacter, CultureInfo.InvariantCulture).ConvertTo(config.DataTimeZone, config.ExchangeTimeZone);
             }
             else
@@ -619,7 +619,7 @@ namespace QuantConnect.Data.Market
             // only create the bid if it exists in the file
             if (csv[1].Length != 0 || csv[2].Length != 0 || csv[3].Length != 0 || csv[4].Length != 0)
             {
-                // the Bid/Ask bars were already create above, we don't need to recreate them but just set their values
+                // the Bid/Ask bars were already created above, we don't need to recreate them but just set their values
                 quoteBar.Bid.Open = csv[1].ToDecimal() * scaleFactor;
                 quoteBar.Bid.High = csv[2].ToDecimal() * scaleFactor;
                 quoteBar.Bid.Low = csv[3].ToDecimal() * scaleFactor;
@@ -634,7 +634,7 @@ namespace QuantConnect.Data.Market
             // only create the ask if it exists in the file
             if (csv[6].Length != 0 || csv[7].Length != 0 || csv[8].Length != 0 || csv[9].Length != 0)
             {
-                // the Bid/Ask bars were already create above, we don't need to recreate them but just set their values
+                // the Bid/Ask bars were already created above, we don't need to recreate them but just set their values
                 quoteBar.Ask.Open = csv[6].ToDecimal() * scaleFactor;
                 quoteBar.Ask.High = csv[7].ToDecimal() * scaleFactor;
                 quoteBar.Ask.Low = csv[8].ToDecimal() * scaleFactor;
@@ -695,7 +695,7 @@ namespace QuantConnect.Data.Market
         }
 
         /// <summary>
-        /// Collapses QuoteBars into TradeBars object when
+        /// Collapses QuoteBars into a TradeBars object when
         ///  algorithm requires FX data, but calls OnData(<see cref="TradeBars"/>)
         /// TODO: (2017) Remove this method in favor of using OnData(<see cref="Slice"/>)
         /// </summary>

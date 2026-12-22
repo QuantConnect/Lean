@@ -24,7 +24,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Data.UniverseSelection
 {
     /// <summary>
-    /// Defines a user that is fired based on a specified <see cref="IDateRule"/> and <see cref="ITimeRule"/>
+    /// Defines a universe that is fired based on a specified <see cref="IDateRule"/> and <see cref="ITimeRule"/>
     /// </summary>
     public class ScheduledUniverse : Universe, ITimeTriggeredUniverse
     {

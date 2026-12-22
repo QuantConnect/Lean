@@ -23,7 +23,7 @@ using System.Text.RegularExpressions;
 namespace QuantConnect.Data
 {
     /// <summary>
-    /// Helper extension methods for objects related with Histotical data
+    /// Helper extension methods for objects related to Historical data
     /// </summary>
     public static class HistoryExtensions
     {
@@ -50,7 +50,7 @@ namespace QuantConnect.Data
         }
 
         /// <summary>
-        /// Split <see cref="HistoryRequest"/> on several request with update mapped symbol.
+        /// Split <see cref="HistoryRequest"/> into several requests with updated mapped symbols.
         /// </summary>
         /// <param name="request">Represents historical data requests</param>
         /// <param name="mapFileProvider">Provides instances of <see cref="MapFileResolver"/> at run time</param>
@@ -60,8 +60,8 @@ namespace QuantConnect.Data
         /// </returns>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="mapFileProvider"/> is null.</exception>
         /// <example>
-        /// For instances:
-        /// request = { StartTimeUtc = 2013/01/01, EndTimeUtc = 2017/02/02, Symbol = "GOOGL" }  split request on:
+        /// For instance:
+        /// request = { StartTimeUtc = 2013/01/01, EndTimeUtc = 2017/02/02, Symbol = "GOOGL" }  split request into:
         /// 1: request = { StartTimeUtc = 2013/01/01, EndTimeUtc = 2014/04/02, Symbol.Value = "GOOG" }
         /// 2: request = { StartTimeUtc = 2014/04/**03**, EndTimeUtc = 2017/02/02, Symbol.Value = "GOOGL" }
         /// > GOOGLE: IPO: August 19, 2004 Name = GOOG then it was restructured: from "GOOG" to "GOOGL" on April 2, 2014

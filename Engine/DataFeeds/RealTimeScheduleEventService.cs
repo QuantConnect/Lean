@@ -93,7 +93,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// </summary>
         /// <param name="dueTime">The desired due time</param>
         /// <param name="utcNow">Current utc time</param>
-        /// <remarks>Scheduling a new event will try to disable previous scheduled event,
+        /// <remarks>Scheduling a new event will try to disable the previous scheduled event,
         /// but it is not guaranteed.</remarks>
         public void ScheduleEvent(TimeSpan dueTime, DateTime utcNow)
         {

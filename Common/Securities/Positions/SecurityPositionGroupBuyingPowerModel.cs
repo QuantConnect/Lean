@@ -26,7 +26,7 @@ namespace QuantConnect.Securities.Positions
         /// Gets the margin currently allocated to the specified holding
         /// </summary>
         /// <param name="parameters">An object containing the security</param>
-        /// <returns>The maintenance margin required for the </returns>
+        /// <returns>The maintenance margin required for the holding </returns>
         public override MaintenanceMargin GetMaintenanceMargin(PositionGroupMaintenanceMarginParameters parameters)
         {
             // SecurityPositionGroupBuyingPowerModel models buying power the same as non-grouped, so we can simply sum up
@@ -76,7 +76,7 @@ namespace QuantConnect.Securities.Positions
             var initialMarginRequirement = 0m;
             foreach (var position in parameters.PositionGroup)
             {
-                // TODO : Support combo order by pull symbol-specific order
+                // TODO : Support combo order by pulling symbol-specific order
                 var security = parameters.Portfolio.Securities[position.Symbol];
                 initialMarginRequirement += security.BuyingPowerModel.GetInitialMarginRequiredForOrder(
                     new InitialMarginRequiredForOrderParameters(parameters.Portfolio.CashBook, security, parameters.Order)
@@ -116,7 +116,7 @@ namespace QuantConnect.Securities.Positions
 
         /// <summary>
         /// Get the maximum market position group order quantity to obtain a delta in the buying power used by a position group.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the position group and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>

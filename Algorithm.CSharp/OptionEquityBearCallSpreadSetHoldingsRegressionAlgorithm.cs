@@ -27,7 +27,7 @@ namespace QuantConnect.Algorithm.CSharp
     /// Regression algorithm exercising an equity Bear Call Spread option strategy using SetHoldings and asserting it's being detected by Lean and works as expected
     /// </summary>
     /// <remarks>SetHoldings percentage calculation is using the default position group so it fails to determine the correct value,
-    /// either way Lean has to detect the option strategy been executed and margin used has to get reduced</remarks>
+    /// either way Lean has to detect the option strategy being executed and margin used has to get reduced</remarks>
     public class OptionEquityBearCallSpreadSetHoldingsRegressionAlgorithm : OptionEquityBaseStrategyRegressionAlgorithm
     {
         public override void Initialize()

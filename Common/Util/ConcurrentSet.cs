@@ -23,7 +23,7 @@ namespace QuantConnect.Util
 {
     /// <summary>
     /// Provides a thread-safe set collection that mimics the behavior of <see cref="HashSet{T}"/>
-    /// and will be keep insertion order
+    /// and will keep insertion order
     /// </summary>
     /// <typeparam name="T">The item type</typeparam>
     public class ConcurrentSet<T> : ISet<T>
@@ -360,7 +360,7 @@ namespace QuantConnect.Util
 
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
         /// <remarks>For thread safety will return a snapshot of the collection</remarks>
-        /// <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        /// <returns>An<see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<T> GetEnumerator()
         {

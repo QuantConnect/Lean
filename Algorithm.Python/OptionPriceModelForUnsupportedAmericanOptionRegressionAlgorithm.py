@@ -26,7 +26,7 @@ class OptionPriceModelForUnsupportedAmericanOptionRegressionAlgorithm(OptionPric
         option = self.add_option("AAPL", Resolution.MINUTE)
         option.set_filter(lambda u: u.standards_only().strikes(-1, 1).expiration(0, 35))
 
-        # BlackSholes model does not support American style options
+        # BlackScholes model does not support American style options
         option.price_model = OptionPriceModels.QuantLib.black_scholes()
 
         self.set_warmup(2, Resolution.DAILY)

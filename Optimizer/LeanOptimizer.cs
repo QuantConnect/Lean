@@ -148,7 +148,7 @@ namespace QuantConnect.Optimizer
             {
                 Strategy.PushNewResults(OptimizationResult.Initial);
 
-                // if after we started there are no running parameter sets means we have failed to start
+                // if after we started there are no running parameter sets it means we have failed to start
                 if (RunningParameterSetForBacktest.Count == 0)
                 {
                     SetOptimizationStatus(OptimizationStatus.Aborted);
@@ -253,7 +253,7 @@ namespace QuantConnect.Optimizer
                     return;
                 }
 
-                // we got a new result if there are any pending parameterSet to run we can now trigger 1
+                // we got a new result if there are any pending parameterSets to run we can now trigger 1
                 // we do this before 'Strategy.PushNewResults' so FIFO is respected
                 if (PendingParameterSet.TryDequeue(out var pendingParameterSet))
                 {
@@ -342,7 +342,7 @@ namespace QuantConnect.Optimizer
         }
 
         /// <summary>
-        /// Helper method to have pretty more informative logs
+        /// Helper method to have prettier more informative logs
         /// </summary>
         protected string GetLogDetails()
         {
@@ -408,7 +408,7 @@ namespace QuantConnect.Optimizer
         }
 
         /// <summary>
-        /// Will determine if it's right time to trigger an update call
+        /// Will determine if it's the right time to trigger an update call
         /// </summary>
         /// <param name="forceSend">True will force send, skipping interval, useful on start and end</param>
         private void ProcessUpdate(bool forceSend = false)

@@ -24,7 +24,7 @@ namespace QuantConnect.Util.RateLimit
     /// </summary>
     /// <remarks>
     /// This code is ported from https://github.com/mxplusb/TokenBucket - since it's a dotnet core
-    /// project, there were issued importing the nuget package directly. The referenced repository
+    /// project, there were issues importing the nuget package directly. The referenced repository
     /// is provided under the Apache V2 license.
     /// </remarks>
     public interface ITokenBucket
@@ -45,7 +45,7 @@ namespace QuantConnect.Util.RateLimit
         /// </summary>
         /// <param name="tokens">The number of tokens to consume</param>
         /// <param name="timeout">The maximum amount of time, in milliseconds, to block. A <see cref="TimeoutException"/>
-        /// is throw in the event it takes longer than the stated timeout to consume the requested number of tokens.
+        /// is thrown in the event it takes longer than the stated timeout to consume the requested number of tokens.
         /// The default timeout is set to infinite, which will block forever.</param>
         void Consume(long tokens, long timeout = Timeout.Infinite);
 

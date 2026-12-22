@@ -19,7 +19,7 @@ using System.Linq;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// The base class for any Time Series-type indicator, containing methods common to most of such models.
+    /// The base class for any Time Series-type indicator, containing methods common to most such models.
     /// </summary>
     public abstract class TimeSeriesIndicator : IndicatorBase<IndicatorDataPoint>, IIndicatorWarmUpPeriodProvider
     {

@@ -24,7 +24,7 @@ from AlgorithmImports import *
 class OrderTicketDemoAlgorithm(QCAlgorithm):
     '''In this algorithm we submit/update/cancel each order type'''
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10,7)   #Set Start Date
         self.set_end_date(2013,10,11)    #Set End Date
@@ -73,7 +73,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
             self.log("Submitting MarketOrder")
 
             # submit a market order to buy 10 shares, this function returns an OrderTicket object
-            # we submit the order with asynchronous = False, so it block until it is filled
+            # we submit the order with asynchronous = False, so it blocks until it is filled
             new_ticket = self.market_order(self.spy, 10, asynchronous = False)
             if new_ticket.status != OrderStatus.FILLED:
                 self.log("Synchronous market order was not filled synchronously!")
@@ -115,7 +115,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
             self.__open_limit_orders.append(new_ticket)
 
         # when we submitted new limit orders we placed them into this list,
-        # so while there's two entries they're still open and need processing
+        # so while there are two entries they're still open and need processing
         if len(self.__open_limit_orders) == 2:
             open_orders = self.__open_limit_orders
 
@@ -168,7 +168,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
             self.__open_stop_market_orders.append(new_ticket)
 
         # when we submitted new stop market orders we placed them into this list,
-        # so while there's two entries they're still open and need processing
+        # so while there are two entries they're still open and need processing
         if len(self.__open_stop_market_orders) == 2:
             # check if either is filled and cancel the other
             long_order = self.__open_stop_market_orders[0]
@@ -231,7 +231,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
             self.__open_stop_limit_orders.append(new_ticket)
 
         # when we submitted new stop limit orders we placed them into this list,
-        # so while there's two entries they're still open and need processing
+        # so while there are two entries they're still open and need processing
         if len(self.__open_stop_limit_orders) == 2:
             long_order = self.__open_stop_limit_orders[0]
             short_order = self.__open_stop_limit_orders[1]
@@ -239,7 +239,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
                 self.__open_stop_limit_orders = []
                 return
 
-            # if neither order has filled, bring in the stops/limits in by a penny
+            # if neither order has filled, bring the stops/limits in by a penny
 
             new_long_stop = long_order.get(OrderField.STOP_PRICE) - 0.01
             new_long_limit = long_order.get(OrderField.LIMIT_PRICE) + 0.01
@@ -290,7 +290,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
             self.__open_trailing_stop_orders.append(new_ticket)
 
         # when we submitted new stop market orders we placed them into this list,
-        # so while there's two entries they're still open and need processing
+        # so while there are two entries they're still open and need processing
         elif len(self.__open_trailing_stop_orders) == 2:
             long_order = self.__open_trailing_stop_orders[0]
             short_order = self.__open_trailing_stop_orders[1]
@@ -362,7 +362,7 @@ class OrderTicketDemoAlgorithm(QCAlgorithm):
         if self.time_is(8, 14 + 2, 0):
             self.log("Submitting MarketOnOpenOrder")
 
-            # its EOD, let's submit a market on open order to short even more!
+            # it's EOD, let's submit a market on open order to short even more!
             new_ticket = self.market_on_open_order(self.spy, 50)
             self.__open_market_on_open_orders.append(new_ticket)
 

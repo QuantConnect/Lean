@@ -176,7 +176,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Provides a convenience methods for converting a <see cref="DateTime"/> to an invariant ISO-8601 string
+        /// Provides a convenience method for converting a <see cref="DateTime"/> to an invariant ISO-8601 string
         /// </summary>
         public static string ToIso8601Invariant(this DateTime dateTime)
         {
@@ -315,7 +315,7 @@ namespace QuantConnect
         /// Truncates a string to the specified maximum length
         /// </summary>
         /// <param name="value">The string</param>
-        /// <param name="maxLength">The maximum allowed string</param>
+        /// <param name="maxLength">The maximum allowed string length</param>
         /// <returns>
         /// A new string with <paramref name="maxLength"/> characters if the original one's length was greater than the maximum allowed length.
         /// Otherwise, the original string is returned.

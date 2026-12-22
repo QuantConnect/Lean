@@ -100,7 +100,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
                 return positions;
             }
 
-            // these are ordered such that indexed filters are performed force and
+            // these are ordered such that indexed filters are performed first and
             // opaque/complex predicates follow since they require full table scans
             foreach (var predicate in _predicates)
             {

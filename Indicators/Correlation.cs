@@ -82,8 +82,8 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Computes the correlation value using symbols values
-        /// correlation values assign into _correlation property
+        /// Computes the correlation value using symbols' values
+        /// correlation values are assigned into _correlation property
         /// </summary>
         protected override decimal ComputeIndicator()
         {

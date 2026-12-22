@@ -85,7 +85,7 @@ namespace QuantConnect.Scheduling
         #region DateRules and TimeRules delegation
 
         /// <summary>
-        /// Creates events on each of the specified day of week
+        /// Creates events on each of the specified days of week
         /// </summary>
         IFluentSchedulingTimeSpecifier IFluentSchedulingDateSpecifier.Every(params DayOfWeek[] days)
         {
@@ -165,7 +165,7 @@ namespace QuantConnect.Scheduling
         }
 
         /// <summary>
-        /// Creates events that fire on a period define by the specified interval
+        /// Creates events that fire on a period defined by the specified interval
         /// </summary>
         IFluentSchedulingRunnable IFluentSchedulingTimeSpecifier.Every(TimeSpan interval)
         {
@@ -205,7 +205,7 @@ namespace QuantConnect.Scheduling
         ScheduledEvent IFluentSchedulingRunnable.Run(Action<string, DateTime> callback)
         {
             var name = _name ?? _dateRule.Name + ": " + _timeRule.Name;
-            // back the date up to ensure we get all events, the event scheduler will skip past events that whose time has passed
+            // back the date up to ensure we get all events, the event scheduler will skip past events whose time has passed
             var dates = ScheduleManager.GetDatesDeferred(_dateRule, _securities);
             var eventTimes = _timeRule.CreateUtcEventTimes(dates);
             if (_predicate != null)
@@ -309,7 +309,7 @@ namespace QuantConnect.Scheduling
         /// </summary>
         IFluentSchedulingTimeSpecifier On(params DateTime[] dates);
         /// <summary>
-        /// Creates events on each of the specified day of week
+        /// Creates events on each of the specified days of week
         /// </summary>
         IFluentSchedulingTimeSpecifier Every(params DayOfWeek[] days);
         /// <summary>
@@ -360,7 +360,7 @@ namespace QuantConnect.Scheduling
         /// </summary>
         IFluentSchedulingRunnable At(TimeSpan timeOfDay);
         /// <summary>
-        /// Creates events that fire on a period define by the specified interval
+        /// Creates events that fire on a period defined by the specified interval
         /// </summary>
         IFluentSchedulingRunnable Every(TimeSpan interval);
         /// <summary>

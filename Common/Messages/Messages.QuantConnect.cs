@@ -226,7 +226,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying that Remove/pop call method is an invalid operation. It also says that the given instance
+            /// Returns a string message saying that Remove/pop method call is an invalid operation. It also says that the given instance
             /// is a read-only collection
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -495,7 +495,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the given argument type should Symbol or a list of Symbol. It also
+            /// Returns a string message saying the given argument type should be Symbol or a list of Symbol. It also
             /// shows the given item as well as its Python type
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -587,7 +587,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message with useful information about the memory usage, such us the memory used, the last sample
+            /// Returns a string message with useful information about the memory usage, such as the memory used, the last sample
             /// the current memory used by the given app and the CPU usage
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -694,7 +694,7 @@ namespace QuantConnect
         public static class SecurityIdentifier
         {
             /// <summary>
-            /// Returns a string message saying no underlying was specified for certain identifier
+            /// Returns a string message saying no underlying was specified for a certain identifier
             /// </summary>
             public static string NoUnderlyingForIdentifier =
                 "No underlying specified for this identifier. Check that HasUnderlying is true before accessing the Underlying property.";
@@ -800,7 +800,7 @@ namespace QuantConnect
         public static class StringExtensions
         {
             /// <summary>
-            /// Returns a string message saying StringExtensinos.ConvertInvariant does not support converting to the given TypeCode
+            /// Returns a string message saying StringExtensions.ConvertInvariant does not support converting to the given TypeCode
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string ConvertInvariantCannotConvertTo(TypeCode targetTypeCode)
@@ -815,7 +815,7 @@ namespace QuantConnect
         public static class Symbol
         {
             /// <summary>
-            /// Returns a string message saying there is insufficient information for creating certain future option symbol
+            /// Returns a string message saying there is insufficient information for creating a certain future option symbol
             /// </summary>
             public static string InsufficientInformationToCreateFutureOptionSymbol =
                 "Cannot create future option Symbol using this method (insufficient information). Use `CreateOption(Symbol, ...)` instead.";
@@ -827,7 +827,7 @@ namespace QuantConnect
                 "Canonical is only defined for SecurityType.Option, SecurityType.Future, SecurityType.FutureOption";
 
             /// <summary>
-            /// Returns a string message saying certain object must be of type Symbol or string
+            /// Returns a string message saying a certain object must be of type Symbol or string
             /// </summary>
             public static string UnexpectedObjectTypeToCompareTo = "Object must be of type Symbol or string.";
 
@@ -886,7 +886,7 @@ namespace QuantConnect
         public static class SymbolCache
         {
             /// <summary>
-            /// Returns a string message saying the given ticker could not be localized
+            /// Returns a string message saying the given ticker could not be located
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string UnableToLocateTicker(string ticker)
@@ -895,7 +895,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying multiple potentially matching tickers were localized
+            /// Returns a string message saying multiple potentially matching tickers were located
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string MultipleMatchingTickersLocated(IEnumerable<string> tickers)

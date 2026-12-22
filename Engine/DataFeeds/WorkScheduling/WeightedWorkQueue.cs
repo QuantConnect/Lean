@@ -50,7 +50,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
 
         /// <summary>
         /// This is the worker thread loop.
-        /// It will first try to take a work item from the new work queue else will check his own queue.
+        /// It will first try to take a work item from the new work queue else will check its own queue.
         /// </summary>
         public void WorkerThread(ConcurrentQueue<WorkItem> newWork, AutoResetEvent newWorkEvent)
         {
@@ -167,7 +167,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
                     // this will only really make a difference if there are many work items
                     if (25 > count)
                     {
-                        // if we looped around let's sort the queue leave the jobs with less points at the start
+                        // if we looped around let's sort the queue leave the jobs with fewer points at the start
                         _workQueue.Sort(WorkItem.Compare);
                     }
                 }

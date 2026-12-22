@@ -23,7 +23,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression test algorithm simply fetch history on boarder of Daylight Saving Time shift
+    /// Regression test algorithm simply fetches history on border of Daylight Saving Time shift
     /// </summary>
     public class DaylightSavingTimeHistoryRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
             QuantConnect.Symbol.Create("SPY", SecurityType.Equity, Market.USA)
         };
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

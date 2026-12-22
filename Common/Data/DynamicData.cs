@@ -124,7 +124,7 @@ namespace QuantConnect.Data
         {
             name = name.ToLowerInvariant();
 
-            // redirect these calls to the base types properties
+            // redirect these calls to the base type's properties
             if (name == "time")
             {
                 return Time;
@@ -173,7 +173,7 @@ namespace QuantConnect.Data
         /// Gets the storage dictionary
         /// Python algorithms need this information since DynamicMetaObject does not work
         /// </summary>
-        /// <returns>Dictionary that stores the parameters names and values</returns>
+        /// <returns>Dictionary that stores the parameters' names and values</returns>
         public IDictionary<string, object> GetStorageDictionary()
         {
             return _storage;

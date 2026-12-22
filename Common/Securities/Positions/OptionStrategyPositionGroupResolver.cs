@@ -43,7 +43,7 @@ namespace QuantConnect.Securities.Positions
         /// Creates a custom option strategy group resolver
         /// </summary>
         /// <param name="strategyMatcherOptions">The option strategy matcher options instance to use</param>
-        /// <param name="securities">The algorithms securities</param>
+        /// <param name="securities">The algorithm's securities</param>
         public OptionStrategyPositionGroupResolver(SecurityManager securities, OptionStrategyMatcherOptions strategyMatcherOptions)
             : this(securities, strategyMatcherOptions, null)
         {
@@ -119,7 +119,7 @@ namespace QuantConnect.Securities.Positions
                     //   Sell(OptionStrategies.BullCallSpread(...), 1);
                     //   Sell(OptionStrategies.BearPutSpread(...), 1);
                     //   -----
-                    //   When attempting revert the bull call position group, the bear put group
+                    //   When attempting to revert the bull call position group, the bear put group
                     //   will be selected as impacted group, so the group will contain the put positions
                     //   but not the call ones. In this case, we return a valid empty group because the
                     //   liquidation is happening.
@@ -153,7 +153,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Determines the position groups that would be evaluated for grouping of the specified
+        /// Determines the position groups that would be evaluated for grouping if the specified
         /// positions were passed into the <see cref="Resolve"/> method.
         /// </summary>
         /// <remarks>
@@ -167,7 +167,7 @@ namespace QuantConnect.Securities.Positions
         {
             if(groups.Count == 0)
             {
-                // there's no existing groups, nothing to impact
+                // there are no existing groups, nothing to impact
                 return Enumerable.Empty<IPositionGroup>();
             }
 
@@ -245,7 +245,7 @@ namespace QuantConnect.Securities.Positions
             var positionsToGroup = matchedStrategy.OptionLegs
                 .Select(optionLeg => (IPosition)new Position(optionLeg.Symbol, optionLeg.Quantity,
                     // The unit quantity of each position is the ratio of the quantity of the leg to the group quantity.
-                    // e.g. a butterfly call strategy three legs: 10:-20:10, the unit quantity of each leg is 1:2:1
+                    // e.g. a butterfly call strategy with three legs: 10:-20:10, the unit quantity of each leg is 1:2:1
                     Math.Abs(optionLeg.Quantity) / groupQuantity))
                 .Concat(matchedStrategy.UnderlyingLegs.Select(underlyingLeg => new Position(underlyingLeg.Symbol,
                     underlyingLeg.Quantity * contractMultiplier,

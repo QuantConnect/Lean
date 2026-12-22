@@ -77,7 +77,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
 
                 var next = NextTickTime(current, _settings.Resolution, _settings.DataDensity);
                 // The current date can be the last one of the last day before the market closes
-                // so the next date could be beyond de end date
+                // so the next date could be beyond the end date
                 if (next > _settings.End)
                 {
                     break;
@@ -217,7 +217,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         /// <param name="previous">The previous tick time</param>
         /// <param name="resolution">The requested resolution of data</param>
         /// <param name="density">The requested data density</param>
-        /// <returns>A new <see cref="DateTime"/> that is after <paramref name="previous"/> according to the specified <paramref name="resolution"/>
+        /// <returns>A new <see cref="DateTime"/> that is after <paramref name="previous"/> according to the <paramref name="resolution"/>
         /// and <paramref name="density"/> specified</returns>
         public virtual DateTime NextTickTime(DateTime previous, Resolution resolution, DataDensity density)
         {

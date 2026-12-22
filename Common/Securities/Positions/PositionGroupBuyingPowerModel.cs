@@ -46,7 +46,7 @@ namespace QuantConnect.Securities.Positions
         /// Gets the margin currently allocated to the specified holding
         /// </summary>
         /// <param name="parameters">An object containing the security</param>
-        /// <returns>The maintenance margin required for the </returns>
+        /// <returns>The maintenance margin required for the holding </returns>
         public abstract MaintenanceMargin GetMaintenanceMargin(PositionGroupMaintenanceMarginParameters parameters);
 
         /// <summary>
@@ -128,7 +128,7 @@ namespace QuantConnect.Securities.Positions
 
         /// <summary>
         /// Gets the initial margin required for the specified contemplated position group.
-        /// Used by <see cref="GetReservedBuyingPowerImpact"/> to get the contemplated groups margin.
+        /// Used by <see cref="GetReservedBuyingPowerImpact"/> to get the contemplated group's margin.
         /// </summary>
         protected virtual decimal GetContemplatedGroupsInitialMargin(SecurityPortfolioManager portfolio, PositionGroupCollection contemplatedGroups,
             List<IPosition> ordersPositions)
@@ -136,7 +136,7 @@ namespace QuantConnect.Securities.Positions
             var contemplatedMargin = 0m;
             foreach (var contemplatedGroup in contemplatedGroups)
             {
-                // We use the initial margin requirement as the contemplated groups margin in order to ensure
+                // We use the initial margin requirement as the contemplated group's margin in order to ensure
                 // the available buying power is enough to execute the order.
                 contemplatedMargin += contemplatedGroup.BuyingPowerModel.GetInitialMarginRequirement(portfolio, contemplatedGroup);
             }
@@ -181,8 +181,8 @@ namespace QuantConnect.Securities.Positions
                 return result;
             }
 
-            // 3. Confirm that the new groupings arising from the change doesn't make maintenance margin exceed TPV
-            // We can just compare the delta to the available buying power because the delta how much the maintenance margin will increase by
+            // 3. Confirm that the new groupings arising from the change don't make maintenance margin exceed TPV
+            // We can just compare the delta to the available buying power because the delta is how much the maintenance margin will increase by
             // if the order is executed, so it needs to stay below the available buying power
             if (deltaBuyingPower <= availableBuyingPower)
             {
@@ -258,10 +258,10 @@ namespace QuantConnect.Securities.Positions
             //   2. Determine target buying power, taking into account RequiredFreeBuyingPowerPercent
             //  2a. If targeting zero, simply return the negative of the quantity
             //   3. Determine current used margin [we're using initial here to match BuyingPowerModel]
-            //   4. Check that the change of margin is above our models minimum percentage change
+            //   4. Check that the change of margin is above our model's minimum percentage change
             //   5. Resolve the group's 'unit' quantities, this is our step size
             //  5a. Compute the initial margin requirement for a single unit
-            //   6. Begin iterating until the allocated holdings margin (after order fees are applied) less or equal to the expected target margin
+            //   6. Begin iterating until the allocated holdings margin (after order fees are applied) is less than or equal to the expected target margin
             //  6a. Calculate the amount to order to get the target margin
             //  6b. Apply order fees to the allocated holdings margin and compare to the target margin to end loop.
 
@@ -272,7 +272,7 @@ namespace QuantConnect.Securities.Positions
 
             var inverted = false;
             var targetBuyingPower = parameters.TargetBuyingPower;
-            // The reference position group is not necessarily in the same side as the position group in the portfolio, it could be the inverted.
+            // The reference position group is not necessarily on the same side as the position group in the portfolio, it could be the inverted one.
             // So the consumer needs the result relative to that position group instead of the one being held.
             if (parameters.PositionGroup.IsInvertedOf(currentPositionGroup))
             {
@@ -300,7 +300,7 @@ namespace QuantConnect.Securities.Positions
                 currentUsedMargin = Math.Abs(currentPositionGroup.BuyingPowerModel.GetInitialMarginRequirement(portfolio, currentPositionGroup));
             }
 
-            // 4. Check that the change of margin is above our models minimum percentage change
+            // 4. Check that the change of margin is above our model's minimum percentage change
             var absDifferenceOfMargin = Math.Abs(targetFinalMargin - currentUsedMargin);
             if (!BuyingPowerModelExtensions.AboveMinimumOrderMarginPortfolioPercentage(parameters.Portfolio,
                 parameters.MinimumOrderMarginPortfolioPercentage, absDifferenceOfMargin))
@@ -374,7 +374,7 @@ namespace QuantConnect.Securities.Positions
 
         /// <summary>
         /// Get the maximum market position group order quantity to obtain a delta in the buying power used by a position group.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the position group and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
@@ -393,7 +393,7 @@ namespace QuantConnect.Securities.Positions
             );
 
             var targetBuyingPower = usedBuyingPower + parameters.DeltaBuyingPower;
-            // The reference position group is not necessarily in the same side as the position group in the portfolio, it could be the inverted.
+            // The reference position group is not necessarily on the same side as the position group in the portfolio, it could be the inverted one.
             // So the consumer needs the result relative to that position group instead of the one being held.
             if (parameters.PositionGroup.IsInvertedOf(currentPositionGroup))
             {
@@ -418,7 +418,7 @@ namespace QuantConnect.Securities.Positions
         {
             // SecurityPositionGroupBuyingPowerModel models buying power the same as non-grouped, so we can simply delegate
             // to the security's model. For posterity, however, I'll lay out the process for computing the available buying
-            // power for a position group trade. There's two separate cases, one where we're increasing the position and one
+            // power for a position group trade. There are two separate cases, one where we're increasing the position and one
             // where we're decreasing the position and potentially crossing over zero. When decreasing the position we have
             // to account for the reserved buying power that the position currently holds and add that to any free buying power
             // in the portfolio.
@@ -598,10 +598,10 @@ namespace QuantConnect.Securities.Positions
             finalMargin = Math.Abs(finalPositionGroup.BuyingPowerModel.GetInitialMarginRequirement(portfolio, finalPositionGroup));
 
             // Keep the previous calculated final margin we would get after the delta is applied.
-            // This is useful for the cases were the final group gets us with final margin greater than the target.
+            // This is useful for the cases where the final group gets us with final margin greater than the target.
             var prevFinalMargin = finalMargin;
 
-            // Begin iterating until the final margin is equal or greater than the target margin.
+            // Begin iterating until the final margin is equal to or greater than the target margin.
             var absTargetFinalMargin = Math.Abs(targetFinalMargin);
             var getMarginDifference = (decimal currentFinalMargin) =>
                 targetFinalMargin < 0 ? absTargetFinalMargin - currentFinalMargin : currentFinalMargin - absTargetFinalMargin;

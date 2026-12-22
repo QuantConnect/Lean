@@ -29,8 +29,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
     /// <summary>
     /// Provides an implementation of Mean-Variance portfolio optimization based on modern portfolio theory.
     /// The interval of weights in optimization method can be changed based on the long-short algorithm.
-    /// The default model uses the last three months daily price to calculate the optimal weight
-    /// with the weight range from -1 to 1 and minimize the portfolio variance with a target return of 2%
+    /// The default model uses the last three months' daily price to calculate the optimal weight
+    /// with the weight range from -1 to 1 and minimizes the portfolio variance with a target return of 2%
     /// </summary>
     public class MeanVarianceOptimizationPortfolioConstructionModel : PortfolioConstructionModel
     {
@@ -288,7 +288,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

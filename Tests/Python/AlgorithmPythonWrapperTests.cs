@@ -97,7 +97,7 @@ namespace QuantConnect.Tests.Python
         public void CallOnEndOfDayExceptionNoParameter()
         {
             // When we define OnEndOfDay without a parameter and it has a user error (divide by zero)
-            // it doesn't throw and stop the algorithm, but set its RuntimeError
+            // it doesn't throw and stop the algorithm, but sets its RuntimeError
             using (Py.GIL())
             {
                 var algorithm = GetAlgorithm("def OnEndOfDay(self): 1/0");
@@ -141,7 +141,7 @@ namespace QuantConnect.Tests.Python
         public void CallOnEndOfDayExceptionWithParameter()
         {
             // When we define OnEndOfDay with the Symbol parameter and it has a user error (divide by zero)
-            // it doesn't throw and stop the algorithm, but set its RuntimeError
+            // it doesn't throw and stop the algorithm, but sets its RuntimeError
             using (Py.GIL())
             {
                 var algorithm = GetAlgorithm("def OnEndOfDay(self, symbol): 1/0");

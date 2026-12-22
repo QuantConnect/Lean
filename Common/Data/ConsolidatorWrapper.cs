@@ -81,7 +81,7 @@ namespace QuantConnect.Data
         {
             _consolidator.Scan(_localTimeKeeper.LocalTime);
 
-            // it might not of emitted at all, could happen if we got no data or it's not expected to emit like in a weekend
+            // it might not have emitted at all, could happen if we got no data or it's not expected to emit like in a weekend
             // but we still need to advance the next scan time
             AdvanceScanTime();
         }

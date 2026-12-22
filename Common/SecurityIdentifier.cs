@@ -64,7 +64,7 @@ namespace QuantConnect
         public static readonly DateTime DefaultDate = DateTime.FromOADate(0);
 
         /// <summary>
-        /// Gets the set of invalids symbol characters
+        /// Gets the set of invalid symbol characters
         /// </summary>
         public static readonly HashSet<char> InvalidSymbolCharacters = new HashSet<char>(InvalidCharacters);
 
@@ -222,7 +222,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Gets the option strike price. This only applies if SecurityType is Option, 
-        /// IndexOption or FutureOption and will thrown anexception if accessed otherwise.
+        /// IndexOption or FutureOption and will throw an exception if accessed otherwise.
         /// </summary>
         public decimal StrikePrice
         {

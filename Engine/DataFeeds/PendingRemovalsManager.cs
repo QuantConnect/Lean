@@ -22,7 +22,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Helper class used to managed pending security removals <see cref="UniverseSelection"/>
+    /// Helper class used to manage pending security removals <see cref="UniverseSelection"/>
     /// </summary>
     public class PendingRemovalsManager
     {

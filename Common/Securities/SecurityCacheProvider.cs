@@ -49,7 +49,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Will return the <see cref="SecurityCache"/> instance to use for a give Symbol.
+        /// Will return the <see cref="SecurityCache"/> instance to use for a given Symbol.
         /// If the provided Symbol is a custom type which has an underlying we will try to use the
         /// underlying SecurityCache type cache, if the underlying is not present we will keep track
         /// of the custom Symbol in case it is added later.
@@ -89,7 +89,7 @@ namespace QuantConnect.Securities
                     break;
             }
 
-            // lock just in case but we do not expect this class be used by multiple consumers
+            // lock just in case but we do not expect this class to be used by multiple consumers
             lock (_relatedSymbols)
             {
                 if (symbol.SecurityType == SecurityType.Base && symbol.HasUnderlying)

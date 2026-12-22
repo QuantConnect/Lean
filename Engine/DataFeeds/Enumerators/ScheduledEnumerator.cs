@@ -88,7 +88,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 else if (Current != null)
                 {
                     // we will keep the last data point, even if we already emitted it, there could be a case where the user has a schedule in a
-                    // period where there's not new data (or it's far in the future) so let's just FF the previous point
+                    // period where there's no new data (or it's far in the future) so let's just FF the previous point
                     _underlyingCandidateDataPoint = Current.Clone(fillForward: true);
                 }
             }
@@ -105,7 +105,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     {
                         if (_underlyingCandidateDataPoint != null)
                         {
-                            // if we still have a candidate wait till we emit him before stopping
+                            // if we still have a candidate wait till we emit it before stopping
                             break;
                         }
                         Current = null;
@@ -118,7 +118,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                         {
                             // let's try again
                             pullAgain = true;
-                            // we got another data point which is a newer candidate to emit so let use it instead
+                            // we got another data point which is a newer candidate to emit so let's use it instead
                             // and drop the previous
                             _underlyingCandidateDataPoint = _underlyingEnumerator.Current;
                         }
@@ -173,7 +173,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         }
 
         /// <summary>
-        /// Available in live trading only, in backtesting frontier is driven and sycned already by the data itself
+        /// Available in live trading only, in backtesting frontier is driven and synced already by the data itself
         /// so we can't hold data here based on it
         /// </summary>
         private DateTime GetUtcNow()

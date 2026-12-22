@@ -22,7 +22,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Demonstration algorithm of indicators history window usage
+    /// Demonstration algorithm of indicators' history window usage
     /// </summary>
     public class IndicatorHistoryAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -58,7 +58,7 @@ namespace QuantConnect.Algorithm.CSharp
             Log($@"Oldest BB value: {_bollingerBands[_bollingerBands.Window.Count - 1].EndTime} - {
                 _bollingerBands[_bollingerBands.Window.Count - 1].Value}");
 
-            // Let's log the BB values for the last 20 days, for demonstration purposes on how it can be enumerated
+            // Let's log the BB values for the last 20 days, for demonstration purposes on how they can be enumerated
             foreach (var dataPoint in _bollingerBands)
             {
                 Log($"BB @{dataPoint.EndTime}: {dataPoint.Value}");

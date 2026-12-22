@@ -21,7 +21,7 @@ using System;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Represents an indicator that is a ready after ingesting a single sample and
+    /// Represents an indicator that is ready after ingesting a single sample and
     /// always returns the same value as it is given if it passes a filter condition
     /// </summary>
     public class FilteredIdentity : IndicatorBase<IBaseData>
@@ -33,7 +33,7 @@ namespace QuantConnect.Indicators
         /// Initializes a new instance of the FilteredIdentity indicator with the specified name
         /// </summary>
         /// <param name="name">The name of the indicator</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         public FilteredIdentity(string name, Func<IBaseData, bool> filter)
             : base(name)
         {
@@ -44,14 +44,14 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the FilteredIdentity indicator with the specified name
         /// </summary>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         public FilteredIdentity(Func<IBaseData, bool> filter) : this("", filter) { }
 
         /// <summary>
         /// Initializes a new instance of the FilteredIdentity indicator with the specified name
         /// </summary>
         /// <param name="name">The name of the indicator</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         public FilteredIdentity(string name, PyObject filter)
             : this(name, filter.SafeAs<Func<IBaseData, bool>>())
         {
@@ -60,7 +60,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the FilteredIdentity indicator with the specified name
         /// </summary>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         public FilteredIdentity(PyObject filter) : this("", filter) { }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace QuantConnect.Indicators
                 return _previousInput.Value;
             }
 
-            // if _previousInput is null, create an empty IBaseData object of the same type of the input
+            // if _previousInput is null, create an empty IBaseData object of the same type as the input
             switch (input.DataType)
             {
                 case MarketDataType.TradeBar:

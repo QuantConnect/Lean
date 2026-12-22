@@ -62,7 +62,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Implements a custom fill model that inherit from FillModel. Override the MarketFill method to simulate partially fill orders
+        /// Implements a custom fill model that inherits from FillModel. Override the MarketFill method to simulate partially filled orders
         /// </summary>
         internal class CustomPartialFillModel : FillModel
         {

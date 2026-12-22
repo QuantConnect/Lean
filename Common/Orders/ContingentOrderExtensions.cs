@@ -22,7 +22,7 @@ using System.ComponentModel;
 namespace QuantConnect.Orders
 {
     /// <summary>
-    /// Contingent orders (OCO, OTO, OUO, brackets) extension methods for easiest manipulation
+    /// Contingent orders (OCO, OTO, OUO, brackets) extension methods for easier manipulation
     /// </summary>
     public static class ContingentOrderExtensions
     {

@@ -72,7 +72,7 @@ namespace QuantConnect.Tests.Common.Securities.FutureOption
 
             if (nullExpected)
             {
-                // There were no futures that appeared on the or subsequent contract months from the future option.
+                // There were no futures that appeared on this or subsequent contract months from the future option.
                 Assert.IsNull(actualFuture);
             }
             else

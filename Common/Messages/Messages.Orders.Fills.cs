@@ -38,7 +38,7 @@ namespace QuantConnect
         public static class FillModel
         {
             /// <summary>
-            /// Returns a string message warning saying the order was filled at stale price
+            /// Returns a string message warning saying the order was filled at a stale price
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string FilledAtStalePrice(Securities.Security security, Prices prices)
@@ -145,7 +145,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message warning the user that the fill is at stale price and that the order will
+            /// Returns a string message warning the user that the fill is at a stale price and that the order will
             /// be filled using quote tick data
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -167,7 +167,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message warning the user that the fill was at stale price, so quote bar data
+            /// Returns a string message warning the user that the fill was at a stale price, so quote bar data
             /// was used to fill the order
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]

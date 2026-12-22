@@ -279,7 +279,7 @@ namespace QuantConnect
         private static readonly HashSet<string> _dollarStablePairs = ["USDT", "USDC", USD];
 
         /// <summary>
-        /// Checks whether or not certain symbol is a StableCoin without pair in a given market
+        /// Checks whether or not a certain symbol is a StableCoin without pair in a given market
         /// </summary>
         /// <param name="accountCurrency">The account currency</param>
         /// <param name="cashSymbol">The target cash symbol</param>
@@ -309,7 +309,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Checks whether or not certain symbol is a StableCoin without pair in a given market
+        /// Checks whether or not a certain symbol is a StableCoin without pair in a given market
         /// </summary>
         /// <param name="symbol">The Symbol from which we want to know if it's a StableCoin without pair</param>
         /// <param name="market">The market in which we want to search for that StableCoin</param>
@@ -339,7 +339,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Converts the string representation of number with currency in the format {currency}{value} to its decimal equivalent.
+        /// Converts the string representation of a number with currency in the format {currency}{value} to its decimal equivalent.
         /// It throws if the value cannot be converted to a decimal number.
         /// </summary>
         /// <param name="value">The value with currency</param>
@@ -357,7 +357,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Converts the string representation of number with currency in the format {currency}{value} to its decimal equivalent.
+        /// Converts the string representation of a number with currency in the format {currency}{value} to its decimal equivalent.
         /// </summary>
         /// <param name="value">The value with currency</param>
         /// <param name="parsedValue">The decimal equivalent to the string value after conversion</param>

@@ -55,7 +55,7 @@ namespace QuantConnect.Securities.Option
             var firstFriday = firstDayOfMonth == DayOfWeek.Saturday ? 7 : 6 - (int)firstDayOfMonth;
 
             // check if the expiration date is within the week containing 3rd Friday
-            // we exclude monday, wednesday, and friday weeklys
+            // we exclude monday, wednesday, and friday weeklies
             return firstFriday + 7 + 5 /*sat -> wed */ < date.Day && date.Day < firstFriday + 2 * 7 + 2 /* sat, sun*/;
         }
 
@@ -205,14 +205,14 @@ namespace QuantConnect.Securities.Option
             exchangeHours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);
 
             // Ideally we can calculate expiry on the date of the symbol ID, but if that exchange is not open on that day we
-            // will consider expired on the last trading day close before this; Example in AddOptionContractExpiresRegressionAlgorithm
+            // will consider it expired on the last trading day close before this; Example in AddOptionContractExpiresRegressionAlgorithm
             var lastTradingDay = exchangeHours.IsDateOpen(symbol.ID.Date)
                 ? symbol.ID.Date
                 : exchangeHours.GetPreviousTradingDay(symbol.ID.Date);
 
             expiryTime = exchangeHours.GetLastDailyMarketClose(lastTradingDay, false);
 
-            // Once bug 6189 was solved in ´GetNextMarketClose()´ there was found possible bugs on some futures symbol.ID.Date or delisting/liquidation handle event.
+            // Once bug 6189 was solved in ´GetNextMarketClose()´ there were found possible bugs on some futures symbol.ID.Date or delisting/liquidation handle event.
             // Specifically see 'DelistingFutureOptionRegressionAlgorithm' where Symbol.ID.Date: 4/1/2012 00:00 ExpiryTime: 4/2/2012 16:00 for Milk 3 futures options.
             // See 'bug-milk-class-3-future-options-expiration' branch. So let's limit the expiry time to up to end of day of expiration
             if (expiryTime >= symbol.ID.Date.AddDays(1).Date)

@@ -181,7 +181,7 @@ namespace QuantConnect.Algorithm.CSharp
                 {
                     throw new RegressionTestException($"Unexpected TotalUnrealizedProfit {Portfolio.TotalUnrealizedProfit}");
                 }
-                // we barely did any difference on the previous trade
+                // we barely made any difference on the previous trade
                 if ((5 - Math.Abs(Portfolio.TotalProfit)) < 0)
                 {
                     throw new RegressionTestException($"Unexpected TotalProfit {Portfolio.TotalProfit}");

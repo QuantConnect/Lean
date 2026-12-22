@@ -16,7 +16,7 @@ from AlgorithmImports import *
 ### <summary>
 ### This algorithm shows how to set a custom security initializer.
 ### A security initializer is run immediately after a new security object
-### has been created and can be used to security models and other settings,
+### has been created and can be used to set security models and other settings,
 ### such as data normalization mode
 ### </summary>
 ### <meta name="tag" content="using data" />

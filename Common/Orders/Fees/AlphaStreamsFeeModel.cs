@@ -47,7 +47,7 @@ namespace QuantConnect.Orders.Fees
         /// Gets the order fee associated with the specified order. This returns the cost
         /// of the transaction in the account currency
         /// </summary>
-        /// <param name="parameters">A <see cref="OrderFeeParameters"/> object
+        /// <param name="parameters">An <see cref="OrderFeeParameters"/> object
         /// containing the security and order</param>
         /// <returns>The cost of the order in units of the account currency</returns>
         public override OrderFee GetOrderFee(OrderFeeParameters parameters)

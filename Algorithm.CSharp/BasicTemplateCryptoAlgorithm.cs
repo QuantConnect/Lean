@@ -36,14 +36,14 @@ namespace QuantConnect.Algorithm.CSharp
         private ExponentialMovingAverage _slow;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
             SetStartDate(2018, 4, 4); // Set Start Date
             SetEndDate(2018, 4, 4); // Set End Date
 
-            // Although typically real brokerages as GDAX only support a single account currency,
+            // Although typically real brokerages such as GDAX only support a single account currency,
             // here we add both USD and EUR to demonstrate how to handle non-USD account currencies.
             // Set Strategy Cash (USD)
             SetCash(10000);

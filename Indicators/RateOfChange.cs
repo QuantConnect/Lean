@@ -36,7 +36,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Creates a new RateOfChange indicator with the specified period
         /// </summary>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         public RateOfChange(int period)
             : base($"ROC({period})", period)
         {
@@ -46,7 +46,7 @@ namespace QuantConnect.Indicators
         /// Creates a new RateOfChange indicator with the specified period
         /// </summary>
         /// <param name="name">The name of this indicator</param>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         public RateOfChange(string name, int period)
             : base(name, period)
         {

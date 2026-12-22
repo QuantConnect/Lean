@@ -62,7 +62,7 @@ namespace QuantConnect.Data.UniverseSelection
         public Future Future { get; }
 
         /// <summary>
-        /// Gets the settings used for subscriptons added for this universe
+        /// Gets the settings used for subscriptions added for this universe
         /// </summary>
         public override UniverseSettings UniverseSettings
         {

@@ -50,7 +50,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         protected ITimeProvider FrontierTimeProvider { get; set; }
 
         /// <summary>
-        /// Collection of data queue handles being used
+        /// Collection of data queue handlers being used
         /// </summary>
         /// <remarks>Protected for testing purposes</remarks>
         protected List<IDataQueueHandler> DataHandlers { get; set; } = new();

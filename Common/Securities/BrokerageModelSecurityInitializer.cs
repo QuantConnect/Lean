@@ -20,7 +20,7 @@ namespace QuantConnect.Securities
 {
     /// <summary>
     /// Provides an implementation of <see cref="ISecurityInitializer"/> that initializes a security
-    /// by settings the <see cref="Security.FillModel"/>, <see cref="Security.FeeModel"/>,
+    /// by setting the <see cref="Security.FillModel"/>, <see cref="Security.FeeModel"/>,
     /// <see cref="Security.SlippageModel"/>, and the <see cref="Security.SettlementModel"/> properties
     /// </summary>
     public class BrokerageModelSecurityInitializer : ISecurityInitializer

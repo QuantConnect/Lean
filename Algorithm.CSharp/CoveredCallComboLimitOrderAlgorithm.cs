@@ -26,7 +26,7 @@ using System;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm tarding an equity Covered Call option strategy using a combo limit order
+    /// Regression algorithm trading an equity Covered Call option strategy using a combo limit order
     /// </summary>
     public class CoveredCallComboLimitOrderAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

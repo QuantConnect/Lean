@@ -39,8 +39,8 @@ namespace QuantConnect.Algorithm.CSharp
     ///             in the direction of the breakout from that bar.
     ///
     ///     2. Position Sizing.
-    ///             Positions are sized using recently the average true range.
-    ///             The higher the recently movement, the smaller position.
+    ///             Positions are sized using the recent average true range.
+    ///             The higher the recent movement, the smaller the position.
     ///             This helps to reduce the risk of losing a lot on a single
     ///             transaction.
     ///
@@ -107,7 +107,7 @@ namespace QuantConnect.Algorithm.CSharp
         private bool EnablePsarTrailingStop;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -118,7 +118,7 @@ namespace QuantConnect.Algorithm.CSharp
             //SetEndDate(2014, 06, 01);
             SetCash(100000);
 
-            // leverage tradier $1 traders
+            // leverage tradier $1 trades
             SetBrokerageModel(BrokerageName.TradierBrokerage);
 
             // request high resolution equity data
@@ -176,7 +176,7 @@ namespace QuantConnect.Algorithm.CSharp
         public void MarketOpeningSpanHandler()
         {
             // request the last n minutes of data in minute bars, we're going to
-            // define the opening rang
+            // define the opening range
             var history = History(symbol, OpeningSpanInMinutes, Resolution.Minute);
 
             // this is our bar size
@@ -224,7 +224,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // this is a run once flag for when we're finished warmup
                 FinishedWarmup = true;
 
-                // plot our hourly indicators automatically, wait for them to ready
+                // plot our hourly indicators automatically, wait for them to be ready
                 PlotIndicator("ADX", ADX14);
                 PlotIndicator("ADX", ADX14.NegativeDirectionalIndex, ADX14.PositiveDirectionalIndex);
 
@@ -287,7 +287,7 @@ namespace QuantConnect.Algorithm.CSharp
             // scan for entrances, we only want to do this before 10am
             if (Time.TimeOfDay.Hours >= 10) return;
 
-            // expect capture 10% of the daily range
+            // expect to capture 10% of the daily range
             var expectedCaptureRange = 0.1m*ATR14;
 
             var allowedDollarLoss = MaximumPortfolioRiskPercentPerPosition * Portfolio.TotalPortfolioValue;
@@ -365,7 +365,7 @@ namespace QuantConnect.Algorithm.CSharp
                 Log("Enabled PSAR trailing stop @ ProfitPercent: " + _security.Holdings.UnrealizedProfitPercent.SmartRounding());
             }
 
-            // we've trigger the psar trailing stop, so start updating our stop loss tick
+            // we've triggered the psar trailing stop, so start updating our stop loss ticket
             if (EnablePsarTrailingStop && PSARMin.IsReady)
             {
                 StopLossTicket.Update(new UpdateOrderFields {StopPrice = PSARMin});
@@ -458,7 +458,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// </summary>
         private bool ShouldEnterLong
         {
-            // check to go in the same direction of longer term trend and opening break out
+            // check to go in the same direction as longer term trend and opening break out
             get
             {
                 return IsUptrend
@@ -480,7 +480,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// </summary>
         private bool ShouldEnterShort
         {
-            // check to go in the same direction of longer term trend and opening break out
+            // check to go in the same direction as longer term trend and opening break out
             get
             {
                 return IsDowntrend
@@ -513,7 +513,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// <summary>
         /// Determines whether or not we should enable the psar trailing stop
         /// </summary>
-        /// <param name="stopPrice">current stop price of our stop loss tick</param>
+        /// <param name="stopPrice">current stop price of our stop loss ticket</param>
         private bool ShouldEnablePsarTrailingStop(decimal stopPrice)
         {
             // no need to enable if it's already enabled

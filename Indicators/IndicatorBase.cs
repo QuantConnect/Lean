@@ -31,7 +31,7 @@ namespace QuantConnect.Indicators
         /// The data consolidators associated with this indicator if any
         /// </summary>
         /// <remarks>These references allow us to unregister an indicator from getting future data updates through its consolidators.
-        /// We need multiple consolitadors because some indicators consume data from multiple different symbols</remarks>
+        /// We need multiple consolidators because some indicators consume data from multiple different symbols</remarks>
         public ISet<IDataConsolidator> Consolidators { get; } = new HashSet<IDataConsolidator>();
 
         /// <summary>

@@ -61,7 +61,7 @@ namespace QuantConnect.Data.Consolidators
         protected DateTime OpenOn { get; set; }
 
         /// <summary>
-        /// Value of consolidate open.
+        /// Value of consolidated open.
         /// </summary>
         /// <remarks>Protected for testing</remarks>
         protected decimal OpenRate { get; set; }
@@ -289,7 +289,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Gets the closest BarSize-Multiple to the price.
         /// </summary>
-        /// <remarks>Based on: The Art of Computer Programming, Vol I, pag 39. Donald E. Knuth</remarks>
+        /// <remarks>Based on: The Art of Computer Programming, Vol I, page 39. Donald E. Knuth</remarks>
         /// <param name="price">Price to be rounded to the closest BarSize-Multiple</param>
         /// <param name="barSize">The size of the Renko bar</param>
         /// <returns>The closest BarSize-Multiple to the price</returns>

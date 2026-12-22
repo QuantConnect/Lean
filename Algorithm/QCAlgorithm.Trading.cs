@@ -247,7 +247,7 @@ namespace QuantConnect.Algorithm
         /// Market on open order implementation: Send a market order when the exchange opens
         /// </summary>
         /// <param name="symbol">The symbol to be ordered</param>
-        /// <param name="quantity">The number of shares to required</param>
+        /// <param name="quantity">The number of shares required</param>
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>
         /// <param name="tag">Place a custom order property or tag (e.g. indicator data).</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -262,7 +262,7 @@ namespace QuantConnect.Algorithm
         /// Market on open order implementation: Send a market order when the exchange opens
         /// </summary>
         /// <param name="symbol">The symbol to be ordered</param>
-        /// <param name="quantity">The number of shares to required</param>
+        /// <param name="quantity">The number of shares required</param>
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>
         /// <param name="tag">Place a custom order property or tag (e.g. indicator data).</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -277,7 +277,7 @@ namespace QuantConnect.Algorithm
         /// Market on open order implementation: Send a market order when the exchange opens
         /// </summary>
         /// <param name="symbol">The symbol to be ordered</param>
-        /// <param name="quantity">The number of shares to required</param>
+        /// <param name="quantity">The number of shares required</param>
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>
         /// <param name="tag">Place a custom order property or tag (e.g. indicator data).</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -292,7 +292,7 @@ namespace QuantConnect.Algorithm
         /// Market on close order implementation: Send a market order when the exchange closes
         /// </summary>
         /// <param name="symbol">The symbol to be ordered</param>
-        /// <param name="quantity">The number of shares to required</param
+        /// <param name="quantity">The number of shares required</param
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>>
         /// <param name="tag">Place a custom order property or tag (e.g. indicator data).</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -307,7 +307,7 @@ namespace QuantConnect.Algorithm
         /// Market on close order implementation: Send a market order when the exchange closes
         /// </summary>
         /// <param name="symbol">The symbol to be ordered</param>
-        /// <param name="quantity">The number of shares to required</param>
+        /// <param name="quantity">The number of shares required</param>
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>
         /// <param name="tag">Place a custom order property or tag (e.g. indicator data).</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -322,7 +322,7 @@ namespace QuantConnect.Algorithm
         /// Market on close order implementation: Send a market order when the exchange closes
         /// </summary>
         /// <param name="symbol">The symbol to be ordered</param>
-        /// <param name="quantity">The number of shares to required</param>
+        /// <param name="quantity">The number of shares required</param>
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>
         /// <param name="tag">Place a custom order property or tag (e.g. indicator data).</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -778,11 +778,11 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Issue a combo limit order/trade for multiple assets.
-        /// A single limit price is defined for the combo order and will fill only if the sum of the assets price compares properly to the limit price, depending on the direction.
+        /// A single limit price is defined for the combo order and will fill only if the sum of the assets' prices compares properly to the limit price, depending on the direction.
         /// </summary>
         /// <param name="legs">The list of legs the order consists of</param>
         /// <param name="quantity">The total quantity for the order</param>
-        /// <param name="limitPrice">The compound limit price to use for a ComboLimit order. This limit price will compared to the sum of the assets price in order to fill the order.</param>
+        /// <param name="limitPrice">The compound limit price to use for a ComboLimit order. This limit price will be compared to the sum of the assets' prices in order to fill the order.</param>
         /// <param name="asynchronous">Send the order asynchronously (false). Otherwise we'll block until it is fully submitted</param>
         /// <param name="tag">String tag for the order (optional)</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
@@ -878,7 +878,7 @@ namespace QuantConnect.Algorithm
 
             var price = security.Price;
 
-            //Check the exchange is open before sending an exercise orders
+            //Check the exchange is open before sending an exercise order
             if (request.OrderType == OrderType.OptionExercise && !security.Exchange.ExchangeOpen)
             {
                 return OrderResponse.Error(request, OrderResponseErrorCode.ExchangeNotOpen,
@@ -1030,7 +1030,7 @@ namespace QuantConnect.Algorithm
                 throw new ArgumentException("Can not set a limit price using market combo orders");
             }
 
-            // Check for splits. Option are selected before the security price is split-adjusted, so in this time step
+            // Check for splits. Options are selected before the security price is split-adjusted, so in this time step
             // we don't allow option orders to make sure they are properly filtered using the right security price.
             if (request.SecurityType.IsOption() &&
                 CurrentSlice != null &&
@@ -1070,7 +1070,7 @@ namespace QuantConnect.Algorithm
 
             if (security == null || !security.IsTradable)
             {
-                // Try to add and seed the security, but don't is it's a canonical symbol
+                // Try to add and seed the security, but don't if it's a canonical symbol
                 if (CanAutoAddSecurity(symbol) &&
                     // Indexes are not tradable by default
                     symbol.SecurityType != SecurityType.Index)
@@ -1243,7 +1243,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="targets">The portfolio desired quantities as percentages</param>
         /// <param name="liquidateExistingHoldings">True will liquidate existing holdings</param>
-        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until it is fully submitted (or filled for market orders)</param>
+        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until they are fully submitted (or filled for market orders)</param>
         /// <param name="tag">Tag the order with a short string.</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
         /// <returns>A list of order tickets.</returns>
@@ -1276,7 +1276,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">string symbol we wish to hold</param>
         /// <param name="percentage">double percentage of holdings desired</param>
         /// <param name="liquidateExistingHoldings">liquidate existing holdings if necessary to hold this stock</param>
-        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until it is fully submitted (or filled for market orders)</param>
+        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until they are fully submitted (or filled for market orders)</param>
         /// <param name="tag">Tag the order with a short string.</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
         /// <returns>A list of order tickets.</returns>
@@ -1293,7 +1293,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">string symbol we wish to hold</param>
         /// <param name="percentage">float percentage of holdings desired</param>
         /// <param name="liquidateExistingHoldings">bool liquidate existing holdings if necessary to hold this stock</param>
-        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until it is fully submitted (or filled for market orders)</param>
+        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until they are fully submitted (or filled for market orders)</param>
         /// <param name="tag">Tag the order with a short string.</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
         /// <returns>A list of order tickets.</returns>
@@ -1310,7 +1310,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">string symbol we wish to hold</param>
         /// <param name="percentage">float percentage of holdings desired</param>
         /// <param name="liquidateExistingHoldings">bool liquidate existing holdings if necessary to hold this stock</param>
-        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until it is fully submitted (or filled for market orders)</param>
+        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until they are fully submitted (or filled for market orders)</param>
         /// <param name="tag">Tag the order with a short string.</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
         /// <returns>A list of order tickets.</returns>
@@ -1322,15 +1322,15 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Automatically place a market order which will set the holdings to between 100% or -100% of *PORTFOLIO VALUE*.
+        /// Automatically place a market order which will set the holdings to between 100% and -100% of *PORTFOLIO VALUE*.
         /// E.g. SetHoldings("AAPL", 0.1); SetHoldings("IBM", -0.2); -> Sets portfolio as long 10% APPL and short 20% IBM
         /// E.g. SetHoldings("AAPL", 2); -> Sets apple to 2x leveraged with all our cash.
         /// If the market is closed, place a market on open order.
         /// </summary>
         /// <param name="symbol">Symbol indexer</param>
         /// <param name="percentage">decimal fraction of portfolio to set stock</param>
-        /// <param name="liquidateExistingHoldings">bool flag to clean all existing holdings before setting new faction.</param>
-        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until it is fully submitted (or filled for market orders)</param>
+        /// <param name="liquidateExistingHoldings">bool flag to clean all existing holdings before setting new fraction.</param>
+        /// <param name="asynchronous">Send the orders asynchronously (false). Otherwise we'll block until they are fully submitted (or filled for market orders)</param>
         /// <param name="tag">Tag the order with a short string.</param>
         /// <param name="orderProperties">The order properties to use. Defaults to <see cref="DefaultOrderProperties"/></param>
         /// <returns>A list of order tickets.</returns>

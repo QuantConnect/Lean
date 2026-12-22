@@ -25,7 +25,7 @@ namespace QuantConnect.Util
     public class SecurityIdentifierJsonConverter : TypeChangeJsonConverter<SecurityIdentifier, string>
     {
         /// <summary>
-        /// Converts as security identifier to a string
+        /// Converts a security identifier to a string
         /// </summary>
         /// <param name="value">The input value to be converted before serialization</param>
         /// <returns>A new instance of TResult that is to be serialized</returns>

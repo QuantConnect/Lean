@@ -23,7 +23,7 @@ using QuantConnect.Indicators;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// The algorithm creates new indicator value with the existing indicator method by Indicator Extensions
+    /// The algorithm creates a new indicator value with the existing indicator method by Indicator Extensions
     /// Demonstration of using local custom datasource CustomData to request the IBM and SPY daily data
     /// </summary>
     /// <meta name="tag" content="using data" />

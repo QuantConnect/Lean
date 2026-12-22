@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// This is an option split warmup regression algorithm
-    /// Asserts that splits during warmup while holding an option contract does not throw an exception
+    /// Asserts that splits during warmup while holding an option contract do not throw an exception
     /// </summary>
     public class OptionSplitWarmupRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

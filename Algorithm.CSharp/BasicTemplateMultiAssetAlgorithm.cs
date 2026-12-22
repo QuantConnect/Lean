@@ -110,7 +110,7 @@ namespace QuantConnect.Algorithm.CSharp
                     OptionChain optionChain;
                     if (slice.OptionChains.TryGetValue(_optionSymbol, out optionChain))
                     {
-                        // find a farthest ATM contract
+                        // find the farthest ATM contract
                         var contract = optionChain
                             .OrderBy(x => Math.Abs(optionChain.Underlying.Price - x.Strike))
                             .ThenByDescending(x => x.Expiry)

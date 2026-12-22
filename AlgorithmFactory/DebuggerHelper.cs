@@ -73,9 +73,9 @@ namespace QuantConnect.AlgorithmFactory
         /// <summary>
         /// Will start a new debugging session
         /// </summary>
-        /// <param name="language">The algorithms programming language</param>
+        /// <param name="language">The algorithm's programming language</param>
         /// <param name="workersInitializationCallback">Optionally, the debugging method will set an action which the data stack workers should execute
-        /// so we can debug code executed by them, this is specially important for python.</param>
+        /// so we can debug code executed by them, this is especially important for python.</param>
         public static void Initialize(Language language, out Action workersInitializationCallback)
         {
             workersInitializationCallback = null;
@@ -175,8 +175,8 @@ while count <= 10:
 
         /// <summary>
         /// For each thread we need to create its python state, we do this by taking the GIL and we later release it by calling 'BeginAllowThreads'
-        /// but we do not dispose of it. If we did, the state of the debugpy calls we do here are lost. So we keep a reference of the GIL we've
-        /// created so it's not picked up the C# garbage collector and disposed off, which would clear the py thread state.
+        /// but we do not dispose of it. If we did, the state of the debugpy calls we do here is lost. So we keep a reference of the GIL we've
+        /// created so it's not picked up by the C# garbage collector and disposed of, which would clear the py thread state.
         /// </summary>
         private static void DebugpyThreadInitialization()
         {

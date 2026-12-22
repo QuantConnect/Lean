@@ -18,7 +18,7 @@ using System;
 namespace QuantConnect.Orders
 {
     /// <summary>
-    /// Event that fires each time an order is updated in the brokerage side.
+    /// Event that fires each time an order is updated on the brokerage side.
     /// These are not status changes but mainly price changes, like the stop price of a trailing stop order.
     /// </summary>
     public class OrderUpdateEvent

@@ -36,7 +36,7 @@ namespace QuantConnect.Optimizer.Objectives
         public decimal? Current { get; private set; }
 
         /// <summary>
-        /// Fires when target complies specified value
+        /// Fires when target complies with specified value
         /// </summary>
         public event EventHandler Reached;
 
@@ -93,7 +93,7 @@ namespace QuantConnect.Optimizer.Objectives
         }
 
         /// <summary>
-        /// Try comply target value
+        /// Try to comply with target value
         /// </summary>
         public void CheckCompliance()
         {

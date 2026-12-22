@@ -50,7 +50,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
         {
             if (_initialized)
             {
-                // let's make sure no one tries to change our parameters values
+                // let's make sure no one tries to change our parameter values
                 throw new InvalidOperationException("BrokerageHistoryProvider can only be initialized once");
             }
             _initialized = true;

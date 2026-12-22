@@ -127,14 +127,14 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                         var universeType = universe.GetType();
                         if (
                             // We exclude the UserDefinedUniverse because their selection already happens at the algorithm start time.
-                            // For instance, ETFs universe selection depends its first trigger time to be before the equity universe
+                            // For instance, ETFs universe selection depends on its first trigger time to be before the equity universe
                             // (the UserDefinedUniverse), because the ETFs are EndTime-indexed and that would make their first selection
-                            // time to be before the algorithm start time, with the EndTime being the algorithm's start date,
-                            // and both the Equity and the ETFs constituents first selection to happen together.
+                            // time be before the algorithm start time, with the EndTime being the algorithm's start date,
+                            // and both the Equity and the ETFs constituents' first selection happen together.
                             !universeType.IsAssignableTo(typeof(UserDefinedUniverse)) &&
                             // We exclude the ScheduledUniverse because it's already scheduled to run at a specific time.
                             // Adjusting the start time would cause the first selection trigger time to be before the algorithm start time,
-                            // making the selection to be triggered at the first algorithm time, which would be the exact StartDate.
+                            // making the selection be triggered at the first algorithm time, which would be the exact StartDate.
                             universeType != typeof(ScheduledUniverse))
                         {
                             const int maximumLookback = 365;
@@ -166,7 +166,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                             }
 
                             startLocalTime = Time.GetStartTimeForTradeBars(security.Exchange.Hours, startLocalTime,
-                                // disable universe selection on extended market hours, for example futures/index options have a sunday pre market we are not interested on
+                                // disable universe selection on extended market hours, for example futures/index options have a sunday pre market we are not interested in
                                 Time.OneDay, 1, extendedMarketHours: false, config.DataTimeZone,
                                 LeanData.UseDailyStrictEndTimes(algorithm.Settings, config.Type, security.Symbol, Time.OneDay, security.Exchange.Hours));
                             start = startLocalTime.ConvertToUtc(security.Exchange.TimeZone);
@@ -318,7 +318,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                     // duplicate subscription request
                     subscription.AddSubscriptionRequest(request);
-                    // only result true if the existing subscription is internal, we actually added something from the users perspective
+                    // only return true if the existing subscription is internal, we actually added something from the user's perspective
                     return subscription.Configuration.IsInternalFeed;
                 }
                 DataFeedSubscriptions.TryRemove(request.Configuration, out _);
@@ -337,7 +337,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             if (subscription == null)
             {
                 Log.Trace($"DataManager.AddSubscription(): Unable to add subscription for: {request.Configuration}");
-                // subscription will be null when there's no tradeable dates for the security between the requested times, so
+                // subscription will be null when there are no tradeable dates for the security between the requested times, so
                 // don't even try to load the data
                 return false;
             }
@@ -512,7 +512,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 }
             }
 
-            // if the reference is not the same, means it was already there and we did not add anything new
+            // if the reference is not the same, it means it was already there and we did not add anything new
             if (!ReferenceEquals(config, newConfig))
             {
                 // for performance let's not create the message string if debugging is not enabled
@@ -671,7 +671,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 }
                 else
                 {
-                    // only assert resolution in backtesting, live can use other data source
+                    // only assert resolution in backtesting, live can use other data sources
                     // for example daily data for options
                     if (!_liveMode)
                     {
@@ -741,7 +741,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// </summary>
         /// <param name="symbolSecurityType">The <see cref="SecurityType" /> used to determine the types</param>
         /// <param name="resolution">The resolution of the data requested</param>
-        /// <param name="isCanonical">Indicates whether the security is Canonical (future and options)</param>
+        /// <param name="isCanonical">Indicates whether the security is Canonical (futures and options)</param>
         /// <returns>Types that should be added to the <see cref="SubscriptionDataConfig" /></returns>
         /// <remarks>TODO: data type additions are very related to ticktype and should be more generic/independent of each other</remarks>
         public List<Tuple<Type, TickType>> LookupSubscriptionConfigDataTypes(

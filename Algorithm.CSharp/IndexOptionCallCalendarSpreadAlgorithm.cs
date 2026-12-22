@@ -52,7 +52,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 Liquidate();
             }
-            // Return if there is any opening position
+            // Return if there is any open position
             else if (_legs.Any(x => Portfolio[x.Symbol].Invested))
             {
                 return;

@@ -27,7 +27,7 @@ namespace QuantConnect.Brokerages
     public class EzeBrokerageModel : DefaultBrokerageModel
     {
         /// <summary>
-        /// Array's Eze supports security types
+        /// Array of Eze supported security types
         /// </summary>
         private readonly HashSet<SecurityType> _supportSecurityTypes = new(
             new[]
@@ -41,7 +41,7 @@ namespace QuantConnect.Brokerages
             });
 
         /// <summary>
-        /// Array's Eze supports order types
+        /// Array of Eze supported order types
         /// </summary>
         private readonly HashSet<OrderType> _supportOrderTypes = new(
             new[]
@@ -131,7 +131,7 @@ namespace QuantConnect.Brokerages
         /// <param name="message">If this function returns false, a brokerage message detailing why the order may not be updated</param>
         /// <returns>True if the brokerage could update the order, false otherwise</returns>
         /// <remarks>
-        /// The Eze supports update:
+        /// Eze supports update:
         /// - quantity <see cref="Order.Quantity"/>
         /// - LimitPrice <see cref="LimitOrder.LimitPrice"/>
         /// - StopPrice <see cref="StopLimitOrder.StopPrice"/>

@@ -29,14 +29,14 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             var startTime = new DateTime(2018, 1, 1);
             var manualTimeProvider = new ManualTimeProvider(startTime);
             var stepTimeProvider = new PredicateTimeProvider(manualTimeProvider,
-                // only step when minute is a pair number
+                // only step when minute is an even number
                 time => time.Minute % 2 == 0);
 
             Assert.AreEqual(manualTimeProvider.GetUtcNow(), stepTimeProvider.GetUtcNow());
 
             manualTimeProvider.AdvanceSeconds(45 * 60); // advance 45 minutes, past the interval
 
-            // still the same because 45 minutes isn't pair
+            // still the same because 45 minutes isn't even
             Assert.AreEqual(startTime, stepTimeProvider.GetUtcNow());
             Assert.AreNotEqual(manualTimeProvider.GetUtcNow(), stepTimeProvider.GetUtcNow());
 

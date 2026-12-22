@@ -25,12 +25,12 @@ namespace QuantConnect.Util
     public enum ComparisonOperatorTypes
     {
         /// <summary>
-        /// Check if their operands are equal
+        /// Check if its operands are equal
         /// </summary>
         Equals,
 
         /// <summary>
-        /// Check if their operands are not equal
+        /// Check if its operands are not equal
         /// </summary>
         NotEqual,
 
@@ -40,7 +40,7 @@ namespace QuantConnect.Util
         Greater,
 
         /// <summary>
-        /// Checks left-hand operand is greater or equal to its right-hand operand
+        /// Checks left-hand operand is greater than or equal to its right-hand operand
         /// </summary>
         GreaterOrEqual,
 
@@ -50,7 +50,7 @@ namespace QuantConnect.Util
         Less,
 
         /// <summary>
-        /// Checks left-hand operand is less or equal to its right-hand operand
+        /// Checks left-hand operand is less than or equal to its right-hand operand
         /// </summary>
         LessOrEqual
     }

@@ -136,7 +136,7 @@ namespace QuantConnect.Util
             /// <returns>A new instance of the <see cref="MarketHoursDatabase"/> class</returns>
             public MarketHoursDatabase Convert()
             {
-                // first we parse the entries keys so that later we can sort by security type
+                // first we parse the entries' keys so that later we can sort by security type
                 var entries = new Dictionary<SecurityDatabaseKey, MarketHoursDatabaseEntryJsonV1>(Entries.Count);
                 foreach (var entry in Entries)
                 {
@@ -180,7 +180,7 @@ namespace QuantConnect.Util
                 MarketHoursDatabase.Entry underlyingEntry = null;
                 if (key.SecurityType.IsOption())
                 {
-                    // if option, let's get the underlyings entry
+                    // if option, let's get the underlying's entry
                     var underlyingSecurityType = Symbol.GetUnderlyingFromOptionType(key.SecurityType);
                     var underlying = OptionSymbol.MapToUnderlying(key.Symbol, key.SecurityType);
                     var underlyingKey = new SecurityDatabaseKey(key.Market, underlying, underlyingSecurityType);
@@ -277,7 +277,7 @@ namespace QuantConnect.Util
             public Dictionary<string, TimeSpan> LateOpens { get; set; } = new Dictionary<string, TimeSpan>();
 
             /// <summary>
-            /// Bank holidays date strings
+            /// Bank holiday date strings
             /// </summary>
             [JsonProperty("bankHolidays")]
             public List<string> BankHolidays { get; set; } = new();
@@ -306,7 +306,7 @@ namespace QuantConnect.Util
 
                 if(underlyingEntry != null)
                 {
-                    // If we have no entries but the underlying does, let's use the underlyings
+                    // If we have no entries but the underlying does, let's use the underlying's
                     if (holidayDates.Count == 0)
                     {
                         holidayDates = underlyingEntry.ExchangeHours.Holidays;

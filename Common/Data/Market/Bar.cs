@@ -58,7 +58,7 @@ namespace QuantConnect.Data.Market
         }
 
         /// <summary>
-        /// Initializer to setup a bar with a given information.
+        /// Initializer to set up a bar with given information.
         /// </summary>
         /// <param name="open">Decimal Opening Price</param>
         /// <param name="high">Decimal High Price of this bar</param>

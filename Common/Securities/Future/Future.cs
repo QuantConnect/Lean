@@ -63,7 +63,7 @@ namespace QuantConnect.Securities.Future
         /// Constructor for the Future security
         /// </summary>
         /// <param name="exchangeHours">Defines the hours this exchange is open</param>
-        /// <param name="quoteCurrency">The cash object that represent the quote currency</param>
+        /// <param name="quoteCurrency">The cash object that represents the quote currency</param>
         /// <param name="config">The subscription configuration for this security</param>
         /// <param name="symbolProperties">The symbol properties for this security</param>
         /// <param name="currencyConverter">Currency converter used to convert <see cref="CashAmount"/>
@@ -107,7 +107,7 @@ namespace QuantConnect.Securities.Future
         /// </summary>
         /// <param name="symbol">The subscription security symbol</param>
         /// <param name="exchangeHours">Defines the hours this exchange is open</param>
-        /// <param name="quoteCurrency">The cash object that represent the quote currency</param>
+        /// <param name="quoteCurrency">The cash object that represents the quote currency</param>
         /// <param name="symbolProperties">The symbol properties for this security</param>
         /// <param name="currencyConverter">Currency converter used to convert <see cref="CashAmount"/>
         ///     instances into units of the account currency</param>
@@ -262,7 +262,7 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Returns the securities symbol
+        /// Returns the security's symbol
         /// </summary>
         public static implicit operator Symbol(Future security) => security.Symbol;
     }

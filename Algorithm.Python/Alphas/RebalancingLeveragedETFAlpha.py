@@ -74,7 +74,7 @@ class RebalancingLeveragedETFAlphaModel(AlphaModel):
 
         insights = []
         magnitude = 0.0005
-        # Paper suggests leveraged ETF's rebalance from 2.15pm - to close
+        # Paper suggests leveraged ETFs rebalance from 2.15pm - to close
         # giving an insight period of 105 minutes.
         period = timedelta(minutes=105)
 

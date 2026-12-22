@@ -54,7 +54,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         private readonly int _systemId;
 
         /// <summary>
-        /// Algorithm being ran
+        /// Algorithm being run
         /// </summary>
         private IAlgorithm _algorithm;
 
@@ -135,7 +135,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// Collective2 API format and then sends it
         /// </summary>
         /// <param name="parameters">A list of holdings from the portfolio
-        /// expected to be sent to Collective2 API and the algorithm being ran</param>
+        /// expected to be sent to Collective2 API and the algorithm being run</param>
         /// <returns>True if the positions were sent correctly and Collective2 sent no errors, false otherwise</returns>
         public override bool Send(SignalExportTargetParameters parameters)
         {
@@ -161,7 +161,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// Converts a list of targets to a list of Collective2 positions
         /// </summary>
         /// <param name="parameters">A list of targets from the portfolio
-        /// expected to be sent to Collective2 API and the algorithm being ran</param>
+        /// expected to be sent to Collective2 API and the algorithm being run</param>
         /// <param name="positions">A list of Collective2 positions</param>
         /// <returns>True if the given targets could be converted to a Collective2Position list, false otherwise</returns>
         protected bool ConvertHoldingsToCollective2(SignalExportTargetParameters parameters, out List<Collective2Position> positions)
@@ -217,9 +217,9 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// <summary>
         /// Converts a given percentage of a position into the number of shares of it
         /// </summary>
-        /// <param name="algorithm">Algorithm being ran</param>
+        /// <param name="algorithm">Algorithm being run</param>
         /// <param name="target">Desired position to be sent to the Collective2 API</param>
-        /// <returns>Number of shares hold of the given position</returns>
+        /// <returns>Number of shares held of the given position</returns>
         protected int ConvertPercentageToQuantity(IAlgorithm algorithm, PortfolioTarget target)
         {
             var numberShares = PortfolioTarget.Percent(algorithm, target.Symbol, target.Quantity);
@@ -272,7 +272,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 
         /// <summary>
         /// Sends the desired positions list in JSON format to Collective2 API using a POST request. It logs
-        /// the message retrieved by the Collective2 API if there was a HttpRequestException
+        /// the message retrieved by the Collective2 API if there was an HttpRequestException
         /// </summary>
         /// <param name="message">A JSON request string of the desired positions list with the credentials</param>
         /// <returns>True if the positions were sent correctly and Collective2 API sent no errors, false otherwise</returns>
@@ -292,7 +292,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
             //Parse it
             var responseObject = response.Content.ReadFromJsonAsync<C2Response>().Result;
 
-            //For debugging purposes, append the message sent to Collective2 to the algorithms log
+            //For debugging purposes, append the message sent to Collective2 to the algorithm's log
             var debuggingMessage = Logging.Log.DebuggingEnabled ? $" | Message={message}" : string.Empty;
 
             if (!response.IsSuccessStatusCode)

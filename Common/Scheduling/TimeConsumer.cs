@@ -38,8 +38,8 @@ namespace QuantConnect.Scheduling
         public IIsolatorLimitResultProvider IsolatorLimitProvider { get; set; }
 
         /// <summary>
-        /// The next time, base on the <see cref="TimeProvider"/>, that time should be requested
-        /// to be <see cref="IsolatorLimitProvider"/>
+        /// The next time, based on the <see cref="TimeProvider"/>, that time should be requested
+        /// from <see cref="IsolatorLimitProvider"/>
         /// </summary>
         public DateTime? NextTimeRequest { get; set; }
 

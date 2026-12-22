@@ -53,7 +53,7 @@ namespace QuantConnect.ToolBox
             }
 
             // Read file data before to escape from clash if file == tmp
-            // Dispose off enumerator to free up resource
+            // Dispose of enumerator to free up resources
             var fileLines = File.ReadLines(file).ToList();
 
             using (var writer = new StreamWriter(tmp))
@@ -93,7 +93,7 @@ namespace QuantConnect.ToolBox
             {
                 if (!entryPerSymbol.ContainsKey(existingEntry.Key))
                 {
-                    // let's keep any existing which is no longer available, to take into account for delistings/removals
+                    // let's keep any existing which is no longer available, to account for delistings/removals
                     entryPerSymbol[existingEntry.Key] = $"{existingEntry.Key.Market},{existingEntry.Key.Symbol},{existingEntry.Key.SecurityType.ToLower()},{existingEntry.Value}";
                 }
             }

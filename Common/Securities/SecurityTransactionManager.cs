@@ -69,10 +69,10 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Trade record of profits and losses for each trade statistics calculations
+        /// Trade record of profits and losses for trade statistics calculations
         /// </summary>
         /// <remarks>Will return a shallow copy, modifying the returned container
-        /// will have no effect <see cref="AddTransactionRecord"/></remarks>
+        /// will have no effect on <see cref="AddTransactionRecord"/></remarks>
         public Dictionary<DateTime, decimal> TransactionRecord
         {
             get
@@ -85,7 +85,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Gets the number or winning transactions
+        /// Gets the number of winning transactions
         /// </summary>
         public int WinCount
         {
@@ -113,7 +113,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Trade record of profits and losses for each trade statistics calculations that are considered winning trades
+        /// Trade record of profits and losses for trade statistics calculations that are considered winning trades
         /// </summary>
         public Dictionary<DateTime, decimal> WinningTransactions
         {
@@ -127,7 +127,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Trade record of profits and losses for each trade statistics calculations that are considered losing trades
+        /// Trade record of profits and losses for trade statistics calculations that are considered losing trades
         /// </summary>
         public Dictionary<DateTime, decimal> LosingTransactions
         {
@@ -683,7 +683,7 @@ namespace QuantConnect.Securities
         /// <param name="security">The security</param>
         /// <returns>
         /// The projected holdings for the specified security, which is the sum of the current holdings
-        /// plus the sum of the open orders quantity.
+        /// plus the sum of the open orders' quantity.
         /// </returns>
         public ProjectedHoldings GetProjectedHoldings(Security security)
         {

@@ -67,7 +67,7 @@ using QuantConnect.Api;
 namespace QuantConnect
 {
     /// <summary>
-    /// Extensions function collections - group all static extensions functions here.
+    /// Extension function collections - group all static extension functions here.
     /// </summary>
     public static class Extensions
     {
@@ -94,7 +94,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Maintains old behavior of NodaTime's (&lt; 2.0) daylight savings mapping.
-        /// We keep the old behavior to ensure the FillForwardEnumerator does not get stuck on an infinite loop.
+        /// We keep the old behavior to ensure the FillForwardEnumerator does not get stuck in an infinite loop.
         /// The test `ConvertToSkipsDiscontinuitiesBecauseOfDaylightSavingsStart_AddingOneHour` and other related tests
         /// assert the expected behavior, which is to ignore discontinuities in daylight savings resolving.
         ///
@@ -121,7 +121,7 @@ namespace QuantConnect
         /// <summary>
         /// The offset span from the market close to liquidate or exercise a security on the delisting date
         /// </summary>
-        /// <remarks>Will no be used in live trading</remarks>
+        /// <remarks>Will not be used in live trading</remarks>
         /// <remarks>By default span is negative 15 minutes. We want to liquidate before market closes if not, in some cases
         /// like future options the market close would match the delisted event time and would cancel all orders and mark the security
         /// as non tradable and delisted.</remarks>
@@ -173,7 +173,7 @@ namespace QuantConnect
         public static bool IsOutOfDate(this string filepath)
         {
             var fileName = Path.GetFileName(filepath);
-            // helper to determine if file is date based using regex, matches a 8 digit value because we expect YYYYMMDD
+            // helper to determine if file is date based using regex, matches an 8 digit value because we expect YYYYMMDD
             return !DateCheck.IsMatch(fileName) && DateTime.Now - TimeSpan.FromDays(DataUpdatePeriod) > File.GetLastWriteTime(filepath);
         }
 
@@ -241,7 +241,7 @@ namespace QuantConnect
             // For the OptionUniverse and FutureUniverse types, the exchange and data time zones are set to the same value (exchange tz).
             // This is not actual options/futures data, just chains/universe selection, so we don't want any offsets
             // between the exchange and data time zones.
-            // If the MHDB were data type dependent as well, this would be taken care in there.
+            // If the MHDB were data type dependent as well, this would be taken care of in there.
             if (result != null && dataTypes.Any(dataType => dataType.IsAssignableTo(typeof(BaseChainUniverseData))))
             {
                 result = new MarketHoursDatabase.Entry(result.ExchangeHours.TimeZone, result.ExchangeHours);
@@ -430,7 +430,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Safe multiplies a decimal by 100
+        /// Safely multiplies a decimal by 100
         /// </summary>
         /// <param name="value">The decimal to multiply</param>
         /// <returns>The result, maxed out at decimal.MaxValue</returns>
@@ -541,7 +541,7 @@ namespace QuantConnect
         /// <summary>
         /// Helper method to batch a collection of <see cref="AlphaResultPacket"/> into 1 single instance.
         /// Will return null if the provided list is empty. Will keep the last Order instance per order id,
-        /// which is the latest. Implementations trusts the provided 'resultPackets' list to batch is in order
+        /// which is the latest. Implementations trust the provided 'resultPackets' list to batch is in order
         /// </summary>
         public static AlphaResultPacket Batch(this List<AlphaResultPacket> resultPackets)
         {
@@ -855,7 +855,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Get a python methods arg count
+        /// Get a python method's arg count
         /// </summary>
         /// <param name="method">The Python method</param>
         /// <returns>Count of arguments</returns>
@@ -1071,7 +1071,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Extentsion method to clear all items from a thread safe queue
+        /// Extension method to clear all items from a thread safe queue
         /// </summary>
         /// <remarks>Small risk of race condition if a producer is adding to the list.</remarks>
         /// <typeparam name="T">Queue type</typeparam>
@@ -1117,7 +1117,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Extension method to convert a string to a MD5 hash.
+        /// Extension method to convert a string to an MD5 hash.
         /// </summary>
         /// <param name="str">String we want to MD5 encode.</param>
         /// <returns>MD5 hash of a string</returns>
@@ -1259,7 +1259,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Extension method to automatically set the update value to same as "add" value for TryAddUpdate.
+        /// Extension method to automatically set the update value to the same as "add" value for TryAddUpdate.
         /// This makes the API similar for traditional and concurrent dictionaries.
         /// </summary>
         /// <typeparam name="K">Key type for dictionary</typeparam>
@@ -1377,7 +1377,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Extension method to round a double value to a fixed number of significant figures instead of a fixed decimal places.
+        /// Extension method to round a double value to a fixed number of significant figures instead of fixed decimal places.
         /// </summary>
         /// <param name="d">Double we're rounding</param>
         /// <param name="digits">Number of significant figures</param>
@@ -1536,7 +1536,7 @@ namespace QuantConnect
         /// Casts the specified input value to a decimal while acknowledging the overflow conditions
         /// </summary>
         /// <param name="input">The value to be cast</param>
-        /// <returns>The input value as a decimal, if the value is too large or to small to be represented
+        /// <returns>The input value as a decimal, if the value is too large or too small to be represented
         /// as a decimal, then the closest decimal value will be returned</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static decimal SafeDecimalCast(this double input)
@@ -1795,7 +1795,7 @@ namespace QuantConnect
         /// <param name="csvLine">The CSV line</param>
         /// <param name="index">The index of the value to be extracted from the CSV line</param>
         /// <param name="result">The value at the given index</param>
-        /// <returns>Whether there was a value at the given index and could be extracted</returns>
+        /// <returns>Whether there was a value at the given index and it could be extracted</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool TryGetFromCsv(this string csvLine, int index, out ReadOnlySpan<char> result)
         {
@@ -1832,7 +1832,7 @@ namespace QuantConnect
         /// <param name="csvLine">The CSV line</param>
         /// <param name="index">The index of the value to be extracted from the CSV line</param>
         /// <param name="value">The decimal value at the given index</param>
-        /// <returns>Whether there was a value at the given index and could be extracted and converted into a decimal</returns>
+        /// <returns>Whether there was a value at the given index and it could be extracted and converted into a decimal</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static bool TryGetDecimalFromCsv(this string csvLine, int index, out decimal value)
         {
@@ -2045,8 +2045,8 @@ namespace QuantConnect
 
             while (!exchangeHours.IsOpen(rounded, rounded + interval, extendedMarketHours))
             {
-                // Will subtract interval to 'dateTime' in the roundingTimeZone (using the same value type instance) to avoid issues with daylight saving time changes.
-                // GH issue 2368: subtracting interval to 'dateTime' in exchangeHours.TimeZone and converting back to roundingTimeZone
+                // Will subtract interval from 'dateTime' in the roundingTimeZone (using the same value type instance) to avoid issues with daylight saving time changes.
+                // GH issue 2368: subtracting interval from 'dateTime' in exchangeHours.TimeZone and converting back to roundingTimeZone
                 // caused the subtraction to be neutralized by daylight saving time change, which caused an infinite loop situation in this loop.
                 // The issue also happens if subtracting in roundingTimeZone and converting back to exchangeHours.TimeZone.
 
@@ -2123,7 +2123,7 @@ namespace QuantConnect
         /// <param name="time">The time to be converted in terms of the <paramref name="from"/> time zone</param>
         /// <param name="from">The time zone the specified <paramref name="time"/> is in</param>
         /// <param name="to">The time zone to be converted to</param>
-        /// <param name="strict">True for strict conversion, this will throw during ambiguitities, false for lenient conversion</param>
+        /// <param name="strict">True for strict conversion, this will throw during ambiguities, false for lenient conversion</param>
         /// <returns>The time in terms of the to time zone</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static DateTime ConvertTo(this DateTime time, DateTimeZone from, DateTimeZone to, bool strict = false)
@@ -2144,8 +2144,8 @@ namespace QuantConnect
         /// Converts the specified time from UTC to the <paramref name="to"/> time zone
         /// </summary>
         /// <param name="time">The time to be converted expressed in UTC</param>
-        /// <param name="to">The destinatio time zone</param>
-        /// <param name="strict">True for strict conversion, this will throw during ambiguitities, false for lenient conversion</param>
+        /// <param name="to">The destination time zone</param>
+        /// <param name="strict">True for strict conversion, this will throw during ambiguities, false for lenient conversion</param>
         /// <returns>The time in terms of the <paramref name="to"/> time zone</returns>
         public static DateTime ConvertFromUtc(this DateTime time, DateTimeZone to, bool strict = false)
         {
@@ -2157,7 +2157,7 @@ namespace QuantConnect
         /// </summary>
         /// <param name="time">The time to be converted in terms of the <paramref name="from"/> time zone</param>
         /// <param name="from">The time zone the specified <paramref name="time"/> is in</param>
-        /// <param name="strict">True for strict conversion, this will throw during ambiguitities, false for lenient conversion</param>
+        /// <param name="strict">True for strict conversion, this will throw during ambiguities, false for lenient conversion</param>
         /// <returns>The time in terms of the to time zone</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static DateTime ConvertToUtc(this DateTime time, DateTimeZone from, bool strict = false)
@@ -2194,7 +2194,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Function used to match a type against a string type name. This function compares on the AssemblyQualfiedName,
+        /// Function used to match a type against a string type name. This function compares on the AssemblyQualifiedName,
         /// the FullName, and then just the Name of the type.
         /// </summary>
         /// <param name="type">The type to test for a match</param>
@@ -2292,7 +2292,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Converts the specified time span into a resolution enum value. If an exact match
-        /// is not found and `requireExactMatch` is false, then the higher resoluion will be
+        /// is not found and `requireExactMatch` is false, then the higher resolution will be
         /// returned. For example, timeSpan=5min will return Minute resolution.
         /// </summary>
         /// <param name="timeSpan">The time span to convert to resolution</param>
@@ -3002,7 +3002,7 @@ namespace QuantConnect
                         {
                             return true;
                         }
-                        // Otherwise, pyObject is a python object that subclass a C# class, only return true if 'allowPythonDerivative'
+                        // Otherwise, pyObject is a python object that subclasses a C# class, only return true if 'allowPythonDerivative'
                         var castedResult = (Type)pyObject.AsManagedObject(type);
                         var pythonName = pyObject.GetAttr("__name__").GetAndDispose<string>();
                         return pythonName == castedResult.Name;
@@ -3045,7 +3045,7 @@ namespace QuantConnect
 
                     // If the PyObject type and the managed object names are the same,
                     // pyObject is a C# object wrapped in PyObject, in this case return true
-                    // Otherwise, pyObject is a python object that subclass a C# class, only return true if 'allowPythonDerivative'
+                    // Otherwise, pyObject is a python object that subclasses a C# class, only return true if 'allowPythonDerivative'
                     var name = (((dynamic)pythonType).__name__ as PyObject).GetAndDispose<string>();
                     return name == result.GetType().Name;
                 }
@@ -3260,7 +3260,7 @@ namespace QuantConnect
                     }
                 }
 
-                // let's give it once last try, relying on pythonnet internal conversions, else throw
+                // let's give it one last try, relying on pythonnet internal conversions, else throw
                 if (exception != null)
                 {
                     if (pyObject.TryConvert(out IEnumerable<Symbol> symbols))
@@ -3333,7 +3333,7 @@ namespace QuantConnect
         /// Converts the numeric value of one or more enumerated constants to an equivalent enumerated string.
         /// </summary>
         /// <param name="value">Numeric value</param>
-        /// <param name="pyObject">Python object that encapsulated an Enum Type</param>
+        /// <param name="pyObject">Python object that encapsulates an Enum Type</param>
         /// <returns>String that represents the enumerated object</returns>
         [Obsolete("Deprecated as of 2025-07. Please use `str()`.")]
         public static string GetEnumString(this int value, PyObject pyObject)
@@ -3346,7 +3346,7 @@ namespace QuantConnect
         /// Converts the numeric value of one or more enumerated constants to an equivalent enumerated string.
         /// </summary>
         /// <param name="value">Numeric value</param>
-        /// <param name="pyObject">Python object that encapsulated an Enum Type</param>
+        /// <param name="pyObject">Python object that encapsulates an Enum Type</param>
         /// <returns>String that represents the enumerated object</returns>
         [Obsolete("Deprecated as of 2025-07. Please use `str()`.")]
         public static string GetEnumString(this Enum value, PyObject pyObject)
@@ -3593,7 +3593,7 @@ namespace QuantConnect
         /// <summary>
         /// Gets the delisting date for the provided Symbol
         /// </summary>
-        /// <param name="symbol">The symbol to lookup the last trading date</param>
+        /// <param name="symbol">The symbol to lookup the last trading date for</param>
         /// <param name="mapFile">Map file to use for delisting date. Defaults to SID.DefaultDate if no value is passed and is equity.</param>
         /// <returns></returns>
         public static DateTime GetDelistingDate(this Symbol symbol, MapFile mapFile = null)
@@ -3630,7 +3630,7 @@ namespace QuantConnect
         /// <summary>
         /// Helper method that will return a back month, with future expiration, future contract based on the given offset
         /// </summary>
-        /// <param name="symbol">The none canonical future symbol</param>
+        /// <param name="symbol">The non canonical future symbol</param>
         /// <param name="offset">The quantity of contracts to move into the future expiration chain</param>
         /// <returns>A new future expiration symbol instance</returns>
         public static Symbol AdjustSymbolByOffset(this Symbol symbol, uint offset)
@@ -4032,7 +4032,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Gets the option exercise order direction resulting from the specified <paramref name="right"/> and
-        /// whether or not we wrote the option (<paramref name="isShort"/> is <code>true</code>) or bought to
+        /// whether or not we wrote the option (<paramref name="isShort"/> is <code>true</code>) or bought the
         /// option (<paramref name="isShort"/> is <code>false</code>)
         /// </summary>
         /// <param name="right">The option right</param>
@@ -4068,7 +4068,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Helper method to process an algorithms security changes, will add and remove securities according to them
+        /// Helper method to process an algorithm's security changes, will add and remove securities according to them
         /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static void ProcessSecurityChanges(this IAlgorithm algorithm, SecurityChanges securityChanges)
@@ -4114,7 +4114,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates a <see cref="OptionChainUniverse"/> for a given symbol
+        /// Creates an <see cref="OptionChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the option</param>
@@ -4129,7 +4129,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates a <see cref="OptionChainUniverse"/> for a given symbol
+        /// Creates an <see cref="OptionChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the option</param>
@@ -4144,7 +4144,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates a <see cref="OptionChainUniverse"/> for a given symbol
+        /// Creates an <see cref="OptionChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the option</param>
@@ -4166,7 +4166,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates a <see cref="FuturesChainUniverse"/> for a given symbol
+        /// Creates an <see cref="FuturesChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the future</param>
@@ -4180,7 +4180,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates a <see cref="FuturesChainUniverse"/> for a given symbol
+        /// Creates an <see cref="FuturesChainUniverse"/> for a given symbol
         /// </summary>
         /// <param name="algorithm">The algorithm instance to create universes for</param>
         /// <param name="symbol">Symbol of the future</param>
@@ -4194,7 +4194,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Creates a <see cref="FuturesChainUniverse"/> for a given symbol
+        /// Creates an <see cref="FuturesChainUniverse"/> for a given symbol
         /// </summary>
         private static IEnumerable<Universe> CreateFutureChain(this IAlgorithm algorithm, Symbol symbol, out Future future, UniverseSettings universeSettings = null)
         {
@@ -4235,7 +4235,7 @@ namespace QuantConnect
         /// and a best effort configuration setup.
         /// </summary>
         /// <param name="algorithm">The algorithm instance</param>
-        /// <param name="symbol">The symbol which security is being looked up</param>
+        /// <param name="symbol">The symbol whose security is being looked up</param>
         /// <param name="security">The found or added security instance</param>
         /// <param name="onError">Callback to invoke in case of unsupported security type</param>
         /// <returns>True if the security was found or added</returns>
@@ -4430,7 +4430,7 @@ namespace QuantConnect
                 return true;
             }
 
-            // This filter does not apply to auxiliary data outside of delisting/splits/dividends so lets those emit
+            // This filter does not apply to auxiliary data outside of delisting/splits/dividends so let those emit
             var type = data.GetType();
             var expectedType = type.IsAssignableTo(config.Type);
 
@@ -4640,7 +4640,7 @@ namespace QuantConnect
         /// <summary>
         /// Gets the greatest common divisor of a list of numbers
         /// </summary>
-        /// <param name="values">List of numbers which greatest common divisor is requested</param>
+        /// <param name="values">List of numbers whose greatest common divisor is requested</param>
         /// <returns>The greatest common divisor for the given list of numbers</returns>
         public static decimal GreatestCommonDivisor(this IEnumerable<decimal> values)
         {
@@ -4650,7 +4650,7 @@ namespace QuantConnect
         /// <summary>
         /// Gets the greatest common divisor of a list of numbers
         /// </summary>
-        /// <param name="values">List of numbers which greatest common divisor is requested</param>
+        /// <param name="values">List of numbers whose greatest common divisor is requested</param>
         /// <returns>The greatest common divisor for the given list of numbers</returns>
         public static int GreatestCommonDivisor(this IEnumerable<int> values)
         {
@@ -4722,7 +4722,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Retrieve a common custom data types from the given symbols if any
+        /// Retrieve a common custom data type from the given symbols if any
         /// </summary>
         /// <param name="symbols">The target symbols to search</param>
         /// <returns>The custom data type or null</returns>
@@ -4742,7 +4742,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Determines if certain data type is custom
+        /// Determines if a certain data type is custom
         /// </summary>
         /// <param name="symbol">Symbol associated with the data type</param>
         /// <param name="type">Data type to determine if it's custom</param>
@@ -4752,7 +4752,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Returns the amount of fee's charged by executing a market order with the given arguments
+        /// Returns the amount of fees charged by executing a market order with the given arguments
         /// </summary>
         /// <param name="security">Security for which we would like to make a market order</param>
         /// <param name="quantity">Quantity of the security we are seeking to trade</param>

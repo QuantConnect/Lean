@@ -35,7 +35,7 @@ namespace QuantConnect.Util
 
         /// <summary>
         /// Gets a wait handle that can be used to wait until this instance is done
-        /// processing all of its item
+        /// processing all of its items
         /// </summary>
         public WaitHandle WaitHandle
         {
@@ -99,7 +99,7 @@ namespace QuantConnect.Util
         /// Adds the items to this collection
         /// </summary>
         /// <param name="item">The item to be added</param>
-        /// <param name="cancellationToken">A cancellation token to observer</param>
+        /// <param name="cancellationToken">A cancellation token to observe</param>
         public void Add(T item, CancellationToken cancellationToken)
         {
             bool added;
@@ -136,7 +136,7 @@ namespace QuantConnect.Util
         /// <summary>
         /// Provides a consuming enumerable for items in this collection.
         /// </summary>
-        /// <param name="cancellationToken">A cancellation token to observer</param>
+        /// <param name="cancellationToken">A cancellation token to observe</param>
         /// <returns>An enumerable that removes and returns items from the collection</returns>
         public IEnumerable<T> GetConsumingEnumerable(CancellationToken cancellationToken)
         {

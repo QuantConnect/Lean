@@ -46,7 +46,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
         {
             var model = new FutureFillModel();
             var quantity = orderDirection == OrderDirection.Buy ? 100 : -100;
-            var time = extendedMarketHours ? Noon.AddHours(-12) : Noon; // Midgnight (extended hours) or Noon (regular hours)
+            var time = extendedMarketHours ? Noon.AddHours(-12) : Noon; // Midnight (extended hours) or Noon (regular hours)
             var symbol = Symbols.CreateFutureOptionSymbol(Symbols.CreateFutureSymbol("ES", new DateTime(2020, 4, 28)), OptionRight.Call,
                 1000, new DateTime(2020, 3, 26));
             var order = new MarketOrder(symbol, quantity, time);

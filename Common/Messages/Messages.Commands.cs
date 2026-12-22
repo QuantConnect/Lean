@@ -72,7 +72,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the given commandFilePath does not exists
+            /// Returns a string message saying the given commandFilePath does not exist
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string CommandFileDoesNotExist(string commandFilePath)
@@ -87,7 +87,7 @@ namespace QuantConnect
         public static class OrderCommand
         {
             /// <summary>
-            /// Returns a string message with basic information about a command, such us:
+            /// Returns a string message with basic information about a command, such as:
             /// order type, symbol, quantity and response
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]

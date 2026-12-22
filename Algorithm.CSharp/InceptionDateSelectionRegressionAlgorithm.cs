@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
         private SecurityChanges _changes = SecurityChanges.None;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -45,7 +45,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             // select IBM once a week, empty universe the other days
             AddUniverseSelection(new CustomUniverseSelectionModel("my-custom-universe", dt => dt.Day % 7 == 0 ? new List<string> { "IBM" } : Enumerable.Empty<string>()));
-            // Adds SPY 5 days after StartDate and keep it in Universe
+            // Adds SPY 5 days after StartDate and keeps it in Universe
             AddUniverseSelection(new InceptionDateUniverseSelectionModel("spy-inception", new Dictionary<string, DateTime> {{"SPY", StartDate.AddDays(5)}}));
         }
 
@@ -67,7 +67,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes">Object containing AddedSecurities and RemovedSecurities</param>
         public override void OnSecuritiesChanged(SecurityChanges changes)

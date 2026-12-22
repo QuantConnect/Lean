@@ -143,7 +143,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Helper method to set the tooltip values after we've sampled and filter series with a single value
+        /// Helper method to set the tooltip values after we've sampled and filtered series with a single value
         /// </summary>
         public static void RemoveSinglePointSeries(Chart portfolioChart)
         {

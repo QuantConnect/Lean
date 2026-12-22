@@ -97,7 +97,7 @@ namespace QuantConnect.Report
         MemeSeason,
 
         /// <summary>
-        /// Russia invased Ukraine (15)
+        /// Russia invaded Ukraine (15)
         /// </summary>
         RussiaInvadesUkraine,
 

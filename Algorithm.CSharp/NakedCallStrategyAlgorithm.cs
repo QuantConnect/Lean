@@ -25,7 +25,7 @@ using QuantConnect.Securities.Positions;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This algorithm demonstrate how to use OptionStrategies helper class to batch send orders for common strategies.
+    /// This algorithm demonstrates how to use OptionStrategies helper class to batch send orders for common strategies.
     /// In this case, the algorithm tests the Naked Call strategy.
     /// </summary>
     public class NakedCallStrategyAlgorithm : OptionStrategyFactoryMethodsBaseAlgorithm

@@ -123,8 +123,8 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             time += TimeSpan.FromMinutes(2);
             timeKeeper.SetUtcDateTime(time.ConvertToUtc(TimeZones.NewYork));
 
-            // Create a series of price where the last value will not fill
-            // and the fill model need to use the minimum/maximum instead
+            // Create a series of prices where the last value will not fill
+            // and the fill model needs to use the minimum/maximum instead
             var trades = new[] { 0m, -0.1m, 0m, 0.1m, 0m }
                 .Select(delta => new Tick 
                     { 

@@ -29,7 +29,7 @@ namespace QuantConnect.Securities.Option
         /// based on QuantLib implementations.
         /// </summary>
         /// <remarks>
-        /// To introduce particular model into algorithm add the following line to the algorithm's Initialize() method:
+        /// To introduce a particular model into an algorithm add the following line to the algorithm's Initialize() method:
         ///
         ///     option.PriceModel = OptionPriceModels.QuantLib.BjerksundStensland(); // Option pricing model of choice
         ///

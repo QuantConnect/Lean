@@ -318,7 +318,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Creates a new fine universe that contains the constituents of QC500 index based on the company fundamentals
         /// The algorithm creates a default tradable and liquid universe containing 500 US equities
-        /// which are chosen at the first trading day of each month.
+        /// which are chosen on the first trading day of each month.
         /// </summary>
         /// <returns>A new coarse universe for the top count of stocks by dollar volume</returns>
         public Universe QC500
@@ -333,7 +333,7 @@ namespace QuantConnect.Algorithm
         /// Creates a new coarse universe that contains the top count of stocks
         /// by daily dollar volume
         /// </summary>
-        /// <param name="count">The number of stock to select</param>
+        /// <param name="count">The number of stocks to select</param>
         /// <param name="universeSettings">The settings for stocks added by this universe.
         /// Defaults to <see cref="QCAlgorithm.UniverseSettings"/></param>
         /// <returns>A new coarse universe for the top count of stocks by dollar volume</returns>

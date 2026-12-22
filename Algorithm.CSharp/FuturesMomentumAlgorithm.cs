@@ -60,7 +60,7 @@ namespace QuantConnect.Algorithm.CSharp
             _slow = EMA(equity.Symbol, _slowPeriod, Resolution.Daily);
 
             // Adds the future that will be traded and
-            // set our expiry filter for this futures chain
+            // sets our expiry filter for this futures chain
             var future = AddFuture(Futures.Indices.SP500EMini);
             future.SetFilter(TimeSpan.Zero, TimeSpan.FromDays(182));
         }

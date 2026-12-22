@@ -16,7 +16,7 @@
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// A continuous security that gets mapped during his life
+    /// A continuous security that gets mapped during its life
     /// </summary>
     public interface IContinuousSecurity
     {

@@ -110,7 +110,7 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
-            // validate stop/limit orders prices
+            // validate stop/limit order prices
             var limit = order as LimitOrder;
             if (limit != null)
             {

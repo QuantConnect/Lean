@@ -85,7 +85,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -95,7 +95,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
 
             UpdatePairs(algorithm);
 
-            // Remove pairs that has assets that were removed from the universe
+            // Remove pairs that have assets that were removed from the universe
             foreach (var security in changes.RemovedSecurities)
             {
                 var symbol = security.Symbol;
@@ -199,7 +199,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
                 _asset1 = asset1;
                 _asset2 = asset2;
 
-                // Created the Identity indicator for a given Symbol and
+                // Creates the Identity indicator for a given Symbol and
                 // the consolidator it is registered to. The consolidator reference 
                 // will be used to remove it from SubscriptionManager
                 (Identity, IDataConsolidator) CreateIdentityIndicator(Symbol symbol)
@@ -262,7 +262,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
                     var shortAsset1 = Insight.Price(_asset1, _predictionInterval, InsightDirection.Down);
                     var longAsset2 = Insight.Price(_asset2, _predictionInterval, InsightDirection.Up);
 
-                    // creates a group id and set the GroupId property on each insight object
+                    // creates a group id and sets the GroupId property on each insight object
                     return Insight.Group(shortAsset1, longAsset2);
                 }
 
@@ -275,7 +275,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
                     var longAsset1 = Insight.Price(_asset1, _predictionInterval, InsightDirection.Up);
                     var shortAsset2 = Insight.Price(_asset2, _predictionInterval, InsightDirection.Down);
 
-                    // creates a group id and set the GroupId property on each insight object
+                    // creates a group id and sets the GroupId property on each insight object
                     return Insight.Group(longAsset1, shortAsset2);
                 }
 

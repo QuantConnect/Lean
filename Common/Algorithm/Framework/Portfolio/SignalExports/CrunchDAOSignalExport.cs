@@ -54,7 +54,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         private readonly string _comment;
 
         /// <summary>
-        /// Algorithm being ran
+        /// Algorithm being run
         /// </summary>
         private IAlgorithm _algorithm;
 
@@ -99,8 +99,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// sends the positions with the other required body features. If another signal was 
         /// submitted before, it deletes the last signal and sends the new one</summary>
         /// <param name="parameters">A list of holdings from the portfolio,
-        /// expected to be sent to CrunchDAO API and the algorithm being ran</param>
-        /// <returns>True if the positions were sent to CrunchDAO successfully and errors were returned, false otherwise</returns>
+        /// expected to be sent to CrunchDAO API and the algorithm being run</param>
+        /// <returns>True if the positions were sent to CrunchDAO successfully and no errors were returned, false otherwise</returns>
         public override bool Send(SignalExportTargetParameters parameters)
         {
             if (!base.Send(parameters))
@@ -135,7 +135,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// Converts the list of holdings into a CSV format string
         /// </summary>
         /// <param name="parameters">A list of holdings from the portfolio,
-        /// expected to be sent to CrunchDAO API and the algorithm being ran</param>
+        /// expected to be sent to CrunchDAO API and the algorithm being run</param>
         /// <param name="positions">A CSV format string of the given holdings with the required features(ticker, date, signal)</param>
         /// <returns>True if a string message with the positions could be obtained, false otherwise</returns>
         protected bool ConvertToCSVFormat(SignalExportTargetParameters parameters, out string positions)
@@ -160,10 +160,10 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 
         /// <summary>
         /// Sends the desired positions, with the other required features, to CrunchDAO API using a POST request. It logs
-        /// the message retrieved by the API if there was a HttpRequestException
+        /// the message retrieved by the API if there was an HttpRequestException
         /// </summary>
         /// <param name="positions">A CSV format string of the given holdings with the required features</param>
-        /// <returns>True if the positions were sent to CrunchDAO successfully and errors were returned. False, otherwise</returns>
+        /// <returns>True if the positions were sent to CrunchDAO successfully and no errors were returned. False, otherwise</returns>
         private bool SendPositions(string positions)
         {
             // Create positions stream
@@ -179,7 +179,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
             using var submissionName = new StringContent(_submissionName);
             using var comment = new StringContent(_comment);
 
-            // Crete the httpMessage to be sent and add the different POST request body features
+            // Create the httpMessage to be sent and add the different POST request body features
             using var httpMessage = new MultipartFormDataContent
             {
                 { model, "model" },

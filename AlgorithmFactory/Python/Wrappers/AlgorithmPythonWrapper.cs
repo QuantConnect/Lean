@@ -320,7 +320,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         }
 
         /// <summary>
-        /// Event fired algorithm's name is changed
+        /// Event fired when the algorithm's name is changed
         /// </summary>
         public event AlgorithmEvent<string> NameUpdated
         {
@@ -504,7 +504,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         public ITimeKeeper TimeKeeper => _baseAlgorithm.TimeKeeper;
 
         /// <summary>
-        /// Data subscription manager controls the information and subscriptions the algorithms receives.
+        /// Data subscription manager controls the information and subscriptions the algorithm receives.
         /// Subscription configurations can be added through the Subscription Manager.
         /// </summary>
         public SubscriptionManager SubscriptionManager => _baseAlgorithm.SubscriptionManager;
@@ -535,7 +535,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         public DateTimeZone TimeZone => _baseAlgorithm.TimeZone;
 
         /// <summary>
-        /// Security transaction manager class controls the store and processing of orders.
+        /// Security transaction manager class controls the storage and processing of orders.
         /// </summary>
         /// <remarks>The orders and their associated events are accessible here. When a new OrderEvent is received the algorithm portfolio is updated.</remarks>
         public SecurityTransactionManager Transactions => _baseAlgorithm.Transactions;
@@ -577,8 +577,8 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         public StatisticsResults Statistics => _baseAlgorithm.Statistics;
 
         /// <summary>
-        /// SignalExport - Allows sending export signals to different 3rd party API's. For example, it allows sending signals
-        /// to Collective2, CrunchDAO and Numerai API's
+        /// SignalExport - Allows sending export signals to different 3rd party APIs. For example, it allows sending signals
+        /// to Collective2, CrunchDAO and Numerai APIs
         /// </summary>
         public SignalExportManager SignalExport => ((QCAlgorithm)_baseAlgorithm).SignalExport;
 
@@ -816,7 +816,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         }
 
         /// <summary>
-        /// Event handler to be called when there's been a delistings event
+        /// Event handler to be called when there's been a delisting event
         /// </summary>
         /// <param name="delistings">The current time slice delistings</param>
         public void OnDelistings(Delistings delistings)
@@ -871,7 +871,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// </summary>
         /// <remarks>
         /// This method is left for backwards compatibility and is invoked via <see cref="OnEndOfDay(Symbol)"/>, if that method is
-        /// override then this method will not be called without a called to base.OnEndOfDay(string)
+        /// overridden then this method will not be called without a call to base.OnEndOfDay(string)
         /// </remarks>
         /// <param name="symbol">Asset symbol for this end of day event. Forex and equities have different closing hours.</param>
         [StubsAvoidImplicits]
@@ -981,7 +981,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes">Security additions/removals for this time step</param>
         public void OnSecuritiesChanged(SecurityChanges changes)
@@ -1000,7 +1000,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
 
         /// <summary>
         /// Called by setup handlers after Initialize and allows the algorithm a chance to organize
-        /// the data gather in the Initialize method
+        /// the data gathered in the Initialize method
         /// </summary>
         public void PostInitialize()
         {
@@ -1032,7 +1032,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// <summary>
         /// Sets the implementation used to handle messages from the brokerage.
         /// The default implementation will forward messages to debug or error
-        /// and when a <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
+        /// and when an <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
         /// is stopped.
         /// </summary>
         /// <param name="handler">The message handler to use</param>
@@ -1115,7 +1115,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// <summary>
         /// Set the runtime error
         /// </summary>
-        /// <param name="exception">Represents error that occur during execution</param>
+        /// <param name="exception">Represents errors that occur during execution</param>
         public void SetRunTimeError(Exception exception) => _baseAlgorithm.SetRunTimeError(exception);
 
         /// <summary>
@@ -1181,7 +1181,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// </summary>
         /// <typeparam name="T">Type of the C# object</typeparam>
         /// <param name="pyObject">PyObject to be converted</param>
-        /// <param name="result">C# object that of type T</param>
+        /// <param name="result">C# object of type T</param>
         /// <returns>True if successful conversion</returns>
         private bool TryConvert<T>(PyObject pyObject, out T result)
         {
@@ -1239,7 +1239,7 @@ namespace QuantConnect.AlgorithmFactory.Python.Wrappers
         /// <param name="symbol">Symbol to check if shortable</param>
         /// <param name="shortQuantity">Order's quantity to check if it is currently shortable, taking into account current holdings and open orders</param>
         /// <param name="updateOrderId">Optionally the id of the order being updated. When updating an order
-        /// we want to ignore its submitted short quantity and use the new provided quantity to determine if we
+        /// we want to ignore its submitted short quantity and use the newly provided quantity to determine if we
         /// can perform the update</param>
         /// <returns>True if the symbol can be shorted by the requested quantity</returns>
         public bool Shortable(Symbol symbol, decimal shortQuantity, int? updateOrderId = null)

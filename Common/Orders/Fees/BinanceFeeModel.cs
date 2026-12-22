@@ -39,7 +39,7 @@ namespace QuantConnect.Orders.Fees
         private readonly decimal _takerFee;
 
         /// <summary>
-        /// Creates Binance fee model setting fees values
+        /// Creates Binance fee model setting fee values
         /// </summary>
         /// <param name="mFee">Maker fee value</param>
         /// <param name="tFee">Taker fee value</param>
@@ -52,7 +52,7 @@ namespace QuantConnect.Orders.Fees
         /// <summary>
         /// Get the fee for this order in quote currency
         /// </summary>
-        /// <param name="parameters">A <see cref="OrderFeeParameters"/> object containing the security and order</param>
+        /// <param name="parameters">An <see cref="OrderFeeParameters"/> object containing the security and order</param>
         /// <returns>The cost of the order in quote currency</returns>
         public override OrderFee GetOrderFee(OrderFeeParameters parameters)
         {

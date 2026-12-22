@@ -18,7 +18,7 @@ namespace QuantConnect.ToolBox
 {
     /// <summary>
     /// This class wraps a <see cref="StreamWriter"/> so that the StreamWriter is only
-    /// instantiated until WriteLine() is called.  This ensures that the file the StreamWriter is
+    /// instantiated when WriteLine() is called.  This ensures that the file the StreamWriter is
     /// writing to is only created if something is written to it. A StreamWriter will create an empty file
     /// as soon as it is instantiated.
     /// </summary>

@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.Framework.Selection
 {
     /// <summary>
     /// Provides an implementation of <see cref="FundamentalUniverseSelectionModel"/> that subscribes
-    /// to symbols with the larger delta by percentage between the two exponential moving average
+    /// to symbols with the larger delta by percentage between the two exponential moving averages
     /// </summary>
     public class EmaCrossUniverseSelectionModel : FundamentalUniverseSelectionModel
     {
@@ -72,11 +72,11 @@ namespace QuantConnect.Algorithm.Framework.Selection
             }
 
             return (from cf in coarse
-                        // grab th SelectionData instance for this symbol
+                        // grab the SelectionData instance for this symbol
                     let avg = _averages.GetOrAdd(cf.Symbol, sym => new SelectionData(_fastPeriod, _slowPeriod))
                     // Update returns true when the indicators are ready, so don't accept until they are
                     where avg.Update(cf.EndTime, cf.AdjustedPrice)
-                    // only pick symbols who have their _fastPeriod-day ema over their _slowPeriod-day ema
+                    // only pick symbols that have their _fastPeriod-day ema over their _slowPeriod-day ema
                     where avg.Fast > avg.Slow * (1 + _tolerance)
                     // prefer symbols with a larger delta by percentage between the two averages
                     orderby avg.ScaledDelta descending
@@ -96,7 +96,7 @@ namespace QuantConnect.Algorithm.Framework.Selection
                 Slow = new ExponentialMovingAverage(slowPeriod);
             }
 
-            // computes an object score of how much large the fast is than the slow
+            // computes an objective score of how much larger the fast is than the slow
             public decimal ScaledDelta => (Fast - Slow) / ((Fast + Slow) / 2m);
 
             // updates the EMAFast and EMASlow indicators, returning true when they're both ready

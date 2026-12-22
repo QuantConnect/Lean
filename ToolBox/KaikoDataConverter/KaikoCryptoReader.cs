@@ -143,7 +143,7 @@ namespace QuantConnect.ToolBox.KaikoDataConverter
         /// <summary>
         /// Take a minute snapshot of order book information and make a single Lean quote tick
         /// </summary>
-        /// <param name="date">The data being processed</param>
+        /// <param name="date">The date being processed</param>
         /// <param name="currentEpochTicks">The snapshot of bid/ask Kaiko data</param>
         /// <returns>A single Lean quote tick</returns>
         private Tick CreateQuoteTick(DateTime date, List<KaikoTick> currentEpochTicks)

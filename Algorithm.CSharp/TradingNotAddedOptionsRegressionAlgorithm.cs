@@ -125,7 +125,7 @@ namespace QuantConnect.Algorithm.CSharp
                     AssertSecurityIsNotAdded(_deselectedContractSymbol);
                     AssertSecurityIsNotAdded(_notSelectedContractSymbol);
 
-                    // Now we have _deselectedContractSymbol which was selected in a previous date but deselected for today.
+                    // Now we have _deselectedContractSymbol which was selected on a previous date but deselected for today.
                     // Let's trade it
                     AssertTradeContract(_deselectedContractSymbol);
 

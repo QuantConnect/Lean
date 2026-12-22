@@ -38,7 +38,7 @@ namespace QuantConnect.Orders.OptionExercise
         /// <summary>
         /// Performs option exercise for the option security class.
         /// </summary>
-        /// <param name="option">Option we're trading this order</param>
+        /// <param name="option">Option we're trading with this order</param>
         /// <param name="order">Order to update</param>
         public IEnumerable<OrderEvent> OptionExercise(Option option, OptionExerciseOrder order)
         {

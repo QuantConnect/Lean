@@ -34,7 +34,7 @@ namespace QuantConnect.Packets
         public int UserId { get; set; }
 
         /// <summary>
-        /// Project Id of the this task.
+        /// Project Id of this task.
         /// </summary>
         public int ProjectId { get; set; }
 
@@ -99,7 +99,7 @@ namespace QuantConnect.Packets
         public double ProcessingTime { get; set; }
 
         /// <summary>
-        /// Estimated number of tradeable days in the backtest based on the start and end date or the backtest
+        /// Estimated number of tradeable days in the backtest based on the start and end date of the backtest
         /// </summary>
         public int TradeableDates { get; set; }
 
@@ -154,8 +154,8 @@ namespace QuantConnect.Packets
         /// </summary>
         /// <param name="job">Job that started this request</param>
         /// <param name="results">Results class for the Backtest job</param>
-        /// <param name="endDate">The algorithms backtest end date</param>
-        /// <param name="startDate">The algorithms backtest start date</param>
+        /// <param name="endDate">The algorithm's backtest end date</param>
+        /// <param name="startDate">The algorithm's backtest start date</param>
         /// <param name="progress">Progress of the packet. For the packet we assume progress of 100%.</param>
         public BacktestResultPacket(BacktestNodePacket job, BacktestResult results, DateTime endDate, DateTime startDate, decimal progress = 1m)
             : this()

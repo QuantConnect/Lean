@@ -164,7 +164,7 @@ namespace QuantConnect.Configuration
         }
 
         /// <summary>
-        /// Sets a configuration value. This is really only used to help testing. The key heye can be
+        /// Sets a configuration value. This is really only used to help testing. The key here can be
         /// specified as {environment}.key to set a value on a specific environment
         /// </summary>
         /// <param name="key">The key to be set</param>
@@ -305,7 +305,7 @@ namespace QuantConnect.Configuration
         /// <typeparam name="T">The desired output type</typeparam>
         /// <param name="key">The configuration key</param>
         /// <param name="value">The output value. If the key is found and parsed successfully, it will be the parsed value, else default(T).</param>
-        /// <returns>True on successful parse or if they key is not found. False only when key is found but fails to parse.</returns>
+        /// <returns>True on successful parse or if the key is not found. False only when key is found but fails to parse.</returns>
         public static bool TryGetValue<T>(string key, out T value)
         {
             return TryGetValue(key, default(T), out value);
@@ -319,7 +319,7 @@ namespace QuantConnect.Configuration
         /// <param name="key">The configuration key</param>
         /// <param name="defaultValue">The default value to use on key not found or unsuccessful parse</param>
         /// <param name="value">The output value. If the key is found and parsed successfully, it will be the parsed value, else defaultValue.</param>
-        /// <returns>True on successful parse or if they key is not found and using defaultValue. False only when key is found but fails to parse.</returns>
+        /// <returns>True on successful parse or if the key is not found and using defaultValue. False only when key is found but fails to parse.</returns>
         public static bool TryGetValue<T>(string key, T defaultValue, out T value)
         {
             try

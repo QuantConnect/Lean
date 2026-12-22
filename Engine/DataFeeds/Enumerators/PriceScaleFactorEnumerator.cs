@@ -59,7 +59,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         /// <param name="config">The <see cref="SubscriptionDataConfig"/> to enumerate for.
         /// Will determine the <see cref="DataNormalizationMode"/> to use.</param>
         /// <param name="factorFileProvider">The <see cref="IFactorFileProvider"/> instance to use</param>
-        /// <param name="liveMode">True, is this is a live mode data stream</param>
+        /// <param name="liveMode">True, if this is a live mode data stream</param>
         /// <param name="endDate">The enumerator end date</param>
         /// <remarks>
         /// For <see cref="DataNormalizationMode.ScaledRaw"/> normalization mode,

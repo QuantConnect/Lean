@@ -51,7 +51,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// </summary>
         /// <param name="parameters">The initialization parameters</param>
         // TODO: This should be in the chain provider interfaces.
-        // They might be even be unified in a single interface (futures and options chains providers)
+        // They might even be unified in a single interface (futures and options chains providers)
         public void Initialize(ChainProviderInitializeParameters parameters)
         {
             HistoryProvider = parameters.HistoryProvider;

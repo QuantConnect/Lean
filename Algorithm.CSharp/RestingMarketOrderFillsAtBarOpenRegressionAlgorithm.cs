@@ -24,7 +24,7 @@ using QuantConnect.Securities.Future;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting that a hour/daily market order which was resting before the bar it fills on
+    /// Regression algorithm asserting that an hour/daily market order which was resting before the bar it fills on
     /// opened (it predates the bar) fills at that bar's <b>open</b> - the price when trading resumed, like a
     /// <see cref="OrderType.MarketOnOpen"/> - while a market order placed during the bar still fills at the
     /// current/close price.

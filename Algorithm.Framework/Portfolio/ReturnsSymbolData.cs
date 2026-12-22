@@ -77,7 +77,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Resets all indicators of this object to its initial state
+        /// Resets all indicators of this object to their initial state
         /// </summary>
         public void Reset()
         {
@@ -140,7 +140,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
                     .ToArray());
             }
 
-            // If it is not a match, we assume that each index correspond to the same point in time
+            // If it is not a match, we assume that each index corresponds to the same point in time
             var returnsByIndex = returnsByDate.Select((doubles, i) => doubles.Values.ToArray());
 
             return Accord.Math.Matrix.Create(Enumerable.Range(0, max)

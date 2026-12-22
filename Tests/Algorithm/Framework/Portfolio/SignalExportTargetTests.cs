@@ -568,7 +568,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
             /// <summary>
             /// Handler method to test how Collective2SignalExport converts target percentage to number of shares
             /// </summary>
-            /// <param name="algorithm">Algorithm being ran</param>
+            /// <param name="algorithm">Algorithm being run</param>
             /// <param name="target">Target with quantity as percentage</param>
             /// <returns>Number of shares for the given target percentage</returns>
             public int ConvertPercentageToQuantity(IAlgorithm algorithm, PortfolioTarget target)
@@ -580,7 +580,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
             /// Handler method to test the message sent to Collective2 API
             /// </summary>
             /// <param name="parameters">A list of holdings from the portfolio 
-            /// expected to be sent to Collective2 API and the algorithm being ran</param>
+            /// expected to be sent to Collective2 API and the algorithm being run</param>
             /// <returns>Message sent to Collective2 API</returns>
             public string GetMessageSent(SignalExportTargetParameters parameters)
             {
@@ -604,7 +604,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
             /// Handler method to test the message sent to CrunchDAO API
             /// </summary>
             /// <param name="parameters">A list of holdings from the portfolio 
-            /// expected to be sent to CrunchDAO2 API and the algorithm being ran</param>
+            /// expected to be sent to CrunchDAO2 API and the algorithm being run</param>
             /// <returns>Message sent to CrunchDAO API</returns>
             public string GetMessageSent(SignalExportTargetParameters parameters)
             {
@@ -626,7 +626,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
             /// Handler method to test the message sent to Numerai API
             /// </summary>
             /// <param name="parameters">A list of holdings from the portfolio 
-            /// expected to be sent to Numerai API and the algorithm being ran</param>
+            /// expected to be sent to Numerai API and the algorithm being run</param>
             /// <returns>Message sent to Numerai API</returns>
             public string GetMessageSent(SignalExportTargetParameters parameters)
             {

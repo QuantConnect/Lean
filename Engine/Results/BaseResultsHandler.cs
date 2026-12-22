@@ -201,7 +201,7 @@ namespace QuantConnect.Lean.Engine.Results
         protected List<LogEntry> LogStore { get; }
 
         /// <summary>
-        /// Algorithms performance related chart names
+        /// Algorithm's performance related chart names
         /// </summary>
         /// <remarks>Used to calculate the probabilistic sharpe ratio</remarks>
         protected List<string> AlgorithmPerformanceCharts { get; } = new List<string> { StrategyEquityKey, BenchmarkKey };
@@ -263,12 +263,12 @@ namespace QuantConnect.Lean.Engine.Results
         protected IMessagingHandler MessagingHandler { get; set; }
 
         /// <summary>
-        /// The transaction handler used to get the algorithms Orders information
+        /// The transaction handler used to get the algorithm's Orders information
         /// </summary>
         protected ITransactionHandler TransactionHandler { get; set; }
 
         /// <summary>
-        /// The algorithms starting portfolio value.
+        /// The algorithm's starting portfolio value.
         /// Used to calculate the portfolio return
         /// </summary>
         protected decimal StartingPortfolioValue { get; set; }
@@ -542,7 +542,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         /// <param name="algorithm">Algorithm we're working on.</param>
         /// <param name="startingPortfolioValue">Algorithm starting capital for statistics calculations</param>
-        /// <remarks>While setting the algorithm the backtest result handler.</remarks>
+        /// <remarks>While setting the algorithm of the backtest result handler.</remarks>
         public virtual void SetAlgorithm(IAlgorithm algorithm, decimal startingPortfolioValue)
         {
             Algorithm = algorithm;
@@ -814,7 +814,7 @@ namespace QuantConnect.Lean.Engine.Results
         {
             Sample(StrategyEquityKey, EquityKey, 0, SeriesType.Candle, new Candlestick(time, CurrentAlgorithmEquity), AlgorithmCurrencySymbol);
 
-            // Reset the current algorithm equity object so another bar is create on the next sample
+            // Reset the current algorithm equity object so another bar is created on the next sample
             CurrentAlgorithmEquity = null;
         }
 
@@ -879,7 +879,7 @@ namespace QuantConnect.Lean.Engine.Results
                 if (_previousPortfolioTurnoverSample == time)
                 {
                     // we are sampling the same time twice, this can happen if we sample at the start of the portfolio loop
-                    // and the algorithm happen to end at the same time and we trigger the final sample to take into account that last loop
+                    // and the algorithm happens to end at the same time and we trigger the final sample to take into account that last loop
                     // this new sample will overwrite the previous, so we resample using T-2 sales volume
                     todayPortfolioTurnOver = (currentTotalSaleVolume - _previousSalesVolume[1]) / currentPortfolioValue;
                 }
@@ -896,7 +896,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Sample assets sales volume
+        /// Sample assets' sales volume
         /// </summary>
         /// <param name="time">Time of the sample</param>
         protected virtual void SampleSalesVolume(DateTime time)
@@ -923,7 +923,7 @@ namespace QuantConnect.Lean.Engine.Results
                 return;
             }
 
-            // Split up our holdings in one enumeration into long and shorts holding values
+            // Split up our holdings in one enumeration into long and short holding values
             // only process those that we hold stock in.
             var shortHoldings = new Dictionary<SecurityType, decimal>();
             var longHoldings = new Dictionary<SecurityType, decimal>();
@@ -983,7 +983,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <param name="time">Time of the sample</param>
         protected virtual void SampleCapacity(DateTime time)
         {
-            // NOP; Used only by BacktestingResultHandler because he owns a CapacityEstimate
+            // NOP; Used only by BacktestingResultHandler because it owns a CapacityEstimate
         }
 
         /// <summary>
@@ -991,7 +991,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         /// <param name="chartName">String chart name to place the sample.</param>
         /// <param name="seriesName">Series name for the chart.</param>
-        /// <param name="seriesIndex">Series chart index - which chart should this series belong</param>
+        /// <param name="seriesIndex">Series chart index - which chart should this series belong to</param>
         /// <param name="seriesType">Series type for the chart.</param>
         /// <param name="value">Value for the chart sample.</param>
         /// <param name="unit">Unit for the chart axis</param>
@@ -1390,7 +1390,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Save an algorithm message to the log store. Uses a different timestamped method of adding messaging to interweve debug and logging messages.
+        /// Save an algorithm message to the log store. Uses a different timestamped method of adding messaging to interweave debug and logging messages.
         /// </summary>
         /// <param name="message">String message to store</param>
         protected virtual void AddToLogStore(string message)

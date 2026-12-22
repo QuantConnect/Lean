@@ -16,7 +16,7 @@ from Selection.FundamentalUniverseSelectionModel import FundamentalUniverseSelec
 
 class EmaCrossUniverseSelectionModel(FundamentalUniverseSelectionModel):
     '''Provides an implementation of FundamentalUniverseSelectionModel that subscribes to
-    symbols with the larger delta by percentage between the two exponential moving average'''
+    symbols with the larger delta by percentage between the two exponential moving averages'''
 
     def __init__(self,
                  fastPeriod = 100,
@@ -50,11 +50,11 @@ class EmaCrossUniverseSelectionModel(FundamentalUniverseSelectionModel):
             if cf.symbol not in self.averages:
                 self.averages[cf.symbol] = self.SelectionData(cf.symbol, self.fast_period, self.slow_period)
 
-            # grab th SelectionData instance for this symbol
+            # grab the SelectionData instance for this symbol
             avg = self.averages.get(cf.symbol)
 
             # Update returns true when the indicators are ready, so don't accept until they are
-            # and only pick symbols who have their fastPeriod-day ema over their slowPeriod-day ema
+            # and only pick symbols that have their fastPeriod-day ema over their slowPeriod-day ema
             if avg.update(cf.end_time, cf.adjusted_price) and avg.fast > avg.slow * (1 + self.tolerance):
                 filtered.append(avg)
 
@@ -79,7 +79,7 @@ class EmaCrossUniverseSelectionModel(FundamentalUniverseSelectionModel):
         def slow(self):
             return float(self.slow_ema.current.value)
 
-        # computes an object score of how much large the fast is than the slow
+        # computes an objective score of how much larger the fast is than the slow
         @property
         def scaled_delta(self):
             return (self.fast - self.slow) / ((self.fast + self.slow) / 2)

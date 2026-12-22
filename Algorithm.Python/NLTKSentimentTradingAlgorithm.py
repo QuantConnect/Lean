@@ -27,7 +27,7 @@ class NLTKSentimentTradingAlgorithm(QCAlgorithm):
         self.text = self.get_text() # Get custom text data for creating trading signals
         self._symbols = [spy.symbol] # This can be extended to multiple symbols
 
-        # for what extra models needed to download, please use code nltk.download()
+        # for what extra models need to be downloaded, please use code nltk.download()
         nltk.download('punkt')
         self.schedule.on(self.date_rules.every_day("SPY"), self.time_rules.after_market_open("SPY", 30), self.trade)
 

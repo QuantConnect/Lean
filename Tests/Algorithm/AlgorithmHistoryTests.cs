@@ -2698,21 +2698,21 @@ tick = Tick
                 // No symbol, date range
                 // TODO: to be implemented
 
-                // Single symbols, time span
+                // Single symbol, time span
                 var tradeBarHistoryResults = dataMappingModes
                      .Select(mappingMode => algorithm.History(symbol, timeSpan, resolution, dataMappingMode: mappingMode).ToList())
                      .ToList();
                 AssertFuturesHistoryWithDifferentMappingModesResults(tradeBarHistoryResults, symbol, expectedHistoryCount, resolution,
                     expectedMappingDates);
 
-                // Single symbols, periods
+                // Single symbol, periods
                 tradeBarHistoryResults = dataMappingModes
                      .Select(mappingMode => algorithm.History(symbol, periods, resolution, dataMappingMode: mappingMode).ToList())
                      .ToList();
                 AssertFuturesHistoryWithDifferentMappingModesResults(tradeBarHistoryResults, symbol, expectedHistoryCount, resolution,
                     expectedMappingDates);
 
-                // Single symbols, date range
+                // Single symbol, date range
                 tradeBarHistoryResults = dataMappingModes
                      .Select(mappingMode => algorithm.History(symbol, start, end, resolution, dataMappingMode: mappingMode).ToList())
                      .ToList();
@@ -2809,19 +2809,19 @@ tradeBar = TradeBar
                     using var pySymbols = new PyList(new[] { pySymbol });
                     using var pyTradeBar = testModule.GetAttr("tradeBar");
 
-                    // Single symbols, time span
+                    // Single symbol, time span
                     var historyResults = dataMappingModes
                         .Select(mappingMode => algorithm.History(pySymbol, timeSpan, resolution, dataMappingMode: mappingMode))
                         .ToList();
                     AssertFuturesHistoryWithDifferentMappingModesResults(historyResults, symbol, expectedHistoryCount);
 
-                    // Single symbols, periods
+                    // Single symbol, periods
                     historyResults = dataMappingModes
                         .Select(mappingMode => algorithm.History(pySymbol, periods, resolution, dataMappingMode: mappingMode))
                         .ToList();
                     AssertFuturesHistoryWithDifferentMappingModesResults(historyResults, symbol, expectedHistoryCount);
 
-                    // Single symbols, date range
+                    // Single symbol, date range
                     historyResults = dataMappingModes
                         .Select(mappingMode => algorithm.History(pySymbol, start, end, resolution, dataMappingMode: mappingMode))
                         .ToList();
@@ -2941,19 +2941,19 @@ tradeBar = TradeBar
                 // No symbol, date range
                 // TODO: to be implemented
 
-                // Single symbols, time span
+                // Single symbol, time span
                 var tradeBarHistoryResults = dataNormalizationModes
                      .Select(normalizationMode => algorithm.History(symbol, timeSpan, resolution, dataNormalizationMode: normalizationMode).ToList())
                      .ToList();
                 AssertHistoryWithDifferentNormalizationModesResults(tradeBarHistoryResults, symbol, expectedHistoryCount, resolution);
 
-                // Single symbols, periods
+                // Single symbol, periods
                 tradeBarHistoryResults = dataNormalizationModes
                      .Select(normalizationMode => algorithm.History(symbol, periods, resolution, dataNormalizationMode: normalizationMode).ToList())
                      .ToList();
                 AssertHistoryWithDifferentNormalizationModesResults(tradeBarHistoryResults, symbol, expectedHistoryCount, resolution);
 
-                // Single symbols, date range
+                // Single symbol, date range
                 tradeBarHistoryResults = dataNormalizationModes
                      .Select(normalizationMode => algorithm.History(symbol, start, end, resolution,
                         dataNormalizationMode: normalizationMode).ToList())
@@ -3050,19 +3050,19 @@ tradeBar = TradeBar
                     using var pySymbols = new PyList(new[] { pySymbol });
                     using var pyTradeBar = testModule.GetAttr("tradeBar");
 
-                    // Single symbols, time span
+                    // Single symbol, time span
                     var historyResults = dataNormalizationModes
                         .Select(normalizationMode => algorithm.History(pySymbol, timeSpan, resolution, dataNormalizationMode: normalizationMode))
                         .ToList();
                     AssertHistoryWithDifferentNormalizationModesResults(historyResults, symbol, expectedHistoryCount);
 
-                    // Single symbols, periods
+                    // Single symbol, periods
                     historyResults = dataNormalizationModes
                         .Select(normalizationMode => algorithm.History(pySymbol, periods, resolution, dataNormalizationMode: normalizationMode))
                         .ToList();
                     AssertHistoryWithDifferentNormalizationModesResults(historyResults, symbol, expectedHistoryCount);
 
-                    // Single symbols, date range
+                    // Single symbol, date range
                     historyResults = dataNormalizationModes
                         .Select(normalizationMode => algorithm.History(pySymbol, start, end, resolution, dataNormalizationMode: normalizationMode))
                         .ToList();
@@ -3166,7 +3166,7 @@ tradeBar = TradeBar
             var symbol = algorithm.AddFuture(Futures.Indices.SP500EMini, fillForward: true).Symbol;
 
             var timeSpan = end - start;
-            // We are lacking minute data for the contract used for offset=2 on the request start date computed minute when using periods,
+            // We are lacking minute data for the contract used for offset=2 on the request start date computed when using periods,
             // So we use a slightly larger number of periods to compensate for that.
             var periods = resolution != Resolution.Minute ? expectedHistoryCount : (int)(expectedHistoryCount * 1.001);
             var offsets = new[] { 0, 1, 2 };
@@ -3188,19 +3188,19 @@ tradeBar = TradeBar
                 // No symbol, date range
                 // TODO: to be implemented
 
-                // Single symbols, time span
+                // Single symbol, time span
                 var tradeBarHistoryResults = offsets
                      .Select(offset => algorithm.History(symbol, timeSpan, resolution, contractDepthOffset: offset).ToList())
                      .ToList();
                 AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(tradeBarHistoryResults, symbol, expectedHistoryCount, resolution);
 
-                // Single symbols, periods
+                // Single symbol, periods
                 tradeBarHistoryResults = offsets
                      .Select(offset => algorithm.History(symbol, periods, resolution, contractDepthOffset: offset).ToList())
                      .ToList();
                 AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(tradeBarHistoryResults, symbol, expectedHistoryCount, resolution);
 
-                // Single symbols, date range
+                // Single symbol, date range
                 tradeBarHistoryResults = offsets
                      .Select(offset => algorithm.History(symbol, start, end, resolution, contractDepthOffset: offset).ToList())
                      .ToList();
@@ -3289,19 +3289,19 @@ tradeBar = TradeBar
                     using var pySymbols = new PyList(new[] { pySymbol });
                     using var pyTradeBar = testModule.GetAttr("tradeBar");
 
-                    // Single symbols, time span
+                    // Single symbol, time span
                     var historyResults = offsets
                         .Select(offset => algorithm.History(pySymbol, timeSpan, resolution, contractDepthOffset: offset))
                         .ToList();
                     AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(historyResults, symbol, expectedHistoryCount);
 
-                    // Single symbols, periods
+                    // Single symbol, periods
                     historyResults = offsets
                         .Select(offset => algorithm.History(pySymbol, periods, resolution, contractDepthOffset: offset))
                         .ToList();
                     AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(historyResults, symbol, expectedHistoryCount);
 
-                    // Single symbols, date range
+                    // Single symbol, date range
                     historyResults = offsets
                         .Select(offset => algorithm.History(pySymbol, start, end, resolution, contractDepthOffset: offset))
                         .ToList();
@@ -4361,7 +4361,7 @@ def get_history(algorithm, symbol):
                         Value = Convert.ToDecimal(csv[2], CultureInfo.InvariantCulture),
                     };
 
-                    // Let's limit the amount of data we fetch per date to limit tests duration,
+                    // Let's limit the amount of data we fetch per date to limit tests' duration,
                     // especially when converting to dataframes
                     if (date == _currentDate)
                     {
@@ -4956,7 +4956,7 @@ def get_history(algorithm, symbol):
 
         private static Dictionary<string, T> GetDataFrameDictionary<T>(PyObject dict)
         {
-            // Using PyObject because our data frames use our PandasColunm class to wrap strings
+            // Using PyObject because our data frames use our PandasColumn class to wrap strings
             return dict.ConvertToDictionary<PyObject, T>().ToDictionary(
                 kvp =>
                 {
@@ -4970,7 +4970,7 @@ def get_history(algorithm, symbol):
         #region Fill-forwarded history assertions
 
         /// <summary>
-        /// Asserts that fill forwarded history results has data for every period in the requested time span
+        /// Asserts that fill forwarded history results have data for every period in the requested time span
         /// </summary>
         private static void AssertFillForwardedHistoryTimes(Symbol symbol, List<DateTime> times, TimeSpan period)
         {
@@ -5092,7 +5092,7 @@ def get_history(algorithm, symbol):
         #region History with extended market assertions
 
         /// <summary>
-        /// Asserts that history with/without extended market results has data for regular hour segments and extended market segments, respectively.
+        /// Asserts that history with/without extended market results have data for regular hour segments and extended market segments, respectively.
         /// </summary>
         private static void AssertExtendedMarketHistoryTimes(Symbol symbol, List<DateTime> times, bool extendedMarket)
         {
@@ -5122,7 +5122,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that history with/without extended market results has data for regular hour segments and extended market segments, respectively.
+        /// Asserts that history with/without extended market results have data for regular hour segments and extended market segments, respectively.
         /// </summary>
         private static void AssertExtendedMarketHistoryResultsData(List<BaseData> history, bool extendedMarket, Resolution resolution,
             Symbol expectedSymbol)
@@ -5134,7 +5134,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that history with/without extended market results has data for regular hour segments and extended market segments, respectively.
+        /// Asserts that history with/without extended market results have data for regular hour segments and extended market segments, respectively.
         /// </summary>
         private static void AssertExtendedMarketHistoryResultsData(List<Slice> history, bool extendedMarket, Resolution resolution,
             Symbol expectedSymbol)
@@ -5224,8 +5224,8 @@ def get_history(algorithm, symbol):
         #region History with different data mapping modes assertions
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data mapping mode, each has its expected mapping date, that is,
-        /// the date when underlying symbol change due to contract expiration.
+        /// Asserts that for a list of history results, one for each different data mapping mode, each has its expected mapping date, that is,
+        /// the date when underlying symbol changes due to contract expiration.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentMappingModesResults(List<List<TradeBar>> historyResults, Symbol expectedSymbol,
             int expectedHistoryCount, Resolution resolution, List<DateTime> expectedMappingDates)
@@ -5264,7 +5264,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data mapping mode, each has its expected mapping date.
+        /// Asserts that for a list of history results, one for each different data mapping mode, each has its expected mapping date.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentMappingModesResults(List<List<Slice>> historyResults, Symbol expectedSymbol,
             int expectedHistoryCount, Resolution resolution, List<DateTime> expectedMappingDates)
@@ -5274,7 +5274,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data mapping mode, each has its expected mapping date.
+        /// Asserts that for a list of history results, one for each different data mapping mode, each has its expected mapping date.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentMappingModesResults(List<List<DataDictionary<TradeBar>>> historyResults,
             Symbol expectedSymbol, int expectedHistoryCount, Resolution resolution, List<DateTime> expectedMappingDates)
@@ -5284,7 +5284,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that for a list of Python history results, one for a different data mapping mode,
+        /// Asserts that for a list of Python history results, one for each different data mapping mode,
         /// the result counts are the same and contain different prices.
         /// In the data frames we don't have access to the actual mapping dates, so we cannot do the same checks we do for C# in
         /// <see cref="AssertFuturesHistoryWithDifferentMappingModesResults(List{List{TradeBar}}, Symbol, int, Resolution, List{DateTime})"/>.
@@ -5309,7 +5309,7 @@ def get_history(algorithm, symbol):
         #region History with different data normalization modes assertions
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data normalization mode, prices are different for each time.
+        /// Asserts that for a list of history results, one for each different data normalization mode, prices are different for each time.
         /// </summary>
         private static void AssertHistoryWithDifferentNormalizationModesResults(List<List<TradeBar>> historyResults, Symbol expectedSymbol,
             int expectedHistoryCount, Resolution resolution)
@@ -5330,7 +5330,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data normalization mode, prices are different for each time.
+        /// Asserts that for a list of history results, one for each different data normalization mode, prices are different for each time.
         /// </summary>
         private static void AssertHistoryWithDifferentNormalizationModesResults(List<List<Slice>> historyResults, Symbol expectedSymbol,
             int expectedHistoryCount, Resolution resolution)
@@ -5340,7 +5340,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data normalization mode, prices are different for each time.
+        /// Asserts that for a list of history results, one for each different data normalization mode, prices are different for each time.
         /// </summary>
         private static void AssertHistoryWithDifferentNormalizationModesResults(List<List<DataDictionary<TradeBar>>> historyResults,
             Symbol expectedSymbol, int expectedHistoryCount, Resolution resolution)
@@ -5350,7 +5350,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that for a list of history results, one for a different data normalization mode, prices are different for each time.
+        /// Asserts that for a list of history results, one for each different data normalization mode, prices are different for each time.
         /// </summary>
         private static void AssertHistoryWithDifferentNormalizationModesResults(List<PyObject> historyResults, Symbol expectedSymbol,
             int expectedHistoryCount)
@@ -5364,7 +5364,7 @@ def get_history(algorithm, symbol):
         #region History with different contract depth offsets assertions
 
         /// <summary>
-        /// Asserts that history request with different contract depth offsets results have the expected mapped symbol depending on the offset used.
+        /// Asserts that history requests with different contract depth offsets have the expected mapped symbol depending on the offset used.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(List<List<BaseData>> historyResults,
             Symbol expectedSymbol, int expectedHistoryCount, Resolution resolution)
@@ -5397,7 +5397,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that history request with different contract depth offsets results have the expected mapped symbol depending on the offset used.
+        /// Asserts that history requests with different contract depth offsets have the expected mapped symbol depending on the offset used.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(List<List<TradeBar>> historyResults,
             Symbol expectedSymbol, int expectedHistoryCount, Resolution resolution)
@@ -5408,7 +5408,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that history request with different contract depth offsets results have the expected mapped symbol depending on the offset used.
+        /// Asserts that history requests with different contract depth offsets have the expected mapped symbol depending on the offset used.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(List<List<Slice>> historyResults,
             Symbol expectedSymbol, int expectedHistoryCount, Resolution resolution)
@@ -5419,7 +5419,7 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that history request with different contract depth offsets results have the expected mapped symbol depending on the offset used.
+        /// Asserts that history requests with different contract depth offsets have the expected mapped symbol depending on the offset used.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(List<List<DataDictionary<TradeBar>>> historyResults,
             Symbol expectedSymbol, int expectedHistoryCount, Resolution resolution)
@@ -5430,8 +5430,8 @@ def get_history(algorithm, symbol):
         }
 
         /// <summary>
-        /// Asserts that history request with different contract depth offsets results have the expected mapped symbol depending on the offset used.
-        /// In the data frames we don't have access to the underylings, so we cannot do the same checks we do for C# in
+        /// Asserts that history requests with different contract depth offsets have the expected mapped symbol depending on the offset used.
+        /// In the data frames we don't have access to the underlyings, so we cannot do the same checks we do for C# in
         /// <see cref="AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(List{List{BaseData}}, Symbol, int, Resolution)"/>.
         /// </summary>
         private static void AssertFuturesHistoryWithDifferentContractDepthOffsetsResults(List<PyObject> historyResults,

@@ -63,7 +63,7 @@ namespace QuantConnect.Util
             var dllDirectoryString = Config.Get("composer-dll-directory");
             if (string.IsNullOrWhiteSpace(dllDirectoryString))
             {
-                // Check our appdomain directory for QC Dll's, for most cases this will be true and fine to use
+                // Check our appdomain directory for QC Dlls, for most cases this will be true and fine to use
                 if (!string.IsNullOrEmpty(AppDomain.CurrentDomain.BaseDirectory) && Directory.EnumerateFiles(AppDomain.CurrentDomain.BaseDirectory, "QuantConnect.*.dll").Any())
                 {
                     dllDirectoryString = AppDomain.CurrentDomain.BaseDirectory;
@@ -194,7 +194,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Extension method to searches the composition container for an export that has a matching type name. This function
+        /// Extension method to search the composition container for an export that has a matching type name. This function
         /// will first try to match on Type.AssemblyQualifiedName, then Type.FullName, and finally on Type.Name
         ///
         /// This method will not throw if multiple types are found matching the name, it will just return the first one it finds.

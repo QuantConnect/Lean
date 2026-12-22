@@ -29,7 +29,7 @@ namespace QuantConnect.Orders.OptionExercise
         /// <summary>
         /// Default option exercise model for the basic equity/index option security class.
         /// </summary>
-        /// <param name="option">Option we're trading this order</param>
+        /// <param name="option">Option we're trading with this order</param>
         /// <param name="order">Order to update</param>
         public virtual IEnumerable<OrderEvent> OptionExercise(Option option, OptionExerciseOrder order)
         {

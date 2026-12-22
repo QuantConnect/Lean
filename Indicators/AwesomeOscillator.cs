@@ -29,12 +29,12 @@ namespace QuantConnect.Indicators
     public class AwesomeOscillator : BarIndicator, IIndicatorWarmUpPeriodProvider
     {
         /// <summary>
-        /// Gets the indicators slow period moving average.
+        /// Gets the indicator's slow period moving average.
         /// </summary>
         public IndicatorBase<IndicatorDataPoint> SlowAo { get; }
 
         /// <summary>
-        /// Gets the indicators fast period moving average.
+        /// Gets the indicator's fast period moving average.
         /// </summary>
         public IndicatorBase<IndicatorDataPoint> FastAo { get; }
 

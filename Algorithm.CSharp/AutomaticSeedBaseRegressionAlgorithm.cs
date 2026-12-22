@@ -24,7 +24,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting that security are automatically seeded by default
+    /// Regression algorithm asserting that securities are automatically seeded by default
     /// </summary>
     public abstract class AutomaticSeedBaseRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

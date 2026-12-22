@@ -40,7 +40,7 @@ namespace QuantConnect.Data.Shortable
         /// </summary>
         /// <param name="symbol">Symbol to lookup fee rate</param>
         /// <param name="localTime">Time of the algorithm</param>
-        /// <returns>zero indicating that it is does have borrowing costs</returns>
+        /// <returns>zero indicating that it does not have borrowing costs</returns>
         public decimal FeeRate(Symbol symbol, DateTime localTime)
         {
             return InvokeMethod<decimal>(nameof(FeeRate), symbol, localTime);
@@ -52,7 +52,7 @@ namespace QuantConnect.Data.Shortable
         /// </summary>
         /// <param name="symbol">Symbol to lookup rebate rate</param>
         /// <param name="localTime">Time of the algorithm</param>
-        /// <returns>zero indicating that it is does have borrowing costs</returns>
+        /// <returns>zero indicating that it does not have borrowing costs</returns>
         public decimal RebateRate(Symbol symbol, DateTime localTime)
         {
             return InvokeMethod<decimal>(nameof(RebateRate), symbol, localTime);

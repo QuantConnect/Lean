@@ -80,7 +80,7 @@ class DualThrustAlphaModel(AlphaModel):
                 from the standard resolution - 1m 1h etc. - we need to pass these parameters along
                 with proper data resolution'''
 
-        # coefficient that used to determine upper and lower borders of a breakout channel
+        # coefficient that is used to determine upper and lower borders of a breakout channel
         self.k1 = k1
         self.k2 = k2
 
@@ -109,14 +109,14 @@ class DualThrustAlphaModel(AlphaModel):
 
             # buying condition
             # - (1) price is above upper line
-            # - (2) and we are not long. this is a first time we crossed the line lately
+            # - (2) and we are not long. this is the first time we crossed the line lately
             if price > symbol_data.upper_line and not holding.is_long:
                 insight_close_time_utc = algorithm.utc_time + self.period
                 insights.append(Insight.price(symbol, insight_close_time_utc, InsightDirection.UP))
 
             # selling condition
-            # - (1) price is lower that lower line
-            # - (2) and we are not short. this is a first time we crossed the line lately
+            # - (1) price is lower than lower line
+            # - (2) and we are not short. this is the first time we crossed the line lately
             if price < symbol_data.lower_line and not holding.is_short:
                 insight_close_time_utc = algorithm.utc_time + self.period
                 insights.append(Insight.price(symbol, insight_close_time_utc, InsightDirection.DOWN))

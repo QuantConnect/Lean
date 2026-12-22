@@ -177,7 +177,7 @@ namespace QuantConnect.Securities
         /// Rules:
         ///     Don't cache fill forward data.
         ///     Always return the last observation.
-        ///     If two consecutive data has the same time stamp and one is Quotebars and the other Tradebar, prioritize the Quotebar.
+        ///     If two consecutive data have the same time stamp and one is Quotebar and the other Tradebar, prioritize the Quotebar.
         /// </summary>
         public void AddData(BaseData data)
         {
@@ -219,7 +219,7 @@ namespace QuantConnect.Securities
 
             var isDefaultDataType = SubscriptionManager.IsDefaultDataType(data);
 
-            // don't set _lastData if receive quotebar then tradebar w/ same end time. this
+            // don't set _lastData if we receive quotebar then tradebar w/ same end time. this
             // was implemented to grant preference towards using quote data in the fill
             // models and provide a level of determinism on the values exposed via the cache.
             if ((_lastData == null
@@ -325,7 +325,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Helper method to update the open interest cache property from a chain universe data point,
-        /// which carries the contracts daily open interest
+        /// which carries the contract's daily open interest
         /// </summary>
         /// <remarks>The chain universe data is skipped if a more recent open interest value was already received,
         /// for example in live trading, where the open interest ticks of the day arrive before the previous

@@ -23,7 +23,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// This algorithm asserts that the minimum order size is respected at the moment of
-    /// place an order or update an order
+    /// placing an order or updating an order
     /// </summary>
     public class MinimumOrderSizeRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

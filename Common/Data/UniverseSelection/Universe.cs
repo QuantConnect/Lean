@@ -30,7 +30,7 @@ namespace QuantConnect.Data.UniverseSelection
     public abstract class Universe : IDisposable
     {
         /// <summary>
-        /// Used to round the members time in universe <see cref="CanRemoveMember"/>, this is
+        /// Used to round the member's time in universe <see cref="CanRemoveMember"/>, this is
         /// done because we can not guarantee exact selection time in live mode, see GH issue 3287
         /// </summary>
         private TimeSpan? _minimumTimeInUniverseRoundingInterval;

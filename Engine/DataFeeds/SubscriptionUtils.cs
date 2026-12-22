@@ -61,8 +61,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Setups a new <see cref="Subscription"/> which will consume a blocking <see cref="EnqueueableEnumerator{T}"/>
-        /// that will be feed by a worker task
+        /// Sets up a new <see cref="Subscription"/> which will consume a blocking <see cref="EnqueueableEnumerator{T}"/>
+        /// that will be fed by a worker task
         /// </summary>
         /// <param name="request">The subscription data request</param>
         /// <param name="enumerator">The data enumerator stack</param>
@@ -131,7 +131,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Setups a worker task to enumerate the given enumerator, feeding a blocking <see cref="EnqueueableEnumerator{T}"/> which is returned.
+        /// Sets up a worker task to enumerate the given enumerator, feeding a blocking <see cref="EnqueueableEnumerator{T}"/> which is returned.
         /// Useful for enumerators which perform blocking IO, like the live warmup enumerators performing history requests, so that they run
         /// concurrently on the workers instead of sequentially driven by the consuming thread, which will only block until the next data
         /// point of each enumerator is available
@@ -147,7 +147,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Setups a worker task to enumerate the given enumerator, processing each data point and feeding the given enumerator
+        /// Sets up a worker task to enumerate the given enumerator, processing each data point and feeding the given enumerator
         /// </summary>
         /// <param name="endOnNullDataPoint">When true, a null data point is taken as the enumerator having ended, since in live mode
         /// enumerators will return true with a null current value when they have no more data. Else null data points are forwarded</param>

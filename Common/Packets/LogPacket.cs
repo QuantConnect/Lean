@@ -24,7 +24,7 @@ namespace QuantConnect.Packets
     public class LogPacket : Packet
     {
         /// <summary>
-        /// Log message to the users console:
+        /// Log message to the user's console:
         /// </summary>
         public string Message { get; set; }
 

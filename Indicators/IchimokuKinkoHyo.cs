@@ -162,7 +162,7 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Returns true if all of the sub-components of the Ichimoku indicator is ready
+        /// Returns true if all of the sub-components of the Ichimoku indicator are ready
         /// </summary>
         public override bool IsReady => Tenkan.IsReady && Kijun.IsReady && SenkouA.IsReady && SenkouB.IsReady;
 

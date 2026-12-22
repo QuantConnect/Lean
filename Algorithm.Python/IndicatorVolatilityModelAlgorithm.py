@@ -50,7 +50,7 @@ class IndicatorVolatilityModelAlgorithm(QCAlgorithm):
         if slice.splits.contains_key(self._aapl) or slice.dividends.contains_key(self._aapl):
             self._splits_and_dividends_count += 1
 
-            # On a split or dividend event, we need to reset and warm the indicator up as Lean does to BaseVolatilityModel's
+            # On a split or dividend event, we need to reset and warm the indicator up as Lean does to BaseVolatilityModels
             # to avoid big jumps in volatility due to price discontinuities
             self._indicator.reset()
             equity = self.securities[self._aapl]
@@ -70,7 +70,7 @@ class IndicatorVolatilityModelAlgorithm(QCAlgorithm):
         self._volatility_checked = True
 
         # This is expected only in this case, 0.05 is not a magical number of any kind.
-        # Just making sure we don't get big jumps on volatility
+        # Just making sure we don't get big jumps in volatility
         volatility = self.securities[self._aapl].volatility_model.volatility
         if volatility <= 0 or volatility > 0.05:
             raise RegressionTestException(

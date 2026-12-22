@@ -35,7 +35,7 @@ namespace QuantConnect.Algorithm.CSharp
         private DateTime _lastDateLog;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -68,7 +68,7 @@ namespace QuantConnect.Algorithm.CSharp
                     Log($"SymbolChanged event: {changedEvent}");
 
                     var currentExpiration = changedEvent.Symbol.Underlying.ID.Date;
-                    // +4 months cause we are actually using the back month, es is quarterly contract
+                    // +4 months cause we are actually using the back month, es is a quarterly contract
                     var frontMonthExpiration = FuturesExpiryFunctions.FuturesExpiryFunction(_continuousContract.Symbol)(Time.AddMonths(1 + 4));
 
                     if (currentExpiration != frontMonthExpiration.Date)

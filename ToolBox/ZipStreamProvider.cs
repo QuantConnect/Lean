@@ -29,7 +29,7 @@ namespace QuantConnect.ToolBox
         private readonly Dictionary<string, ZipFile> _zipFiles = new Dictionary<string, ZipFile>();
 
         /// <summary>
-        /// Opens the specified source as read to be consumed stream
+        /// Opens the specified source as a ready to be consumed stream
         /// </summary>
         /// <param name="source">The source file to be opened</param>
         /// <returns>The stream representing the specified source</returns>

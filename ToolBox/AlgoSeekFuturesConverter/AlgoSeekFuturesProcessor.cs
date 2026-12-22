@@ -95,7 +95,7 @@ namespace QuantConnect.ToolBox.AlgoSeekFuturesConverter
 
         /// <summary>
         /// Type of this futures processor.
-        /// ASOP's are grouped trade type for file writing.
+        /// ASOPs are grouped by trade type for file writing.
         /// </summary>
         public TickType TickType
         {
@@ -112,7 +112,7 @@ namespace QuantConnect.ToolBox.AlgoSeekFuturesConverter
         }
 
         /// <summary>
-        /// Create a new AlgoSeekFuturesProcessor for enquing consolidated bars and flushing them to disk
+        /// Create a new AlgoSeekFuturesProcessor for enqueuing consolidated bars and flushing them to disk
         /// </summary>
         /// <param name="symbol">Symbol for the processor</param>
         /// <param name="date">Reference date for the processor</param>
@@ -199,10 +199,10 @@ namespace QuantConnect.ToolBox.AlgoSeekFuturesConverter
         /// Write the in memory queues to the disk.
         /// </summary>
         /// <param name="frontierTime">Current foremost tick time</param>
-        /// <param name="finalFlush">Indicates is this is the final push to disk at the end of the data</param>
+        /// <param name="finalFlush">Indicates if this is the final push to disk at the end of the data</param>
         public void FlushBuffer(DateTime frontierTime, bool finalFlush)
         {
-            //Force the consolidation if time has past the bar
+            //Force the consolidation if time has passed the bar
             _consolidator.Scan(frontierTime);
 
             // If this is the final packet dump it to the queue

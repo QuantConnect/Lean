@@ -19,7 +19,7 @@ namespace QuantConnect.Indicators
 {
     /// <summary>
     /// Represents the  Relative Strength Index (RSI) developed by K. Welles Wilder.
-    /// You can optionally specified a different moving average type to be used in the computation
+    /// You can optionally specify a different moving average type to be used in the computation
     /// </summary>
     public class RelativeStrengthIndex : Indicator, IIndicatorWarmUpPeriodProvider
     {

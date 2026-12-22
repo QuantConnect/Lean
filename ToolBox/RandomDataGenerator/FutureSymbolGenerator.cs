@@ -21,8 +21,8 @@ using QuantConnect.Securities.Future;
 namespace QuantConnect.ToolBox.RandomDataGenerator
 {
     /// <summary>
-    /// Generates a new random future <see cref="Symbol"/>. The generates future contract Symbol will have an
-    /// expiry between the specified time range.
+    /// Generates a new random future <see cref="Symbol"/>. The generated future contract Symbol will have an
+    /// expiry within the specified time range.
     /// </summary>
     public class FutureSymbolGenerator : BaseSymbolGenerator
     {
@@ -39,7 +39,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         }
 
         /// <summary>
-        /// Generates a new random future <see cref="Symbol"/>. The generates future contract Symbol will have an
+        /// Generates a new random future <see cref="Symbol"/>. The generated future contract Symbol will have an
         /// expiry between the specified minExpiry and maxExpiry.
         /// </summary>
         /// <param name="ticker">Optionally can provide a ticker that should be used</param>

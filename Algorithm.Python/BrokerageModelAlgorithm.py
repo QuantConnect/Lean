@@ -28,7 +28,7 @@ class BrokerageModelAlgorithm(QCAlgorithm):
         self.set_end_date(2013,10,11)     # Set End Date
         self.add_equity("SPY", Resolution.SECOND)
         
-        # there's two ways to set your brokerage model. The easiest would be to call
+        # there are two ways to set your brokerage model. The easiest would be to call
         # self.set_brokerage_model( BrokerageName ) # BrokerageName is an enum
         # self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE)
         # self.set_brokerage_model(BrokerageName.DEFAULT)

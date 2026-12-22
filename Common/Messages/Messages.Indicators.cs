@@ -31,7 +31,7 @@ namespace QuantConnect
         public static class IndicatorDataPoint
         {
             /// <summary>
-            /// Returns a string message saying the given type is invalid for certain object
+            /// Returns a string message saying the given type is invalid for a certain object
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string InvalidObjectTypeToCompareTo(Type type)
@@ -64,7 +64,7 @@ namespace QuantConnect
         public static class RollingWindow
         {
             /// <summary>
-            /// String message saying the rolling windows must have size of at least 1
+            /// String message saying the rolling windows must have a size of at least 1
             /// </summary>
             public static string InvalidSize(int minimumSize) => $"RollingWindow must have size of at least {minimumSize}.";
 

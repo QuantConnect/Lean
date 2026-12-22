@@ -454,7 +454,7 @@ namespace QuantConnect.Tests.Algorithm
         {
             // Adds an option contract containing an underlying future contract.
             // We test to make sure that the security returned is a specific option
-            // contract and with the future as the underlying.
+            // contract with the future as the underlying.
             var algo = new QCAlgorithm();
             algo.SubscriptionManager.SetDataManager(new DataManagerStub(algo));
 

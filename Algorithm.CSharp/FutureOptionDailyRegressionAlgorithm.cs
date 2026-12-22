@@ -92,7 +92,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Ran at the end of the algorithm to ensure the algorithm has no holdings
+        /// Run at the end of the algorithm to ensure the algorithm has no holdings
         /// </summary>
         /// <exception cref="RegressionTestException">The algorithm has holdings</exception>
         public override void OnEndOfAlgorithm()

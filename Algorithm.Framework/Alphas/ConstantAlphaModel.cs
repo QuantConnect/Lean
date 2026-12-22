@@ -41,7 +41,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         /// </summary>
         /// <param name="type">The type of insight</param>
         /// <param name="direction">The direction of the insight</param>
-        /// <param name="period">The period over which the insight with come to fruition</param>
+        /// <param name="period">The period over which the insight will come to fruition</param>
         /// <param name="magnitude">The predicted change in magnitude as a +- percentage</param>
         /// <param name="confidence">The confidence in the insight</param>
         /// <param name="weight">The portfolio weight of the insights</param>
@@ -94,7 +94,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -118,7 +118,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         {
             if (symbol.IsCanonical())
             {
-                // canonical futures & options are none tradable
+                // canonical futures & options are non-tradable
                 return false;
             }
             DateTime generatedTimeUtc;

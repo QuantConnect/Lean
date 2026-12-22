@@ -85,7 +85,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             Assert.AreEqual(OrderStatus.Filled, fill.Status);
         }
 
-        // A hour/daily market order resting before the bar opened fills at the bar open; one placed during the bar
+        // An hour/daily market order resting before the bar opened fills at the bar open; one placed during the bar
         // fills at the current (close) price.
         [TestCase(-30, 100.0)]  // placed before the bar opened -> bar open
         [TestCase(30, 102.3)]   // placed during the bar -> current/close

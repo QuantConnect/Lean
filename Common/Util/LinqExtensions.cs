@@ -135,7 +135,7 @@ namespace QuantConnect.Util
         /// <param name="list">The list to be searched.</param>
         /// <param name="value">The value to search for.</param>
         /// <param name="comparer">The comparer that is used to compare the value with the list items.</param>
-        /// <returns>The index of the item if found, otherwise the bitwise complement where the value should be per MSDN specs</returns>
+        /// <returns>The index of the item if found, otherwise the bitwise complement of where the value should be per MSDN specs</returns>
         public static int BinarySearch<TItem, TSearch>(this IList<TItem> list, TSearch value, Func<TSearch, TItem, int> comparer)
         {
             if (list == null)
@@ -177,7 +177,7 @@ namespace QuantConnect.Util
         /// <typeparam name="TItem">The type of the item.</typeparam>
         /// <param name="list">The list to be searched.</param>
         /// <param name="value">The value to search for.</param>
-        /// <returns>The index of the item if found, otherwise the bitwise complement where the value should be per MSDN specs</returns>
+        /// <returns>The index of the item if found, otherwise the bitwise complement of where the value should be per MSDN specs</returns>
         public static int BinarySearch<TItem>(this IList<TItem> list, TItem value)
         {
             return BinarySearch(list, value, Comparer<TItem>.Default);
@@ -190,7 +190,7 @@ namespace QuantConnect.Util
         /// <param name="list">The list to be searched.</param>
         /// <param name="value">The value to search for.</param>
         /// <param name="comparer">The comparer that is used to compare the value with the list items.</param>
-        /// <returns>The index of the item if found, otherwise the bitwise complement where the value should be per MSDN specs</returns>
+        /// <returns>The index of the item if found, otherwise the bitwise complement of where the value should be per MSDN specs</returns>
         public static int BinarySearch<TItem>(this IList<TItem> list, TItem value, IComparer<TItem> comparer)
         {
             return list.BinarySearch(value, comparer.Compare);
@@ -209,7 +209,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Produces the an enumerable of the range of values between start and end using the specified
+        /// Produces an enumerable of the range of values between start and end using the specified
         /// incrementing function
         /// </summary>
         /// <typeparam name="T">The enumerable item type</typeparam>
@@ -241,7 +241,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Groups adjacent elements of the enumerale using the specified grouper function
+        /// Groups adjacent elements of the enumerable using the specified grouper function
         /// </summary>
         /// <typeparam name="T">The enumerable item type</typeparam>
         /// <param name="enumerable">The source enumerable to be grouped</param>

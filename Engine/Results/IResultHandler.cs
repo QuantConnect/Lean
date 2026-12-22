@@ -46,7 +46,7 @@ namespace QuantConnect.Lean.Engine.Results
 
         /// <summary>
         /// Boolean flag indicating the result handler thread is busy.
-        /// False means it has completely finished and ready to dispose.
+        /// False means it has completely finished and is ready to dispose.
         /// </summary>
         bool IsActive
         {
@@ -91,7 +91,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <summary>
         /// Send a logging message to the log list for storage.
         /// </summary>
-        /// <param name="message">Message we'd in the log.</param>
+        /// <param name="message">Message we'd like in the log.</param>
         void LogMessage(string message);
 
         /// <summary>
@@ -102,7 +102,7 @@ namespace QuantConnect.Lean.Engine.Results
         void ErrorMessage(string error, string stacktrace = "");
 
         /// <summary>
-        /// Send a runtime error message back to the browser highlighted with in red
+        /// Send a runtime error message back to the browser highlighted in red
         /// </summary>
         /// <param name="message">Error message.</param>
         /// <param name="stacktrace">Stacktrace information string</param>
@@ -129,7 +129,7 @@ namespace QuantConnect.Lean.Engine.Results
         void SetAlgorithm(IAlgorithm algorithm, decimal startingPortfolioValue);
 
         /// <summary>
-        /// Send an algorithm status update to the user of the algorithms running state.
+        /// Send an algorithm status update to the user of the algorithm's running state.
         /// </summary>
         /// <param name="status">Status enum of the algorithm.</param>
         /// <param name="message">Optional string message describing reason for status change.</param>

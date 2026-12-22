@@ -72,7 +72,7 @@ namespace QuantConnect.Indicators
             if (Samples == Period)
             {
                 // Calculate the first KAMA
-                // The yesterday price is used here as the previous KAMA.
+                // Yesterday's price is used here as the previous KAMA.
                 _prevKama = window[1].Value;
             }
 

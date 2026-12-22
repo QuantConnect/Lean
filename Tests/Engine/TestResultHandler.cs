@@ -160,7 +160,7 @@ namespace QuantConnect.Tests.Engine
                         Charts[update.Name].Series.Add(series.Name, new Series(series.Name, series.SeriesType, series.Index, series.Unit));
                     }
 
-                    //We already have this record, so just the new samples to the end:
+                    //We already have this record, so just add the new samples to the end:
                     Charts[update.Name].Series[series.Name].Values.AddRange(series.Values);
                 }
             }

@@ -140,7 +140,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             var retries = 0;
             var maxRetries = 5;
 
-            // rate gate will start a timer in the background, so let's avoid it we if don't need it
+            // rate gate will start a timer in the background, so let's avoid it if we don't need it
             _cmeRateGate ??= new RateGate(1, TimeSpan.FromSeconds(0.5));
 
             while (++retries <= maxRetries)
@@ -240,7 +240,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                         var futureOptionExpiry = FuturesOptionsExpiryFunctions.GetFutureOptionExpiryFromFutureExpiry(futureContractSymbol, canonicalOption);
                         var scaledStrikePrice = optionChainEntry.StrikePrice / optionStrikePriceScaleFactor;
 
-                        // Calls and puts share the same strike, create two symbols per each to avoid iterating twice.
+                        // Calls and puts share the same strike, create two symbols for each to avoid iterating twice.
                         symbols.Add(Symbol.CreateOption(
                             futureContractSymbol,
                             futureContractSymbol.ID.Market,

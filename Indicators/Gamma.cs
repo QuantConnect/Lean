@@ -21,7 +21,7 @@ using QuantConnect.Data;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Option Gamma indicator that calculate the gamma of an option
+    /// Option Gamma indicator that calculates the gamma of an option
     /// </summary>
     /// <remarks>derivative of option price change relative to $1 underlying changes</remarks>
     public class Gamma : OptionGreeksIndicatorBase

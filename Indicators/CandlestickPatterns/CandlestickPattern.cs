@@ -137,7 +137,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
         /// Returns the average range of the previous candles
         /// </summary>
         /// <param name="type">The type of setting to use</param>
-        /// <param name="sum">The sum of the previous candles ranges</param>
+        /// <param name="sum">The sum of the previous candles' ranges</param>
         /// <param name="tradeBar">The input candle</param>
         protected static decimal GetCandleAverage(CandleSettingType type, decimal sum, IBaseDataBar tradeBar)
         {

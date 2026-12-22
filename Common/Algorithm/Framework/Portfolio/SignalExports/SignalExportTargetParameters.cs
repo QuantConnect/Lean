@@ -19,7 +19,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 {
     /// <summary>
-    /// Class to wrap objects needed to send signals to the different 3rd party API's
+    /// Class to wrap objects needed to send signals to the different 3rd party APIs
     /// </summary>
     public class SignalExportTargetParameters
     {
@@ -29,7 +29,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         public List<PortfolioTarget> Targets { get; set; }
 
         /// <summary>
-        /// Algorithm being ran
+        /// Algorithm being run
         /// </summary>
         public IAlgorithm Algorithm { get; set; }
     }

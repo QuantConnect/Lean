@@ -502,7 +502,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators.Factories
 
             VerifyGetSourceInvocationCount(dataSourceReader, 1, "local.file.source", SubscriptionTransportMedium.LocalFile, FileFormat.Csv);
 
-            // time didn't pass so should refresh
+            // time didn't pass so shouldn't refresh
             Assert.IsTrue(enumerator.MoveNext());
             Assert.IsNull(enumerator.Current);
             VerifyGetSourceInvocationCount(dataSourceReader, 1, "local.file.source", SubscriptionTransportMedium.LocalFile, FileFormat.Csv);

@@ -28,11 +28,11 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
 {
     /// <summary>
     /// Provides an implementation of Black-Litterman portfolio optimization. The model adjusts equilibrium market
-    /// returns by incorporating views from multiple alpha models and therefore to get the optimal risky portfolio
+    /// returns by incorporating views from multiple alpha models and therefore gets the optimal risky portfolio
     /// reflecting those views. If insights of all alpha models have None magnitude or there are linearly dependent
     /// vectors in link matrix of views, the expected return would be the implied excess equilibrium return.
     /// The interval of weights in optimization method can be changed based on the long-short algorithm.
-    /// The default model uses the 0.0025 as weight-on-views scalar parameter tau. The optimization method
+    /// The default model uses 0.0025 as weight-on-views scalar parameter tau. The optimization method
     /// maximizes the Sharpe ratio with the weight range from -1 to 1.
     /// </summary>
     public class BlackLittermanOptimizationPortfolioConstructionModel : PortfolioConstructionModel
@@ -301,7 +301,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         /// <returns>An enumerable of the target insights</returns>
         protected override List<Insight> GetTargetInsights()
         {
-            // Get insight that haven't expired of each symbol that is still in the universe
+            // Get insights that haven't expired of each symbol that is still in the universe
             var activeInsights = Algorithm.Insights.GetActiveInsights(Algorithm.UtcTime).Where(ShouldCreateTargetForInsight);
 
             // Get the last generated active insight for each symbol
@@ -312,7 +312,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -371,7 +371,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         /// <summary>
         /// Generate views from multiple alpha models
         /// </summary>
-        /// <param name="insights">Array of insight that represent the investors' views</param>
+        /// <param name="insights">Array of insights that represent the investors' views</param>
         /// <param name="P">A matrix that identifies the assets involved in the views (size: K x N)</param>
         /// <param name="Q">A view vector (size: K x 1)</param>
         protected bool TryGetViews(ICollection<Insight> insights, out double[,] P, out double[] Q)
@@ -399,7 +399,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
                             var value = (int)insight.Direction * Math.Abs(insight.Magnitude.Value);
                             return value / q;
                         });
-                        // Add zero for other symbols that are listed but active insight
+                        // Add zero for other symbols that are listed but have no active insight
                         foreach (var symbol in symbols)
                         {
                             if (!results.ContainsKey(symbol))

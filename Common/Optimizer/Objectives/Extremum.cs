@@ -19,8 +19,8 @@ using Newtonsoft.Json;
 namespace QuantConnect.Optimizer.Objectives
 {
     /// <summary>
-    /// Define the way to compare current real-values and the new one (candidates).
-    /// It's encapsulated in different abstraction to allow configure the direction of optimization, i.e. max or min.
+    /// Define the way to compare current real-values and the new ones (candidates).
+    /// It's encapsulated in a different abstraction to allow configuring the direction of optimization, i.e. max or min.
     /// </summary>
     [JsonConverter(typeof(ExtremumJsonConverter))]
     public class Extremum
@@ -41,7 +41,7 @@ namespace QuantConnect.Optimizer.Objectives
         /// </summary>
         /// <param name="current">Left operand</param>
         /// <param name="candidate">Right operand</param>
-        /// <returns>Returns the result of comparer with this arguments</returns>
+        /// <returns>Returns the result of comparer with these arguments</returns>
         public bool Better(decimal current, decimal candidate) => _comparer(current, candidate);
     }
 }

@@ -63,7 +63,7 @@ namespace QuantConnect.Tests.Common.Securities.Options
         [Test]
         public void BacktestingOptionChainProviderUsesPreviousTradableDateChain()
         {
-            // the 7th is a saturday should fetch fridays data instead
+            // the 7th is a saturday should fetch friday's data instead
             var date = new DateTime(2014, 6, 7);
             Assert.AreEqual(DayOfWeek.Saturday, date.DayOfWeek);
 
@@ -232,7 +232,7 @@ namespace QuantConnect.Tests.Common.Securities.Options
         }
 
         [Test]
-        [Category("TravisExclude")] // For now this test is excluded from the Travis build because of frequent forbidden 403 HTTP response from CME API
+        [Category("TravisExclude")] // For now this test is excluded from the Travis build because of frequent forbidden 403 HTTP responses from CME API
         public void LiveOptionChainProviderReturnsFutureOptionData()
         {
             var now = DateTime.Now;

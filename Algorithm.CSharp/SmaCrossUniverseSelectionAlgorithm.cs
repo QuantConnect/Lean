@@ -71,7 +71,7 @@ namespace QuantConnect.Algorithm.CSharp
                         })
                         // Update returns true when the indicators are ready, so don't accept until they are
                         where avg.Update(cf.EndTime, cf.AdjustedPrice)
-                        // only pick symbols who have their price over their 100 day sma
+                        // only pick symbols that have their price over their 100 day sma
                         where avg > cf.AdjustedPrice * _tolerance
                         // prefer symbols with a larger delta by percentage between the two averages
                         orderby (avg - cf.AdjustedPrice) / ((avg + cf.AdjustedPrice) / 2m) descending

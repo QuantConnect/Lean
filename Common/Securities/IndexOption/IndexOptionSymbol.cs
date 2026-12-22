@@ -150,7 +150,7 @@ namespace QuantConnect.Securities.IndexOption
         }
 
         /// <summary>
-        /// AM-settled index options last tradable date is the previous day to the expiration
+        /// AM-settled index options' last tradable date is the previous day to the expiration
         /// https://www.cboe.com/tradable_products/vix/vix_options/specifications/
         /// https://www.cboe.com/tradable_products/ftse_russell/russell_2000_index_options/rut_specifications
         /// </summary>

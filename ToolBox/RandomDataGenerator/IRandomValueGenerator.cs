@@ -67,7 +67,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
 
         /// <summary>
         /// Generates a random <see cref="decimal"/> suitable as a price. This should observe minimum price
-        /// variations if available in <see cref="SymbolPropertiesDatabase"/>, and if not, truncating to 2
+        /// variations if available in <see cref="SymbolPropertiesDatabase"/>, and if not, truncate to 2
         /// decimal places.
         /// </summary>
         /// <exception cref="ArgumentException">Throw when the <paramref name="referencePrice"/> or <paramref name="maximumPercentDeviation"/>

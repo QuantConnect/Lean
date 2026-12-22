@@ -26,7 +26,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Demonstration of how to define a universe
-    /// as a combination of use the coarse fundamental data and fine fundamental data
+    /// as a combination of using the coarse fundamental data and fine fundamental data
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="universes" />

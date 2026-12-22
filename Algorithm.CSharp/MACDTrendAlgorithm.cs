@@ -35,7 +35,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly string _symbol = "SPY";
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -70,7 +70,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // longterm says buy as well
                 SetHoldings(_symbol, 1.0);
             }
-            // of our macd is less than our signal, then let's go short
+            // if our macd is less than our signal, then let's go short
             else if (holding.Quantity >= 0 && signalDeltaPercent < -tolerance)
             {
                 Liquidate(_symbol);

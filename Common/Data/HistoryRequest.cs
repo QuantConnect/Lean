@@ -120,7 +120,7 @@ namespace QuantConnect.Data
         /// <param name="includeExtendedMarketHours">True to include data from pre/post market hours</param>
         /// <param name="isCustomData">True for custom user data, false for normal QC data</param>
         /// <param name="dataNormalizationMode">Specifies normalization mode used for this subscription</param>
-        /// <param name="tickType">The tick type used to created the <see cref="SubscriptionDataConfig"/> for the retrieval of history data</param>
+        /// <param name="tickType">The tick type used to create the <see cref="SubscriptionDataConfig"/> for the retrieval of history data</param>
         /// <param name="dataMappingMode">The contract mapping mode to use for the security</param>
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
@@ -169,7 +169,7 @@ namespace QuantConnect.Data
         /// Initializes a new instance of the <see cref="HistoryRequest"/> class with new Symbol, StartTimeUtc, EndTimeUtc
         /// </summary>
         /// <param name="request">Represents a request for historical data</param>
-        /// <param name="newStartTimeUtc">The start time for this request</param>
+        /// <param name="newStartTimeUtc">The end time for this request</param>
         /// <param name="newEndTimeUtc">The end time for this request</param>
         public HistoryRequest(HistoryRequest request, Symbol newSymbol, DateTime newStartTimeUtc, DateTime newEndTimeUtc)
             : this (newStartTimeUtc, newEndTimeUtc, request.DataType, newSymbol, request.Resolution, request.ExchangeHours, request.DataTimeZone, request.FillForwardResolution,

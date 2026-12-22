@@ -24,7 +24,7 @@ using QuantConnect.Data.Auxiliary;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Event provider who will emit <see cref="SymbolChangedEvent"/> events
+    /// Event provider that will emit <see cref="SymbolChangedEvent"/> events
     /// </summary>
     public class MappingEventProvider : ITradableDateEventProvider
     {

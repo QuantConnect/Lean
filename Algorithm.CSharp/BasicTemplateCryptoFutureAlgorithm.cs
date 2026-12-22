@@ -38,7 +38,7 @@ namespace QuantConnect.Algorithm.CSharp
         private ExponentialMovingAverage _slow;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -190,7 +190,7 @@ namespace QuantConnect.Algorithm.CSharp
                     {
                         throw new RegressionTestException($"Unexpected TotalUnrealizedProfit {Portfolio.TotalUnrealizedProfit}");
                     }
-                    // we barely did any difference on the previous trade
+                    // we barely made any difference on the previous trade
                     if ((5 - Math.Abs(Portfolio.TotalProfit)) < 0)
                     {
                         throw new RegressionTestException($"Unexpected TotalProfit {Portfolio.TotalProfit}");

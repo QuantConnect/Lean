@@ -20,7 +20,7 @@ from AlgorithmImports import *
 class BybitCryptoFuturesRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2022, 12, 13)
         self.set_end_date(2022, 12, 13)
@@ -123,7 +123,7 @@ class BybitCryptoFuturesRegressionAlgorithm(QCAlgorithm):
             profit = self.portfolio.total_unrealized_profit
             if (5 - abs(profit)) < 0:
                 raise AssertionError(f"Unexpected TotalUnrealizedProfit {self.portfolio.total_unrealized_profit}")
-            # we barely did any difference on the previous trade
+            # we barely made any difference on the previous trade
             if (5 - abs(self.portfolio.total_profit)) < 0:
                 raise AssertionError(f"Unexpected TotalProfit {self.portfolio.total_profit}")
 

@@ -32,7 +32,7 @@ namespace QuantConnect.Util
         private static readonly int[][] PotentialStableCoins = { [1, 3], [1, 2], [0, 3], [0, 2] };
 
         /// <summary>
-        /// Tries to decomposes the specified currency pair into a base and quote currency provided as out parameters
+        /// Tries to decompose the specified currency pair into a base and quote currency provided as out parameters
         /// </summary>
         /// <param name="currencyPair">The input currency pair to be decomposed</param>
         /// <param name="baseCurrency">The output base currency</param>

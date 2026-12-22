@@ -84,7 +84,7 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// Creates a new consolidator that will pump date through the first, and then the output
+        /// Creates a new consolidator that will pump data through the first, and then the output
         /// of the first into the second. This enables 'wrapping' or 'composing' of consolidators
         /// </summary>
         /// <param name="first">The first consolidator to receive data</param>

@@ -58,7 +58,7 @@ namespace QuantConnect.Algorithm
         /// AddData a new user defined data source, requiring only the minimum config options.
         /// The data is added with a default time zone of NewYork (Eastern Daylight Savings Time).
         /// This method is meant for custom data types that require a ticker, but have no underlying Symbol.
-        /// Examples of data sources that meet this criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
+        /// Examples of data sources that meet these criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
         /// </summary>
         /// <param name="type">Data source type</param>
         /// <param name="ticker">Key/Ticker for data</param>
@@ -97,7 +97,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// AddData a new user defined data source, requiring only the minimum config options.
         /// This method is meant for custom data types that require a ticker, but have no underlying Symbol.
-        /// Examples of data sources that meet this criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
+        /// Examples of data sources that meet these criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
         /// </summary>
         /// <param name="type">Data source type</param>
         /// <param name="ticker">Key/Ticker for data</param>
@@ -141,7 +141,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// AddData a new user defined data source, requiring only the minimum config options.
         /// This method is meant for custom data types that require a ticker, but have no underlying Symbol.
-        /// Examples of data sources that meet this criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
+        /// Examples of data sources that meet these criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
         /// </summary>
         /// <param name="dataType">Data source type</param>
         /// <param name="ticker">Key/Ticker for data</param>
@@ -251,7 +251,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Adds the provided final Symbol with/without underlying set to the algorithm.
         /// This method is meant for custom data types that require a ticker, but have no underlying Symbol.
-        /// Examples of data sources that meet this criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
+        /// Examples of data sources that meet these criteria are U.S. Treasury Yield Curve Rates and Trading Economics data
         /// </summary>
         /// <param name="dataType">Data source type</param>
         /// <param name="symbol">Final symbol that includes underlying (if any)</param>
@@ -351,7 +351,7 @@ namespace QuantConnect.Algorithm
             try
             {
                 // this is due to a pythonNet limitation even if defining 'AddUniverse(IDateRule, PyObject)'
-                // it will chose this method instead
+                // it will choose this method instead
                 IDateRule dateRule;
                 using (Py.GIL())
                 {
@@ -392,7 +392,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Creates a new universe and adds it to the algorithm. This can be used to return a list of string
-        /// symbols retrieved from anywhere and will loads those symbols under the US Equity market.
+        /// symbols retrieved from anywhere and will load those symbols under the US Equity market.
         /// </summary>
         /// <param name="name">A unique name for this universe</param>
         /// <param name="resolution">The resolution this universe should be triggered on</param>
@@ -406,7 +406,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Creates a new universe and adds it to the algorithm. This can be used to return a list of string
-        /// symbols retrieved from anywhere and will loads those symbols under the US Equity market.
+        /// symbols retrieved from anywhere and will load those symbols under the US Equity market.
         /// </summary>
         /// <param name="name">A unique name for this universe</param>
         /// <param name="pySelector">Function delegate that accepts a DateTime and returns a collection of string symbols</param>
@@ -564,7 +564,7 @@ namespace QuantConnect.Algorithm
         /// Creates a new universe selection model and adds it to the algorithm. This universe selection model will chain to the security
         /// changes of a given <see cref="Universe"/> selection output and create a new <see cref="OptionChainUniverse"/> for each of them
         /// </summary>
-        /// <param name="universe">The universe we want to chain an option universe selection model too</param>
+        /// <param name="universe">The universe we want to chain an option universe selection model to</param>
         /// <param name="optionFilter">The option filter universe to use</param>
         [DocumentationAttribute(Universes)]
         public void AddUniverseOptions(PyObject universe, PyObject optionFilter)
@@ -629,7 +629,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="resolution">The resolution at which to send data to the indicator, null to use the same resolution as the subscription</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(ConsolidatingData)]
         public void RegisterIndicator(Symbol symbol, PyObject indicator, Resolution? resolution = null, PyObject selector = null)
@@ -644,7 +644,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="resolution">The resolution at which to send data to the indicator, null to use the same resolution as the subscription</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(ConsolidatingData)]
         public void RegisterIndicator(Symbol symbol, PyObject indicator, TimeSpan? resolution = null, PyObject selector = null)
@@ -658,8 +658,8 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
-        /// <param name="pyObject">The python object that it is trying to register with, could be consolidator or a timespan</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="pyObject">The python object that it is trying to register with, could be a consolidator or a timespan</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(ConsolidatingData)]
         public void RegisterIndicator(Symbol symbol, PyObject indicator, PyObject pyObject, PyObject selector = null)
@@ -711,7 +711,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="consolidator">The consolidator to receive raw subscription data</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(ConsolidatingData)]
         public void RegisterIndicator(Symbol symbol, PyObject indicator, IDataConsolidator consolidator, PyObject selector = null)
@@ -762,7 +762,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose indicator we want</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="resolution">The resolution</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(HistoricalData)]
         public void WarmUpIndicator(Symbol symbol, PyObject indicator, Resolution? resolution = null, PyObject selector = null)
@@ -777,7 +777,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol or symbols to retrieve historical data for</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="resolution">The resolution</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(HistoricalData)]
         public void WarmUpIndicator(PyObject symbol, PyObject indicator, Resolution? resolution = null, PyObject selector = null)
@@ -793,7 +793,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbols">The symbols to retrieve historical data for</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="resolution">The resolution</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         private void WarmUpIndicator(IEnumerable<Symbol> symbols, PyObject indicator, Resolution? resolution = null, PyObject selector = null)
         {
             // TODO: to be removed when https://github.com/QuantConnect/pythonnet/issues/62 is solved
@@ -836,7 +836,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose indicator we want</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="period">The necessary period to warm up the indicator</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(HistoricalData)]
         public void WarmUpIndicator(Symbol symbol, PyObject indicator, TimeSpan period, PyObject selector = null)
@@ -850,7 +850,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol or symbols to retrieve historical data for</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="period">The necessary period to warm up the indicator</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(Indicators)]
         [DocumentationAttribute(HistoricalData)]
         public void WarmUpIndicator(PyObject symbol, PyObject indicator, TimeSpan period, PyObject selector = null)
@@ -865,7 +865,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbols">The symbols to retrieve historical data for</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="period">The necessary period to warm up the indicator</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         private void WarmUpIndicator(IEnumerable<Symbol> symbols, PyObject indicator, TimeSpan period, PyObject selector = null)
         {
             var convertedIndicator = ConvertPythonIndicator(indicator);
@@ -1005,7 +1005,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol whose values we want as an indicator</param>
         /// <param name="selector">Selects a value from the BaseData, if null defaults to the .Value property (x => x.Value)</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         /// <param name="fieldName">The name of the field being selected</param>
         /// <returns>A new FilteredIdentity indicator for the specified symbol and selector</returns>
         [DocumentationAttribute(Indicators)]
@@ -1022,7 +1022,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose values we want as an indicator</param>
         /// <param name="resolution">The desired resolution of the data</param>
         /// <param name="selector">Selects a value from the BaseData, if null defaults to the .Value property (x => x.Value)</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         /// <param name="fieldName">The name of the field being selected</param>
         /// <returns>A new FilteredIdentity indicator for the specified symbol and selector</returns>
         [DocumentationAttribute(Indicators)]
@@ -1042,7 +1042,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose values we want as an indicator</param>
         /// <param name="resolution">The desired resolution of the data</param>
         /// <param name="selector">Selects a value from the BaseData, if null defaults to the .Value property (x => x.Value)</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         /// <param name="fieldName">The name of the field being selected</param>
         /// <returns>A new FilteredIdentity indicator for the specified symbol and selector</returns>
         [DocumentationAttribute(Indicators)]
@@ -1069,7 +1069,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>A python dictionary with pandas DataFrame containing the requested historical data</returns>
@@ -1116,7 +1116,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>A python dictionary with pandas DataFrame containing the requested historical data</returns>
@@ -1143,7 +1143,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>A python dictionary with a pandas DataFrame containing the requested historical data</returns>
@@ -1191,7 +1191,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1209,7 +1209,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Gets the historical data for the specified symbols. The exact number of bars will be returned for
-        /// each symbol. This may result in some data start earlier/later than others due to when various
+        /// each symbol. This may result in some data starting earlier/later than others due to when various
         /// exchanges are open. The symbols must exist in the Securities collection.
         /// </summary>
         /// <param name="type">The data type of the symbols</param>
@@ -1223,7 +1223,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1257,7 +1257,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1285,7 +1285,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1313,7 +1313,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1334,7 +1334,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Gets the historical data for the specified symbols. The exact number of bars will be returned for
-        /// each symbol. This may result in some data start earlier/later than others due to when various
+        /// each symbol. This may result in some data starting earlier/later than others due to when various
         /// exchanges are open. The symbols must exist in the Securities collection.
         /// </summary>
         /// <param name="type">The data type of the symbols</param>
@@ -1348,7 +1348,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1383,7 +1383,7 @@ namespace QuantConnect.Algorithm
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 will use the front month, 1 will use the back month contract</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// e.g. for universe requests, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// e.g. for universe requests, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>pandas.DataFrame containing the requested historical data</returns>
@@ -1447,7 +1447,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Sets the implementation used to handle messages from the brokerage.
         /// The default implementation will forward messages to debug or error
-        /// and when a <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
+        /// and when an <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
         /// is stopped.
         /// </summary>
         /// <param name="handler">The message handler to use</param>
@@ -1496,7 +1496,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Adds a security initializer, used to initialize/configure securities after creation.
-        /// The initializer will appended to the default initializer and others that might have been
+        /// The initializer will be appended to the default initializer and others that might have been
         /// added using this method, and will be applied to all universes and manually added securities.
         /// </summary>
         /// <param name="securityInitializer">The security initializer function or class</param>
@@ -1900,7 +1900,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Gets the historical data of an indicator and convert it into pandas.DataFrame
+        /// Gets the historical data of an indicator and converts it into pandas.DataFrame
         /// </summary>
         /// <param name="indicator">The target indicator</param>
         /// <param name="history">Historical data used to calculate the indicator</param>
@@ -1955,7 +1955,7 @@ namespace QuantConnect.Algorithm
         /// <param name="type">The command type</param>
         public void AddCommand(PyObject type)
         {
-            // create a test instance to validate interface is implemented accurate
+            // create a test instance to validate interface is implemented accurately
             new CommandPythonWrapper(type);
 
             var wrappedType = Extensions.CreateType(type);
@@ -1972,7 +1972,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbols">
         /// The symbols for which the option chain is asked for.
-        /// It can be either the canonical options or the underlying symbols.
+        /// They can be either the canonical options or the underlying symbols.
         /// </param>
         /// <param name="flatten">
         /// Whether to flatten the resulting data frame.
@@ -2089,7 +2089,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Wraps a custom python indicator and save its reference to _pythonIndicators dictionary
+        /// Wraps a custom python indicator and saves its reference to _pythonIndicators dictionary
         /// </summary>
         /// <param name="pyObject">The python implementation of <see cref="IndicatorBase{IBaseDataBar}"/></param>
         /// <param name="convertedPythonIndicator">The C# converted <paramref name="pyObject"/> to avoid re-conversion</param>

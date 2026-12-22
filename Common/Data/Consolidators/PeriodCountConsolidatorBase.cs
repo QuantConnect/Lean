@@ -91,7 +91,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Creates a consolidator to produce a new <typeparamref name="TConsolidated"/> instance representing the last count pieces of data or the period, whichever comes first
         /// </summary>
-        /// <param name="func">Func that defines the start time of a consolidated data</param>
+        /// <param name="func">Func that defines the start time of consolidated data</param>
         protected PeriodCountConsolidatorBase(Func<DateTime, CalendarInfo> func)
             : this(new FuncPeriodSpecification(func))
         {
@@ -101,7 +101,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Creates a consolidator to produce a new <typeparamref name="TConsolidated"/> instance representing the last count pieces of data or the period, whichever comes first
         /// </summary>
-        /// <param name="pyObject">Python object that defines either a function object that defines the start time of a consolidated data or a timespan</param>
+        /// <param name="pyObject">Python object that defines either a function object that defines the start time of consolidated data or a timespan</param>
         protected PeriodCountConsolidatorBase(PyObject pyObject)
         {
             try
@@ -338,7 +338,7 @@ namespace QuantConnect.Data.Consolidators
             var potentialStartTime = GetRoundedBarTime(inputData.Time);
             if (_period.HasValue && potentialStartTime + _period < inputData.EndTime)
             {
-                // US equity hour bars from the database starts at 9am but the exchange opens at 9:30am. Thus, the method
+                // US equity hour bars from the database start at 9am but the exchange opens at 9:30am. Thus, the method
                 // GetRoundedBarTime(inputData.Time) returns the market open of the previous day, which is not consistent
                 // with the given end time. For that reason we need to handle this case specifically, by calling
                 // GetRoundedBarTime(inputData.EndTime) as it will return our expected start time: 9:30am
@@ -348,7 +348,7 @@ namespace QuantConnect.Data.Consolidators
                 }
                 else
                 {
-                    // whops! the end time we were giving is beyond our potential end time, so let's use the giving bars star time instead
+                    // whoops! the end time we were given is beyond our potential end time, so let's use the given bar's start time instead
                     potentialStartTime = inputData.Time;
                 }
             }
@@ -377,9 +377,9 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// Gets the period specification from the PyObject that can either represent a function object that defines the start time of a consolidated data or a timespan.
+        /// Gets the period specification from the PyObject that can either represent a function object that defines the start time of consolidated data or a timespan.
         /// </summary>
-        /// <param name="pyObject">Python object that defines either a function object that defines the start time of a consolidated data or a timespan</param>
+        /// <param name="pyObject">Python object that defines either a function object that defines the start time of consolidated data or a timespan</param>
         /// <returns>IPeriodSpecification that represents the PyObject</returns>
         private static IPeriodSpecification GetPeriodSpecificationFromPyObject(PyObject pyObject)
         {
@@ -405,7 +405,7 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// User defined the bars period using a counter
+        /// User defined the bar's period using a counter
         /// </summary>
         private class BarCountPeriodSpecification : IPeriodSpecification
         {
@@ -415,7 +415,7 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// User defined the bars period using a counter and a period (mixed mode)
+        /// User defined the bar's period using a counter and a period (mixed mode)
         /// </summary>
         private class MixedModePeriodSpecification : IPeriodSpecification
         {
@@ -430,7 +430,7 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// User defined the bars period using a time span
+        /// User defined the bar's period using a time span
         /// </summary>
         private class TimeSpanPeriodSpecification : IPeriodSpecification
         {

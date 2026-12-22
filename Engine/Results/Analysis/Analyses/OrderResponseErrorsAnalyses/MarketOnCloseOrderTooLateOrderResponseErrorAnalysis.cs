@@ -34,7 +34,7 @@ namespace QuantConnect.Lean.Engine.Results.Analysis.Analyses
         public override int Weight { get; } = 81;
 
         /// <summary>
-        /// Gets the message fragments that identify a MOC order timing error.
+        /// Gets the message fragments that identify an MOC order timing error.
         /// </summary>
         protected override string[] ExpectedMessageText { get; } =
         [

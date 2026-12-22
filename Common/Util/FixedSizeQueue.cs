@@ -45,7 +45,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Enqueue a new item int the generic fixed length queue:
+        /// Enqueue a new item into the generic fixed length queue:
         /// </summary>
         public new void Enqueue(T item)
         {

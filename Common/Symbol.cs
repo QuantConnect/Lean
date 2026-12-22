@@ -231,7 +231,7 @@ namespace QuantConnect
         /// </summary>
         /// <param name="sid">The option SID</param>
         /// <param name="value">The alias</param>
-        /// <param name="underlying">Optional underlying symbol to use. If null, it will we created from the given option SID and value</param>
+        /// <param name="underlying">Optional underlying symbol to use. If null, it will be created from the given option SID and value</param>
         /// <returns>A new Symbol object for the specified option</returns>
         public static Symbol CreateOption(SecurityIdentifier sid, string value, Symbol underlying = null)
         {
@@ -413,7 +413,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Gets the security underlying symbol, if any
+        /// Gets the security's underlying symbol, if any
         /// </summary>
         [ProtoMember(3)]
         public Symbol Underlying { get; private set; }

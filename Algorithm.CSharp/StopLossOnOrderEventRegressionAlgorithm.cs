@@ -22,7 +22,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// This regression test algorithm reproduces GH issue 3239, where the stopLoss order
-    /// place on <see cref="OnOrderEvent"/> was not being filled.
+    /// placed on <see cref="OnOrderEvent"/> was not being filled.
     /// </summary>
     public class StopLossOnOrderEventRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

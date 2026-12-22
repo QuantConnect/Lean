@@ -57,9 +57,9 @@ namespace QuantConnect.Report.ReportElements
         }
 
         /// <summary>
-        /// Generates a HTML two column table for the Algorithm's Parameters
+        /// Generates an HTML two column table for the Algorithm's Parameters
         /// </summary>
-        /// <returns>Returns a string representing a HTML two column table</returns>
+        /// <returns>Returns a string representing an HTML two column table</returns>
         public override string Render()
         {
             var items = new List<string>();

@@ -49,8 +49,8 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Creates a new AroonOscillator from the specified up/down periods.
         /// </summary>
-        /// <param name="upPeriod">The lookback period to determine the highest high for the AroonDown</param>
-        /// <param name="downPeriod">The lookback period to determine the lowest low for the AroonUp</param>
+        /// <param name="upPeriod">The lookback period to determine the highest high for the AroonUp</param>
+        /// <param name="downPeriod">The lookback period to determine the lowest low for the AroonDown</param>
         public AroonOscillator(int upPeriod, int downPeriod)
             : this($"AROON({upPeriod},{downPeriod})", upPeriod, downPeriod)
         {
@@ -60,8 +60,8 @@ namespace QuantConnect.Indicators
         /// Creates a new AroonOscillator from the specified up/down periods.
         /// </summary>
         /// <param name="name">The name of this indicator</param>
-        /// <param name="upPeriod">The lookback period to determine the highest high for the AroonDown</param>
-        /// <param name="downPeriod">The lookback period to determine the lowest low for the AroonUp</param>
+        /// <param name="upPeriod">The lookback period to determine the highest high for the AroonUp</param>
+        /// <param name="downPeriod">The lookback period to determine the lowest low for the AroonDown</param>
         public AroonOscillator(string name, int upPeriod, int downPeriod)
             : base(name)
         {

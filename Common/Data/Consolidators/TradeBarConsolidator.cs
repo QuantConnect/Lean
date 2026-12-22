@@ -71,7 +71,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Creates a consolidator to produce a new 'TradeBar' representing the last count pieces of data or the period, whichever comes first
         /// </summary>
-        /// <param name="func">Func that defines the start time of a consolidated data</param>
+        /// <param name="func">Func that defines the start time of consolidated data</param>
         public TradeBarConsolidator(Func<DateTime, CalendarInfo> func)
             : base(func)
         {
@@ -80,7 +80,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Creates a consolidator to produce a new 'TradeBar' representing the last count pieces of data or the period, whichever comes first
         /// </summary>
-        /// <param name="pyfuncobj">Python function object that defines the start time of a consolidated data</param>
+        /// <param name="pyfuncobj">Python function object that defines the start time of consolidated data</param>
         public TradeBarConsolidator(PyObject pyfuncobj)
             : base(pyfuncobj)
         {

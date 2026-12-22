@@ -23,7 +23,7 @@ using System.ComponentModel;
 namespace QuantConnect.Orders
 {
     /// <summary>
-    /// Group (combo) orders extension methods for easiest combo order manipulation
+    /// Group (combo) orders extension methods for easier combo order manipulation
     /// </summary>
     public static class GroupOrderExtensions
     {
@@ -123,7 +123,7 @@ namespace QuantConnect.Orders
         /// Gets the combo order leg ratio from its group quantity and the group order quantity
         /// </summary>
         /// <param name="legGroupQuantity">
-        /// The total number of shares to be bought/sold from this leg, that is, the result of the let ratio times the group quantity
+        /// The total number of shares to be bought/sold from this leg, that is, the result of the leg ratio times the group quantity
         /// </param>
         /// <param name="groupOrderManager">The group order manager</param>
         /// <returns>The ratio of this combo order leg</returns>

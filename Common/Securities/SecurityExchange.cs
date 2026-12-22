@@ -122,7 +122,7 @@ namespace QuantConnect.Securities
         /// Sets the regular market hours for the specified days If no days are specified then
         /// all days will be updated.
         /// </summary>
-        /// <param name="marketHoursSegments">Specifies each segment of the market hours, such as premarket/market/postmark</param>
+        /// <param name="marketHoursSegments">Specifies each segment of the market hours, such as premarket/market/postmarket</param>
         /// <param name="days">The days of the week to set these times for</param>
         public void SetMarketHours(IEnumerable<MarketHoursSegment> marketHoursSegments, params DayOfWeek[] days)
         {

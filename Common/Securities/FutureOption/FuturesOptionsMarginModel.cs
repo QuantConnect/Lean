@@ -96,10 +96,10 @@ namespace QuantConnect.Securities.Option
 
         /// <summary>
         /// Gets the margin requirement for a future option based on the underlying future margin requirement and the position side to trade.
-        /// FOPs margin requirement is an 'S' curve based on the underlying requirement around its current price, see https://en.wikipedia.org/wiki/Logistic_function
+        /// FOPs' margin requirement is an 'S' curve based on the underlying requirement around its current price, see https://en.wikipedia.org/wiki/Logistic_function
         /// </summary>
         /// <param name="option">The future option contract to trade</param>
-        /// <param name="underlyingRequirement">The underlying future associated margin requirement</param>
+        /// <param name="underlyingRequirement">The underlying future's associated margin requirement</param>
         /// <param name="positionSide">The position side to trade, long by default. This is because short positions require higher margin requirements</param>
         public static int GetMarginRequirement(Option option, decimal underlyingRequirement, PositionSide positionSide = PositionSide.Long)
         {
@@ -127,7 +127,7 @@ namespace QuantConnect.Securities.Option
                 {
                     // higher max requirements
                     maximumValue *= 1.25m;
-                    // puts are inverter from calls
+                    // puts are inverted from calls
                     curveGrowthRate = 2.4m;
                     // curve shifted to the left -> causes a margin requirement increase
                     underlyingPrice *= 0.30m;
@@ -146,7 +146,7 @@ namespace QuantConnect.Securities.Option
                 }
             }
 
-            // we normalize the curve growth rate by dividing by the underlyings price
+            // we normalize the curve growth rate by dividing by the underlying's price
             // this way, contracts with different order of magnitude price and strike (like CL & ES) share this logic
             var denominator = Math.Pow(Math.E, (double) (-curveGrowthRate * (option.ScaledStrikePrice - underlyingPrice) / underlyingPrice));
 

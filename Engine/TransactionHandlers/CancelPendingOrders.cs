@@ -30,7 +30,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         public int GetCancelPendingOrdersSize => _cancelPendingOrders.Count;
 
         /// <summary>
-        /// Adds an order which will be canceled and we want to keep track of it Status in case of fallback
+        /// Adds an order which will be canceled and we want to keep track of its Status in case of fallback
         /// </summary>
         /// <param name="orderId">The order id</param>
         /// <param name="status">The order Status, before the cancel request</param>

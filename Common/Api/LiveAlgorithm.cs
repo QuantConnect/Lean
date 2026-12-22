@@ -40,7 +40,7 @@ namespace QuantConnect.Api
     public class CreateLiveAlgorithmResponse : BaseLiveAlgorithm
     {
         /// <summary>
-        /// The version of the Lean used to run the algorithm
+        /// The version of Lean used to run the algorithm
         /// </summary>
         public int VersionId { get; set; }
 

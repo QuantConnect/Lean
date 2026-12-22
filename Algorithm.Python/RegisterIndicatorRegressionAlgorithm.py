@@ -18,7 +18,7 @@ from CustomDataRegressionAlgorithm import Bitcoin
 ### Regression algorithm reproducing data type bugs in the RegisterIndicator API. Related to GH 4205.
 ### </summary>
 class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     def initialize(self):
         self.set_start_date(2020, 1, 5)
         self.set_end_date(2020, 1, 10)
@@ -30,7 +30,7 @@ class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
         # this collection will hold all indicators and at the end of the algorithm we will assert that all of them are ready
         self._indicators = []
 
-        # this collection will be used to determine if the Selectors were called, we will assert so at the end of algorithm
+        # this collection will be used to determine if the Selectors were called, we will assert so at the end of the algorithm
         self._selector_called = [ False, False, False, False, False, False ]
 
         # First we will test that we can register our custom indicator using a QuoteBar consolidator

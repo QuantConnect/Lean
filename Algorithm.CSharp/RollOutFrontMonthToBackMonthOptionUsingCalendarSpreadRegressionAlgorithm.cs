@@ -81,7 +81,7 @@ namespace QuantConnect.Algorithm.CSharp
             else if (puts.Count > 1)
             {
                 // Step 2: roll out front month put to back month put using a calendar spread.
-                // Near expiry contract would be the same we shorted in step 1 (closets expiry, same strike),
+                // Near expiry contract would be the same we shorted in step 1 (closest expiry, same strike),
                 // which we want to roll out to the farther expiry
                 var frontMonthExpiry = puts[0].Expiry;
                 var backMonthExpiry = puts[puts.Count - 1].Expiry;

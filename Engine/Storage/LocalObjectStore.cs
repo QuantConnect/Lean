@@ -227,7 +227,7 @@ namespace QuantConnect.Lean.Engine.Storage
         }
 
         /// <summary>
-        /// Returns the file paths present in the object store. This is specially useful not to load the object store into memory
+        /// Returns the file paths present in the object store. This is especially useful not to load the object store into memory
         /// </summary>
         public ICollection<string> Keys
         {
@@ -474,7 +474,7 @@ namespace QuantConnect.Lean.Engine.Storage
                 }
                 catch
                 {
-                    // This try sentence is to prevent a race condition with the Delete within the PersisData() method
+                    // This try statement is to prevent a race condition with the Delete within the PersisData() method
                 }
             }
 
@@ -546,7 +546,7 @@ namespace QuantConnect.Lean.Engine.Storage
         }
 
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
-        /// <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        /// <returns>An<see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<KeyValuePair<string, byte[]>> GetEnumerator()
         {
@@ -637,7 +637,7 @@ namespace QuantConnect.Lean.Engine.Storage
                         }
                         catch
                         {
-                            // This try sentence is to prevent a race condition with the Delete() method
+                            // This try statement is to prevent a race condition with the Delete() method
                         }
                     }
                 }

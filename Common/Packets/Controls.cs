@@ -39,7 +39,7 @@ namespace QuantConnect.Packets
         public int SecondLimit { get; set; }
 
         /// <summary>
-        /// The maximum number of tick symbol
+        /// The maximum number of tick symbols
         /// </summary>
         public int TickLimit { get; set; }
 
@@ -94,7 +94,7 @@ namespace QuantConnect.Packets
         public int MaximumChartSeries { get; set; }
 
         /// <summary>
-        /// The amount seconds used for timeout limits
+        /// The amount of seconds used for timeout limits
         /// </summary>
         public int SecondTimeOut { get; set; }
 
@@ -120,7 +120,7 @@ namespace QuantConnect.Packets
         public StoragePermissions StorageAccess { get; set; }
 
         /// <summary>
-        /// The interval over which the <see cref="IObjectStore"/> will persistence the contents of
+        /// The interval over which the <see cref="IObjectStore"/> will persist the contents of
         /// the object store
         /// </summary>
         public int PersistenceIntervalSeconds { get; set; }

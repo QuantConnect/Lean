@@ -108,7 +108,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Helper method that will clear any cached factor files in a daily basis, this is useful for live trading
+        /// Helper method that will clear any cached factor files on a daily basis, this is useful for live trading
         /// </summary>
         protected virtual void StartExpirationTask()
         {

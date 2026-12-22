@@ -201,7 +201,7 @@ namespace QuantConnect.Tests.Indicators
                 new Bar(){ closePrice = 315.243m, volume = 100, expectedPOCPrice = 315.25m},
             },
 
-            new Bar[] // Represents an alternant sequence of zero volume bars and real bars
+            new Bar[] // Represents an alternating sequence of zero volume bars and real bars
             {
                 new Bar(){ closePrice = 312.25m, volume = 100, expectedPOCPrice = 312.25m},
                 new Bar(){ closePrice = 312.243m, volume = 0, expectedPOCPrice = 312.25m},

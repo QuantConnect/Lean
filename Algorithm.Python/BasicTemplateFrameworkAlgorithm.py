@@ -23,7 +23,7 @@ class BasicTemplateFrameworkAlgorithm(QCAlgorithm):
     '''Basic template framework algorithm uses framework components to define the algorithm.'''
 
     def initialize(self):
-        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         # Set requested data resolution
         self.universe_settings.resolution = Resolution.MINUTE

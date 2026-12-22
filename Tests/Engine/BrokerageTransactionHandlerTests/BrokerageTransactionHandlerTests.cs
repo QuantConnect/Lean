@@ -2681,7 +2681,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
 
             Assert.AreEqual(1, algorithm.Transactions.GetOrderTickets().Count());
 
-            // Fill the order, 1 second later, but ~10 minutes away form current time
+            // Fill the order, 1 second later, but ~10 minutes away from current time
             brokerage.PublishOrderEvent(new OrderEvent(orderTicket.OrderId, option.Symbol, orderTime.AddSeconds(1),
                 OrderStatus.Filled, OrderDirection.Buy, 10, orderRequest.Quantity, OrderFee.Zero));
 
@@ -3511,7 +3511,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             }
         }
 
-        // Implemented through an underlying BactestingBrokerage instead of directly inheriting from it for easy implementation
+        // Implemented through an underlying BacktestingBrokerage instead of directly inheriting from it for easy implementation
         // and for tests that require simulating using a live brokerage, not derived from BacktestingBrokerage.
         internal class NoSubmitTestBrokerage : Brokerage
         {

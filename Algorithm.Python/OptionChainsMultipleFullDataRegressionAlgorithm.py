@@ -16,7 +16,7 @@ from datetime import timedelta
 
 ### <summary>
 ### Regression algorithm illustrating the usage of the <see cref="QCAlgorithm.OptionChains(IEnumerable{Symbol})"/> method
-### to get multiple option chains, which contains additional data besides the symbols, including prices, implied volatility and greeks.
+### to get multiple option chains, which contain additional data besides the symbols, including prices, implied volatility and greeks.
 ### It also shows how this data can be used to filter the contracts based on certain criteria.
 ### </summary>
 class OptionChainsMultipleFullDataRegressionAlgorithm(QCAlgorithm):
@@ -40,7 +40,7 @@ class OptionChainsMultipleFullDataRegressionAlgorithm(QCAlgorithm):
     def get_contract(self, chains: OptionChains, underlying: Symbol, expiry_span: timedelta) -> Symbol:
         df = chains.data_frame
 
-        # Index by the requested underlying, by getting all data with canonicals which underlying is the requested underlying symbol:
+        # Index by the requested underlying, by getting all data with canonicals whose underlying is the requested underlying symbol:
         canonicals = df.index.get_level_values('canonical')
         condition = [canonical for canonical in canonicals if canonical.underlying == underlying]
         df = df.loc[condition]

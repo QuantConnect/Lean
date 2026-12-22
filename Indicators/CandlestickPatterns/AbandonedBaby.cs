@@ -31,7 +31,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// - downside (upside) gap between the doji and the third candle(the shadows of the two candles don't touch)
     /// The meaning of "doji" and "long" is specified with SetCandleSettings
     /// The meaning of "moves well within" is specified with penetration and "moves" should mean the real body should
-    /// not be short ("short" is specified with SetCandleSettings) - Greg Morris wants it to be long, someone else want
+    /// not be short ("short" is specified with SetCandleSettings) - Greg Morris wants it to be long, someone else wants
     /// it to be relatively long
     /// The returned value is positive (+1) when it's an abandoned baby bottom or negative (-1) when it's
     /// an abandoned baby top; the user should consider that an abandoned baby is significant when it appears in 

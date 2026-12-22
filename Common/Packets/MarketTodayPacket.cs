@@ -81,7 +81,7 @@ namespace QuantConnect.Packets
         /// <summary>
         /// Market hours initializer given an hours since midnight measure for the market hours today
         /// </summary>
-        /// <param name="referenceDate">Reference date used for as base date from the specified hour offsets</param>
+        /// <param name="referenceDate">Reference date used as base date for the specified hour offsets</param>
         /// <param name="defaultStart">Time in hours since midnight to start this open period.</param>
         /// <param name="defaultEnd">Time in hours since midnight to end this open period.</param>
         public MarketHours(DateTime referenceDate, double defaultStart, double defaultEnd)

@@ -262,7 +262,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// When we create a websocket we will subscribe to its events once and initialize it
         /// </summary>
-        /// <remarks>Note that the websocket is no connected yet <see cref="Connect(IWebSocket)"/></remarks>
+        /// <remarks>Note that the websocket is not connected yet <see cref="Connect(IWebSocket)"/></remarks>
         private IWebSocket CreateWebSocket()
         {
             var webSocket = _webSocketFactory();

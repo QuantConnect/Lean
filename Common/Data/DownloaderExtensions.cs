@@ -31,7 +31,7 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="dataDownloaderParameter">Generated class in "Lean.Engine.DataFeeds.DownloaderDataProvider"</param>
         /// <param name="mapFileProvider">Provides instances of <see cref="MapFileResolver"/> at run time</param>
-        /// <param name="exchangeTimeZone">Provides the time zone this exchange</param>
+        /// <param name="exchangeTimeZone">Provides the time zone of this exchange</param>
         /// <returns>
         /// Return DataDownloaderGetParameters with different
         /// <see cref="DataDownloaderGetParameters.StartUtc"/> - <seealso cref="DataDownloaderGetParameters.EndUtc"/> range
@@ -58,8 +58,8 @@ namespace QuantConnect.Data
                     var startDateTimeUtc = symbolDateRange.StartDateTimeLocal.ConvertToUtc(exchangeTimeZone);
                     var endDateTimeUtc = symbolDateRange.EndDateTimeLocal.ConvertToUtc(exchangeTimeZone);
 
-                    // The first start date returns from mapFile like IPO (DateTime) and can not be greater then request StartTime
-                    // The Downloader doesn't know start DateTime exactly, it always download all data, except for options and index options
+                    // The first start date returned from mapFile like IPO (DateTime) and can not be greater than request StartTime
+                    // The Downloader doesn't know start DateTime exactly, it always downloads all data, except for options and index options
                     if (dataDownloaderParameter.Symbol.SecurityType == SecurityType.Option ||
                         dataDownloaderParameter.Symbol.SecurityType == SecurityType.IndexOption)
                     {

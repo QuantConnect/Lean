@@ -28,7 +28,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// The meaning of "long body" and "very short shadow" of the belt hold is specified with SetCandleSettings
     /// The returned value is positive(+1) when bullish or negative(-1) when bearish;
     /// The user should consider that separating lines is significant when coming in a trend and the belt hold has
-    /// the same direction of the trend, while this function does not consider it
+    /// the same direction as the trend, while this function does not consider it
     /// </remarks>
     public class SeparatingLines : CandlestickPattern
     {

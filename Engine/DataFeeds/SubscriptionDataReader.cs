@@ -131,7 +131,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Subscription data reader takes a subscription request, loads the type, accepts the data source and enumerate on the results.
+        /// Subscription data reader takes a subscription request, loads the type, accepts the data source and enumerates on the results.
         /// </summary>
         /// <param name="config">Subscription configuration object</param>
         /// <param name="dataRequest">The data request</param>
@@ -343,12 +343,12 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                         && (
                             // After a mapping for every resolution except daily:
                             // For other resolutions, the instance that triggered the exchange date change should be skipped,
-                            // its end time will be either midnight or for a future date. The new source might have a data point with this times.
+                            // its end time will be either midnight or for a future date. The new source might have a data point with these times.
                             (_config.MappedSymbol != previousMappedSymbol && _config.Resolution != Resolution.Daily)
-                            // Skip if the exchange time zone is behind of the data time zone:
+                            // Skip if the exchange time zone is behind the data time zone:
                             // The new source might have data for these same times, we want data for the new symbol
                             || (_config.Resolution == Resolution.Daily && _timeKeeper.IsExchangeBehindData())
-                            // skip if the instance if it's beyond what the previous source should have.
+                            // skip the instance if it's beyond what the previous source should have.
                             // e.g. A file mistakenly has data for the next day
                             // (see SubscriptionDataReaderTests.DoesNotEmitDataBeyondTradableDate unit test)
                             // or the instance that triggered the exchange date change is for a future date (no data found in between)

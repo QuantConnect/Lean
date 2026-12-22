@@ -23,7 +23,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regression algorithm has two different Universe using the same SubscriptionDataConfig.
+    /// This regression algorithm has two different Universes using the same SubscriptionDataConfig.
     /// Reproduces GH issue 3877: 1- universe 'TestUniverse' selects and deselects SPY. 2- UserDefinedUniverse
     /// reselects SPY, which should be marked as tradable.
     /// </summary>
@@ -35,7 +35,7 @@ namespace QuantConnect.Algorithm.CSharp
         private DateTime lastDataTime = DateTime.MinValue;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

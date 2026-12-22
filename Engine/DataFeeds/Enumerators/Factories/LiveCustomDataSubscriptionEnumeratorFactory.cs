@@ -206,7 +206,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators.Factories
                         {
                             // if the 'source' is Rest we need to update the localFrontier here
                             // because Rest source never ends!
-                            // Should be advance frontier for all source types here?
+                            // Should we advance frontier for all source types here?
                             localFrontier.Value = newLocalFrontier;
                         }
                     }

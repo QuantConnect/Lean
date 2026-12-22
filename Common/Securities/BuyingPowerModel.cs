@@ -325,7 +325,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Get the maximum market order quantity to obtain a delta in the buying power used by a security.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
@@ -360,7 +360,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the target signed buying power percentage</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
-        /// <remarks>This implementation ensures that our resulting holdings is less than the target, but it does not necessarily
+        /// <remarks>This implementation ensures that our resulting holdings are less than the target, but it does not necessarily
         /// maximize the holdings to meet the target. To do that we need a minimizing algorithm that reduces the difference between
         /// the target final margin value and the target holdings margin.</remarks>
         public virtual GetMaximumOrderQuantityResult GetMaximumOrderQuantityForTargetBuyingPower(GetMaximumOrderQuantityForTargetBuyingPowerParameters parameters)
@@ -392,7 +392,7 @@ namespace QuantConnect.Securities
                 return new GetMaximumOrderQuantityResult(0, parameters.Security.Symbol.GetZeroPriceMessage());
             }
 
-            // Check that the change of margin is above our models minimum percentage change
+            // Check that the change of margin is above our model's minimum percentage change
             var absDifferenceOfMargin = Math.Abs(signedTargetFinalMarginValue - signedCurrentUsedMargin);
             if (!BuyingPowerModelExtensions.AboveMinimumOrderMarginPortfolioPercentage(parameters.Portfolio,
                 parameters.MinimumOrderMarginPortfolioPercentage, absDifferenceOfMargin))

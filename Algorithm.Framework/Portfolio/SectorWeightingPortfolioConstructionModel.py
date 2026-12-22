@@ -17,11 +17,11 @@ from EqualWeightingPortfolioConstructionModel import EqualWeightingPortfolioCons
 class SectorWeightingPortfolioConstructionModel(EqualWeightingPortfolioConstructionModel):
     '''Provides an implementation of IPortfolioConstructionModel that
    generates percent targets based on the CompanyReference.industry_template_code.
-   The target percent holdings of each sector is 1/S where S is the number of sectors and
-   the target percent holdings of each security is 1/N where N is the number of securities of each sector.
+   The target percent holdings of each sector are 1/S where S is the number of sectors and
+   the target percent holdings of each security are 1/N where N is the number of securities of each sector.
    For insights of direction InsightDirection.UP, long targets are returned and for insights of direction
    InsightDirection.DOWN, short targets are returned.
-   It will ignore Insight for symbols that have no CompanyReference.industry_template_code'''
+   It will ignore Insights for symbols that have no CompanyReference.industry_template_code'''
 
     def __init__(self, rebalance = Resolution.DAILY):
         '''Initialize a new instance of InsightWeightingPortfolioConstructionModel
@@ -73,7 +73,7 @@ class SectorWeightingPortfolioConstructionModel(EqualWeightingPortfolioConstruct
         return result
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed
+        '''Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

@@ -42,7 +42,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         protected override void UpdateComboOrder(List<OrderTicket> tickets)
         {
-            // Let's updated the limit prices to the original values
+            // Let's update the limit prices to the original values
             for (int i = 0; i < tickets.Count; i++)
             {
                 tickets[i].Update(new UpdateOrderFields { LimitPrice = _originalLimitPrices[i] });

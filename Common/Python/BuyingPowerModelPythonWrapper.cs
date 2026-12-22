@@ -35,7 +35,7 @@ namespace QuantConnect.Python
         /// <summary>
         /// Gets the buying power available for a trade
         /// </summary>
-        /// <param name="parameters">A parameters object containing the algorithm's potrfolio, security, and order direction</param>
+        /// <param name="parameters">A parameters object containing the algorithm's portfolio, security, and order direction</param>
         /// <returns>The buying power available for the trade</returns>
         public BuyingPower GetBuyingPower(BuyingPowerParameters parameters)
         {
@@ -65,7 +65,7 @@ namespace QuantConnect.Python
 
         /// <summary>
         /// Get the maximum market order quantity to obtain a delta in the buying power used by a security.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>

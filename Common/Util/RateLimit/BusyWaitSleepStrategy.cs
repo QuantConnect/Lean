@@ -21,7 +21,7 @@ namespace QuantConnect.Util.RateLimit
     /// Provides a CPU intensive means of waiting for more tokens to be available in <see cref="ITokenBucket"/>.
     /// This strategy is only viable when the requested number of tokens is expected to become available in an
     /// extremely short period of time. This implementation aims to keep the current thread executing to prevent
-    /// potential content switches arising from a thread yielding or sleeping strategy.
+    /// potential context switches arising from a thread yielding or sleeping strategy.
     /// </summary>
     public class BusyWaitSleepStrategy : ISleepStrategy
     {

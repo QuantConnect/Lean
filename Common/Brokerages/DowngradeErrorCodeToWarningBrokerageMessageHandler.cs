@@ -53,7 +53,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// Handles a new order placed manually in the brokerage side
+        /// Handles a new order placed manually on the brokerage side
         /// </summary>
         /// <param name="eventArgs">The new order event</param>
         /// <returns>Whether the order should be added to the transaction handler</returns>

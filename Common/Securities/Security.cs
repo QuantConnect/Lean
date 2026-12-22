@@ -233,7 +233,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Slippage model use to compute slippage of market orders
+        /// Slippage model used to compute slippage of market orders
         /// </summary>
         public ISlippageModel SlippageModel
         {
@@ -310,7 +310,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Customizable price variation model used to define the minimum price variation of this security.
-        /// By default minimum price variation is a constant find in the symbol-properties-database.
+        /// By default minimum price variation is a constant found in the symbol-properties-database.
         /// </summary>
         /// <seealso cref="AdjustedPriceVariationModel"/>
         /// <seealso cref="SecurityPriceVariationModel"/>
@@ -838,7 +838,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Sets the margin interests rate model
+        /// Sets the margin interest rate model
         /// </summary>
         /// <param name="marginInterestRateModel">Model that represents a security's model of margin interest rate</param>
         public void SetMarginInterestRateModel(IMarginInterestRateModel marginInterestRateModel)
@@ -847,7 +847,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Sets the margin interests rate model
+        /// Sets the margin interest rate model
         /// </summary>
         /// <param name="pyObject">Model that represents a security's model of margin interest rate</param>
         public void SetMarginInterestRateModel(PyObject pyObject)
@@ -987,7 +987,7 @@ namespace QuantConnect.Securities
         /// <param name="key">The property key</param>
         /// <param name="value">The property value</param>
         /// <returns>True if the property is found.</returns>
-        /// <exception cref="InvalidCastException">If the property is found but its value cannot be casted to the specified type</exception>
+        /// <exception cref="InvalidCastException">If the property is found but its value cannot be cast to the specified type</exception>
         public bool TryGet<T>(string key, out T value)
         {
             if (Cache.Properties.TryGetValue(key, out var obj))
@@ -1144,7 +1144,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Updates consumers market price. It will do nothing if the passed data type is auxiliary.
+        /// Updates consumers' market price. It will do nothing if the passed data type is auxiliary.
         /// </summary>
         private void UpdateMarketPrice(BaseData data)
         {
@@ -1217,7 +1217,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Returns the securities symbol
+        /// Returns the security's symbol
         /// </summary>
         public static implicit operator Symbol(Security security) => security.Symbol;
 

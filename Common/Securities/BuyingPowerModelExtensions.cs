@@ -63,7 +63,7 @@ namespace QuantConnect.Securities
         /// <param name="portfolio">The algorithm's portfolio</param>
         /// <param name="security">The security to be traded</param>
         /// <param name="target">The target percent holdings</param>
-        /// <param name="minimumOrderMarginPortfolioPercentage">Configurable minimum order margin portfolio percentage to ignore orders with unrealistic small sizes</param>
+        /// <param name="minimumOrderMarginPortfolioPercentage">Configurable minimum order margin portfolio percentage to ignore orders with unrealistically small sizes</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
         public static GetMaximumOrderQuantityResult GetMaximumOrderQuantityForTargetBuyingPower(
             this IBuyingPowerModel model,
@@ -130,7 +130,7 @@ namespace QuantConnect.Securities
         /// <param name="security">The security</param>
         /// <param name="quantity">The quantity of shares</param>
         /// <param name="portfolioManager">The algorithm's portfolio</param>
-        /// <param name="minimumOrderMarginPortfolioPercentage">Minimum order margin portfolio percentage to ignore bad orders, orders with unrealistic small sizes</param>
+        /// <param name="minimumOrderMarginPortfolioPercentage">Minimum order margin portfolio percentage to ignore bad orders, orders with unrealistically small sizes</param>
         /// <remarks>If we are trading with negative margin remaining this method will return true always</remarks>
         /// <returns>True if this order quantity is above the minimum requested</returns>
         public static bool AboveMinimumOrderMarginPortfolioPercentage(this IBuyingPowerModel model, Security security,
@@ -150,7 +150,7 @@ namespace QuantConnect.Securities
         /// Helper method to determine if the requested quantity is above the algorithm minimum order margin portfolio percentage
         /// </summary>
         /// <param name="portfolioManager">The algorithm's portfolio</param>
-        /// <param name="minimumOrderMarginPortfolioPercentage">Minimum order margin portfolio percentage to ignore bad orders, orders with unrealistic small sizes</param>
+        /// <param name="minimumOrderMarginPortfolioPercentage">Minimum order margin portfolio percentage to ignore bad orders, orders with unrealistically small sizes</param>
         /// <param name="absFinalOrderMargin">The calculated order margin value</param>
         /// <remarks>If we are trading with negative margin remaining this method will return true always</remarks>
         /// <returns>True if this order quantity is above the minimum requested</returns>

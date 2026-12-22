@@ -25,7 +25,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm used to test a fine and coarse selection methods
+    /// Regression algorithm used to test fine and coarse selection methods
     /// returning <see cref="Universe.Unchanged"/>
     /// </summary>
     public class UniverseUnchangedRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             UniverseSettings.Resolution = Resolution.Daily;
 
-            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
             // Commented so regression algorithm is more sensitive
             //Settings.MinimumOrderMarginPortfolioPercentage = 0.005m;
 
@@ -73,7 +73,7 @@ namespace QuantConnect.Algorithm.CSharp
                 var topFine = sortedByPeRatio.Take(NumberOfSymbolsFine);
                 return topFine.Select(x => x.Symbol);
             }
-            // the second selection will return unchanged, in the following fine selection will be skipped
+            // the second selection will return unchanged, the following fine selection will be skipped
             return Universe.Unchanged;
         }
 

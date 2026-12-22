@@ -15,12 +15,12 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Demonstration of how to chain a coarse and fine universe selection with an option chain universe selection model
-### that will add and remove an'OptionChainUniverse' for each symbol selected on fine
+### that will add and remove an 'OptionChainUniverse' for each symbol selected on fine
 ### </summary>
 class CoarseFineOptionUniverseChainRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self) -> None:
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2014,6,4)
         # TWX is selected the 4th and 5th and aapl after that.

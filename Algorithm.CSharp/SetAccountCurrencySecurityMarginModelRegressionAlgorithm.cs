@@ -40,7 +40,7 @@ namespace QuantConnect.Algorithm.CSharp
         private decimal _initialCapital;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -102,7 +102,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             _expectedOrderQuantity = (Portfolio.TotalPortfolioValueLessFreeBuffer * target - _spy.Holdings.HoldingsValue)
                 / (_spy.Price * _spy.QuoteCurrency.ConversionRate);
-            _expectedOrderQuantity--; // minus 1 per fees
+            _expectedOrderQuantity--; // minus 1 for fees
             _expectedOrderQuantity -= _expectedOrderQuantity % _spy.SymbolProperties.LotSize;
             _expectedOrderQuantity = _expectedOrderQuantity.Normalize();
         }
@@ -161,7 +161,7 @@ namespace QuantConnect.Algorithm.CSharp
                             $"Expected {expectedProfitLoss}");
                     }
 
-                    // There is a difference in what does Holdings and TradeBuilder consider LastTrade
+                    // There is a difference in what Holdings and TradeBuilder consider LastTrade
                     if (TradeBuilder.ClosedTrades.Count - _previousClosedTradesCount > 1)
                     {
                         var trade = TradeBuilder.ClosedTrades[_previousClosedTradesCount];

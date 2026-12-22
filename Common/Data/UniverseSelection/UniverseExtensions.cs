@@ -54,7 +54,7 @@ namespace QuantConnect.Data.UniverseSelection
         /// </summary>
         /// <param name="first">The first universe in this 'chain'</param>
         /// <param name="second">The second universe in this 'chain'</param>
-        /// <param name="configurationPerSymbol">True if each symbol as its own configuration, false otherwise</param>
+        /// <param name="configurationPerSymbol">True if each symbol has its own configuration, false otherwise</param>
         /// <returns>A new universe that can be added to the algorithm that represents invoking the first universe
         /// and then the second universe using the outputs of the first. </returns>
         public static Universe ChainedTo(this Universe first, Universe second, bool configurationPerSymbol)
@@ -79,10 +79,10 @@ namespace QuantConnect.Data.UniverseSelection
         /// first universe's selection criteria
         /// 
         /// NOTE: The <paramref name="second"/> universe instance provided to this method should not be manually
-        /// added to the algorithm. The <paramref name="first"/> should still be manually (assuming no other changes).
+        /// added to the algorithm. The <paramref name="first"/> should still be manually added (assuming no other changes).
         /// </summary>
-        /// <param name="second">The universe to be filtere</param>
-        /// <param name="first">The universe providing the set of symbols used for filtered</param>
+        /// <param name="second">The universe to be filtered</param>
+        /// <param name="first">The universe providing the set of symbols used for filtering</param>
         /// <returns>A new universe that can be added to the algorithm that represents invoking the second
         /// using the selections from the first as a filter.</returns>
         public static Universe PrefilterUsing(this Universe second, Universe first)
@@ -104,7 +104,7 @@ namespace QuantConnect.Data.UniverseSelection
         /// <returns>A symbol for user defined universe of the specified security type and market</returns>
         public static Symbol CreateSymbol(SecurityType securityType, string market, string ticker)
         {
-            // TODO looks like we can just replace this for Symbol.Create?
+            // TODO looks like we can just replace this with Symbol.Create?
 
             SecurityIdentifier sid;
             switch (securityType)

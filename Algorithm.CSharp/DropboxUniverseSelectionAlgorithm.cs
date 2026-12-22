@@ -39,7 +39,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly Dictionary<DateTime, List<string>> _backtestSymbolsPerDay = new Dictionary<DateTime, List<string>>();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         /// <seealso cref="QCAlgorithm.SetStartDate(System.DateTime)"/>
         /// <seealso cref="QCAlgorithm.SetEndDate(System.DateTime)"/>
@@ -49,7 +49,7 @@ namespace QuantConnect.Algorithm.CSharp
             // this sets the resolution for data subscriptions added by our universe
             UniverseSettings.Resolution = Resolution.Daily;
 
-            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
             // Commented so regression algorithm is more sensitive
             //Settings.MinimumOrderMarginPortfolioPercentage = 0.005m;
 
@@ -76,7 +76,7 @@ namespace QuantConnect.Algorithm.CSharp
                 {
                     // No need for headers for authorization with dropbox, these two lines are for example purposes
                     var byteKey = Encoding.ASCII.GetBytes($"UserName:Password");
-                    // The headers must be passed to the Download method as list of key/value pair.
+                    // The headers must be passed to the Download method as a list of key/value pairs.
                     var headers = new List<KeyValuePair<string, string>>
                     {
                         new KeyValuePair<string, string>("Authorization", $"Basic ({Convert.ToBase64String(byteKey)})")
@@ -137,7 +137,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes"></param>
         public override void OnSecuritiesChanged(SecurityChanges changes)

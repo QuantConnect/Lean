@@ -18,7 +18,7 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// The Acceleration Bands created by Price Headley plots upper and lower envelope bands around a moving average.
+    /// The Acceleration Bands created by Price Headley plot upper and lower envelope bands around a moving average.
     /// </summary>
     /// <seealso cref="Indicators.IndicatorBase{IBaseDataBar}" />
     public class AccelerationBands : IndicatorBase<IBaseDataBar>, IIndicatorWarmUpPeriodProvider
@@ -49,7 +49,7 @@ namespace QuantConnect.Indicators
         /// Initializes a new instance of the <see cref="AccelerationBands" /> class.
         /// </summary>
         /// <param name="name">The name of this indicator.</param>
-        /// <param name="period">The period of the three moving average (middle, upper and lower band).</param>
+        /// <param name="period">The period of the three moving averages (middle, upper and lower band).</param>
         /// <param name="width">A coefficient specifying the distance between the middle band and upper or lower bands.</param>
         /// <param name="movingAverageType">Type of the moving average.</param>
         public AccelerationBands(string name, int period, decimal width,
@@ -67,7 +67,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the <see cref="AccelerationBands" /> class.
         /// </summary>
-        /// <param name="period">The period of the three moving average (middle, upper and lower band).</param>
+        /// <param name="period">The period of the three moving averages (middle, upper and lower band).</param>
         /// <param name="width">A coefficient specifying the distance between the middle band and upper or lower bands.</param>
         /// <param name="movingAverageType">Type of the moving average.</param>
         public AccelerationBands(int period, decimal width,
@@ -79,7 +79,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the <see cref="AccelerationBands" /> class.
         /// </summary>
-        /// <param name="period">The period of the three moving average (middle, upper and lower band).</param>
+        /// <param name="period">The period of the three moving averages (middle, upper and lower band).</param>
         public AccelerationBands(int period)
             : this(period, 4)
         {

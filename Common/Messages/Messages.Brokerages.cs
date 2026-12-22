@@ -73,7 +73,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the type of the given security is invalid for the given brokerage GetFillModel() method
+            /// Returns a string message saying the type of the given security is invalid for the given brokerage's GetFillModel() method
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string InvalidSecurityTypeToGetFillModel(IBrokerageModel brokerageModel, Securities.Security security)
@@ -337,7 +337,7 @@ namespace QuantConnect
             public static string Disconnected = "DefaultBrokerageMessageHandler.Handle(): Disconnected.";
 
             /// <summary>
-            /// String message saying: DefaultBrookerageMessageHandler.Handle(): Reconnected
+            /// String message saying: DefaultBrokerageMessageHandler.Handle(): Reconnected
             /// </summary>
             public static string Reconnected = "DefaultBrokerageMessageHandler.Handle(): Reconnected.";
 
@@ -397,10 +397,10 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message notify about unrecognized orders that are not being observed by Lean
+            /// Returns a string message notifying about unrecognized orders that are not being observed by Lean
             /// </summary>
             /// <param name="brokerageOrderId">The brokerage order id.</param>
-            /// <returns>The string represent unrecognized message</returns>
+            /// <returns>The string representing unrecognized message</returns>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string IgnoreUnrecognizedOrder(string brokerageOrderId)
             {

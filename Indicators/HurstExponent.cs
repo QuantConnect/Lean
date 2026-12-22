@@ -153,7 +153,7 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Resets the indicator to its initial state. This clears all internal data and resets
+        /// Resets the indicator to its initial state. This clears all internal data
         /// </summary>
         public override void Reset()
         {

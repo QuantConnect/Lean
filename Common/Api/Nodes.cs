@@ -26,7 +26,7 @@ namespace QuantConnect.Api
     public class Node
     {
         /// <summary>
-        /// The nodes cpu clock speed in GHz.
+        /// The node's cpu clock speed in GHz.
         /// </summary>
         [JsonProperty(PropertyName = "speed")]
         public decimal Speed { get; set; }
@@ -154,7 +154,7 @@ namespace QuantConnect.Api
     }
 
     /// <summary>
-    /// Rest api response wrapper for node/create, reads in the nodes information into a
+    /// Rest api response wrapper for node/create, reads in the node's information into a
     /// node object
     /// </summary>
     public class CreatedNode : RestResponse
@@ -271,7 +271,7 @@ namespace QuantConnect.Api
         public int Monthly { get; set; }
 
         /// <summary>
-        /// The yearly prices of the node in US dollars
+        /// The yearly price of the node in US dollars
         /// </summary>
         [JsonProperty(PropertyName = "yearly")]
         public int Yearly { get; set; }

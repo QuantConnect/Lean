@@ -22,7 +22,7 @@ class NamedArgumentsRegression(QCAlgorithm):
     '''Regression algorithm that makes use of PythonNet kwargs'''
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         #Use named args for setting up our algorithm
         self.set_start_date(month=10,day=8,year=2013)   #Set Start Date

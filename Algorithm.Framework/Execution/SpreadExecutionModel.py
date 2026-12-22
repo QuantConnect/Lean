@@ -23,7 +23,7 @@ class SpreadExecutionModel(ExecutionModel):
         super().__init__(asynchronous)
         self.targets_collection = PortfolioTargetCollection()
 
-        # Gets or sets the maximum spread compare to current price in percentage.
+        # Gets or sets the maximum spread compared to current price in percentage.
         self.accepting_spread_percent = Math.abs(accepting_spread_percent)
 
     def execute(self, algorithm, targets):

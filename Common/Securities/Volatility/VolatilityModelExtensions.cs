@@ -36,11 +36,11 @@ namespace QuantConnect.Securities.Volatility
         /// <param name="volatilityModel">The volatility model to be warmed up</param>
         /// <param name="historyProvider">The history provider to use to get historical data</param>
         /// <param name="subscriptionManager">The subscription manager to use</param>
-        /// <param name="security">The security which volatility model is being warmed up</param>
+        /// <param name="security">The security whose volatility model is being warmed up</param>
         /// <param name="utcTime">The current UTC time</param>
         /// <param name="timeZone">The algorithm time zone</param>
         /// <param name="liveMode">Whether the algorithm is in live mode</param>
-        /// <param name="dataNormalizationMode">The security subscribed data normalization mode</param>
+        /// <param name="dataNormalizationMode">The security's subscribed data normalization mode</param>
         public static void WarmUp(
             this IVolatilityModel volatilityModel,
             IHistoryProvider historyProvider,
@@ -68,13 +68,13 @@ namespace QuantConnect.Securities.Volatility
         /// <param name="volatilityModel">The volatility model to be warmed up</param>
         /// <param name="historyProvider">The history provider to use to get historical data</param>
         /// <param name="subscriptionManager">The subscription manager to use</param>
-        /// <param name="security">The security which volatility model is being warmed up</param>
+        /// <param name="security">The security whose volatility model is being warmed up</param>
         /// <param name="utcTime">The current UTC time</param>
         /// <param name="timeZone">The algorithm time zone</param>
         /// <param name="resolution">The data resolution required for the indicator</param>
         /// <param name="barCount">The bar count required to fully warm the indicator up</param>
         /// <param name="liveMode">Whether the algorithm is in live mode</param>
-        /// <param name="dataNormalizationMode">The security subscribed data normalization mode</param>
+        /// <param name="dataNormalizationMode">The security's subscribed data normalization mode</param>
         public static void WarmUp(
             this IndicatorVolatilityModel volatilityModel,
             IHistoryProvider historyProvider,
@@ -103,10 +103,10 @@ namespace QuantConnect.Securities.Volatility
         /// </summary>
         /// <param name="volatilityModel">The volatility model to be warmed up</param>
         /// <param name="algorithm">The algorithm running</param>
-        /// <param name="security">The security which volatility model is being warmed up</param>
+        /// <param name="security">The security whose volatility model is being warmed up</param>
         /// <param name="resolution">The data resolution required for the indicator</param>
         /// <param name="barCount">The bar count required to fully warm the indicator up</param>
-        /// <param name="dataNormalizationMode">The security subscribed data normalization mode</param>
+        /// <param name="dataNormalizationMode">The security's subscribed data normalization mode</param>
         public static void WarmUp(
             this IndicatorVolatilityModel volatilityModel,
             IAlgorithm algorithm,

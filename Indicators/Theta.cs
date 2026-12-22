@@ -21,9 +21,9 @@ using QuantConnect.Data;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Option Theta indicator that calculate the theta of an option
+    /// Option Theta indicator that calculates the theta of an option
     /// </summary>
-    /// <remarks>sensitivity of option price on time decay</remarks>
+    /// <remarks>sensitivity of option price to time decay</remarks>
     public class Theta : OptionGreeksIndicatorBase
     {
         /// <summary>

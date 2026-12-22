@@ -96,7 +96,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
                     // update our early bird ticks (next frontier time)
                     if (subscription.Current != null)
                     {
-                        // take the earliest between the next piece of data or the next tz discontinuity
+                        // take the earliest between the next piece of data and the next tz discontinuity
                         earlyBirdTicks = Math.Min(earlyBirdTicks, subscription.Current.EmitTimeUtc.Ticks);
                     }
                 }

@@ -864,11 +864,11 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
 
         [Test]
         // We assert the behavior of noda time convert to utc around daylight saving start and end
-        // Even though start and end un exchange TZ are 1.01:00:00 long (1 day & 1 hour) in utc it's always 1 day
+        // Even though start and end in exchange TZ are 1.01:00:00 long (1 day & 1 hour) in utc it's always 1 day
         public void ConvertToUtcAndDayLightSavings()
         {
             {
-                // day light savings starts
+                // daylight savings starts
                 var start = new DateTime(2011, 3, 12, 19, 0, 0);
                 var end = new DateTime(2011, 3, 13, 20, 0, 0);
 
@@ -877,7 +877,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
                 Assert.AreEqual(Time.OneDay, utcEnd - utcStart);
             }
             {
-                // day light savings ends
+                // daylight savings ends
                 var start = new DateTime(2011, 11, 5, 20, 0, 0);
                 var end = new DateTime(2011, 11, 6, 19, 0, 0);
 
@@ -1347,7 +1347,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         {
             const string expected = "python3.6";
 
-            // Different characters cases
+            // Different character cases
             var input = "[ python3.6 ]";
             var actual = input.GetStringBetweenChars('[', ']');
             Assert.AreEqual(expected, actual);
@@ -1430,7 +1430,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         [Test]
         public void PyObjectTryConvertCustomCSharpData()
         {
-            // Wrap a custom C# data around a PyObject and convert it back
+            // Wrap custom C# data around a PyObject and convert it back
             var value = ConvertToPyObject(new CustomData());
 
             BaseData baseData;

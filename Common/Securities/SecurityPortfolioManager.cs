@@ -31,7 +31,7 @@ namespace QuantConnect.Securities
 {
     /// <summary>
     /// Portfolio manager class groups popular properties and makes them accessible through one interface.
-    /// It also provide indexing by the vehicle symbol to get the Security.Holding objects.
+    /// It also provides indexing by the vehicle symbol to get the Security.Holding objects.
     /// </summary>
     public class SecurityPortfolioManager : ExtendedDictionary<Symbol, SecurityHolding>, IDictionary<Symbol, SecurityHolding>, ISecurityProvider
     {
@@ -288,7 +288,7 @@ namespace QuantConnect.Securities
         /// <param name="symbol">String search symbol</param>
         /// <param name="holding">Holdings object of this security</param>
         /// <remarks>IDictionary implementation</remarks>
-        /// <returns>Boolean true if successful locating and setting the holdings object</returns>
+        /// <returns>Boolean true if successful in locating and setting the holdings object</returns>
         public override bool TryGetValue(Symbol symbol, out SecurityHolding holding)
         {
             Security security;
@@ -324,7 +324,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <remarks>
         /// This should not be mistaken for margin available because Forex uses margin
-        /// even though the total cash value is not impact
+        /// even though the total cash value is not impacted
         /// </remarks>
         public decimal Cash
         {
@@ -336,7 +336,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <remarks>
         /// This should not be mistaken for margin available because Forex uses margin
-        /// even though the total cash value is not impact
+        /// even though the total cash value is not impacted
         /// </remarks>
         public decimal UnsettledCash
         {
@@ -368,7 +368,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Absolute sum the individual items in portfolio.
+        /// Absolute sum of the individual items in portfolio.
         /// </summary>
         public decimal TotalHoldingsValue
         {
@@ -463,7 +463,7 @@ namespace QuantConnect.Securities
                             {
                                 totalFuturesAndCfdHoldingsValue += position.Holdings.UnrealizedProfit;
                             }
-                            // Futures P&L is settled daily into cash, here we take into account the current days unsettled profit
+                            // Futures P&L is settled daily into cash, here we take into account the current day's unsettled profit
                             if (securityType == SecurityType.Future)
                             {
                                 var futureHoldings = (FutureHolding)position.Holdings;
@@ -599,7 +599,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Gets or sets the <see cref="MarginCallModel"/> for the portfolio. This
-        /// is used to executed margin call orders.
+        /// is used to execute margin call orders.
         /// </summary>
         public IMarginCallModel MarginCallModel { get; set; }
 
@@ -738,7 +738,7 @@ namespace QuantConnect.Securities
             var positionGroup = Positions.GetOrCreateDefaultGroup(security);
             // Order direction in GetPositionGroupBuyingPower is regarding buying or selling the position group sent as parameter.
             // Since we are passing the same position group as the one in the holdings, we need to invert the direction.
-            // Buying the means increasing the position group (in the same direction it is currently held) and selling means decreasing it.
+            // Buying means increasing the position group (in the same direction it is currently held) and selling means decreasing it.
             var positionGroupOrderDirection = direction;
             if (security.Holdings.IsShort)
             {
@@ -767,7 +767,7 @@ namespace QuantConnect.Securities
         /// <remarks>
         ///     For purchasing stocks from zero holdings, the new average price is the sale price.
         ///     When simply partially reducing holdings the average price remains the same.
-        ///     When crossing zero holdings the average price becomes the trade price in the new side of zero.
+        ///     When crossing zero holdings the average price becomes the trade price on the new side of zero.
         /// </remarks>
         public virtual void ProcessFills(List<OrderEvent> fills)
         {
@@ -975,7 +975,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Sets the margin call model
         /// </summary>
-        /// <param name="marginCallModel">Model that represents a portfolio's model to executed margin call orders.</param>
+        /// <param name="marginCallModel">Model that represents a portfolio's model to execute margin call orders.</param>
         public void SetMarginCallModel(IMarginCallModel marginCallModel)
         {
             MarginCallModel = marginCallModel;
@@ -984,14 +984,14 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Sets the margin call model
         /// </summary>
-        /// <param name="pyObject">Model that represents a portfolio's model to executed margin call orders.</param>
+        /// <param name="pyObject">Model that represents a portfolio's model to execute margin call orders.</param>
         public void SetMarginCallModel(PyObject pyObject)
         {
             SetMarginCallModel(new MarginCallModelPythonWrapper(pyObject));
         }
 
         /// <summary>
-        /// Will determine if the algorithms portfolio has enough buying power to fill the given orders
+        /// Will determine if the algorithm's portfolio has enough buying power to fill the given orders
         /// </summary>
         /// <param name="orders">The orders to check</param>
         /// <returns>True if the algorithm has enough buying power available</returns>

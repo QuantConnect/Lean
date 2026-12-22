@@ -34,7 +34,7 @@ class NumeraiSignalExportDemonstrationAlgorithm(QCAlgorithm):
 
         self.set_security_initializer(BrokerageModelSecurityInitializer(self.brokerage_model, FuncSecuritySeeder(self.get_last_known_prices)))
 
-        # Add the CRSP US Total Market Index constituents, which represents approximately 100% of the investable US Equity market
+        # Add the CRSP US Total Market Index constituents, which represent approximately 100% of the investable US Equity market
         self.etf_symbol = self.add_equity("VTI").symbol
         self.add_universe(self.universe.etf(self.etf_symbol))
 
@@ -42,15 +42,15 @@ class NumeraiSignalExportDemonstrationAlgorithm(QCAlgorithm):
         self.schedule.on(self.date_rules.every_day(self.etf_symbol), self.time_rules.at(13, 0, TimeZones.UTC), self.submit_signals)
 
         # Set Numerai signal export provider
-        # Numerai Public ID: This value is provided by Numerai Signals in their main webpage once you've logged in
+        # Numerai Public ID: This value is provided by Numerai Signals on their main webpage once you've logged in
         # and created an API key. See (https://signals.numer.ai/account)
         numerai_public_id = ""
 
-        # Numerai Secret ID: This value is provided by Numerai Signals in their main webpage once you've logged in
+        # Numerai Secret ID: This value is provided by Numerai Signals on their main webpage once you've logged in
         # and created an API key. See (https://signals.numer.ai/account)
         numerai_secret_id = ""
 
-        # Numerai Model ID: This value is provided by Numerai Signals in their main webpage once you've logged in
+        # Numerai Model ID: This value is provided by Numerai Signals on their main webpage once you've logged in
         # and created a model. See (https://signals.numer.ai/models)
         numerai_model_id = ""
 
@@ -73,7 +73,7 @@ class NumeraiSignalExportDemonstrationAlgorithm(QCAlgorithm):
         # close_prices = self.history(symbols, 22, Resolution.DAILY).close.unstack(0)
         
         # Create portfolio targets
-        #  Numerai requires that at least one of the signals have a unique weight
+        #  Numerai requires that at least one of the signals has a unique weight
         #  To ensure they are all unique, this demo gives a linear allocation to each symbol (ie. 1/55, 2/55, ..., 10/55)
         denominator = len(symbols) * (len(symbols) + 1) / 2 # sum of 1, 2, ..., len(symbols)
         targets = [PortfolioTarget(symbol, (i+1) / denominator) for i, symbol in enumerate(symbols)]

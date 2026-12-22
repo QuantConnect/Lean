@@ -75,7 +75,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             if (expectedPeriod == TimeSpan.FromHours(6.5))
             {
-                // let's assert the data's time are what we expect
+                // let's assert the data's times are what we expect
                 if (trade != null && trade.EndTime.Hour != 16)
                 {
                     throw new RegressionTestException($"Unexpected data end time! {trade.EndTime}");
@@ -87,7 +87,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
             else
             {
-                // let's assert the data's time are what we expect
+                // let's assert the data's times are what we expect
                 if (trade != null && trade.EndTime.Ticks % expectedPeriod.Ticks != 0)
                 {
                     throw new RegressionTestException($"Unexpected data end time! {trade.EndTime}");

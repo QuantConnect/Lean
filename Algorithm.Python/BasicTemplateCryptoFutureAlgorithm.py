@@ -18,7 +18,7 @@ from AlgorithmImports import *
 ### </summary>
 class BasicTemplateCryptoFutureAlgorithm(QCAlgorithm):
     # <summary>
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     # </summary>
 
     def initialize(self):
@@ -131,7 +131,7 @@ class BasicTemplateCryptoFutureAlgorithm(QCAlgorithm):
                 profit = self.portfolio.total_unrealized_profit
                 if (5 - abs(profit)) < 0:
                     raise AssertionError(f"Unexpected TotalUnrealizedProfit {self.portfolio.total_unrealized_profit}")
-                # we barely did any difference on the previous trade
+                # we barely made any difference on the previous trade
                 if (5 - abs(self.portfolio.total_profit)) < 0:
                     raise AssertionError(f"Unexpected TotalProfit {self.portfolio.total_profit}")
 

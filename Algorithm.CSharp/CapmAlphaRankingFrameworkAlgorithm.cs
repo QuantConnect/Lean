@@ -35,7 +35,7 @@ namespace QuantConnect.Algorithm.CSharp
     public class CapmAlphaRankingFrameworkAlgorithm : QCAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -55,7 +55,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// This universe selection model picks stocks with the highest alpha: interception of the linear regression against a benchmark.
+        /// This universe selection model picks stocks with the highest alpha: intercept of the linear regression against a benchmark.
         /// </summary>
         private class CapmAlphaRankingUniverseSelectionModel : UniverseSelectionModel
         {
@@ -75,7 +75,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // Adds the benchmark to the user defined universe
                 var benchmark = algorithm.AddEquity(_benchmark, Resolution.Daily);
 
-                // Defines a schedule universe that fires after market open when the month starts
+                // Defines a scheduled universe that fires after market open when the month starts
                 yield return new ScheduledUniverse(
                     benchmark.Exchange.TimeZone,
                     algorithm.DateRules.MonthStart(benchmark.Symbol),

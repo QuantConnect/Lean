@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
 
             public RebalancingTripleLeveragedETFAlphaModel(Symbol ultraLong, Symbol ultraShort)
             {
-                // Giving an insight period 1 days.
+                // Giving an insight period of 1 day.
                 _period = QuantConnect.Time.OneDay;
 
                 _ultraLong = ultraLong;

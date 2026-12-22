@@ -33,7 +33,7 @@ namespace QuantConnect.DownloaderDataProvider.Launcher.Models
         private IBrokerage _brokerage;
 
         /// <summary>
-        /// Provides access to exchange hours and raw data times zones in various markets
+        /// Provides access to exchange hours and raw data time zones in various markets
         /// </summary>
         private readonly MarketHoursDatabase _marketHoursDatabase = MarketHoursDatabase.FromDataFolder();
 

@@ -106,7 +106,7 @@ class Nifty(PythonData):
 
 
 class DollarRupee(PythonData):
-    '''Dollar Rupe is a custom data type we create for this algorithm'''
+    '''Dollar Rupee is a custom data type we create for this algorithm'''
     def get_source(self, config, date, is_live_mode):
         return SubscriptionDataSource("https://www.dropbox.com/s/m6ecmkg9aijwzy2/USDINR.csv?dl=1", SubscriptionTransportMedium.REMOTE_FILE)
 

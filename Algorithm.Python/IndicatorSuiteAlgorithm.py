@@ -24,7 +24,7 @@ class IndicatorSuiteAlgorithm(QCAlgorithm):
     '''Demonstration algorithm of popular indicators and plotting them.'''
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self._symbol = "SPY"
         self._symbol2 = "GOOG"
@@ -88,7 +88,7 @@ class IndicatorSuiteAlgorithm(QCAlgorithm):
         self.min_custom = self.min(self.custom_symbol, 14, Resolution.DAILY)
         self.max_custom = self.max(self.custom_symbol, 14, Resolution.DAILY)
 
-        # in addition to defining indicators on a single security, you can all define 'composite' indicators.
+        # in addition to defining indicators on a single security, you can also define 'composite' indicators.
         # these are indicators that require multiple inputs. the most common of which is a ratio.
         # suppose we seek the ratio of BTC to SPY, we could write the following:
         spy_close = Identity(self._symbol)
@@ -97,11 +97,11 @@ class IndicatorSuiteAlgorithm(QCAlgorithm):
         # this will create a new indicator whose value is IBM/SPY
         self.ratio = IndicatorExtensions.over(ibm_close, spy_close)
 
-        # we can also easily plot our indicators each time they update using th PlotIndicator function
+        # we can also easily plot our indicators each time they update using the PlotIndicator function
         self.plot_indicator("Ratio", self.ratio)
 
         # The following methods will add multiple charts to the algorithm output.
-        # Those charts names will be used later to plot different series in a particular chart.
+        # Those charts' names will be used later to plot different series in a particular chart.
         # For more information on Lean Charting see: https://www.quantconnect.com/docs#Charting
         Chart('BB')
         Chart('STD')

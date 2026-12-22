@@ -152,7 +152,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
             var insights = new List<Insight>();
             var magnitude = 0.0005;
 
-            // Paper suggests leveraged ETF's rebalance from 2.15pm - to close
+            // Paper suggests leveraged ETFs rebalance from 2.15pm - to close
             // giving an insight period of 105 minutes.
             var period = TimeSpan.FromMinutes(105);
 
@@ -200,7 +200,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
         /// <summary>
         /// Group the underlying ETF and its ultra ETFs
         /// </summary>
-        /// <param name="underlying">The underlying indexETF</param>
+        /// <param name="underlying">The underlying index ETF</param>
         /// <param name="ultraLong">The long-leveraged version of underlying ETF</param>
         /// <param name="ultraShort">The short-leveraged version of the underlying ETF</param>
         public ETFGroup(Symbol underlying, Symbol ultraLong, Symbol ultraShort)

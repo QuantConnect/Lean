@@ -18,7 +18,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Orders.TimeInForces
 {
     /// <summary>
-    /// Good Til Canceled Time In Force - order does never expires
+    /// Good Til Canceled Time In Force - order never expires
     /// </summary>
     public class GoodTilCanceledTimeInForce : TimeInForce
     {

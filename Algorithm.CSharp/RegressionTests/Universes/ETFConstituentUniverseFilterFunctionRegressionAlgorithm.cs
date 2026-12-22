@@ -39,7 +39,7 @@ namespace QuantConnect.Algorithm.CSharp
         private int _rebalanceAssetCount;
         
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -123,7 +123,7 @@ namespace QuantConnect.Algorithm.CSharp
                     constituentData.Weight >= 0.0001m)
                 {
                     // If the weight of the constituent is less than 1%, then it will be set to 1%
-                    // If the weight of the constituent exceeds more than 5%, then it will be capped to 5%
+                    // If the weight of the constituent exceeds 5%, then it will be capped to 5%
                     // Otherwise, if the weight falls in between, then we use that value.
                     var boundedWeight = Math.Max(0.01m, Math.Min(constituentData.Weight.Value, 0.05m));
                     SetHoldings(bar.Symbol, boundedWeight);

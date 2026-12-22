@@ -56,7 +56,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Based on this entry will initializes the generic market and security type instance of the <see cref="SecurityDatabaseKey"/> class
+        /// Based on this entry will initialize the generic market and security type instance of the <see cref="SecurityDatabaseKey"/> class
         /// </summary>
         public SecurityDatabaseKey CreateCommonKey()
         {

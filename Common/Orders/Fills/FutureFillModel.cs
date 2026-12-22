@@ -106,7 +106,7 @@ namespace QuantConnect.Orders.Fills
         ///
         /// A Buy Stop order is always placed above the current market price.
         /// We assume a fluid, high volume market. Therefore, it is filled at the stop trigger price
-        /// if the current high price of trades is greater or equal than this price.
+        /// if the current high price of trades is greater than or equal to this price.
         ///
         /// The continuous market assumption is not valid if the market opens with an unfavorable gap.
         /// In this case, a new bar opens below/above the stop trigger price, and the order is filled with the opening price.
@@ -144,7 +144,7 @@ namespace QuantConnect.Orders.Fills
                     if (prices.Low < order.StopPrice)
                     {
                         fill.Status = OrderStatus.Filled;
-                        // Assuming worse case scenario fill - fill at lowest of the stop & asset price.
+                        // Assuming worst case scenario fill - fill at lowest of the stop & asset price.
                         fill.FillPrice = Math.Min(order.StopPrice, prices.Current - slip);
                         // assume the order completely filled
                         fill.FillQuantity = order.Quantity;
@@ -156,7 +156,7 @@ namespace QuantConnect.Orders.Fills
                     if (prices.High > order.StopPrice)
                     {
                         fill.Status = OrderStatus.Filled;
-                        // Assuming worse case scenario fill - fill at highest of the stop & asset price.
+                        // Assuming worst case scenario fill - fill at highest of the stop & asset price.
                         fill.FillPrice = Math.Max(order.StopPrice, prices.Current + slip);
                         // assume the order completely filled
                         fill.FillQuantity = order.Quantity;

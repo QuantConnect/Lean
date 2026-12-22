@@ -82,7 +82,7 @@ class MacdAlphaModel(AlphaModel):
 
 
     def OnSecuritiesChanged(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed.
+        '''Event fired each time we add/remove securities from the data feed.
         This initializes the MACD for each added security and cleans up the indicator for each removed security.
         Args:
             algorithm: The algorithm instance that experienced the change in securities

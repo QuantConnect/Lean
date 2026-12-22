@@ -491,7 +491,7 @@ namespace QuantConnect.Tests.API
         }
 
         /// <summary>
-        /// Test creating the settings object that provide the necessary parameters for each broker
+        /// Test creating the settings object that provides the necessary parameters for each broker
         /// </summary>
         [Test]
         public void LiveAlgorithmSettings_CanBeCreated_Successfully()
@@ -1034,7 +1034,7 @@ def CreateLiveAlgorithmFromPython(apiClient, projectId, compileId, nodeId):
         /// Wait to receive at least one order
         /// </summary>
         /// <param name="projectId">Id of the project</param>
-        /// <param name="seconds">Seconds to allow for receive an order</param>
+        /// <param name="seconds">Seconds to allow for receiving an order</param>
         /// <returns></returns>
         private OrdersResponseWrapper WaitForReadLiveOrdersResponse(int projectId, int seconds)
         {

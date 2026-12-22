@@ -91,13 +91,13 @@ namespace QuantConnect.Optimizer.Parameters
         /// <param name="minStep">minimal possible movement</param>
         public OptimizationStepParameter(string name, decimal min, decimal max, decimal step, decimal minStep) : this(name, min, max)
         {
-            // with zero step algorithm can go to infinite loop, use default step value
+            // with zero step algorithm can go into infinite loop, use default step value
             if (step <= 0)
             {
                 throw new ArgumentException(Messages.OptimizationStepParameter.NonPositiveStepValue(nameof(step), step));
             }
 
-            // EulerSearch algorithm can go to infinite range division if Min step is not provided, use Step as default
+            // EulerSearch algorithm can go into infinite range division if Min step is not provided, use Step as default
             if (minStep <= 0)
             {
                 throw new ArgumentException(Messages.OptimizationStepParameter.NonPositiveStepValue(nameof(minStep), minStep));

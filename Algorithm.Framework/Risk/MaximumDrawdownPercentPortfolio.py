@@ -21,7 +21,7 @@ class MaximumDrawdownPercentPortfolio(RiskManagementModel):
         Args:
             maximum_drawdown_percent: The maximum percentage drawdown allowed for algorithm portfolio compared with starting value, defaults to 5% drawdown</param>
             is_trailing: If "false", the drawdown will be relative to the starting value of the portfolio.
-                        If "true", the drawdown will be relative the last maximum portfolio value'''
+                        If "true", the drawdown will be relative to the last maximum portfolio value'''
         self.maximum_drawdown_percent = -abs(maximum_drawdown_percent)
         self.is_trailing = is_trailing
         self.initialised = False
@@ -45,7 +45,7 @@ class MaximumDrawdownPercentPortfolio(RiskManagementModel):
 
         pnl = self.get_total_drawdown_percent(current_value)
         if pnl < self.maximum_drawdown_percent and len(targets) != 0:
-            self.initialised = False # reset the trailing high value for restart investing on next rebalcing period
+            self.initialised = False # reset the trailing high value to restart investing on next rebalancing period
 
             risk_adjusted_targets = []
             for target in targets:

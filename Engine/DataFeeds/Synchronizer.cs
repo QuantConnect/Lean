@@ -124,7 +124,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 if (timeSlice.IsTimePulse && Algorithm.UtcTime == timeSlice.Time)
                 {
                     previousWasTimePulse = timeSlice.IsTimePulse;
-                    // skip time pulse when algorithms already at that time
+                    // skip time pulse when algorithm's already at that time
                     continue;
                 }
 

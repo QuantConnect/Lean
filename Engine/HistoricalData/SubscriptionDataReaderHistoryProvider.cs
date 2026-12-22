@@ -214,7 +214,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
             }
             public bool Filter(BaseData data)
             {
-                // filter out all aux data, unless if we are asking for aux data
+                // filter out all aux data, unless we are asking for aux data
                 if (data.DataType == MarketDataType.Auxiliary && data.GetType() != RequestedType) return false;
                 // filter out future data
                 if (data.EndTime > EndTimeLocal) return false;

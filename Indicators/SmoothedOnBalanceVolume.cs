@@ -19,14 +19,14 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// The SmoothedOnBalanceVolume indicator is smoothed version of OnBalanceVolume
+    /// The SmoothedOnBalanceVolume indicator is a smoothed version of OnBalanceVolume
     /// This indicator computes the OnBalanceVolume and then
-    /// smoothes it over a given period.
+    /// smooths it over a given period.
     public class SmoothedOnBalanceVolume : BarIndicator, IIndicatorWarmUpPeriodProvider
     {
         /// <summary>This indicator is used to smooth the OnBalanceVolume computation</summary>
         /// <remarks>This is not exposed publicly since it is the same value as this indicator, meaning
-        /// that this '_smoother' computers the OnBalanceVolume directly, so exposing it publicly would be duplication</remarks>
+        /// that this '_smoother' computes the OnBalanceVolume directly, so exposing it publicly would be duplication</remarks>
         private readonly IndicatorBase<IndicatorDataPoint> _smoother;
 
         /// <summary>

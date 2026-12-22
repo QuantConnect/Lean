@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
 {
     /// <summary>
     /// Provides an implementation of <see cref="IPortfolioConstructionModel"/> that generates percent targets based on the
-    /// <see cref="Insight.Weight"/>. The target percent holdings of each Symbol is given by the <see cref="Insight.Weight"/>
+    /// <see cref="Insight.Weight"/>. The target percent holdings of each Symbol are given by the <see cref="Insight.Weight"/>
     /// from the last active <see cref="Insight"/> for that symbol.
     /// For insights of direction <see cref="InsightDirection.Up"/>, long targets are returned and for insights of direction
     /// <see cref="InsightDirection.Down"/>, short targets are returned.

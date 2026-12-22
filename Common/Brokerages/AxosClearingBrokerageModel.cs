@@ -126,7 +126,7 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
-            // validate orders quantity
+            // validate order quantity
             if (order.AbsoluteQuantity % 1 != 0)
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",

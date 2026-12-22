@@ -56,7 +56,7 @@ namespace QuantConnect.Lean.Engine.RealTime
         void ScanPastEvents(DateTime time);
 
         /// <summary>
-        /// Trigger and exit signal to terminate real time event scanner.
+        /// Trigger an exit signal to terminate real time event scanner.
         /// </summary>
         void Exit();
 

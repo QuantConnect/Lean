@@ -28,7 +28,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Initializes a new instance of the <see cref="AlphaStreamsBrokerageModel"/> class
         /// </summary>
-        /// <param name="accountType">The type of account to be modeled, defaults to <see cref="AccountType.Margin"/> does not accept <see cref="AccountType.Cash"/>.</param>
+        /// <param name="accountType">The type of account to be modeled, defaults to <see cref="AccountType.Margin"/> and does not accept <see cref="AccountType.Cash"/>.</param>
         public AlphaStreamsBrokerageModel(AccountType accountType = AccountType.Margin)
             : base(accountType)
         {
@@ -55,7 +55,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Gets the brokerage's leverage for the specified security
         /// </summary>
-        /// <param name="security">The security's whose leverage we seek</param>
+        /// <param name="security">The security whose leverage we seek</param>
         /// <returns>The leverage for the specified security</returns>
         public override decimal GetLeverage(Security security)
         {

@@ -18,7 +18,7 @@ using System;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// The tools of the Swiss Army Knife. Some of the tools lend well to chaining with the "Of" Method, others may be treated as moving averages
+    /// The tools of the Swiss Army Knife. Some of the tools lend themselves well to chaining with the "Of" Method, others may be treated as moving averages
     /// </summary>
     public enum SwissArmyKnifeTool
     {

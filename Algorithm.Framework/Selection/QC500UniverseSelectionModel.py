@@ -46,12 +46,12 @@ class QC500UniverseSelectionModel(FundamentalUniverseSelectionModel):
         if len(self.dollar_volume_by_symbol) == 0:
             return Universe.UNCHANGED
 
-        # return the symbol objects our sorted collection
+        # return the symbol objects of our sorted collection
         return list(self.dollar_volume_by_symbol.keys())
 
     def select_fine(self, algorithm: QCAlgorithm, fundamental: list[Fundamental]):
         '''Performs fine selection for the QC500 constituents
-        The company's headquarter must in the U.S.
+        The company's headquarters must be in the U.S.
         The stock must be traded on either the NYSE or NASDAQ
         At least half a year since its initial public offering
         The stock's market cap must be greater than 500 million'''

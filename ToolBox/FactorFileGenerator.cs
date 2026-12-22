@@ -48,7 +48,7 @@ namespace QuantConnect.ToolBox
         /// <summary>
         /// Constructor for the FactorFileGenerator
         /// </summary>
-        /// <param name="symbol">The equity for which the factor file represents</param>
+        /// <param name="symbol">The equity which the factor file represents</param>
         /// <param name="pathForDailyEquityData">The path to the daily data for the specified equity</param>
         public FactorFileGenerator(Symbol symbol, string pathForDailyEquityData)
         {
@@ -85,8 +85,8 @@ namespace QuantConnect.ToolBox
         /// If dividend and split occur on the same day,
         ///   combine them into IntraDayDividendSplit object
         /// </summary>
-        /// <param name="splitDividendList">List of split and dividends</param>
-        /// <returns>A list of splits, dividends with intraday split and dividends combined into <see cref="IntraDayDividendSplit"/></returns>
+        /// <param name="splitDividendList">List of splits and dividends</param>
+        /// <returns>A list of splits, dividends with intraday splits and dividends combined into <see cref="IntraDayDividendSplit"/></returns>
         private static List<BaseData> CombineIntraDayDividendSplits(List<BaseData> splitDividendList)
         {
             var splitDividendCollection = new Collection<BaseData>(splitDividendList);
@@ -123,7 +123,7 @@ namespace QuantConnect.ToolBox
         /// <returns><see cref="FactorFile"/> instance</returns>
         private CorporateFactorProvider RecursivelyGenerateFactorFile(Queue<BaseData> orderedDividendSplits, List<CorporateFactorRow> factorFileRows)
         {
-            // If there is no more dividends or splits, return
+            // If there are no more dividends or splits, return
             if (!orderedDividendSplits.Any())
             {
                 factorFileRows.Add(CreateLastFactorFileRow(factorFileRows, _dailyDataForEquity.Last().Close));
@@ -132,7 +132,7 @@ namespace QuantConnect.ToolBox
 
             var nextEvent = orderedDividendSplits.Dequeue();
 
-            // If there is no more daily equity data to use, return
+            // If there are no more daily equity data to use, return
             if (_lastDateFromEquityData > nextEvent.Time)
             {
                 decimal initialReferencePrice = 1;
@@ -276,7 +276,7 @@ namespace QuantConnect.ToolBox
         /// Gets the data for the previous tradable day
         /// </summary>
         /// <param name="date">The current specified date</param>
-        /// <returns>The last tradeble days data</returns>
+        /// <returns>The last tradable day's data</returns>
         private TradeBar FindPreviousTradableDayClosingPrice(DateTime date)
         {
             TradeBar previousDayData = null;
@@ -292,7 +292,7 @@ namespace QuantConnect.ToolBox
         }
 
         /// <summary>
-        /// Read the daily equity date from file
+        /// Read the daily equity data from file
         /// </summary>
         /// <param name="pathForDailyEquityData">Path to the daily data</param>
         /// <returns>A list of <see cref="TradeBar"/> read from file</returns>

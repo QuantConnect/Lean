@@ -31,7 +31,7 @@ from AlgorithmImports import *
 class DataConsolidationAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013, 10, 7)  #Set Start Date
         self.set_end_date(2013, 12, 7)  #Set End Date
@@ -65,13 +65,13 @@ class DataConsolidationAlgorithm(QCAlgorithm):
 
         # here we combine them to make a new, 3 day trade bar. The SequentialConsolidator allows composition of
         # consolidators. It takes the consolidated output of one consolidator (in this case, the one_day_consolidator)
-        # and pipes it through to the three_count_consolidator.  His output will be a 3 day bar.
+        # and pipes it through to the three_count_consolidator.  Its output will be a 3 day bar.
         three_one_day_bar = SequentialConsolidator(one_day_consolidator, three_count_consolidator)
 
         # attach our handler
         three_one_day_bar.data_consolidated += self.three_day_bar_consolidated_handler
 
-        # this call adds our 3 day to the manager to receive updates from the engine
+        # this call adds our 3 day consolidator to the manager to receive updates from the engine
         self.subscription_manager.add_consolidator("SPY", three_one_day_bar)
 
         # Custom monthly consolidator
@@ -142,17 +142,17 @@ class DataConsolidationAlgorithm(QCAlgorithm):
         self.plot(consolidated.symbol.value, "3HourBar", consolidated.close)
 
     def forty_five_minute_bar_handler(self, consolidated):
-        ''' This is our event handler for our 45 minute consolidated defined using the Consolidate method'''
+        ''' This is our event handler for our 45 minute consolidator defined using the Consolidate method'''
         self.consolidated45_minute = True
         self.log(f"{consolidated.end_time} >> FortyFiveMinuteBarHandler >> {consolidated.close}")
 
     def hour_bar_handler(self, consolidated):
-        '''This is our event handler for our one hour consolidated defined using the Consolidate method'''
+        '''This is our event handler for our one hour consolidator defined using the Consolidate method'''
         self.consolidated_hour = True
         self.log(f"{consolidated.end_time} >> FortyFiveMinuteBarHandler >> {consolidated.close}")
 
     def daily_eur_usd_bar_handler(self, consolidated):
-        '''This is our event handler for our daily consolidated defined using the Consolidate method'''
+        '''This is our event handler for our daily consolidator defined using the Consolidate method'''
         self.log(f"{consolidated.end_time} EURUSD Daily consolidated.")
 
     def calendar_trade_bar_handler(self, trade_bar):
@@ -169,7 +169,7 @@ class DataConsolidationAlgorithm(QCAlgorithm):
         return CalendarInfo(start, end - start)
 
     def custom_monthly_handler(self, sender, consolidated):
-        '''This is our event handler Custom Monthly function'''
+        '''This is our event handler for Custom Monthly function'''
         self.log(f"{consolidated.time} >> CustomMonthlyHandler >> {consolidated.close}")
 
     def on_end_of_algorithm(self):

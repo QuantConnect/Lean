@@ -120,7 +120,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
                     return Enumerable.Empty<Insight>();
                 }
 
-                // Check to see if the portfolio is invested. If no, then perform value comparisons and emit insights accordingly
+                // Check to see if the portfolio is invested. If not, then perform value comparisons and emit insights accordingly
                 if (!_invested)
                 {
                     //Reset invested boolean

@@ -26,7 +26,7 @@ namespace QuantConnect.Securities.Positions
         /// Gets the margin currently allocated to the specified holding
         /// </summary>
         /// <param name="parameters">An object containing the security</param>
-        /// <returns>The maintenance margin required for the </returns>
+        /// <returns>The maintenance margin required for the holding </returns>
         MaintenanceMargin GetMaintenanceMargin(PositionGroupMaintenanceMarginParameters parameters);
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace QuantConnect.Securities.Positions
 
         /// <summary>
         /// Get the maximum market position group order quantity to obtain a delta in the buying power used by a position group.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the position group and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>

@@ -99,7 +99,7 @@ namespace QuantConnect
         public static readonly TimeSpan OneMillisecond = TimeSpan.FromMilliseconds(1);
 
         /// <summary>
-        /// Live charting is sensitive to timezone so need to convert the local system time to a UTC and display in browser as UTC.
+        /// Live charting is sensitive to timezone so need to convert the local system time to UTC and display in browser as UTC.
         /// </summary>
         public struct DateTimeWithZone
         {
@@ -559,7 +559,7 @@ namespace QuantConnect
         /// Define an enumerable date range of tradeable dates but expressed in a different time zone.
         /// </summary>
         /// <remarks>
-        /// This is mainly used to bridge the gap between exchange time zone and data time zone for file written to disk. The returned
+        /// This is mainly used to bridge the gap between exchange time zone and data time zone for files written to disk. The returned
         /// enumerable of dates is guaranteed to be the same size or longer than those generated via <see cref="EachTradeableDay(ICollection{Security},DateTime,DateTime)"/>
         /// </remarks>
         /// <param name="exchange">The exchange hours</param>
@@ -648,7 +648,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Determines the start time required to produce the requested number of bars and the given size
+        /// Determines the start time required to produce the requested number of bars of the given size
         /// </summary>
         /// <param name="exchangeHours">The exchange hours used to test for market open hours</param>
         /// <param name="end">The end time of the last bar over the requested period</param>
@@ -673,7 +673,7 @@ namespace QuantConnect
                     // Round down so that time in the current date (closed) is not accounted for when counting business days
                     !exchangeHours.IsDateOpen(current) ||
                     // we round down, because data for today isn't ready/won't pass through current time.
-                    // for example, for equities, current time is 3pm, 1 bar in daily should be yesterdays, today does not count
+                    // for example, for equities, current time is 3pm, 1 bar in daily should be yesterday's, today does not count
                     // markets with a lunch break complete their daily bar at the last close
                     exchangeHours.GetLastDailyMarketClose(current.Date, extendedMarketHours) > current)
                 {
@@ -702,7 +702,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Determines the end time at which the requested number of bars of the given  will have elapsed.
+        /// Determines the end time at which the requested number of bars of the given size will have elapsed.
         /// NOTE: The start time is not discretized by barSize units like is done in <see cref="GetStartTimeForTradeBars"/>
         /// </summary>
         /// <param name="exchangeHours">The exchange hours used to test for market open hours</param>
@@ -801,7 +801,7 @@ namespace QuantConnect
         /// <returns>The normalized time</returns>
         public static double NormalizeInstantWithinRange(DateTime start, DateTime current, TimeSpan period)
         {
-            // normalization of a point time only has a value at that specific point
+            // normalization of a point in time only has a value at that specific point
             if (period == TimeSpan.Zero)
             {
                 return start == current ? 1 : 0;

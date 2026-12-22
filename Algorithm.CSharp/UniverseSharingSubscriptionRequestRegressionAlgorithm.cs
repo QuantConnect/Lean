@@ -22,7 +22,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regression algorithm has two different Universe using the same SubscriptionDataConfig.
+    /// This regression algorithm has two different Universes using the same SubscriptionDataConfig.
     /// One of them will add and remove it in a toggle fashion but since it will still be consumed
     /// by the other Universe it should not be removed.
     /// </summary>
@@ -34,7 +34,7 @@ namespace QuantConnect.Algorithm.CSharp
         private int _onDataCalls;
         private bool _restOneDay;
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

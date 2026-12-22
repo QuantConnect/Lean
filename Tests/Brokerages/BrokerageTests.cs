@@ -304,7 +304,7 @@ namespace QuantConnect.Tests.Brokerages
             foreach (var openOrder in Brokerage.GetOpenOrders())
             {
                 var leanOrders = OrderProvider.GetOrdersByBrokerageId(openOrder.BrokerId.FirstOrDefault());
-                // OrderType.Combo share the same BrokerId across LeanOrders
+                // OrderType.Combo shares the same BrokerId across LeanOrders
                 if (leanOrders.Count == 0 || !leanOrders.Any(x => x.Symbol == openOrder.Symbol))
                 {
                     OrderProvider.Add(openOrder);
@@ -337,12 +337,12 @@ namespace QuantConnect.Tests.Brokerages
         protected virtual OrderProperties OrderProperties { get; }
 
         /// <summary>
-        /// Returns whether or not the brokers order methods implementation are async
+        /// Returns whether or not the broker's order methods implementation is async
         /// </summary>
         protected abstract bool IsAsync();
 
         /// <summary>
-        /// Returns whether or not the brokers order cancel method implementation is async
+        /// Returns whether or not the broker's order cancel method implementation is async
         /// </summary>
         protected virtual bool IsCancelAsync()
         {
@@ -834,7 +834,7 @@ namespace QuantConnect.Tests.Brokerages
         }
 
         /// <summary>
-        /// Places the specified order with the brokerage and wait until we get the <paramref name="expectedStatus"/> back via an OrdersStatusChanged event.
+        /// Places the specified order with the brokerage and waits until we get the <paramref name="expectedStatus"/> back via an OrdersStatusChanged event.
         /// This function handles adding the order to the <see cref="IOrderProvider"/> instance as well as incrementing the order ID.
         /// </summary>
         /// <param name="order">The order to be submitted</param>
@@ -849,10 +849,10 @@ namespace QuantConnect.Tests.Brokerages
         }
 
         /// <summary>
-        /// Places the specified order with the brokerage and wait until we get the <paramref name="expectedStatus"/> back via an OrdersStatusChanged event.
+        /// Places the specified order with the brokerage and waits until we get the <paramref name="expectedStatus"/> back via an OrdersStatusChanged event.
         /// This function handles adding the order to the <see cref="IOrderProvider"/> instance as well as incrementing the order ID.
         /// </summary>
-        /// <param name="orders">The collection of orders to submitted.</param>
+        /// <param name="orders">The collection of orders to be submitted.</param>
         /// <param name="expectedStatus">The status to wait for</param>
         /// <param name="secondsTimeout">Maximum amount of time to wait for <paramref name="expectedStatus"/></param>
         /// <param name="allowFailedSubmission">Allow failed order submission</param>

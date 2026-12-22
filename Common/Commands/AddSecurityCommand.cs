@@ -59,7 +59,7 @@ namespace QuantConnect.Commands
         public bool ExtendedMarketHours { get; set; }
 
         /// <summary>
-        /// Default construct that applies default values
+        /// Default constructor that applies default values
         /// </summary>
         public AddSecurityCommand()
         {

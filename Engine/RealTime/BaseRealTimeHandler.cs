@@ -210,7 +210,7 @@ namespace QuantConnect.Lean.Engine.RealTime
 
         /// <summary>
         /// Creates a new <see cref="ScheduledEvent"/> that will fire before market
-        /// close by the specified time for each provided securities.
+        /// close by the specified time for each of the provided securities.
         /// </summary>
         /// <param name="securities">The securities for which we want to add the OnEndOfDay event</param>
         /// <param name="start">The date to start the events</param>
@@ -258,13 +258,13 @@ namespace QuantConnect.Lean.Engine.RealTime
                         ScheduledEvent scheduledEvent;
                         if (_securityOnEndOfDay.TryRemove(security.Symbol, out scheduledEvent))
                         {
-                            // we remove the schedule events of the securities that were removed
+                            // we remove the scheduled events of the securities that were removed
                             Remove(scheduledEvent);
                         }
                     }
                 }
 
-                // we re add the algorithm end of day event because it depends on the securities
+                // we re add the algorithm end of day event because it depends on the securities'
                 // tradable dates
                 // Here to maintain functionality until deprecation in August 2021
                 AddAlgorithmEndOfDayEvent(Algorithm.UtcTime, Algorithm.EndDate, Algorithm.UtcTime);

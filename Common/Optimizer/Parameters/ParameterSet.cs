@@ -30,7 +30,7 @@ namespace QuantConnect.Optimizer.Parameters
         /// <summary>
         /// The unique identifier within scope (current optimization job)
         /// </summary>
-        /// <remarks>Internal id, useful for the optimization strategy to id each generated parameter sets,
+        /// <remarks>Internal id, useful for the optimization strategy to id each generated parameter set,
         /// even before there is any backtest id</remarks>
         [JsonProperty(PropertyName = "id")]
         public int Id { get; }

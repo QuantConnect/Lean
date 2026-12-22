@@ -79,7 +79,7 @@ class CustomWarmUpPeriodIndicatorAlgorithm(QCAlgorithm):
             self.set_holdings("SPY", 1)
 
         if self.time.second == 0:
-            # Compute the difference between indicators values
+            # Compute the difference between indicators' values
             diff = abs(self._custom_not_warm_up.current.value - self._custom_warm_up.current.value)
             diff += abs(self._custom_not_inherit.value - self._custom_not_warm_up.current.value)
             diff += abs(self._custom_not_inherit.value - self._custom_warm_up.current.value)
@@ -90,7 +90,7 @@ class CustomWarmUpPeriodIndicatorAlgorithm(QCAlgorithm):
             # Check custom_not_warm_up indicator is ready when the number of samples is bigger than its WarmUpPeriod parameter
             assert(self._custom_not_warm_up.is_ready == (self._custom_not_warm_up.samples >= 60)), "custom_not_warm_up indicator was expected to be ready when the number of samples were bigger that its WarmUpPeriod parameter"
 
-            # Check their values are the same. We only need to check if custom_not_warm_up indicator is ready because the other ones has already been asserted to be ready
+            # Check their values are the same. We only need to check if custom_not_warm_up indicator is ready because the other ones have already been asserted to be ready
             assert(diff <= 1e-10 or (not self._custom_not_warm_up.is_ready)), f"The values of the indicators are not the same. Indicators difference is {diff}"
             
 # Python implementation of SimpleMovingAverage.

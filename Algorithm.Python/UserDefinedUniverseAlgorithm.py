@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### This algorithm shows how you can handle universe selection in anyway you like,
+### This algorithm shows how you can handle universe selection in any way you like,
 ### at any time you like. This algorithm has a list of 10 stocks that it rotates
 ### through every hour.
 ### </summary>

@@ -49,7 +49,7 @@ namespace QuantConnect.Algorithm.CSharp
                 Liquidate();
             }
 
-            // Count how many slices we receive with SPX data in it to assert later
+            // Count how many slices we receive with SPX data in them to assert later
             if (slice.ContainsKey(Spx))
             {
                 BarCounter++;

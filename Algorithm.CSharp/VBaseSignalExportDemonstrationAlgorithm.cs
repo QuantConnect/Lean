@@ -22,7 +22,7 @@ using PortfolioTarget = QuantConnect.Algorithm.Framework.Portfolio.PortfolioTarg
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This algorithm sends a list of portfolio targets to vBsase API
+    /// This algorithm sends a list of portfolio targets to vBase API
     /// </summary>
     public class VBaseSignalExportDemonstrationAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

@@ -80,7 +80,7 @@ namespace QuantConnect
         /// Gets an <see cref="T:System.Collections.Generic.ICollection`1"/> containing the key objects of the <see cref="T:System.Collections.Generic.IDictionary`2"/>.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.Collections.Generic.ICollection`1"/> containing the key objects of the object that implements <see cref="T:System.Collections.Generic.IDictionary`2"/>.
+        /// An <see cref="T:System.Collections.Generic.ICollection`1"/> containing the key objects of the object that implements <see cref="T:System.Collections.Generic.IDictionary`2"/>.
         /// </returns>
         protected abstract IEnumerable<TKey> GetKeys { get; }
 
@@ -196,9 +196,9 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Returns a view object that displays a list of dictionary's (key, value) tuple pairs.
+        /// Returns a view object that displays a list of the dictionary's (key, value) tuple pairs.
         /// </summary>
-        /// <returns>Returns a view object that displays a list of a given dictionary's (key, value) tuple pair.</returns>
+        /// <returns>Returns a view object that displays a list of a given dictionary's (key, value) tuple pairs.</returns>
         public PyList items()
         {
             using var _ = Py.GIL();
@@ -218,7 +218,7 @@ namespace QuantConnect
         /// </summary>
         /// <returns>Returns an arbitrary element (key, value) pair from the dictionary
         /// removes an arbitrary element(the same element which is returned) from the dictionary.
-        /// Note: Arbitrary elements and random elements are not same.The popitem() doesn't return a random element.</returns>
+        /// Note: Arbitrary elements and random elements are not the same.The popitem() doesn't return a random element.</returns>
         public PyTuple popitem()
         {
             throw new NotSupportedException(Messages.ExtendedDictionary.PopitemMethodNotSupported(this));
@@ -295,7 +295,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Updates the dictionary with the elements from the another dictionary object or from an iterable of key/value pairs.
+        /// Updates the dictionary with the elements from another dictionary object or from an iterable of key/value pairs.
         /// The update() method adds element(s) to the dictionary if the key is not in the dictionary.If the key is in the dictionary, it updates the key with the new value.
         /// </summary>
         /// <param name="other">Takes either a dictionary or an iterable object of key/value pairs (generally tuples).</param>
@@ -317,7 +317,7 @@ namespace QuantConnect
         /// Returns a view object that displays a list of all the key objects in the dictionary
         /// </summary>
         /// <returns>Returns a view object that displays a list of all the key objects.
-        /// When the dictionary is changed, the view object also reflect these changes.</returns>
+        /// When the dictionary is changed, the view object also reflects these changes.</returns>
         public PyList keys()
         {
             return GetKeys.ToPyList();

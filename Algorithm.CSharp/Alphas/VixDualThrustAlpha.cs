@@ -98,7 +98,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
         /// <param name="k2">Coefficient for lower band</param>
         /// <param name="rangePeriod">Amount of last bars to calculate the range</param>
         /// <param name="resolution">The resolution of data sent into the EMA indicators</param>
-        /// <param name="barsToConsolidate">If we want alpha o work on trade bars whose length is
+        /// <param name="barsToConsolidate">If we want alpha to work on trade bars whose length is
         /// different from the standard resolution - 1m 1h etc. - we need to pass these parameters along
         /// with proper data resolution</param>
         public DualThrustAlphaModel(
@@ -109,7 +109,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
             int barsToConsolidate = 1
             )
         {
-            // coefficient that used to determine upper and lower borders of a breakout channel
+            // coefficient that is used to determine upper and lower borders of a breakout channel
             _k1 = k1;
             _k2 = k2;
 
@@ -146,7 +146,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
                 {
                     // buying condition
                     // - (1) price is above upper line
-                    // - (2) and we are not long. this is a first time we crossed the line lately
+                    // - (2) and we are not long. this is the first time we crossed the line lately
                     if (security.Price > symbolData.UpperLine && !algorithm.Portfolio[symbol].IsLong)
                     {
                         DateTime insightCloseTimeUtc = algorithm.UtcTime.AddDays(insightCloseAddDays);
@@ -154,8 +154,8 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
                     }
 
                     // selling condition
-                    // - (1) price is lower that lower line
-                    // - (2) and we are not short. this is a first time we crossed the line lately
+                    // - (1) price is lower than lower line
+                    // - (2) and we are not short. this is the first time we crossed the line lately
                     if (security.Price < symbolData.LowerLine && !algorithm.Portfolio[symbol].IsShort)
                     {
                         DateTime insightCloseTimeUtc = algorithm.UtcTime.AddDays(insightCloseAddDays);
@@ -168,7 +168,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -217,7 +217,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
         /// </summary>
         private class SymbolData
         {
-            // rolling to contain items over the looking back period
+            // rolling to contain items over the look back period
             private readonly RollingWindow<TradeBar> _rangeWindow;
 
             // we calculate our logic on bars

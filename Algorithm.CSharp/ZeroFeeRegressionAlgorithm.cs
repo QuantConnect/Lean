@@ -23,7 +23,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression test algorithm where custom a <see cref="FeeModel"/> returns <see cref="OrderFee.Zero"/>
+    /// Regression test algorithm where a custom <see cref="FeeModel"/> returns <see cref="OrderFee.Zero"/>
     /// </summary>
     public class ZeroFeeRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -32,7 +32,7 @@ namespace QuantConnect.Algorithm.CSharp
         private bool _alreadyTraded;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

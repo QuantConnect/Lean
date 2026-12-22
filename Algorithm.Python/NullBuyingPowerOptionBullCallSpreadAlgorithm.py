@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Shows how setting to use the SecurityMarginModel.null (or BuyingPowerModel.NULL)
+### Shows how to use the SecurityMarginModel.null (or BuyingPowerModel.NULL)
 ### to disable the sufficient margin call verification.
 ### See also: <see cref="OptionEquityBullCallSpreadRegressionAlgorithm"/>
 ### </summary>

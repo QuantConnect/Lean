@@ -46,7 +46,7 @@ namespace QuantConnect.Data.Custom.Intrinio
         AnnualyCCRoc,
 
         /// <summary>
-        ///     The continuously compounded rateof change
+        ///     The continuously compounded rate of change
         /// </summary>
         CCRoc,
 
@@ -99,7 +99,7 @@ namespace QuantConnect.Data.Custom.Intrinio
         {
             _dataTransformation = dataTransformation;
 
-            // If the user and the password is not set then throw error.
+            // If the user and the password are not set then throw error.
             if (!IntrinioConfig.IsInitialized)
             {
                 throw new
@@ -121,7 +121,7 @@ namespace QuantConnect.Data.Custom.Intrinio
         /// <remarks>
         ///     Given Intrinio's API limits, we cannot make more than one CSV request per second. That's why in backtesting mode
         ///     we make sure we make just one call to retrieve all the data needed. Also, to avoid the problem of many sources
-        ///     asking the data at the beginning of the algorithm, a pause of a second is added.
+        ///     asking for the data at the beginning of the algorithm, a pause of a second is added.
         /// </remarks>
         public override SubscriptionDataSource GetSource(SubscriptionDataConfig config, DateTime date, bool isLiveMode)
         {

@@ -37,7 +37,7 @@ namespace QuantConnect.Commands
         private readonly Dictionary<string, object> _storage = new(StringComparer.InvariantCultureIgnoreCase);
 
         /// <summary>
-        /// Useful to string representation in python
+        /// Useful for string representation in python
         /// </summary>
         protected string PayloadData { get; set; }
 

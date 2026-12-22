@@ -15,7 +15,7 @@ from AlgorithmImports import *
 from collections import deque
 
 ### <summary>
-### Regression algorithm show casing and asserting the behavior of creating a consolidator specifying the start time
+### Regression algorithm showcasing and asserting the behavior of creating a consolidator specifying the start time
 ### </summary>
 class ConsolidatorStartTimeRegressionAlgorithm(QCAlgorithm):
     def initialize(self):

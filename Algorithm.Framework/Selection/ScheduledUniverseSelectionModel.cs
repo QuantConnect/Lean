@@ -25,7 +25,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Algorithm.Framework.Selection
 {
     /// <summary>
-    /// Defines a universe selection model that invokes a selector function on a specific scheduled given by an <see cref="IDateRule"/> and an <see cref="ITimeRule"/>
+    /// Defines a universe selection model that invokes a selector function on a specific schedule given by an <see cref="IDateRule"/> and an <see cref="ITimeRule"/>
     /// </summary>
     public class ScheduledUniverseSelectionModel : UniverseSelectionModel
     {

@@ -167,7 +167,7 @@ namespace QuantConnect.Lean.Engine.RealTime
         }
 
         /// <summary>
-        /// Helper method to wait until the second passes, useful to testing
+        /// Helper method to wait until the second passes, useful for testing
         /// </summary>
         protected virtual void WaitTillNextSecond(DateTime time)
         {

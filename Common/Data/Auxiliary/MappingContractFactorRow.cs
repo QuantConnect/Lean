@@ -22,7 +22,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Data.Auxiliary
 {
     /// <summary>
-    /// Collection of factors for continuous contracts and their back months contracts for a specific mapping mode <see cref="DataMappingMode"/> and date
+    /// Collection of factors for continuous contracts and their back month contracts for a specific mapping mode <see cref="DataMappingMode"/> and date
     /// </summary>
     public class MappingContractFactorRow : IFactorRow
     {
@@ -71,7 +71,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Parses the lines as factor files rows while properly handling inf entries
+        /// Parses the lines as factor file rows while properly handling inf entries
         /// </summary>
         /// <param name="lines">The lines from the factor file to be parsed</param>
         /// <param name="factorFileMinimumDate">The minimum date from the factor file</param>

@@ -25,14 +25,14 @@ namespace QuantConnect.Securities.FutureOption
     /// </summary>
     /// <remarks>
     /// Because there can exist futures options (FOP) contracts that have an underlying Future
-    /// that does not have the same contract month as FOPs contract month, we need a way to resolve
+    /// that does not have the same contract month as the FOP's contract month, we need a way to resolve
     /// the underlying Symbol of the FOP to the specific future contract it belongs to.
     ///
     /// Luckily, these FOPs all follow a pattern as to how the underlying is determined. The
     /// method <see cref="GetUnderlyingFutureFromFutureOption"/> will automatically resolve the FOP contract's
     /// underlying Future, and will ensure that the rules of the underlying are being followed.
     ///
-    /// An example of a contract that this happens to is Gold Futures (FUT=GC, FOP=OG). OG FOPs
+    /// An example of a contract that this happens to is Gold Futures (FUT=GC, FOP=OG). OG FOPs'
     /// underlying Symbols are not determined by the contract month of the FOP itself, but rather
     /// by the closest contract to it in an even month.
     ///
@@ -100,7 +100,7 @@ namespace QuantConnect.Securities.FutureOption
 
         /// <summary>
         /// Gets the FOP's underlying Future. The underlying Future's contract month might not match
-        /// the contract month of the Future Option when providing CBOT or COMEX based FOPs contracts to this method.
+        /// the contract month of the Future Option when providing CBOT or COMEX based FOP contracts to this method.
         /// </summary>
         /// <param name="futureOptionTicker">Future option ticker</param>
         /// <param name="market">Market of the Future Option</param>

@@ -20,7 +20,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Data.Auxiliary
 {
     /// <summary>
-    /// Providers price scaling factors for a permanent tick
+    /// Provides price scaling factors for a permanent tick
     /// </summary>
     public interface IFactorProvider : IEnumerable<IFactorRow>
     {

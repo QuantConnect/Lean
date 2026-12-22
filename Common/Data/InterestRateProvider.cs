@@ -88,7 +88,7 @@ namespace QuantConnect.Data
 
             _lastInterestRateDate = DateTime.UtcNow.Date;
 
-            // Sparse the discrete data points into continuous credit rate data for every day
+            // Expand the discrete data points into continuous credit rate data for every day
             for (var date = _firstInterestRateDate; date <= _lastInterestRateDate; date = date.AddDays(1))
             {
                 if (!riskFreeRateProvider.TryGetValue(date, out var currentRate))

@@ -54,7 +54,7 @@ class BasePairsTradingAlphaModel(AlphaModel):
         return insights
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed.
+        '''Event fired each time we add/remove securities from the data feed.
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''
@@ -126,7 +126,7 @@ class BasePairsTradingAlphaModel(AlphaModel):
             self.asset1 = asset1
             self.asset2 = asset2
 
-            # Created the Identity indicator for a given Symbol and
+            # Creates the Identity indicator for a given Symbol and
             # the consolidator it is registered to. The consolidator reference
             # will be used to remove it from SubscriptionManager
             def create_identity_indicator(symbol: Symbol):
@@ -177,7 +177,7 @@ class BasePairsTradingAlphaModel(AlphaModel):
                 short_asset_1 = Insight.price(self.asset1, self.prediction_interval, InsightDirection.DOWN)
                 long_asset_2 = Insight.price(self.asset2, self.prediction_interval, InsightDirection.UP)
 
-                # creates a group id and set the GroupId property on each insight object
+                # creates a group id and sets the GroupId property on each insight object
                 return Insight.group(short_asset_1, long_asset_2)
 
             # don't re-emit the same direction
@@ -188,7 +188,7 @@ class BasePairsTradingAlphaModel(AlphaModel):
                 long_asset_1 = Insight.price(self.asset1, self.prediction_interval, InsightDirection.UP)
                 short_asset_2 = Insight.price(self.asset2, self.prediction_interval, InsightDirection.DOWN)
 
-                # creates a group id and set the GroupId property on each insight object
+                # creates a group id and sets the GroupId property on each insight object
                 return Insight.group(long_asset_1, short_asset_2)
 
             return []

@@ -22,7 +22,7 @@ from AlgorithmImports import *
 ### <meta name="tag" content="strategy example" />
 class MultipleSymbolConsolidationAlgorithm(QCAlgorithm):
 
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     def initialize(self) -> None:
         # This is the period of bars we'll be creating
         bar_period = TimeSpan.from_minutes(10)
@@ -104,10 +104,10 @@ class SymbolData(object):
 
     def __init__(self, symbol: Symbol, bar_period: timedelta, window_size: int) -> None:
         self._symbol = symbol
-        # The period used when population the Bars rolling window
+        # The period used when populating the Bars rolling window
         self.bar_period = bar_period
         # A rolling window of data, data needs to be pumped into Bars by using Bars.update( trade_bar ) and can be accessed like:
-        # my_symbol_data.bars[0] - most first recent piece of data
+        # my_symbol_data.bars[0] - first most recent piece of data
         # my_symbol_data.bars[5] - the sixth most recent piece of data (zero based indexing)
         self.bars = RollingWindow(window_size)
         # The simple moving average indicator for our symbol

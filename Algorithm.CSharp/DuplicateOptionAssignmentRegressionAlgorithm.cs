@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm asserting that open orders are canceled when the option is assigned and delisted,
-    /// also making sure the assignment happens and it's processed regardless of the existing of an open order for said option.
+    /// also making sure the assignment happens and it's processed regardless of the existence of an open order for said option.
     /// </summary>
     public class DuplicateOptionAssignmentRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

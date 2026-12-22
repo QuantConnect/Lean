@@ -19,7 +19,7 @@ using Newtonsoft.Json;
 namespace QuantConnect.Util
 {
     /// <summary>
-    /// Defines a <see cref="JsonConverter"/> that serializes <see cref="DateTime"/> use the number of whole and fractional seconds since unix epoch
+    /// Defines a <see cref="JsonConverter"/> that serializes <see cref="DateTime"/> using the number of whole and fractional seconds since unix epoch
     /// </summary>
     public class DoubleUnixSecondsDateTimeJsonConverter : TypeChangeJsonConverter<DateTime?, double?>
     {

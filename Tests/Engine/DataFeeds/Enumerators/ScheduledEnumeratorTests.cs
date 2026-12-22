@@ -278,7 +278,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
                 {
                     new Tick(new DateTime(2019, 1, 20), Symbols.SPY, 2, 1),
                     new Tick(new DateTime(2019, 1, 25), Symbols.SPY, 3, 1),
-                    // this guys is in 2020
+                    // this guy is in 2020
                     new Tick(new DateTime(2020, 1, 1), Symbols.SPY, 4, 1)
                 })
             };
@@ -303,7 +303,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             Assert.AreEqual(new DateTime(2019, 2, 1), enumerator.Current.Time);
             Assert.AreEqual(3, (enumerator.Current as Tick).BidPrice);
 
-            // the underlying enumerator hold the next data point
+            // the underlying enumerator holds the next data point
             Assert.AreEqual(new DateTime(2020, 1, 1), underlyingEnumerator.Current.Time);
 
             // now let's test fetching the last data point
@@ -347,7 +347,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             Assert.AreEqual(new DateTime(2019, 2, 1), enumerator.Current.Time);
             Assert.AreEqual(3, (enumerator.Current as Tick).BidPrice);
 
-            // the underlying enumerator hold the next data point
+            // the underlying enumerator holds the next data point
             Assert.AreEqual(new DateTime(2020, 1, 1), underlyingEnumerator.Current.Time);
 
             // the underlying will end but should still emit the data point it has

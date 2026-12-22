@@ -38,7 +38,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         protected RandomDataGeneratorSettings Settings { get; }
 
         /// <summary>
-        /// Exchange hours and raw data times zones in various markets
+        /// Exchange hours and raw data time zones in various markets
         /// </summary>
         protected MarketHoursDatabase MarketHoursDatabase { get; }
 
@@ -160,14 +160,14 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
 
             // by chance we may generate a ticker that actually exists, and if map files exist that match this
             // ticker then we'll end up resolving the first trading date for use in the SID, otherwise, all
-            // generated Symbol will have a date equal to SecurityIdentifier.DefaultDate
+            // generated Symbols will have a date equal to SecurityIdentifier.DefaultDate
             var symbol = Symbol.Create(ticker, securityType, market);
             if (_symbols.Add(symbol))
             {
                 return symbol;
             }
 
-            // lo' and behold, we created a duplicate --recurse to find a unique value
+            // lo and behold, we created a duplicate --recurse to find a unique value
             // this is purposefully done as the last statement to enable the compiler to
             // unroll this method into a tail-recursion loop :)
             return NextSymbol(securityType, market);
@@ -244,7 +244,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         }
 
         /// <summary>
-        /// Returns the number of symbols with the specified parameters can be generated.
+        /// Returns the number of symbols with the specified parameters that can be generated.
         /// Returns int.MaxValue if there is no limit for the given parameters.
         /// </summary>
         /// <returns>The number of available symbols for the given parameters, or int.MaxValue if no limit</returns>

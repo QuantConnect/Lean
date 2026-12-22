@@ -267,7 +267,7 @@ namespace QuantConnect.Securities
             {
                 // Put additional logic for dYdX crypto futures as they don't have Crypto (Spot) market
                 // Also need to add them first to give the priority
-                // TODO: remove once dydx SPOT market will be implemented
+                // TODO: remove once dydx SPOT market is implemented
                 cryptoEntries = GetAvailableSymbolPropertiesDatabaseEntries(SecurityType.CryptoFuture, marketMap, markets).Concat(cryptoEntries);
             }
 

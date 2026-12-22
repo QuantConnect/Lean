@@ -339,7 +339,7 @@ namespace QuantConnect.Tests.Common.Brokerages
                     };
                 }
 
-                // min and max are 0, need market price in USD or EUR, we don't support yet
+                // min and max are 0, need market price in USD or EUR, we don't support it yet
                 return new[] { new TestCaseData(forex, 100000m, false) };
             })
             .SelectMany(x => x)

@@ -595,7 +595,7 @@ namespace QuantConnect.Tests.Engine.RealTime
                 };
                 var expectedEventsFireTimesAfterUpdate = new List<DateTime>
                 {
-                    // Move next will already happen, so this first event will still be fired on the old market close time
+                    // Move next will already have happened, so this first event will still be fired on the old market close time
                     new(2024, 12, 11, 16, 0, 0),
                     new(2024, 12, 12, 13, 0, 0),
                     new(2024, 12, 13, 13, 0, 0),

@@ -70,7 +70,7 @@ namespace QuantConnect.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Initializes a new default instance of the <see cref="BaseDataCollection"/> c;ass
+        /// Initializes a new default instance of the <see cref="BaseDataCollection"/> class
         /// </summary>
         public BaseDataCollection()
             : this(DateTime.MinValue, Symbol.Empty)
@@ -182,7 +182,7 @@ namespace QuantConnect.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Adds a new data points to this collection
+        /// Adds new data points to this collection
         /// </summary>
         /// <param name="newDataPoints">The new data points to add</param>
         public virtual void AddRange(IEnumerable<BaseData> newDataPoints)

@@ -80,11 +80,11 @@ class DailyTimeQuoteBarConsolidator(QuoteBarConsolidator):
 
     This class shows an example of building on top of an existing consolidator class, it is important
     to note that this class can leverage the functions of QuoteBarConsolidator but its private fields
-    (_period, _workingbar, etc.) are separate from this Python. For that reason if we want Scan() to work
+    (_period, _workingbar, etc.) are separate from this Python class. For that reason if we want Scan() to work
     we must overwrite the function with our desired Scan function and trigger OnDataConsolidated().
     
     For this particular example we implemented the scan method to trigger a consolidated bar
-    at close_time everyday'''
+    at close_time every day'''
 
     def __init__(self, close_time):
         self.close_time = close_time
@@ -93,7 +93,7 @@ class DailyTimeQuoteBarConsolidator(QuoteBarConsolidator):
     def update(self, data):
         '''Updates this consolidator with the specified data'''
 
-        #If we don't have bar yet, create one
+        #If we don't have a bar yet, create one
         if self.working_bar is None:
             self.working_bar = QuoteBar(data.time,data.symbol,data.bid,data.last_bid_size,
                 data.ask,data.last_ask_size)
@@ -103,7 +103,7 @@ class DailyTimeQuoteBarConsolidator(QuoteBarConsolidator):
         
 
     def scan(self, time):
-        '''Scans this consolidator to see if it should emit a bar due yet'''
+        '''Scans this consolidator to see if it should emit a bar yet'''
 
         if self.working_bar is None:
             return
@@ -145,7 +145,7 @@ class CustomQuoteBarConsolidator(PythonConsolidator):
     def update(self, data):
         '''Updates this consolidator with the specified data'''
         
-        #If we don't have bar yet, create one
+        #If we don't have a bar yet, create one
         if self.working_data is None:
             self.working_data = QuoteBar(data.time,data.symbol,data.bid,data.last_bid_size,
                 data.ask,data.last_ask_size,self.period)

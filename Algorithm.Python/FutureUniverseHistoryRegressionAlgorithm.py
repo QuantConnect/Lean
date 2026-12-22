@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Regression algorithm testing history requests for <see cref="FutureUniverse"/> type work as expected
+### Regression algorithm testing that history requests for <see cref="FutureUniverse"/> type work as expected
 ### and return the same data as the futures chain provider.
 ### </summary>
 class OptionUniverseHistoryRegressionAlgorithm(QCAlgorithm):

@@ -39,7 +39,7 @@ namespace QuantConnect.Api
         ///                         that this dictionary must always contain an entry whose key is "id" and its value is the name of the brokerage
         ///                         (see <see cref="Brokerages.BrokerageName"/>)</param>
         /// <param name="version">The version identifier</param>
-        /// <param name="dataProviders">Dictionary with data providers credentials. Each data provider requires certain credentials
+        /// <param name="dataProviders">Dictionary with data providers' credentials. Each data provider requires certain credentials
         ///                         in order to retrieve data from their API. Each key in this dictionary describes a data provider name
         ///                         and its corresponding value is another dictionary with the required key-value pairs of credential
         ///                         names and values. For example: "dataProviders: {InteractiveBrokersBrokerage : { "id": 12345, "environment" : "paper",

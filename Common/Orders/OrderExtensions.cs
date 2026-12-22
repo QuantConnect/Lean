@@ -46,7 +46,7 @@ namespace QuantConnect.Orders
 
         /// <summary>
         /// Determines if the specified status is a fill, that is, <see cref="OrderStatus.Filled"/>
-        /// order <see cref="OrderStatus.PartiallyFilled"/>
+        /// or <see cref="OrderStatus.PartiallyFilled"/>
         /// </summary>
         /// <param name="status">The status to check</param>
         /// <returns>True if the status is <see cref="OrderStatus.Filled"/> or <see cref="OrderStatus.PartiallyFilled"/>, false otherwise</returns>

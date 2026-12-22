@@ -65,7 +65,7 @@ namespace QuantConnect.Interfaces
         }
 
         /// <summary>
-        /// Data subscription manager controls the information and subscriptions the algorithms receives.
+        /// Data subscription manager controls the information and subscriptions the algorithm receives.
         /// Subscription configurations can be added through the Subscription Manager.
         /// </summary>
         SubscriptionManager SubscriptionManager
@@ -111,7 +111,7 @@ namespace QuantConnect.Interfaces
         }
 
         /// <summary>
-        /// Security transaction manager class controls the store and processing of orders.
+        /// Security transaction manager class controls the storage and processing of orders.
         /// </summary>
         /// <remarks>The orders and their associated events are accessible here. When a new OrderEvent is received the algorithm portfolio is updated.</remarks>
         SecurityTransactionManager Transactions
@@ -214,7 +214,7 @@ namespace QuantConnect.Interfaces
         }
 
         /// <summary>
-        /// Event fired algorithm's name is changed
+        /// Event fired when the algorithm's name is changed
         /// </summary>
         event AlgorithmEvent<string> NameUpdated;
 
@@ -424,7 +424,7 @@ namespace QuantConnect.Interfaces
 
         /// <summary>
         /// Called by setup handlers after Initialize and allows the algorithm a chance to organize
-        /// the data gather in the Initialize method
+        /// the data gathered in the Initialize method
         /// </summary>
         void PostInitialize();
 
@@ -492,7 +492,7 @@ namespace QuantConnect.Interfaces
         /// <param name="symbol">Symbol to check if shortable</param>
         /// <param name="shortQuantity">Order's quantity to check if it is currently shortable, taking into account current holdings and open orders</param>
         /// <param name="updateOrderId">Optionally the id of the order being updated. When updating an order
-        /// we want to ignore its submitted short quantity and use the new provided quantity to determine if we
+        /// we want to ignore its submitted short quantity and use the newly provided quantity to determine if we
         /// can perform the update</param>
         /// <returns>True if the symbol can be shorted by the requested quantity</returns>
         bool Shortable(Symbol symbol, decimal shortQuantity, int? updateOrderId = null);
@@ -539,7 +539,7 @@ namespace QuantConnect.Interfaces
         void OnDividends(Dividends dividends);
 
         /// <summary>
-        /// Event handler to be called when there's been a delistings event
+        /// Event handler to be called when there's been a delisting event
         /// </summary>
         /// <param name="delistings">The current time slice delistings</param>
         void OnDelistings(Delistings delistings);
@@ -836,7 +836,7 @@ namespace QuantConnect.Interfaces
         /// <summary>
         /// Sets the implementation used to handle messages from the brokerage.
         /// The default implementation will forward messages to debug or error
-        /// and when a <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
+        /// and when an <see cref="BrokerageMessageType.Error"/> occurs, the algorithm
         /// is stopped.
         /// </summary>
         /// <param name="handler">The message handler to use</param>
@@ -873,7 +873,7 @@ namespace QuantConnect.Interfaces
         /// <summary>
         /// Set the runtime error
         /// </summary>
-        /// <param name="exception">Represents error that occur during execution</param>
+        /// <param name="exception">Represents errors that occur during execution</param>
         void SetRunTimeError(Exception exception);
 
         /// <summary>

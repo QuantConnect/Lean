@@ -48,11 +48,11 @@ namespace QuantConnect.Data
         // string -> data   for non-tick data
         // string -> list{data} for tick data
         private Lazy<DataDictionary<SymbolData>> _data;
-        // UnlinkedData -> DataDictonary<UnlinkedData>
+        // UnlinkedData -> DataDictionary<UnlinkedData>
         private Dictionary<Type, object> _dataByType;
 
         /// <summary>
-        /// All the data hold in this slice
+        /// All the data held in this slice
         /// </summary>
         public IEnumerable<BaseData> AllData { get; private set; }
 
@@ -288,7 +288,7 @@ namespace QuantConnect.Data
         /// <param name="data">The raw data in this slice</param>
         /// <param name="tradeBars">The trade bars for this slice</param>
         /// <param name="quoteBars">The quote bars for this slice</param>
-        /// <param name="ticks">This ticks for this slice</param>
+        /// <param name="ticks">The ticks for this slice</param>
         /// <param name="optionChains">The option chains for this slice</param>
         /// <param name="futuresChains">The futures chains for this slice</param>
         /// <param name="splits">The splits for this slice</param>
@@ -328,7 +328,7 @@ namespace QuantConnect.Data
         /// be returned, otherwise, it will be the subscribed type, for example, <see cref="TradeBar"/>
         /// or event <see cref="UnlinkedData"/> for custom data.
         /// </summary>
-        /// <param name="symbol">The data's symbols</param>
+        /// <param name="symbol">The data's symbol</param>
         /// <returns>The data for the specified symbol</returns>
         public override dynamic this[Symbol symbol]
         {
@@ -375,7 +375,7 @@ namespace QuantConnect.Data
         /// Gets the data of the specified symbol and type.
         /// </summary>
         /// <param name="type">The type of data we seek</param>
-        /// <param name="symbol">The specific symbol was seek</param>
+        /// <param name="symbol">The specific symbol we seek</param>
         /// <returns>The data point for the requested symbol</returns>
         public PyObject Get(PyObject type, Symbol symbol)
         {
@@ -512,7 +512,7 @@ namespace QuantConnect.Data
         /// Gets the data of the specified symbol and type.
         /// </summary>
         /// <typeparam name="T">The type of data we seek</typeparam>
-        /// <param name="symbol">The specific symbol was seek</param>
+        /// <param name="symbol">The specific symbol we seek</param>
         /// <returns>The data for the requested symbol</returns>
         public T Get<T>(Symbol symbol)
             where T : BaseData
@@ -549,7 +549,7 @@ namespace QuantConnect.Data
         }
 
         /// <summary>
-        /// Merge two slice with same Time
+        /// Merge two slices with same Time
         /// </summary>
         /// <param name="inputSlice">slice instance</param>
         /// <remarks> Will change the input collection for re-use</remarks>
@@ -710,7 +710,7 @@ namespace QuantConnect.Data
         /// Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
+        /// An<see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
         /// </returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<KeyValuePair<Symbol, BaseData>> GetEnumerator()
@@ -811,7 +811,7 @@ namespace QuantConnect.Data
         /// Helper class for generic <see cref="DataDictionary{T}"/>
         /// </summary>
         /// <remarks>The value of this class is primarily performance since it keeps a cache
-        /// of the generic types instances and there add methods.</remarks>
+        /// of the generic type instances and their add methods.</remarks>
         private class GenericDataDictionary
         {
             private static Dictionary<Type, GenericDataDictionary> _genericCache = new Dictionary<Type, GenericDataDictionary>();

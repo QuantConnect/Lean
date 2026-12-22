@@ -40,11 +40,11 @@ namespace QuantConnect.Util
         public static int ExceptionLineShift { get; set; } = 0;
 
         /// <summary>
-        /// Encapsulates a python method with a <see cref="System.Action{T1}"/>
+        /// Encapsulates a python method with an <see cref="System.Action{T1}"/>
         /// </summary>
         /// <typeparam name="T1">The input type</typeparam>
         /// <param name="pyObject">The python method</param>
-        /// <returns>A <see cref="System.Action{T1}"/> that encapsulates the python method</returns>
+        /// <returns>An <see cref="System.Action{T1}"/> that encapsulates the python method</returns>
         public static Action<T1> ToAction<T1>(PyObject pyObject)
         {
             using (Py.GIL())
@@ -60,12 +60,12 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Encapsulates a python method with a <see cref="System.Action{T1, T2}"/>
+        /// Encapsulates a python method with an <see cref="System.Action{T1, T2}"/>
         /// </summary>
         /// <typeparam name="T1">The first input type</typeparam>
         /// <typeparam name="T2">The second input type</typeparam>
         /// <param name="pyObject">The python method</param>
-        /// <returns>A <see cref="System.Action{T1, T2}"/> that encapsulates the python method</returns>
+        /// <returns>An <see cref="System.Action{T1, T2}"/> that encapsulates the python method</returns>
         public static Action<T1, T2> ToAction<T1, T2>(PyObject pyObject)
         {
             using (Py.GIL())
@@ -81,12 +81,12 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Encapsulates a python method with a <see cref="System.Func{T1, T2}"/>
+        /// Encapsulates a python method with an <see cref="System.Func{T1, T2}"/>
         /// </summary>
         /// <typeparam name="T1">The data type</typeparam>
         /// <typeparam name="T2">The output type</typeparam>
         /// <param name="pyObject">The python method</param>
-        /// <returns>A <see cref="System.Func{T1, T2}"/> that encapsulates the python method</returns>
+        /// <returns>An <see cref="System.Func{T1, T2}"/> that encapsulates the python method</returns>
         public static Func<T1, T2> ToFunc<T1, T2>(PyObject pyObject)
         {
             using (Py.GIL())
@@ -102,13 +102,13 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Encapsulates a python method with a <see cref="System.Func{T1, T2, T3}"/>
+        /// Encapsulates a python method with an <see cref="System.Func{T1, T2, T3}"/>
         /// </summary>
         /// <typeparam name="T1">The first argument's type</typeparam>
         /// <typeparam name="T2">The first argument's type</typeparam>
         /// <typeparam name="T3">The output type</typeparam>
         /// <param name="pyObject">The python method</param>
-        /// <returns>A <see cref="System.Func{T1, T2, T3}"/> that encapsulates the python method</returns>
+        /// <returns>An <see cref="System.Func{T1, T2, T3}"/> that encapsulates the python method</returns>
         public static Func<T1, T2, T3> ToFunc<T1, T2, T3>(PyObject pyObject)
         {
             using (Py.GIL())
@@ -160,7 +160,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Parsers <see cref="PythonException"/> into a readable message
+        /// Parses <see cref="PythonException"/> into a readable message
         /// </summary>
         /// <param name="pythonException">The exception to parse</param>
         /// <returns>String with relevant part of the stacktrace</returns>
@@ -170,7 +170,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Parsers <see cref="Exception.Message"/> into a readable message
+        /// Parses <see cref="Exception.Message"/> into a readable message
         /// </summary>
         /// <param name="message">The python exception message</param>
         /// <returns>String with relevant part of the stacktrace</returns>
@@ -194,7 +194,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Parsers <see cref="PythonException.StackTrace"/> into a readable message
+        /// Parses <see cref="PythonException.StackTrace"/> into a readable message
         /// </summary>
         /// <param name="value">String with the stacktrace information</param>
         /// <returns>String with relevant part of the stacktrace</returns>

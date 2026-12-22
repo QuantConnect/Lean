@@ -20,12 +20,12 @@ using QuantConnect.Algorithm.Framework.Portfolio;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting setting a free portfolio value disabled trailing behavior, see GH issue #4104
+    /// Regression algorithm asserting setting a free portfolio value disables trailing behavior, see GH issue #4104
     /// </summary>
     public class FreePortfolioValueFixedRegressionAlgorithm : FreePortfolioValueRegressionAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

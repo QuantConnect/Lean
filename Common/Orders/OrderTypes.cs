@@ -36,7 +36,7 @@ namespace QuantConnect.Orders
         StopMarket,
 
         /// <summary>
-        /// Stop limit order type - trigger fill once pass the stop price; but limit fill to limit price (3)
+        /// Stop limit order type - trigger fill once past the stop price; but limit fill to limit price (3)
         /// </summary>
         StopLimit,
 

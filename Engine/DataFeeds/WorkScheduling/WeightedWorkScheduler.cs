@@ -23,12 +23,12 @@ using System.Threading.Tasks;
 namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
 {
     /// <summary>
-    /// This singleton class will create a thread pool to processes work
+    /// This singleton class will create a thread pool to process work
     /// that will be prioritized based on its weight
     /// </summary>
     /// <remarks>The threads in the pool will take ownership of the
     /// <see cref="WorkItem"/> and not share it with another thread.
-    /// This is required because the data enumerator stack yields, which state
+    /// This is required because the data enumerator stack yields, whose state
     /// depends on the thread id</remarks>
     public class WeightedWorkScheduler : WorkScheduler
     {
@@ -41,7 +41,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
 
         /// <summary>
         /// This is the maximum size a work item can weigh,
-        /// if reached, it will be ignored and not executed until its less
+        /// if reached, it will be ignored and not executed until it's less
         /// </summary>
         /// <remarks>This is useful to limit RAM and CPU usage</remarks>
         public static int MaxWorkWeight;
@@ -64,7 +64,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
 
             _initializationTask = Task.Run(() =>
             {
-                // in live trading we default to a lower weight, these workers are only used to warmup, live nodes cpu and ram are limited
+                // in live trading we default to a lower weight, these workers are only used to warmup, live nodes' cpu and ram are limited
                 MaxWorkWeight = Configuration.Config.GetInt("data-feed-max-work-weight", Globals.LiveMode ? 100 : 400);
                 Logging.Log.Trace($"WeightedWorkScheduler(): will use {WorkersCount} workers and MaxWorkWeight is {MaxWorkWeight}");
 

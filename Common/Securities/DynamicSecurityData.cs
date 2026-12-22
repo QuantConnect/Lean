@@ -167,7 +167,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Get all implementation that covers both Python and C#
+        /// Get all implementations that cover both Python and C#
         /// </summary>
         private dynamic GetAllImpl(Type type)
         {

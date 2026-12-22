@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 class EqualWeightingPortfolioConstructionModel(PortfolioConstructionModel):
     '''Provides an implementation of IPortfolioConstructionModel that gives equal weighting to all securities.
-    The target percent holdings of each security is 1/N where N is the number of securities.
+    The target percent holdings of each security are 1/N where N is the number of securities.
     For insights of direction InsightDirection.UP, long targets are returned and
     for insights of direction InsightDirection.DOWN, short targets are returned.'''
 

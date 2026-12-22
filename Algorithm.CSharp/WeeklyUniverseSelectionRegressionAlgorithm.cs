@@ -31,7 +31,7 @@ namespace QuantConnect.Algorithm.CSharp
         private SecurityChanges _changes = SecurityChanges.None;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -75,7 +75,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes">Object containing AddedSecurities and RemovedSecurities</param>
         public override void OnSecuritiesChanged(SecurityChanges changes)

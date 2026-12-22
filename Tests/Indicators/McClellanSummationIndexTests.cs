@@ -187,7 +187,7 @@ namespace QuantConnect.Tests.Indicators
                 _symbols[symbol] = 0m;
             }
 
-            // Set to the first EMA values to account for past A/D Difference values that we don't have access
+            // Set to the first EMA values to account for past A/D Difference values that we don't have access to
             Summation.Time = new DateTime(2022, 6, 30);
             Summation.Value = -606.25m;
             McClellanOscillator.EMAFast.Update(new DateTime(2022, 6, 30), -209.85m);

@@ -67,7 +67,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     && subscription.UtcStartTime == _utcNow
                     ||
                     // UserDefinedUniverse, through the AddData calls
-                    // will add new universe selection data points when is has too
+                    // will add new universe selection data points when it has to
                     // so let's move it next to check if there is any
                     subscription.Current == null
                     && subscription.IsUniverseSelectionSubscription)
@@ -83,7 +83,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     }
                     else
                     {
-                        // take the earliest between the next piece of data or the current earliest bird
+                        // take the earliest between the next piece of data and the current earliest bird
                         earlyBirdTicks = Math.Min(earlyBirdTicks, subscription.Current.EmitTimeUtc.Ticks);
                     }
                 }

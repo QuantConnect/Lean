@@ -14,10 +14,10 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Show cases how to use the CompositeRiskManagementModel.
+### Showcases how to use the CompositeRiskManagementModel.
 ### </summary>
 class CompositeRiskManagementModelFrameworkAlgorithm(QCAlgorithm):
-    '''Show cases how to use the CompositeRiskManagementModel.'''
+    '''Showcases how to use the CompositeRiskManagementModel.'''
 
     def initialize(self):
 

@@ -701,7 +701,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
 
             public void SetPeriodAndCloseTime(Insight insight, SecurityExchangeHours exchangeHours)
             {
-                // Prevent close time to be defined to a date/time in closed market
+                // Prevent close time from being defined to a date/time in closed market
                 var closeTimeLocal = exchangeHours.IsOpen(CloseTimeLocal, false)
                     ? CloseTimeLocal
                     : exchangeHours.GetNextMarketOpen(CloseTimeLocal, false);
@@ -718,8 +718,8 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Special case for insights which close time is defined by a function
-        /// and want insights to expiry with calendar rules
+        /// Special case for insights whose close time is defined by a function
+        /// and want insights to expire with calendar rules
         /// </summary>
         private class FuncPeriodSpecification : IPeriodSpecification
         {
@@ -735,7 +735,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
                 var closeTimeLocal = insight.GeneratedTimeUtc.ConvertFromUtc(exchangeHours.TimeZone);
                 closeTimeLocal = _expiryFunc(closeTimeLocal);
 
-                // Prevent close time to be defined to a date/time in closed market
+                // Prevent close time from being defined to a date/time in closed market
                 if (!exchangeHours.IsOpen(closeTimeLocal, false))
                 {
                     closeTimeLocal = exchangeHours.GetNextMarketOpen(closeTimeLocal, false);

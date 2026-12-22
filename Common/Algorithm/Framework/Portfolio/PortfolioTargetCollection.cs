@@ -363,7 +363,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Gets an enumerator to iterator over the symbol/target key value pairs in this collection.
+        /// Gets an enumerator to iterate over the symbol/target key value pairs in this collection.
         /// </summary>
         /// <returns>Symbol/target key value pair enumerator</returns>
         IEnumerator<KeyValuePair<Symbol, IPortfolioTarget>> IEnumerable<KeyValuePair<Symbol, IPortfolioTarget>>.GetEnumerator()
@@ -380,7 +380,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Gets an enumerator to iterator over all portfolio targets in this collection.
+        /// Gets an enumerator to iterate over all portfolio targets in this collection.
         /// This is the default enumerator for this collection.
         /// </summary>
         /// <returns>Portfolio targets enumerator</returns>
@@ -398,7 +398,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Gets an enumerator to iterator over all portfolio targets in this collection.
+        /// Gets an enumerator to iterate over all portfolio targets in this collection.
         /// This is the default enumerator for this collection.
         /// Careful, will return targets for securities that might have no data yet.
         /// </summary>
@@ -420,7 +420,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Returned an ordered enumerable where position reducing orders are executed first
+        /// Returns an ordered enumerable where position reducing orders are executed first
         /// and the remaining orders are executed in decreasing order value.
         /// Will NOT return targets for securities that have no data yet.
         /// Will NOT return targets for which current holdings + open orders quantity, sum up to the target quantity

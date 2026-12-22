@@ -20,7 +20,7 @@ class ExpiryHelperAlphaModelFrameworkAlgorithm(QCAlgorithm):
     '''Expiry Helper framework algorithm uses Expiry helper class in an Alpha Model'''
 
     def initialize(self) -> None:
-        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         # Set requested data resolution
         self.universe_settings.resolution = Resolution.HOUR
