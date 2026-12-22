@@ -20,5 +20,3 @@ jobs:
         run: |
           chmod +x rebase_organization_branches.sh
           ./rebase_organization_branches.sh
-        env:
-          QC_GIT_TOKEN: ${{ secrets.QC_GIT_TOKEN }}
