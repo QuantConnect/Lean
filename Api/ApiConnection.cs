@@ -125,7 +125,7 @@ namespace QuantConnect.Api
                 // recycle pooled connections so DNS/load balancer changes and stale NAT state are picked up
                 PooledConnectionLifetime = TimeSpan.FromMinutes(5)
             };
-            _httpClient = new HttpClient(handler, disposeHandler: true) { BaseAddress = baseAddress };
+            _httpClient = new HttpClient(new NameResolutionRetryHandler(handler), disposeHandler: true) { BaseAddress = baseAddress };
 #pragma warning restore CA2000
             Client = new RestClient(baseUrl);
 

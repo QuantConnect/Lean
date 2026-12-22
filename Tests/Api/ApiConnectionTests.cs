@@ -20,6 +20,7 @@ using System.Text;
 using NUnit.Framework;
 using System.Net.Http;
 using QuantConnect.Api;
+using System.Threading;
 using System.Net.Sockets;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -87,6 +88,38 @@ namespace QuantConnect.Tests.API
             using var request = new HttpRequestMessage(HttpMethod.Get, "authenticate");
             request.Headers.Add(ApiConnection.EnvironmentHeader, "staging");
             Assert.AreEqual("staging", server.GetRequestHeaders(() => connection.TryRequest(request, out AuthenticationResponse _))[ApiConnection.EnvironmentHeader]);
+        }
+
+        [TestCase(HttpRequestError.NameResolutionError, 2)]
+        [TestCase(HttpRequestError.ConnectionError, 1)]
+        public void RetriesOnlyNameResolutionErrors(HttpRequestError error, int expectedAttempts)
+        {
+            using var handler = new FailingOnceHandler(error);
+            using var client = new HttpClient(new NameResolutionRetryHandler(handler));
+            using var content = new StringContent("{}");
+
+            if (expectedAttempts > 1)
+            {
+                using var response = client.PostAsync("http://localhost/", content).Result;
+                Assert.IsTrue(response.IsSuccessStatusCode);
+            }
+            else
+            {
+                Assert.ThrowsAsync<HttpRequestException>(() => client.PostAsync("http://localhost/", content));
+            }
+            Assert.AreEqual(expectedAttempts, handler.Attempts);
+        }
+
+        private sealed class FailingOnceHandler(HttpRequestError error) : HttpMessageHandler
+        {
+            public int Attempts { get; private set; }
+
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                return ++Attempts == 1
+                    ? Task.FromException<HttpResponseMessage>(new HttpRequestException(error))
+                    : Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
+            }
         }
 
         /// <summary>
