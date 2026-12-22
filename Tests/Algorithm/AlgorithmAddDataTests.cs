@@ -77,6 +77,29 @@ namespace QuantConnect.Tests.Algorithm
         }
 
         [Test]
+        public void DefaultDataFeeds_CanBeOverwritten_FromPythonDictionary()
+        {
+            var algo = new QCAlgorithm();
+            algo.SubscriptionManager.SetDataManager(new DataManagerStub(algo));
+
+            using (Py.GIL())
+            {
+                using var module = PyModule.FromString("DefaultDataFeeds", """
+                    from AlgorithmImports import *
+
+                    def set_trade_only(algorithm):
+                        algorithm.set_available_data_types({SecurityType.EQUITY: [TickType.TRADE]})
+                    """);
+                module.GetAttr("set_trade_only").Invoke(algo.ToPython());
+            }
+
+            var equity = algo.AddEquity("SPY", Resolution.Tick);
+            var configs = algo.SubscriptionManager.SubscriptionDataConfigService.GetSubscriptionDataConfigs(equity.Symbol);
+            Assert.AreEqual(1, configs.Count);
+            Assert.AreEqual(TickType.Trade, configs[0].TickType);
+        }
+
+        [Test]
         public void DefaultDataFeeds_AreAdded_Successfully()
         {
             var algo = new QCAlgorithm();
