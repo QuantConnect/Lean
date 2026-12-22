@@ -20,7 +20,7 @@ using QuantConnect.Logging;
 namespace QuantConnect.Util
 {
     /// <summary>
-    /// Provides extensions methods for <see cref="IDisposable"/>
+    /// Provides extension methods for <see cref="IDisposable"/>
     /// </summary>
     public static class DisposableExtensions
     {

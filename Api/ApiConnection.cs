@@ -425,7 +425,7 @@ namespace QuantConnect.Api
             var currentAuth = _authenticator;
             if (currentAuth == null || newTimeStamp - currentAuth.TimeStamp > 7000)
             {
-                // Generate the hash each request
+                // Generate the hash for each request
                 // Add the UTC timestamp to the request header.
                 // Timestamps older than 7200 seconds will not work.
                 var hash = Api.CreateSecureHash(newTimeStamp, _token);

@@ -23,7 +23,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm reproducing GH issue #5748 where in some cases an option underlying symbol was not being
-    /// removed from all universes it was hold
+    /// removed from all universes it was held in
     /// </summary>
     public class AddAndRemoveOptionContractRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

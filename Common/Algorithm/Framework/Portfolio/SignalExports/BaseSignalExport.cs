@@ -22,12 +22,12 @@ using System.Net.Http;
 namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 {
     /// <summary>
-    /// Base class to send signals to different 3rd party API's
+    /// Base class to send signals to different 3rd party APIs
     /// </summary>
     public abstract class BaseSignalExport : ISignalExportTarget
     {
         /// <summary>
-        /// Lazy initialization of HttpClient to be used to sent signals to different 3rd party API's
+        /// Lazy initialization of HttpClient to be used to send signals to different 3rd party APIs
         /// </summary>
         private Lazy<HttpClient> _lazyClient = new Lazy<HttpClient>();
 
@@ -53,7 +53,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         protected abstract string Name { get; }
 
         /// <summary>
-        /// Property to access a HttpClient
+        /// Property to access an HttpClient
         /// </summary>
 
         protected HttpClient HttpClient => _lazyClient.Value;
@@ -67,9 +67,9 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         }
 
         /// <summary>
-        /// Sends positions to different 3rd party API's
+        /// Sends positions to different 3rd party APIs
         /// </summary>
-        /// <param name="parameters">Holdings the user have defined to be sent to certain 3rd party API and the algorithm being ran</param>
+        /// <param name="parameters">Holdings the user has defined to be sent to a certain 3rd party API and the algorithm being run</param>
         /// <returns>True if the positions were sent correctly and the 3rd party API sent no errors. False, otherwise</returns>
         public virtual bool Send(SignalExportTargetParameters parameters)
         {
@@ -85,7 +85,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// <summary>
         /// Verifies the security type of every holding in the given list is allowed
         /// </summary>
-        /// <param name="parameters">Holdings the user have defined to be sent to certain 3rd party API and the algorithm being ran</param>
+        /// <param name="parameters">Holdings the user has defined to be sent to a certain 3rd party API and the algorithm being run</param>
         /// <returns>True if all the targets were allowed, false otherwise</returns>
         private bool VerifyTargets(SignalExportTargetParameters parameters)
         {
@@ -102,7 +102,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         }
 
         /// <summary>
-        /// If created, dispose of HttpClient we used for the requests to the different 3rd party API's
+        /// If created, dispose of HttpClient we used for the requests to the different 3rd party APIs
         /// </summary>
         public void Dispose()
         {

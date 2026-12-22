@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
 {
     /// <summary>
     /// Provides an implementation of <see cref="IAlphaModel"/> that combines multiple alpha
-    /// models into a single alpha model and properly sets each insights 'SourceModel' property.
+    /// models into a single alpha model and properly sets each insight's 'SourceModel' property.
     /// </summary>
     public class CompositeAlphaModel : AlphaModel
     {
@@ -64,7 +64,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         /// <summary>
         /// Updates this alpha model with the latest data from the algorithm.
         /// This is called each time the algorithm receives data for subscribed securities.
-        /// This method patches this call through the each of the wrapped models.
+        /// This method patches this call through each of the wrapped models.
         /// </summary>
         /// <param name="algorithm">The algorithm instance</param>
         /// <param name="data">The new data available</param>
@@ -88,8 +88,8 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed.
-        /// This method patches this call through the each of the wrapped models.
+        /// Event fired each time we add/remove securities from the data feed.
+        /// This method patches this call through each of the wrapped models.
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

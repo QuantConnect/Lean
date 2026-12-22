@@ -24,7 +24,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Show cases how to use the <see cref="CompositeRiskManagementModel"/> to define
+    /// Showcases how to use the <see cref="CompositeRiskManagementModel"/> to define
     /// </summary>
     public class CompositeRiskManagementModelFrameworkAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

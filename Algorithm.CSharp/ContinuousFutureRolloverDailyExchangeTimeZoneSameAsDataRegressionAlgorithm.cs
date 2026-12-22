@@ -21,7 +21,7 @@ namespace QuantConnect.Algorithm.CSharp
     /// <summary>
     /// Base class for regression algorithms testing that when a continuous future rollover happens,
     /// the continuous contract is updated correctly with the new contract data.
-    /// The algorithms asserts the behavior for the case when the data time zone is the same as the exchange time zone.
+    /// The algorithms assert the behavior for the case when the data time zone is the same as the exchange time zone.
     /// </summary>
     public class ContinuousFutureRolloverDailyExchangeTimeZoneSameAsDataRegressionAlgorithm
         : ContinuousFutureRolloverBaseRegressionAlgorithm

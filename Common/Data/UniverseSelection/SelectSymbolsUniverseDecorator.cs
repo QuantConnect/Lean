@@ -19,7 +19,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Data.UniverseSelection
 {
     /// <summary>
-    /// Provides a univese decoration that replaces the implementation of <see cref="SelectSymbols"/>
+    /// Provides a universe decoration that replaces the implementation of <see cref="SelectSymbols"/>
     /// </summary>
     public class SelectSymbolsUniverseDecorator : UniverseDecorator
     {

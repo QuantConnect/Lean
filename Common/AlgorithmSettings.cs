@@ -67,7 +67,7 @@ namespace QuantConnect
         public decimal MinAbsolutePortfolioTargetPercentage { get; set; }
 
         /// <summary>
-        /// Configurable minimum order margin portfolio percentage to ignore bad orders, orders with unrealistic small sizes
+        /// Configurable minimum order margin portfolio percentage to ignore bad orders, orders with unrealistically small sizes
         /// </summary>
         /// <remarks>Default value is 0.1% of the portfolio value. This setting is useful to avoid small trading noise when using SetHoldings</remarks>
         public decimal MinimumOrderMarginPortfolioPercentage { get; set; }

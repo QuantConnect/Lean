@@ -73,7 +73,7 @@ namespace QuantConnect.Algorithm.CSharp
         };
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         /// <seealso cref="QCAlgorithm.SetStartDate(System.DateTime)"/>
         /// <seealso cref="QCAlgorithm.SetEndDate(System.DateTime)"/>
@@ -97,7 +97,7 @@ namespace QuantConnect.Algorithm.CSharp
                 _data.Add(symbol, new SymbolData(forex.Symbol, _barPeriod, _rollingWindowSize));
             }
 
-            // loop through all our symbols and request data subscriptions and initialize indicatora
+            // loop through all our symbols and request data subscriptions and initialize indicators
             foreach (var kvp in _data)
             {
                 // this is required since we're using closures below, for more information
@@ -156,7 +156,7 @@ namespace QuantConnect.Algorithm.CSharp
             int i = 0;
             foreach (var kvp in _data.OrderBy(x => x.Value.Symbol))
             {
-                // we have too many symbols to plot them all, so plot ever other
+                // we have too many symbols to plot them all, so plot every other
                 if (kvp.Value.IsReady && ++i%2 == 0)
                 {
                     Plot(kvp.Value.Symbol.ToString(), kvp.Value.SMA);
@@ -170,13 +170,13 @@ namespace QuantConnect.Algorithm.CSharp
         public class SymbolData
         {
             /// <summary>
-            /// This symbol the other data in this class is associated with
+            /// The symbol the other data in this class is associated with
             /// </summary>
             public Symbol Symbol { get; init; }
             /// <summary>
             /// A rolling window of data, data needs to be pumped into Bars by using Bars.Update( tradeBar ) and
             /// can be accessed like:
-            ///  mySymbolData.Bars[0] - most first recent piece of data
+            ///  mySymbolData.Bars[0] - most recent piece of data
             ///  mySymbolData.Bars[5] - the sixth most recent piece of data (zero based indexing)
             /// </summary>
             public RollingWindow<IBaseDataBar> Bars { get; init; }

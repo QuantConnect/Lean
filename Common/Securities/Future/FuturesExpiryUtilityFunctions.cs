@@ -260,7 +260,7 @@ namespace QuantConnect.Securities.Future
         /// </summary>
         /// <param name="time">Date from the given month</param>
         /// <param name="dayOfWeek">the last weekday to be found</param>
-        /// <returns>Last day of the we</returns>
+        /// <returns>Last day of the week</returns>
         public static DateTime LastWeekday(DateTime time, DayOfWeek dayOfWeek)
         {
 
@@ -285,11 +285,11 @@ namespace QuantConnect.Securities.Future
         public static DateTime LastFriday(DateTime time) => LastWeekday(time, DayOfWeek.Friday);
 
         /// <summary>
-        /// Method to check whether a given time is holiday or not
+        /// Method to check whether a given time is a holiday or not
         /// </summary>
         /// <param name="time">The DateTime for consideration</param>
         /// <param name="holidayList">Enumerable of holidays to exclude. These should be sourced from the <see cref="MarketHoursDatabase"/></param>
-        /// <returns>True if the time is not a holidays, otherwise returns false</returns>
+        /// <returns>True if the time is not a holiday, otherwise returns false</returns>
         public static bool NotHoliday(DateTime time, IEnumerable<DateTime> holidayList)
         {
             return time.IsCommonBusinessDay() && !holidayList.Contains(time.Date);
@@ -353,7 +353,7 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Helper method to resolve a future expiration from it's contract month
+        /// Helper method to resolve a future expiration from its contract month
         /// </summary>
         public static DateTime GetFutureExpirationFromContractMonth(string symbol, string market, DateTime contractMonth)
         {
@@ -361,7 +361,7 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Helper method to resolve a future expiration from it's contract month
+        /// Helper method to resolve a future expiration from its contract month
         /// </summary>
         public static DateTime GetFutureExpirationFromContractMonth(Symbol future, DateTime contractMonth)
         {

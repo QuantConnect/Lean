@@ -49,7 +49,7 @@ namespace QuantConnect.Packets
         /// <summary>
         /// Sets the total capacity of the bucket in a leaky bucket algorithm. This is the maximum
         /// number of 'units' the bucket can hold and also defines the maximum burst rate, assuming
-        /// instantaneous usage of 'units'. In reality, the usage of 'units' takes times, and so it
+        /// instantaneous usage of 'units'. In reality, the usage of 'units' takes time, and so it
         /// is possible for the bucket to incrementally refill while consuming from the bucket.
         /// </summary>
         public int Capacity { get; set; }

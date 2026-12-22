@@ -194,7 +194,7 @@ namespace QuantConnect.Tests.Common
 
             Assert.AreEqual(2, result.Count);
 
-            // Since the order value is the same SPY comes first because of its the first in collection.
+            // Since the order value is the same SPY comes first because it's the first in collection.
             Assert.AreEqual(Symbols.SPY, result[0].Symbol);
             Assert.AreEqual(Symbols.AAPL, result[1].Symbol);
         }

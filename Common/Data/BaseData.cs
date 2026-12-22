@@ -63,7 +63,7 @@ namespace QuantConnect.Data
         protected static readonly List<Resolution> HighResolution = new List<Resolution> { Resolution.Minute, Resolution.Second, Resolution.Tick };
 
         /// <summary>
-        /// A list of resolutions support by Options
+        /// A list of resolutions supported by Options
         /// </summary>
         protected static readonly List<Resolution> OptionResolutions = new List<Resolution> { Resolution.Daily, Resolution.Hour, Resolution.Minute };
 
@@ -90,7 +90,7 @@ namespace QuantConnect.Data
         /// The end time of this data. Some data covers spans (trade bars) and as such we want
         /// to know the entire time span covered
         /// </summary>
-        // NOTE: This is needed event though the class is marked with [PandasIgnoreMembers] because the property is virtual.
+        // NOTE: This is needed even though the class is marked with [PandasIgnoreMembers] because the property is virtual.
         // If a derived class overrides it, without [PandasIgnore], the property will not be ignored.
         [PandasIgnore]
         public virtual DateTime EndTime
@@ -129,7 +129,7 @@ namespace QuantConnect.Data
         public virtual decimal Price => Value;
 
         /// <summary>
-        /// Constructor for initialising the dase data class
+        /// Constructor for initialising the base data class
         /// </summary>
         public BaseData()
         {

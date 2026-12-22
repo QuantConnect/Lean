@@ -51,7 +51,7 @@ namespace QuantConnect.Securities.Option
         /// Constructor for the option security
         /// </summary>
         /// <param name="exchangeHours">Defines the hours this exchange is open</param>
-        /// <param name="quoteCurrency">The cash object that represent the quote currency</param>
+        /// <param name="quoteCurrency">The cash object that represents the quote currency</param>
         /// <param name="config">The subscription configuration for this security</param>
         /// <param name="symbolProperties">The symbol properties for this security</param>
         /// <param name="currencyConverter">Currency converter used to convert <see cref="CashAmount"/>
@@ -94,7 +94,7 @@ namespace QuantConnect.Securities.Option
         /// </summary>
         /// <param name="symbol">The symbol of the security</param>
         /// <param name="exchangeHours">Defines the hours this exchange is open</param>
-        /// <param name="quoteCurrency">The cash object that represent the quote currency</param>
+        /// <param name="quoteCurrency">The cash object that represents the quote currency</param>
         /// <param name="symbolProperties">The symbol properties for this security</param>
         /// <param name="currencyConverter">Currency converter used to convert <see cref="CashAmount"/>
         /// instances into units of the account currency</param>
@@ -517,8 +517,8 @@ namespace QuantConnect.Securities.Option
         /// <param name="minStrike">The min strike rank relative to market price, for example, -1 would put
         /// a lower bound of one strike under market price, where a +1 would put a lower bound of one strike
         /// over market price</param>
-        /// <param name="maxStrike">The max strike rank relative to market place, for example, -1 would put
-        /// an upper bound of on strike under market price, where a +1 would be an upper bound of one strike
+        /// <param name="maxStrike">The max strike rank relative to market price, for example, -1 would put
+        /// an upper bound of one strike under market price, where a +1 would be an upper bound of one strike
         /// over market price</param>
         public void SetFilter(int minStrike, int maxStrike)
         {
@@ -545,8 +545,8 @@ namespace QuantConnect.Securities.Option
         /// <param name="minStrike">The min strike rank relative to market price, for example, -1 would put
         /// a lower bound of one strike under market price, where a +1 would put a lower bound of one strike
         /// over market price</param>
-        /// <param name="maxStrike">The max strike rank relative to market place, for example, -1 would put
-        /// an upper bound of on strike under market price, where a +1 would be an upper bound of one strike
+        /// <param name="maxStrike">The max strike rank relative to market price, for example, -1 would put
+        /// an upper bound of one strike under market price, where a +1 would be an upper bound of one strike
         /// over market price</param>
         /// <param name="minExpiry">The minimum time until expiry to include, for example, TimeSpan.FromDays(10)
         /// would exclude contracts expiring in less than 10 days</param>
@@ -566,8 +566,8 @@ namespace QuantConnect.Securities.Option
         /// <param name="minStrike">The min strike rank relative to market price, for example, -1 would put
         /// a lower bound of one strike under market price, where a +1 would put a lower bound of one strike
         /// over market price</param>
-        /// <param name="maxStrike">The max strike rank relative to market place, for example, -1 would put
-        /// an upper bound of on strike under market price, where a +1 would be an upper bound of one strike
+        /// <param name="maxStrike">The max strike rank relative to market price, for example, -1 would put
+        /// an upper bound of one strike under market price, where a +1 would be an upper bound of one strike
         /// over market price</param>
         /// <param name="minExpiryDays">The minimum time, expressed in days, until expiry to include, for example, 10
         /// would exclude contracts expiring in less than 10 days</param>
@@ -612,7 +612,7 @@ namespace QuantConnect.Securities.Option
 
                     //Try to convert it to the possible outcomes and process it
                     //Must try filter first, if it is a filter and you try and convert it to
-                    //list, TryConvert() with catch an exception. Later Python algo will break on
+                    //list, TryConvert() will catch an exception. Later Python algo will break on
                     //this exception because we are using Py.GIL() and it will see the error set
                     OptionFilterUniverse filter;
                     List<Symbol> list;
@@ -699,7 +699,7 @@ namespace QuantConnect.Securities.Option
         }
 
         /// <summary>
-        /// Returns the securities symbol
+        /// Returns the security's symbol
         /// </summary>
         public static implicit operator Symbol(Option security) => security.Symbol;
     }

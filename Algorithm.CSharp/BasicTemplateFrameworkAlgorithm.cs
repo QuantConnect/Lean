@@ -34,7 +34,7 @@ namespace QuantConnect.Algorithm.CSharp
     public class BasicTemplateFrameworkAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -54,7 +54,7 @@ namespace QuantConnect.Algorithm.CSharp
             SetUniverseSelection(new ManualUniverseSelectionModel(QuantConnect.Symbol.Create("SPY", SecurityType.Equity, Market.USA)));
             SetAlpha(new ConstantAlphaModel(InsightType.Price, InsightDirection.Up, TimeSpan.FromMinutes(20), 0.025, null));
 
-            // We can define who often the EWPCM will rebalance if no new insight is submitted using:
+            // We can define how often the EWPCM will rebalance if no new insight is submitted using:
             // Resolution Enum:
             SetPortfolioConstruction(new EqualWeightingPortfolioConstructionModel(Resolution.Daily));
             // TimeSpan

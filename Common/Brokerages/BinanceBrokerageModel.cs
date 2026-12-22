@@ -210,8 +210,8 @@ namespace QuantConnect.Brokerages
                 case StopMarketOrder stopMarketOrder:
                     if (security.Symbol.SecurityType != SecurityType.CryptoFuture)
                     {
-                        // despite Binance API allows you to post STOP_LOSS and TAKE_PROFIT order types
-                        // they always fails with the content
+                        // although Binance API allows you to post STOP_LOSS and TAKE_PROFIT order types
+                        // they always fail with the content
                         // {"code":-1013,"msg":"Take profit orders are not supported for this symbol."}
                         // currently no symbols supporting TAKE_PROFIT or STOP_LOSS orders
 

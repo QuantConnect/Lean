@@ -84,7 +84,7 @@ namespace QuantConnect.Tests.Common.Securities.Options.StrategyMatcher
         [Test]
         public void DoubleCountPositionsMatchingSamePositionMultipleTimesInDifferentMatches()
         {
-            // this test aims to verify that we can match the same definition multiple times if positions allows
+            // this test aims to verify that we can match the same definition multiple times if positions allow
             // 1: -C110 +C105
             // 0: -C110 +C100
             // 2: -C115 +C105
@@ -120,7 +120,7 @@ namespace QuantConnect.Tests.Common.Securities.Options.StrategyMatcher
             Assert.AreEqual(1, matches[0].Legs.Count(m => m.Position.Strike == 110 && m.Position.Quantity == -20));
             Assert.AreEqual(1, matches[0].Legs.Count(m => m.Position.Strike == 120 && m.Position.Quantity == 10));
 
-            // Now let add some extra option contracts which shouldn't match since they aren't enough
+            // Now let's add some extra option contracts which shouldn't match since they aren't enough
             positions = positions.Add(Position(Call[100], 5));
             positions = positions.Add(Position(Call[110], -5));
 

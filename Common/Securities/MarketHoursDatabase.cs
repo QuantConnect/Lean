@@ -29,7 +29,7 @@ using QuantConnect.Util;
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Provides access to exchange hours and raw data times zones in various markets
+    /// Provides access to exchange hours and raw data time zones in various markets
     /// </summary>
     [JsonConverter(typeof(MarketHoursDatabaseJsonConverter))]
     public class MarketHoursDatabase : BaseSecurityDatabase<MarketHoursDatabase, MarketHoursDatabase.Entry>
@@ -92,7 +92,7 @@ namespace QuantConnect.Securities
         /// Convenience method for retrieving exchange hours from market hours database using a subscription config
         /// </summary>
         /// <param name="configuration">The subscription data config to get exchange hours for</param>
-        /// <returns>The configure exchange hours for the specified configuration</returns>
+        /// <returns>The configured exchange hours for the specified configuration</returns>
         public SecurityExchangeHours GetExchangeHours(SubscriptionDataConfig configuration)
         {
             return GetExchangeHours(configuration.Market, configuration.Symbol, configuration.SecurityType);
@@ -426,7 +426,7 @@ namespace QuantConnect.Securities
                     var entry = factory();
                     _dataTimeZone = entry.DataTimeZone;
                     _exchangeHours = entry.ExchangeHours;
-                    // set last, so who finds it null finds the entry built
+                    // set last, so whoever finds it null finds the entry built
                     Volatile.Write(ref _factory, null);
                 }
             }

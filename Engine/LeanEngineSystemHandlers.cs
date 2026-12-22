@@ -60,7 +60,7 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Gets the ILeanManager implementation using to enhance the hosting environment
+        /// Gets the ILeanManager implementation used to enhance the hosting environment
         /// </summary>
         public ILeanManager LeanManager
         {
@@ -68,11 +68,11 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LeanEngineSystemHandlers"/> class with the specified handles
+        /// Initializes a new instance of the <see cref="LeanEngineSystemHandlers"/> class with the specified handlers
         /// </summary>
         /// <param name="jobQueue">The job queue used to acquire algorithm jobs</param>
         /// <param name="api">The api instance used for communicating limits and status</param>
-        /// <param name="notify">The messaging handler user for passing messages from the algorithm to listeners</param>
+        /// <param name="notify">The messaging handler used for passing messages from the algorithm to listeners</param>
         /// <param name="leanManager"></param>
         public LeanEngineSystemHandlers(IJobQueueHandler jobQueue, IApi api, IMessagingHandler notify, ILeanManager leanManager)
         {
@@ -102,7 +102,7 @@ namespace QuantConnect.Lean.Engine
         /// Creates a new instance of the <see cref="LeanEngineSystemHandlers"/> class from the specified composer using type names from configuration
         /// </summary>
         /// <param name="composer">The composer instance to obtain implementations from</param>
-        /// <returns>A fully hydrates <see cref="LeanEngineSystemHandlers"/> instance.</returns>
+        /// <returns>A fully hydrated <see cref="LeanEngineSystemHandlers"/> instance.</returns>
         /// <exception cref="CompositionException">Throws a CompositionException during failure to load</exception>
         public static LeanEngineSystemHandlers FromConfiguration(Composer composer)
         {

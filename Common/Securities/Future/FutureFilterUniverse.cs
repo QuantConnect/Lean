@@ -123,8 +123,8 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Filters universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
-        /// <param name="predicate">Bool function to determine which Symbol are filtered</param>
+        /// <param name="universe">Universe to apply the filter to</param>
+        /// <param name="predicate">Bool function to determine which Symbols are filtered</param>
         /// <returns><see cref="FutureFilterUniverse"/> with filter applied</returns>
         public static FutureFilterUniverse Where(this FutureFilterUniverse universe, Func<FutureUniverse, bool> predicate)
         {
@@ -135,7 +135,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Maps universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="mapFunc">Symbol function to determine which Symbols are filtered</param>
         /// <returns><see cref="FutureFilterUniverse"/> with filter applied</returns>
         public static FutureFilterUniverse Select(this FutureFilterUniverse universe, Func<FutureUniverse, Symbol> mapFunc)
@@ -147,7 +147,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Binds universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="mapFunc">Symbols function to determine which Symbols are filtered</param>
         /// <returns><see cref="FutureFilterUniverse"/> with filter applied</returns>
         public static FutureFilterUniverse SelectMany(this FutureFilterUniverse universe, Func<FutureUniverse, IEnumerable<Symbol>> mapFunc)

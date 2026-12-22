@@ -23,7 +23,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm reproducing issue #7697 unhanded division by zero in DefaultOptionAssignmentModel.IsDeepInTheMoney due to remove underlying of option
+    /// Regression algorithm reproducing issue #7697 unhandled division by zero in DefaultOptionAssignmentModel.IsDeepInTheMoney due to removed underlying of option
     /// </summary>
     public class RemoveUnderlyingRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

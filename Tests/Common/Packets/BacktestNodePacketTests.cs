@@ -266,7 +266,7 @@ namespace QuantConnect.Tests.Common.Packets
                     {"Information Ratio", "-18.937"},
                     {"Tracking Error", "0.011"},
                     {"Treynor Ratio", "2.403"},
-                    {"Total Fees", "$34.86"} // 10x times more than original BasicTemplateDailyAlgorithm
+                    {"Total Fees", "$34.86"} // 10x more than original BasicTemplateDailyAlgorithm
                 },
                 Language.CSharp,
                 AlgorithmStatus.Completed);
@@ -302,7 +302,7 @@ namespace QuantConnect.Tests.Common.Packets
                     {"Information Ratio", "-15.836"},
                     {"Tracking Error", "0.01"},
                     {"Treynor Ratio", "2.013"},
-                    {"Total Fees", "$34.86"} // 10x times more than original BasicTemplateDailyAlgorithm
+                    {"Total Fees", "$34.86"} // 10x more than original BasicTemplateDailyAlgorithm
                 },
                 Language.CSharp,
                 AlgorithmStatus.Completed);

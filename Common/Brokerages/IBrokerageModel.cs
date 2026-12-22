@@ -29,7 +29,7 @@ using QuantConnect.Python;
 namespace QuantConnect.Brokerages
 {
     /// <summary>
-    /// Models brokerage transactions, fees, and order
+    /// Models brokerage transactions, fees, and orders
     /// </summary>
     public interface IBrokerageModel
     {
@@ -42,7 +42,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// Gets the brokerages model percentage factor used to determine the required unused buying power for the account.
+        /// Gets the brokerage model percentage factor used to determine the required unused buying power for the account.
         /// From 1 to 0. Example: 0 means no unused buying power is required. 0.5 means 50% of the buying power should be left unused.
         /// </summary>
         decimal RequiredFreeBuyingPowerPercent
@@ -73,7 +73,7 @@ namespace QuantConnect.Brokerages
         /// </summary>
         /// <param name="security">The security of the order</param>
         /// <param name="order">The order to be updated</param>
-        /// <param name="request">The requested updated to be made to the order</param>
+        /// <param name="request">The requested update to be made to the order</param>
         /// <param name="message">If this function returns false, a brokerage message detailing why the order may not be updated</param>
         /// <returns>True if the brokerage would allow updating the order, false otherwise</returns>
         bool CanUpdateOrder(Security security, Order order, UpdateOrderRequest request, out BrokerageMessageEvent message);
@@ -100,7 +100,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Gets the brokerage's leverage for the specified security
         /// </summary>
-        /// <param name="security">The security's whose leverage we seek</param>
+        /// <param name="security">The security whose leverage we seek</param>
         /// <returns>The leverage for the specified security</returns>
         decimal GetLeverage(Security security);
 

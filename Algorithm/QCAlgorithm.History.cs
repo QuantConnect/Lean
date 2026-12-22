@@ -168,7 +168,7 @@ namespace QuantConnect.Algorithm
                                                            "or ensure the symbol has been added using the AddSecurity() method before making the history request.";
 
         /// <summary>
-        /// Gets the history requests required for provide warm up data for the algorithm
+        /// Gets the history requests required to provide warm up data for the algorithm
         /// </summary>
         /// <returns></returns>
         [DocumentationAttribute(HistoricalData)]
@@ -198,7 +198,7 @@ namespace QuantConnect.Algorithm
                 }
 
                 // if the algorithm has no added security, let's take a look at the universes to determine
-                // what the start date should be used. Defaulting to always open
+                // what start date should be used. Defaulting to always open
                 result = Time - _warmupBarCount.Value * defaultResolutionToUse.ToTimeSpan();
 
                 foreach (var universe in UniverseManager.Values)
@@ -395,7 +395,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Gets the historical data for the specified symbols. The exact number of bars will be returned for
-        /// each symbol. This may result in some data start earlier/later than others due to when various
+        /// each symbol. This may result in some data starting earlier/later than others due to when various
         /// exchanges are open. The symbols must exist in the Securities collection.
         /// </summary>
         /// <typeparam name="T">The data type of the symbols</typeparam>
@@ -639,7 +639,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Gets the historical data for the specified symbols. The exact number of bars will be returned for
-        /// each symbol. This may result in some data start earlier/later than others due to when various
+        /// each symbol. This may result in some data starting earlier/later than others due to when various
         /// exchanges are open. The symbols must exist in the Securities collection.
         /// </summary>
         /// <param name="symbols">The symbols to retrieve historical data for</param>
@@ -708,7 +708,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Yields data to warmup a security for all it's subscribed data types
+        /// Yields data to warmup a security for all its subscribed data types
         /// </summary>
         /// <param name="security"><see cref="Security"/> object for which to retrieve historical data</param>
         /// <returns>Securities historical data</returns>
@@ -847,8 +847,8 @@ namespace QuantConnect.Algorithm
             }
             else if (attempts == 1)
             {
-                // If the first attempt to get the last know price returns no data, it maybe the case of an illiquid security.
-                // We increase the look-back period for this case accordingly to the resolution to cover a longer period
+                // If the first attempt to get the last known price returns no data, it may be the case of an illiquid security.
+                // We increase the look-back period for this case according to the resolution to cover a longer period
                 historyRequests = failedRequests
                     .GroupBy(request => request.Symbol)
                     .Select(group =>
@@ -955,8 +955,8 @@ namespace QuantConnect.Algorithm
 
             IEnumerable<T> result = null;
 
-            // If T is a custom data coming from Python (a class derived from PythonData), T will get here as PythonData
-            // and not the actual custom type. We take care of this especial case by using a dynamic version of GetDataTypedHistory that
+            // If T is custom data coming from Python (a class derived from PythonData), T will get here as PythonData
+            // and not the actual custom type. We take care of this special case by using a dynamic version of GetDataTypedHistory that
             // receives the Python type, and we get it from the history requests.
             if (type == typeof(PythonData))
             {
@@ -964,8 +964,8 @@ namespace QuantConnect.Algorithm
             }
             // TODO: This is a patch to fix the issue with the Slice.GetImpl method returning only the last tick
             //       for each symbol instead of the whole list of ticks.
-            //       The actual issue is Slice.GetImpl, so patch this can be removed right after it is properly addressed.
-            //       A proposed solution making the Tick class a BaseDataCollection and make the Ticks class a dictionary Symbol->Tick instead of
+            //       The actual issue is Slice.GetImpl, so this patch can be removed right after it is properly addressed.
+            //       A proposed solution is to make the Tick class a BaseDataCollection and make the Ticks class a dictionary Symbol->Tick instead of
             //       Symbol->List<Tick> so we can use the Slice.Get methods to collect all ticks in every slice instead of only the last one.
             else if (type == typeof(Tick))
             {
@@ -1195,11 +1195,11 @@ namespace QuantConnect.Algorithm
             DataMappingMode? dataMappingMode = null)
         {
             var subscriptions = SubscriptionManager.SubscriptionDataConfigService
-                // we add internal subscription so that history requests are covered, this allows us to warm them up too
+                // we add internal subscriptions so that history requests are covered, this allows us to warm them up too
                 .GetSubscriptionDataConfigs(symbol, includeInternalConfigs: true)
                 // find all subscriptions matching the requested type with a higher resolution than requested
                 .OrderByDescending(s => s.Resolution)
-                // lets make sure to respect the order of the data types
+                // let's make sure to respect the order of the data types
                 .ThenByDescending(config => GetTickTypeOrder(config.SecurityType, config.TickType));
 
             var matchingSubscriptions = Enumerable.Empty<SubscriptionDataConfig>();
@@ -1329,7 +1329,7 @@ namespace QuantConnect.Algorithm
                     // Determine resolution using the data type
                     resolution = GetResolution(symbol, resolution, dataType);
 
-                    // we were giving a specific type let's fetch it
+                    // we were given a specific type let's fetch it
                     return new[] { new SubscriptionDataConfig(
                         dataType,
                         symbol,
@@ -1379,7 +1379,7 @@ namespace QuantConnect.Algorithm
                             configDataMappingMode,
                             contractDepthOffset);
                     })
-                    // lets make sure to respect the order of the data types, if used on a history request will affect outcome when using pushthrough for example
+                    // let's make sure to respect the order of the data types, if used on a history request will affect outcome when using pushthrough for example
                     .OrderByDescending(config => GetTickTypeOrder(config.SecurityType, config.TickType));
             }
         }
@@ -1508,7 +1508,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Throws if a period bases history request is made for tick resolution, which is not allowed.
+        /// Throws if a period based history request is made for tick resolution, which is not allowed.
         /// </summary>
         private void CheckPeriodBasedHistoryRequestResolution(IEnumerable<Symbol> symbols, Resolution? resolution, Type requestedType)
         {
@@ -1524,7 +1524,7 @@ namespace QuantConnect.Algorithm
         /// when the security and the requested data type do not match
         /// </summary>
         /// <remarks>
-        /// This method is only used for Python algorithms, specially for those requesting custom data type history.
+        /// This method is only used for Python algorithms, especially for those requesting custom data type history.
         /// The reason for using this method is that custom data type Python history calls to
         /// <see cref="History{T}(QuantConnect.Symbol, int, Resolution?, bool?, bool?, DataMappingMode?, DataNormalizationMode?, int?)"/> will always use <see cref="PythonData"/> (the custom data base class)
         /// as the T argument, because the custom data class is a Python type, which will cause the history data in the slices to not be matched

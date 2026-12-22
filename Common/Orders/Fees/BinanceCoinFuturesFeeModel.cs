@@ -33,7 +33,7 @@ namespace QuantConnect.Orders.Fees
         public new const decimal TakerTier1Fee = 0.0005m;
 
         /// <summary>
-        /// Creates Binance Coin Futures fee model setting fees values
+        /// Creates Binance Coin Futures fee model setting fee values
         /// </summary>
         /// <param name="mFee">Maker fee value</param>
         /// <param name="tFee">Taker fee value</param>

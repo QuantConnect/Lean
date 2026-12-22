@@ -390,7 +390,7 @@ namespace QuantConnect.Securities.Option
         /// Method creates new Straddle strategy, that is a combination of buying a call and buying a put, both with the same strike price and expiration.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the both legs</param>
+        /// <param name="strike">The strike price of both legs</param>
         /// <param name="expiration">Option expiration date</param>
         /// <returns>Option strategy specification</returns>
         public static OptionStrategy Straddle(Symbol canonicalOption, decimal strike, DateTime expiration)
@@ -429,7 +429,7 @@ namespace QuantConnect.Securities.Option
         }
 
         /// <summary>
-        /// Method creates new Strangle strategy, that buying a call option and a put option with the same expiration date
+        /// Method creates new Strangle strategy, that consists of buying a call option and a put option with the same expiration date
         /// The strike price of the call is above the strike of the put.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
@@ -661,7 +661,7 @@ namespace QuantConnect.Securities.Option
         /// with the same strikes but with the long call having a further expiration date.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the both legs</param>
+        /// <param name="strike">The strike price of both legs</param>
         /// <param name="nearExpiration">Near expiration date for the short option</param>
         /// <param name="farExpiration">Far expiration date for the long option</param>
         /// <returns>Option strategy specification</returns>
@@ -697,7 +697,7 @@ namespace QuantConnect.Securities.Option
         /// with the same strikes but with the short call having a further expiration date.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the both legs</param>
+        /// <param name="strike">The strike price of both legs</param>
         /// <param name="nearExpiration">Near expiration date for the long option</param>
         /// <param name="farExpiration">Far expiration date for the short option</param>
         /// <returns>Option strategy specification</returns>
@@ -713,7 +713,7 @@ namespace QuantConnect.Securities.Option
         /// with the same strikes but with the long put having a further expiration date.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the both legs</param>
+        /// <param name="strike">The strike price of both legs</param>
         /// <param name="nearExpiration">Near expiration date for the short option</param>
         /// <param name="farExpiration">Far expiration date for the long option</param>
         /// <returns>Option strategy specification</returns>
@@ -749,7 +749,7 @@ namespace QuantConnect.Securities.Option
         /// with the same strikes but with the short put having a further expiration date.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the both legs</param>
+        /// <param name="strike">The strike price of both legs</param>
         /// <param name="nearExpiration">Near expiration date for the long option</param>
         /// <param name="farExpiration">Far expiration date for the short option</param>
         /// <returns>Option strategy specification</returns>
@@ -762,11 +762,11 @@ namespace QuantConnect.Securities.Option
 
         /// <summary>
         /// Creates a new Iron Butterfly strategy which consists of a short ATM call, a short ATM put, a long OTM call, and a long OTM put.
-        /// all with the same expiration date and with increasing strikes prices in the mentioned order.
+        /// all with the same expiration date and with increasing strike prices in the mentioned order.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
         /// <param name="otmCallStrike">OTM call option strike price</param>
-        /// <param name="atmStrike">2 ATM options strike price</param>
+        /// <param name="atmStrike">2 ATM options' strike price</param>
         /// <param name="otmPutStrike">OTM put option strike price</param>
         /// <param name="expiration">Expiration date for all the options</param>
         /// <returns>Option strategy specification</returns>
@@ -785,12 +785,12 @@ namespace QuantConnect.Securities.Option
 
         /// <summary>
         /// Creates a new Short Iron Butterfly strategy which consists of a long ATM call, a long ATM put, a short OTM call, and a short OTM put,
-        /// all with the same expiration date and with increasing strikes prices in the mentioned order.
+        /// all with the same expiration date and with increasing strike prices in the mentioned order.
         /// <remarks>It is the inverse of an <see cref="IronButterfly" />.</remarks>
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
         /// <param name="otmCallStrike">OTM call option strike price</param>
-        /// <param name="atmStrike">2 ATM options strike price</param>
+        /// <param name="atmStrike">2 ATM options' strike price</param>
         /// <param name="otmPutStrike">OTM put option strike price</param>
         /// <param name="expiration">Expiration date for all the options</param>
         /// <returns>Option strategy specification</returns>
@@ -802,8 +802,8 @@ namespace QuantConnect.Securities.Option
         }
 
         /// <summary>
-        /// Creates a new Iron Condor strategy which consists of a long put, a short put, a short call and a long option,
-        /// all with the same expiration date and with increasing strikes prices in the mentioned order.
+        /// Creates a new Iron Condor strategy which consists of a long put, a short put, a short call and a long call,
+        /// all with the same expiration date and with increasing strike prices in the mentioned order.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
         /// <param name="longPutStrike">Long put option strike price</param>
@@ -849,7 +849,7 @@ namespace QuantConnect.Securities.Option
 
         /// <summary>
         /// Creates a new Short Iron Condor strategy which consists of a short put, a long put, a long call and a short call,
-        /// all with the same expiration date and with increasing strikes prices in the mentioned order.
+        /// all with the same expiration date and with increasing strike prices in the mentioned order.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
         /// <param name="shortPutStrike">Short put option strike price</param>
@@ -910,7 +910,7 @@ namespace QuantConnect.Securities.Option
         /// with the same strikes and the same pair of expiration dates.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the all legs</param>
+        /// <param name="strike">The strike price of all the legs</param>
         /// <param name="nearExpiration">Near expiration date for the short call and the long put</param>
         /// <param name="farExpiration">Far expiration date for the long call and the short put</param>
         /// <returns>Option strategy specification</returns>
@@ -929,7 +929,7 @@ namespace QuantConnect.Securities.Option
         /// with the same strikes and the same pair of expiration dates.
         /// </summary>
         /// <param name="canonicalOption">Option symbol</param>
-        /// <param name="strike">The strike price of the all legs</param>
+        /// <param name="strike">The strike price of all the legs</param>
         /// <param name="nearExpiration">Near expiration date for the short call and the long put</param>
         /// <param name="farExpiration">Far expiration date for the long call and the short put</param>
         /// <returns>Option strategy specification</returns>

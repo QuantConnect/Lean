@@ -55,7 +55,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             var failures = 0L;
             using var cancellationToken = new CancellationTokenSource(TimeSpan.FromSeconds(10));
 
-            // here we request symbols which is different than the data the downloader will return & we need to store, simulating mapping behavior
+            // here we request symbols which are different than the data the downloader will return & we need to store, simulating mapping behavior
             // the data will always use 'dataSymbol' and the same output path
             var endedCount = 0;
             var taskCount = 5;
@@ -191,7 +191,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             var date = new DateTime(2023, 3, 17);
             var timezone = MarketHoursDatabase.FromDataFolder().GetDataTimeZone(symbol.ID.Market, symbol, symbol.SecurityType);
 
-            // For options and index option in hour or daily resolution, the whole year is downloaded
+            // For options and index options in hour or daily resolution, the whole year is downloaded
             if (resolution > Resolution.Minute && (securityType == SecurityType.Option || securityType == SecurityType.IndexOption))
             {
                 var expectedStartUtc = new DateTime(date.Year, 1, 1);

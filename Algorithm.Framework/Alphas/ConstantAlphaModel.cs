@@ -41,7 +41,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         /// </summary>
         /// <param name="type">The type of insight</param>
         /// <param name="direction">The direction of the insight</param>
-        /// <param name="period">The period over which the insight with come to fruition</param>
+        /// <param name="period">The period over which the insight will come to fruition</param>
         /// <param name="magnitude">The predicted change in magnitude as a +- percentage</param>
         /// <param name="confidence">The confidence in the insight</param>
         /// <param name="weight">The portfolio weight of the insights</param>
@@ -94,7 +94,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -110,7 +110,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Determine if its time to emit insight for this symbol
+        /// Determine if it's time to emit insight for this symbol
         /// </summary>
         /// <param name="utcTime">Time of the insight</param>
         /// <param name="symbol">The symbol to emit an insight for</param>
@@ -118,13 +118,13 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         {
             if (symbol.IsCanonical())
             {
-                // canonical futures & options are none tradable
+                // canonical futures & options are non-tradable
                 return false;
             }
             DateTime generatedTimeUtc;
             if (_insightsTimeBySymbol.TryGetValue(symbol, out generatedTimeUtc))
             {
-                // we previously emitted a insight for this symbol, check it's period to see
+                // we previously emitted an insight for this symbol, check its period to see
                 // if we should emit another insight
                 if (utcTime - generatedTimeUtc < _period)
                 {
@@ -132,7 +132,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
                 }
             }
 
-            // we either haven't emitted a insight for this symbol or the previous
+            // we either haven't emitted an insight for this symbol or the previous
             // insight's period has expired, so emit a new insight now for this symbol
             _insightsTimeBySymbol[symbol] = utcTime;
             return true;

@@ -26,7 +26,7 @@ namespace QuantConnect.Tests.Common.Statistics
     public class StatisticsBuilderTests
     {
         /// <summary>
-        /// TradingDaysPerYear: Use like backward compatibility
+        /// TradingDaysPerYear: Use for backward compatibility
         /// </summary>
         /// <remarks><see cref="Interfaces.IAlgorithmSettings.TradingDaysPerYear"></remarks>
         protected const int _tradingDaysPerYear = 252;

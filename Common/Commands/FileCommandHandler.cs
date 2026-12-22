@@ -24,7 +24,7 @@ using Newtonsoft.Json.Linq;
 namespace QuantConnect.Commands
 {
     /// <summary>
-    /// Represents a command handler that sources it's commands from a file on the local disk
+    /// Represents a command handler that sources its commands from a file on the local disk
     /// </summary>
     public class FileCommandHandler : BaseCommandHandler
     {

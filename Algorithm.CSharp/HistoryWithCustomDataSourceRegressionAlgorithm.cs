@@ -61,7 +61,7 @@ namespace QuantConnect.Algorithm.CSharp
                 throw new RegressionTestException("At least one of the history results is empty");
             }
 
-            // Check that both results contain the same data, since CustomData fetches APPL data regardless of the symbol
+            // Check that both results contain the same data, since CustomData fetches AAPL data regardless of the symbol
             if (!aaplHistory.SequenceEqual(spyHistory))
             {
                 throw new RegressionTestException("Histories are not equal");

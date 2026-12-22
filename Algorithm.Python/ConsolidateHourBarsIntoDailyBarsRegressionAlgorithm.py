@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### This regression algorithm asserts the consolidated US equity daily bars from the hour bars exactly matches
+### This regression algorithm asserts the consolidated US equity daily bars from the hour bars exactly match
 ### the daily bars returned from the database
 ### </summary>
 class ConsolidateHourBarsIntoDailyBarsRegressionAlgorithm(QCAlgorithm):
@@ -24,7 +24,7 @@ class ConsolidateHourBarsIntoDailyBarsRegressionAlgorithm(QCAlgorithm):
 
         self.spy = self.add_equity("SPY", Resolution.HOUR).symbol
 
-        # We will use these two indicators to compare the daily consolidated bars equals
+        # We will use these two indicators to check that the daily consolidated bars equal
         # the ones returned from the database. We use this specific type of indicator as
         # it depends on its previous values. Thus, if at some point the bars received by
         # the indicators differ, so will their final values

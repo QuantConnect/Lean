@@ -24,7 +24,7 @@ from AlgorithmImports import *
 class RawPricesUniverseRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         # what resolution should the data *added* to the universe be?
         self.universe_settings.resolution = Resolution.DAILY

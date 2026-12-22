@@ -37,7 +37,7 @@ namespace QuantConnect.Report
 {
     /// <summary>
     /// Runs LEAN to calculate the portfolio at a given time from <see cref="Order"/> objects.
-    /// Generates and returns <see cref="PointInTimePortfolio"/> objects that represents
+    /// Generates and returns <see cref="PointInTimePortfolio"/> objects that represent
     /// the holdings and other miscellaneous metrics at a point in time by reprocessing the orders
     /// as they were filled.
     /// </summary>
@@ -300,7 +300,7 @@ namespace QuantConnect.Report
                     continue;
                 }
 
-                // Skip any deployments that haven't been ran long enough to be generated in live mode
+                // Skip any deployments that haven't been run long enough to be generated in live mode
                 if (liveSeries && deploymentOrders.First().Time.Date == deploymentOrders.Last().Time.Date)
                 {
                     Log.Trace("PortfolioLooper.FromOrders(): Filtering deployment because it has not been deployed for more than one day");
@@ -444,7 +444,7 @@ namespace QuantConnect.Report
 
                 // Securities prices might have been updated, so we need to recalculate how much
                 // money we have in our portfolio, otherwise we risk being out of date and
-                // calculate on stale data.
+                // calculating on stale data.
                 Algorithm.Portfolio.InvalidateTotalPortfolioValue();
 
                 var fillPrice = order.Price;

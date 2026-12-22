@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The component of income tax expense for the period representing the net change in the entities deferred tax assets and liabilities pertaining to continuing operations.
+    /// The component of income tax expense for the period representing the net change in the entity's deferred tax assets and liabilities pertaining to continuing operations.
     /// </summary>
     public class DeferredIncomeTaxCashFlowStatement : MultiPeriodField
     {

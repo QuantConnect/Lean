@@ -93,7 +93,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
                 .Select(i => dateTime.AddDays(-i))
                 .First(dt => dt.DayOfWeek == dayOfWeek.Value);
 
-            // both are valid dates, so chose one randomly
+            // both are valid dates, so choose one randomly
             if (IsWithinRange(nextDayOfWeek, minDateTime, maxDateTime) &&
                 IsWithinRange(previousDayOfWeek, minDateTime, maxDateTime)
             )
@@ -124,7 +124,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
 
         /// <summary>
         /// Generates a random <see cref="decimal"/> suitable as a price. This should observe minimum price
-        /// variations if available in <see cref="SymbolPropertiesDatabase"/>, and if not, truncating to 2
+        /// variations if available in <see cref="SymbolPropertiesDatabase"/>, and if not, truncate to 2
         /// decimal places.
         /// </summary>
         /// <exception cref="ArgumentException">Throw when the <paramref name="referencePrice"/> or <paramref name="maximumPercentDeviation"/>
@@ -162,7 +162,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
             var increaseProbabilityFactor = 0.5;
             do
             {
-                // what follows is a simple model of browning motion that
+                // what follows is a simple model of brownian motion that
                 // limits the walk to the specified percent deviation
 
                 var deviation = referencePrice * maximumPercentDeviation * (decimal)(NextDouble() - increaseProbabilityFactor);
@@ -172,22 +172,22 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
 
                 if (price < 20 * minimumPriceVariation)
                 {
-                    // The price should not be to close to the minimum price variation.
-                    // Invalidate the price to try again and increase the probability of it to going up
+                    // The price should not be too close to the minimum price variation.
+                    // Invalidate the price to try again and increase the probability of it going up
                     price = -1m;
                     increaseProbabilityFactor = Math.Max(increaseProbabilityFactor - 0.05, 0);
                 }
 
                 if (price > (_maximumPriceAllowed / 10m))
                 {
-                    // The price should not be too higher
-                    // Decrease the probability of it to going up
+                    // The price should not be too high
+                    // Decrease the probability of it going up
                     increaseProbabilityFactor = increaseProbabilityFactor + 0.05;
                 }
 
                 if (price > _maximumPriceAllowed)
                 {
-                    // The price should not be too higher
+                    // The price should not be too high
                     // Invalidate the price to try again
                     price = -1;
                 }

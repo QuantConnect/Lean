@@ -47,7 +47,7 @@ namespace QuantConnect.Data.Custom.Intrinio
         /// Sets the time interval between calls.
         /// For more information, please refer to: https://intrinio.com/documentation/api#limits
         /// </summary>
-        /// <param name="timeSpan">Time interval between to consecutive calls.</param>
+        /// <param name="timeSpan">Time interval between two consecutive calls.</param>
         /// <remarks>
         /// Paid subscription has limits of 1 call per second.
         /// Free subscription has limits of 1 call per minute.

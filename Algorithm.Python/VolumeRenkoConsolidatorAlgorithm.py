@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Demonstrates the use of <see cref="VolumeRenkoConsolidator"/> for creating constant volume bar
+### Demonstrates the use of <see cref="VolumeRenkoConsolidator"/> for creating constant volume bars
 ### </summary>
 ### <meta name="tag" content="renko" />
 ### <meta name="tag" content="using data" />

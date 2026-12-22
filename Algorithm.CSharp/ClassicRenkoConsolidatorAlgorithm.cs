@@ -40,7 +40,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             AddEquity("SPY", Resolution.Daily);
 
-            // this is the simple constructor that will perform the renko logic to the Value
+            // this is the simple constructor that will perform the renko logic on the Value
             // property of the data it receives.
 
             // break SPY into $2.5 renko bricks and send that data to our 'OnRenkoBar' method
@@ -90,7 +90,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// This function is called by our renko7bar onsolidator defined in Initialize()
+        /// This function is called by our renko7bar consolidator defined in Initialize()
         /// </summary>
         /// <param name="data">The new renko bar produced by the consolidator</param>
         public void HandleRenko7Bar(RenkoBar data)

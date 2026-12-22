@@ -58,7 +58,7 @@ namespace QuantConnect.Tests.Indicators
             int callColumn = 15, int putColumn = 14)
         {
             var path = Path.Combine("TestData", "greeksindicator", subPath);
-            // skip last entry since for deep ITM, IV will not affect much on price. Thus root finding will not be optimizing a non-convex function.
+            // skip last entry since for deep ITM, IV will not have much effect on price. Thus root finding will not be optimizing a non-convex function.
             foreach (var line in File.ReadAllLines(path).Skip(3).SkipLast(1))
             {
                 var items = line.Split(',');

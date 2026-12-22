@@ -19,14 +19,14 @@ using System;
 namespace QuantConnect.Interfaces
 {
     /// <summary>
-    /// Interface to send positions holdings to different 3rd party API's
+    /// Interface to send position holdings to different 3rd party APIs
     /// </summary>
     public interface ISignalExportTarget: IDisposable
     {
         /// <summary>
-        /// Sends user's positions to certain 3rd party API
+        /// Sends user's positions to a certain 3rd party API
         /// </summary>
-        /// <param name="parameters">Holdings the user have defined to be sent to certain 3rd party API and the algorithm being ran</param>
+        /// <param name="parameters">Holdings the user has defined to be sent to a certain 3rd party API and the algorithm being run</param>
         bool Send(SignalExportTargetParameters parameters);
     }
 }

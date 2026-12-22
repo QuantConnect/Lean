@@ -118,7 +118,7 @@ namespace QuantConnect.Data
         }
 
         /// <summary>
-        /// Checks if there is existing subscriber for current channel
+        /// Checks if there is an existing subscriber for current channel
         /// </summary>
         /// <param name="symbol">Symbol</param>
         /// <param name="tickType">Type of tick data</param>
@@ -150,7 +150,7 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="symbols">Symbols to unsubscribe</param>
         /// <param name="tickType">Type of tick data</param>
-        /// <returns>Returns true if unsubsribed; otherwise false</returns>
+        /// <returns>Returns true if unsubscribed; otherwise false</returns>
         protected abstract bool Unsubscribe(IEnumerable<Symbol> symbols, TickType tickType);
 
         /// <summary>

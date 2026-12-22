@@ -63,7 +63,7 @@ class RebalancingTripleLeveragedETFAlphaModel(AlphaModel):
     '''
 
     def __init__(self, ultra_long, ultra_short):
-        # Giving an insight period 1 days.
+        # Giving an insight period of 1 day.
         self.period = timedelta(1)
 
         self.magnitude = 0.001

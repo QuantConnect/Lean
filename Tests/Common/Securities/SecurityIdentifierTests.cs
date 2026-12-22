@@ -45,7 +45,7 @@ namespace QuantConnect.Tests.Common.Securities
 
         // this is really not european style, but I'd prefer to test a value of 1 vs a value of 0
         private readonly SecurityIdentifier SPY_Put_19550 = SecurityIdentifier.GenerateOption(new DateTime(2015, 09, 18), SPY, Market.USA, 195.50m, OptionRight.Put, OptionStyle.European);
-        // this is euro-dollar futures contract (for tests)
+        // this is a euro-dollar futures contract (for tests)
         private readonly SecurityIdentifier ED_Dec_2020 = SecurityIdentifier.GenerateFuture(new DateTime(2020, 12, 15), "ED", Market.USA);
 
         [TestCase("SPY", "SPY", "20230403")]

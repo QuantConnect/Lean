@@ -24,7 +24,7 @@ from AlgorithmImports import *
 class EmaCrossUniverseSelectionAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2010,1,1)  #Set Start Date
         self.set_end_date(2015,1,1)    #Set End Date
@@ -44,7 +44,7 @@ class EmaCrossUniverseSelectionAlgorithm(QCAlgorithm):
     # sort the data by daily dollar volume and take the top 'NumberOfSymbols'
     def coarse_selection_function(self, coarse):
 
-        # We are going to use a dictionary to refer the object that will keep the moving averages
+        # We are going to use a dictionary to refer to the object that will keep the moving averages
         for cf in coarse:
             if cf.symbol not in self.averages:
                 self.averages[cf.symbol] = SymbolData(cf.symbol)

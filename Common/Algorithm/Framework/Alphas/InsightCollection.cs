@@ -199,7 +199,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
-        /// <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        /// <returns>An <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<Insight> GetEnumerator()
         {
@@ -294,7 +294,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Remove all expired insights from the collection and returns them
+        /// Removes all expired insights from the collection and returns them
         /// </summary>
         /// <param name="utcTime">Time that determines whether the insight has expired</param>
         /// <returns>Expired insights that were removed</returns>

@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Algorithm asserting that when setting custom models for canonical securities, a one-time warning is sent
-### informing the user that the contracts models are different (not the custom ones).
+### informing the user that the contracts' models are different (not the custom ones).
 ### </summary>
 class OptionModelsConsistencyRegressionAlgorithm(QCAlgorithm):
 

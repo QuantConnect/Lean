@@ -367,7 +367,7 @@ namespace QuantConnect.Tests.Algorithm.Framework
         public void ComputeCloseHandlesOffsetHourOverMarketClosuresUsingTimeSpan()
         {
             var symbol = Symbols.SPY;
-            // Friday @ 3:59PM + 1 hours => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
+            // Friday @ 3:59PM + 1 hour => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
             var generatedTimeUtc = new DateTime(2018, 08, 03, 12 + 3, 59, 0).ConvertToUtc(TimeZones.NewYork);
             var expectedClosedTimeUtc = new DateTime(2018, 08, 06, 10, 29, 0).ConvertToUtc(TimeZones.NewYork);
             var exchangeHours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);
@@ -379,7 +379,7 @@ namespace QuantConnect.Tests.Algorithm.Framework
         public void ComputeCloseHandlesOffsetHourOverMarketClosuresUsingResolutionBarCount()
         {
             var symbol = Symbols.SPY;
-            // Friday @ 3:59PM + 1 hours => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
+            // Friday @ 3:59PM + 1 hour => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
             var generatedTimeUtc = new DateTime(2018, 08, 03, 12 + 3, 59, 0).ConvertToUtc(TimeZones.NewYork);
             var expectedClosedTimeUtc = new DateTime(2018, 08, 06, 10, 29, 0).ConvertToUtc(TimeZones.NewYork);
             var exchangeHours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);

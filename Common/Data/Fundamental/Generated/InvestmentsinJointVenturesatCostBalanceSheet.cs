@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// A 50% stake in any company in which remaining 50% belongs to other company.
+    /// A 50% stake in any company in which the remaining 50% belongs to another company.
     /// </summary>
     public class InvestmentsinJointVenturesatCostBalanceSheet : MultiPeriodField
     {

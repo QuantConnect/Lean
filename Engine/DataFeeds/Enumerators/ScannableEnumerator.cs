@@ -93,7 +93,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 
             if (_isPeriodBase)
             {
-                // we only need to lock if it's period base since the move next call could trigger a scan
+                // we only need to lock if it's period based since the move next call could trigger a scan
                 lock (_consolidator)
                 {
                     _consolidator.Update(data);

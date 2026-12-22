@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 ### <summary>
 ### This regression algorithm is for testing a custom Python filter for options
-### that returns a OptionFilterUniverse.
+### that returns an OptionFilterUniverse.
 ### </summary>
 ### <meta name="tag" content="options" />
 ### <meta name="tag" content="filter selection" />

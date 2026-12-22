@@ -23,7 +23,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
     public class ChainProviderInitializeParameters
     {
         /// <summary>
-        /// The map file provider instance to us
+        /// The map file provider instance to use
         /// </summary>
         public IMapFileProvider MapFileProvider { get; set; }
 

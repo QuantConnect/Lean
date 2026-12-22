@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The amount of premiums paid and payable to another insurer as a result of reinsurance arrangements in order to exchange for that company accepting all or part of insurance on a risk or exposure. This item is usually only available for insurance industry.
+    /// The amount of premiums paid and payable to another insurer as a result of reinsurance arrangements in exchange for that company accepting all or part of insurance on a risk or exposure. This item is usually only available for insurance industry.
     /// </summary>
     public class CededPremiumsIncomeStatement : MultiPeriodField
     {

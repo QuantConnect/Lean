@@ -63,7 +63,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         void RemoveSubscription(Subscription subscription);
 
         /// <summary>
-        /// External controller calls to signal a terminate of the thread.
+        /// External controller calls to signal a termination of the thread.
         /// </summary>
         void Exit();
     }

@@ -22,7 +22,7 @@ namespace QuantConnect
     /// <summary>
     /// Real time timer class for precise callbacks on a millisecond resolution in a self managed thread.
     /// </summary>
-    /// <remarks>Due to the way Window's system clock works the clock is only accurate to the nearest 16ms. In linux it is accurate to the millisecond.</remarks>
+    /// <remarks>Due to the way Windows' system clock works the clock is only accurate to the nearest 16ms. In linux it is accurate to the millisecond.</remarks>
     public class RealTimeSynchronizedTimer
     {        
         private bool _stopped;

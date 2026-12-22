@@ -51,7 +51,7 @@ namespace QuantConnect.Algorithm.CSharp
         public bool TrendIsDown { get { return IsReady && _fast < _slow * (1 + _tolerance); } }
 
         /// <summary>
-        /// Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

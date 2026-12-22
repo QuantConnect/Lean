@@ -49,7 +49,7 @@ class FutureOptionBuySellCallIntradayRegressionAlgorithm(QCAlgorithm):
             ),
             Resolution.MINUTE).symbol
 
-        # Select a future option expiring ITM, and adds it to the algorithm.
+        # Select a future option expiring ITM, and add it to the algorithm.
         self.es_options = [
             self.add_future_option_contract(i, Resolution.MINUTE).symbol
             for i in (list(self.option_chain(self.es19m20)) + list(self.option_chain(self.es20h20)))

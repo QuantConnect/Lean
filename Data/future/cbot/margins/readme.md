@@ -16,7 +16,7 @@ To get started, visit the [Notices](https://www.cmegroup.com/tools-information/a
 
 In this tutorial, we will be updating the `CL (NYMEX; Crude Oil)` contract margins starting from 2008.
 
-Let's begin by searching for `Crude` on the Notices page. CME includes the classes of futures affected by margin rate changes by commodity type, such as `Natural Gas, Refined Products, Agriculture, Coal, Interest Rates`, etc. By searching for the contract category, we can speed up the process in which we can source historical rates. 
+Let's begin by searching for `Crude` on the Notices page. CME includes the classes of futures affected by margin rate changes by commodity type, such as `Natural Gas, Refined Products, Agriculture, Coal, Interest Rates`, etc. By searching for the contract category, we can speed up the process by which we can source historical rates. 
 
 ![Advisories Page](https://cdn.quantconnect.com/i/tu/futures-margin-readme-cme-noticespage-rev0.png "CME Notices Page")
 
@@ -42,7 +42,7 @@ A few notes before you begin:
 
 To begin inputting information into the margin rate file, we must ensure the following. If any of the following steps result in **failure**, _continue to the next advisory_.
 
-1. Begin by searching for your contract ticker surrounded in parenthesis, e.g. `(CL)`. 
+1. Begin by searching for your contract ticker surrounded by parentheses, e.g. `(CL)`. 
 
 2. Ensure that the contract is for `Outrights`
 

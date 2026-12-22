@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This ratio represents the value of company's total assets relative to its total equity. This can be used to measure a company's financial leverage and is often referred to as the Financial Leverage Ratio. This is calculated using Total Assets divided by Total Equity.
+    /// This ratio represents the value of a company's total assets relative to its total equity. This can be used to measure a company's financial leverage and is often referred to as the Financial Leverage Ratio. This is calculated using Total Assets divided by Total Equity.
     /// </summary>
     public class EquityMultiplierRatio : MultiPeriodField
     {

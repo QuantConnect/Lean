@@ -46,7 +46,7 @@ namespace QuantConnect.Securities.Option
         /// Gets the margin currently allocated to the specified holding
         /// </summary>
         /// <param name="parameters">An object containing the security</param>
-        /// <returns>The maintenance margin required for the </returns>
+        /// <returns>The maintenance margin required for the holding </returns>
         public override MaintenanceMargin GetMaintenanceMargin(PositionGroupMaintenanceMarginParameters parameters)
         {
             if (parameters.PositionGroup.Quantity == 0)
@@ -141,7 +141,7 @@ namespace QuantConnect.Securities.Option
                 var putMarginRequirement = 0.1m * putSecurity.StrikePrice + putSecurity.OutOfTheMoneyAmount(underlyingSecurity.Price);
                 var callMarginRequirement = 0.25m * callSecurity.StrikePrice;
 
-                // call and put has the exact same number of contracts
+                // call and put have the exact same number of contracts
                 var contractUnits = Math.Abs(putPosition.Quantity) * putSecurity.ContractUnitOfTrade;
                 var result = Math.Min(putMarginRequirement, callMarginRequirement) * contractUnits;
                 var inAccountCurrency = parameters.Portfolio.CashBook.ConvertToAccountCurrency(result, underlyingSecurity.QuoteCurrency.Symbol);
@@ -195,7 +195,7 @@ namespace QuantConnect.Securities.Option
             }
             else if (_optionStrategy.Name == OptionStrategyDefinitions.Straddle.Name || _optionStrategy.Name == OptionStrategyDefinitions.Strangle.Name)
             {
-                // Margined as two long options: since there is not margin requirements for long options, we return 0
+                // Margined as two long options: since there are no margin requirements for long options, we return 0
                 return new MaintenanceMargin(0);
             }
             else if (_optionStrategy.Name == OptionStrategyDefinitions.ShortStraddle.Name || _optionStrategy.Name == OptionStrategyDefinitions.ShortStrangle.Name)
@@ -382,7 +382,7 @@ namespace QuantConnect.Securities.Option
             }
             else if (_optionStrategy.Name == OptionStrategyDefinitions.Straddle.Name || _optionStrategy.Name == OptionStrategyDefinitions.Strangle.Name)
             {
-                // Margined as two long options: since there is not margin requirements for long options, we return 0
+                // Margined as two long options: since there are no margin requirements for long options, we return 0
                 result = 0m;
             }
             else if (_optionStrategy.Name == OptionStrategyDefinitions.ShortStraddle.Name || _optionStrategy.Name == OptionStrategyDefinitions.ShortStrangle.Name)
@@ -457,7 +457,7 @@ namespace QuantConnect.Securities.Option
 
         /// <summary>
         /// Gets the initial margin required for the specified contemplated position group.
-        /// Used by <see cref="QuantConnect.Securities.Positions.PositionGroupBuyingPowerModel.GetReservedBuyingPowerImpact"/> to get the contemplated groups margin.
+        /// Used by <see cref="QuantConnect.Securities.Positions.PositionGroupBuyingPowerModel.GetReservedBuyingPowerImpact"/> to get the contemplated group's margin.
         /// </summary>
         protected override decimal GetContemplatedGroupsInitialMargin(SecurityPortfolioManager portfolio, PositionGroupCollection contemplatedGroups,
             List<IPosition> ordersPositions)
@@ -465,7 +465,7 @@ namespace QuantConnect.Securities.Option
             var contemplatedMargin = 0m;
             foreach (var contemplatedGroup in contemplatedGroups)
             {
-                // We use the initial margin requirement as the contemplated groups margin in order to ensure
+                // We use the initial margin requirement as the contemplated group's margin in order to ensure
                 // the available buying power is enough to execute the order.
                 var initialMargin = contemplatedGroup.BuyingPowerModel.GetInitialMarginRequirement(
                     new PositionGroupInitialMarginParameters(portfolio, contemplatedGroup));

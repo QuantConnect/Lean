@@ -50,7 +50,7 @@ namespace QuantConnect.Algorithm.CSharp
                 throw new RegressionTestException("History results are empty or bar counts did not match");
             }
 
-            // Check that all history results at least one mapping and that different contracts are used for each offset (which can be checked by
+            // Check that all history results have at least one mapping and that different contracts are used for each offset (which can be checked by
             // comparing the underlying symbols)
             List<HashSet<Symbol>> underlyingsPerHistory = new();
             for (int i = 0; i < historyResults.Count; i++)

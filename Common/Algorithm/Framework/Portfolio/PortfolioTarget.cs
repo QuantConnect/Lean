@@ -30,7 +30,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
     {
 
         /// <summary>
-        /// Flag to determine if the minimum order margin portfolio percentage warning should or has already been sent to the user algorithm
+        /// Flag to determine if the minimum order margin portfolio percentage warning should be or has already been sent to the user algorithm
         /// <see cref="IAlgorithmSettings.MinimumOrderMarginPortfolioPercentage"/>
         /// </summary>
         public static bool? MinimumOrderMarginPercentageWarningSent { get; set; }

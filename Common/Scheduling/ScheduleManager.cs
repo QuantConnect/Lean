@@ -190,7 +190,7 @@ namespace QuantConnect.Scheduling
         /// <param name="callback">The callback to be invoked</param>
         public ScheduledEvent On(string name, IDateRule dateRule, ITimeRule timeRule, Action<string, DateTime> callback)
         {
-            // back the date up to ensure we get all events, the event scheduler will skip past events that whose time has passed
+            // back the date up to ensure we get all events, the event scheduler will skip past events whose time has passed
             var dates = GetDatesDeferred(dateRule, _securities);
             var eventTimes = timeRule.CreateUtcEventTimes(dates);
             var scheduledEvent = new ScheduledEvent(name, eventTimes, callback);

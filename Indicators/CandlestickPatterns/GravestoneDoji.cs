@@ -28,7 +28,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// - upper shadow(to distinguish from other dojis, here upper shadow should not be very short)
     /// The meaning of "doji" and "very short" is specified with SetCandleSettings
     /// The returned value is always positive(+1) but this does not mean it is bullish: gravestone doji must be considered
-    /// relatively to the trend
+    /// relative to the trend
     /// </remarks>
     public class GravestoneDoji : CandlestickPattern
     {

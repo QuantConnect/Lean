@@ -1,4 +1,4 @@
-# Realpath polyfill, notably absent macOS and some debian distros
+# Realpath polyfill, notably absent from macOS and some debian distros
 absolute_path() {
   echo "$(cd "$(dirname "${1}")" && pwd)/$(basename "${1}")"
 }

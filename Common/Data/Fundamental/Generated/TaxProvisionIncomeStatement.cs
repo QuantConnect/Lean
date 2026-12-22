@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Include any taxes on income, net of any investment tax credits for the current accounting PeriodAsByte.
+    /// Include any taxes on income, net of any investment tax credits for the current accounting period.
     /// </summary>
     public class TaxProvisionIncomeStatement : MultiPeriodField
     {

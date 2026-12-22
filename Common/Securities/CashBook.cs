@@ -35,7 +35,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Event fired when a <see cref="Cash"/> instance is added or removed, and when
-        /// the <see cref="Cash.Updated"/> is triggered for the currently hold instances
+        /// the <see cref="Cash.Updated"/> is triggered for the currently held instances
         /// </summary>
         public event EventHandler<CashBookUpdatedEventArgs> Updated;
 
@@ -257,7 +257,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Remove the Cash item corresponding to the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbolto be removed</param>
+        /// <param name="symbol">The symbol to be removed</param>
         public override bool Remove(string symbol)
         {
             return Remove(symbol, calledInternally: false);

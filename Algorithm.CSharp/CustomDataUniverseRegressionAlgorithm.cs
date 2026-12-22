@@ -23,7 +23,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Custom data universe selection regression algorithm asserting it's behavior. See GH issue #6396
+    /// Custom data universe selection regression algorithm asserting its behavior. See GH issue #6396
     /// </summary>
     public class CustomDataUniverseRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -38,7 +38,7 @@ namespace QuantConnect.Algorithm.CSharp
         });
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

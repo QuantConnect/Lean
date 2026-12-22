@@ -26,7 +26,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// - upside or downside gap (between the bodies)
     /// - first candle after the window: white candlestick
     /// - second candle after the window: white candlestick with similar size(near the same) and about the same
-    /// open(equal) of the previous candle
+    /// open(equal) as the previous candle
     /// - the second candle does not close the window
     /// The meaning of "near" and "equal" is specified with SetCandleSettings
     /// The returned value is positive(+1) or negative(-1): the user should consider that upside

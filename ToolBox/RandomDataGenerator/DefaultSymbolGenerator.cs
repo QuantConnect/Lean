@@ -55,7 +55,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         }
 
         /// <summary>
-        /// Returns the number of symbols with the specified parameters can be generated.
+        /// Returns the number of symbols with the specified parameters that can be generated.
         /// Returns int.MaxValue if there is no limit for the given parameters.
         /// </summary>
         /// <returns>The number of available symbols for the given parameters, or int.MaxValue if no limit</returns>

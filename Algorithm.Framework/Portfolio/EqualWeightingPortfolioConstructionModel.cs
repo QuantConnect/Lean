@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
 {
     /// <summary>
     /// Provides an implementation of <see cref="IPortfolioConstructionModel"/> that gives equal weighting to all
-    /// securities. The target percent holdings of each security is 1/N where N is the number of securities. For
+    /// securities. The target percent holdings of each security are 1/N where N is the number of securities. For
     /// insights of direction <see cref="InsightDirection.Up"/>, long targets are returned and for insights of direction
     /// <see cref="InsightDirection.Down"/>, short targets are returned.
     /// </summary>

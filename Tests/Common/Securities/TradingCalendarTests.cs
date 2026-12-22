@@ -114,7 +114,7 @@ namespace QuantConnect.Tests.Common.Securities
             var optionAndfutureDays = days.Where(x => x.FutureExpirations.Any() || x.OptionExpirations.Any()).Count();
             Assert.AreEqual(3, optionAndfutureDays);
 
-            // why? because option1 and future1 expire in one day 2016-02-16. Lets have a look.
+            // why? because option1 and future1 expire in one day 2016-02-16. Let's have a look.
             var day = cal.GetTradingDay(new DateTime(2016, 02, 16));
             Assert.AreEqual(1, day.OptionExpirations.Count());
             Assert.AreEqual(1, day.FutureExpirations.Count());

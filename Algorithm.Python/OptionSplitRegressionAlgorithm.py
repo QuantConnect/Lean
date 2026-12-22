@@ -23,7 +23,7 @@ class OptionSplitRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self):
 
-        # this test opens position in the first day of trading, lives through stock split (7 for 1),
+        # this test opens position on the first day of trading, lives through stock split (7 for 1),
         # and closes adjusted position on the second day
 
         self.set_cash(1000000)

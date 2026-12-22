@@ -82,7 +82,7 @@ namespace QuantConnect.Tests.Common.Orders.Slippage
             // Test on all liquid/illiquid stocks/other asset classes
             foreach (var asset in _securities)
             {
-                // A significantly large difference that noise cannot affect the result
+                // A significantly large difference so that noise cannot affect the result
                 var smallBuyOrder = new MarketOrder(asset.Symbol, 10 * (int)direction, new DateTime(2015, 6, 10, 14, 00, 0));
                 var largeBuyOrder = new MarketOrder(asset.Symbol, 10000000000 * (int)direction, new DateTime(2015, 6, 10, 14, 00, 0));
 

@@ -164,7 +164,7 @@ namespace QuantConnect.Brokerages
                 return 1m;
             }
 
-            // first check whether this security support margin only with fiats.
+            // first check whether this security supports margin only with fiats.
             foreach (var coin in _onlyFiatsAvailableMargin.Where(coin => security.Symbol.ID.Symbol.StartsWith(coin)).Where(coin => _fiatsAvailableMargin.Any(rightFiat => security.Symbol.Value.EndsWith(rightFiat))))
             {
                 return CoinLeverage[coin];
@@ -172,7 +172,7 @@ namespace QuantConnect.Brokerages
 
             List<string> extendedCoinArray = new() {"BTC", "ETH"};
             extendedCoinArray.AddRange(_fiatsAvailableMargin);
-            // Then check whether this security support margin with ETH.
+            // Then check whether this security supports margin with ETH.
             foreach (var coin in _ethAvailableMargin.Where(coin => security.Symbol.ID.Symbol.StartsWith(coin)).Where(coin => extendedCoinArray.Any(rightFiat => security.Symbol.Value.EndsWith(rightFiat))))
             {
                 return CoinLeverage[coin];

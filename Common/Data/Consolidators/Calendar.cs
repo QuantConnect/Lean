@@ -128,8 +128,8 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// Indicates whether the given object is equal to this object, this is, the Calendar start
-        /// and consolidation period is the same for both
+        /// Indicates whether the given object is equal to this object, that is, the Calendar start
+        /// and consolidation period are the same for both
         /// </summary>
         public override bool Equals(object obj)
         {
@@ -153,8 +153,8 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// Indicates whether the given object is equal to this object, this is, the Calendar start
-        /// and consolidation period is the same for both
+        /// Indicates whether the given object is equal to this object, that is, the Calendar start
+        /// and consolidation period are the same for both
         /// </summary>
         public static bool operator ==(CalendarInfo left, CalendarInfo right)
         {
@@ -162,8 +162,8 @@ namespace QuantConnect.Data.Consolidators
         }
 
         /// <summary>
-        /// Indicates whether the given object is equal to this object, this is, the Calendar start
-        /// and consolidation period is the same for both
+        /// Indicates whether the given object is equal to this object, that is, the Calendar start
+        /// and consolidation period are the same for both
         /// </summary>
         public static bool operator !=(CalendarInfo left, CalendarInfo right)
         {

@@ -22,7 +22,7 @@ using static QuantConnect.StringExtensions;
 namespace QuantConnect.Data.Custom
 {
     /// <summary>
-    ///     FXCM Real FOREX Volume and Transaction data from its clients base, available for the following pairs:
+    ///     FXCM Real FOREX Volume and Transaction data from its client base, available for the following pairs:
     ///     - EURUSD, USDJPY, GBPUSD, USDCHF, EURCHF, AUDUSD, USDCAD,
     ///       NZDUSD, EURGBP, EURJPY, GBPJPY, EURAUD, EURCAD, AUDJPY
     ///     FXCM only provides support for FX symbols which produced over 110 million average daily volume (ADV) during 2013.
@@ -64,7 +64,7 @@ namespace QuantConnect.Data.Custom
         private readonly string _sid = "quantconnect";
 
         /// <summary>
-        ///     The columns index which should be added to obtain the transactions.
+        ///     The column index which should be added to obtain the transactions.
         /// </summary>
         private readonly long[] _transactionsIdx = { 27, 29, 31, 33 };
 
@@ -74,7 +74,7 @@ namespace QuantConnect.Data.Custom
         private readonly int _ver = 1;
 
         /// <summary>
-        ///     The columns index which should be added to obtain the volume.
+        ///     The column index which should be added to obtain the volume.
         /// </summary>
         private readonly int[] _volumeIdx = { 26, 28, 30, 32 };
 
@@ -88,9 +88,9 @@ namespace QuantConnect.Data.Custom
 
         /// <summary>
         ///     Sum of opening and closing Volume for the entire time interval.
-        ///     The volume measured in the QUOTE CURRENCY.
+        ///     The volume is measured in the QUOTE CURRENCY.
         /// </summary>
-        /// <remarks>Please remember to convert this data to a common currency before making comparison between different pairs.</remarks>
+        /// <remarks>Please remember to convert this data to a common currency before making comparisons between different pairs.</remarks>
         public long Volume { get; set; }
 
         /// <summary>
@@ -216,7 +216,7 @@ namespace QuantConnect.Data.Custom
         /// <param name="resolution">The requested resolution.</param>
         /// <returns></returns>
         /// <exception cref="System.ArgumentOutOfRangeException">
-        ///     resolution - tick or second resolution are not supported for Forex
+        ///     resolution - tick or second resolution is not supported for Forex
         ///     Volume.
         /// </exception>
         private string GetIntervalFromResolution(Resolution resolution)

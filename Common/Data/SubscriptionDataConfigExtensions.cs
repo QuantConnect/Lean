@@ -21,7 +21,7 @@ using QuantConnect.Util;
 namespace QuantConnect.Data
 {
     /// <summary>
-    /// Helper methods used to determine different configurations properties
+    /// Helper methods used to determine different configuration properties
     /// for a given set of <see cref="SubscriptionDataConfig"/>
     /// </summary>
     public static class SubscriptionDataConfigExtensions
@@ -113,7 +113,7 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="config">The subscription data configuration we are processing</param>
         /// <remarks>One of the objectives of this method is to normalize the 'use mapping'
-        /// check and void code duplication and related issues</remarks>
+        /// check and avoid code duplication and related issues</remarks>
         /// <returns>True if ticker should be mapped</returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static bool TickerShouldBeMapped(this SubscriptionDataConfig config)
@@ -128,8 +128,8 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="config">The subscription data configuration we are processing</param>
         /// <remarks>One of the objectives of this method is to normalize the 'use price scale'
-        /// check and void code duplication and related issues</remarks>
-        /// <param name="liveMode">True, is this is a live mode data stream</param>
+        /// check and avoid code duplication and related issues</remarks>
+        /// <param name="liveMode">True, if this is a live mode data stream</param>
         /// <returns>True if ticker prices should be scaled</returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static bool PricesShouldBeScaled(this SubscriptionDataConfig config, bool liveMode = false)
@@ -155,9 +155,9 @@ namespace QuantConnect.Data
         /// Will determine if splits and dividends should be used for this subscription configuration
         /// </summary>
         /// <param name="config">The subscription data configuration we are processing</param>
-        /// <remarks>Different than <see cref="PricesShouldBeScaled"/> because prices could be scale and no split and dividends
+        /// <remarks>Different than <see cref="PricesShouldBeScaled"/> because prices could be scaled and no splits and dividends
         /// really exist, like in the continuous futures case</remarks>
-        /// <returns>True if this configuration requires split and divided handling</returns>
+        /// <returns>True if this configuration requires split and dividend handling</returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static bool EmitSplitsAndDividends(this SubscriptionDataConfig config)
         {

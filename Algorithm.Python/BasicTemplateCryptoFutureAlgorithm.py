@@ -18,7 +18,7 @@ from AlgorithmImports import *
 ### </summary>
 class BasicTemplateCryptoFutureAlgorithm(QCAlgorithm):
     # <summary>
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     # </summary>
 
     def initialize(self):
@@ -90,7 +90,7 @@ class BasicTemplateCryptoFutureAlgorithm(QCAlgorithm):
                 self.margin_used = self.portfolio.total_margin_used - self.margin_used
                 self.ada_usdt_holdings = self.ada_usdt.holdings
 
-                # USDT/BUSD futures value is based on it's price
+                # USDT/BUSD futures value is based on its price
                 self.holdings_value_usdt = self.ada_usdt.price * self.ada_usdt.symbol_properties.contract_multiplier * 1000
 
                 if abs(self.ada_usdt_holdings.total_sale_volume - self.holdings_value_usdt) > 1:
@@ -121,7 +121,7 @@ class BasicTemplateCryptoFutureAlgorithm(QCAlgorithm):
                 self.sell(self.ada_usdt.symbol, 3000)
                 ada_usdt_holdings = self.ada_usdt.holdings
 
-                # USDT/BUSD futures value is based on it's price
+                # USDT/BUSD futures value is based on its price
                 holdings_value_usdt = self.ada_usdt.price * self.ada_usdt.symbol_properties.contract_multiplier * 2000
 
                 if abs(ada_usdt_holdings.absolute_holdings_cost - holdings_value_usdt) > 1:
@@ -131,7 +131,7 @@ class BasicTemplateCryptoFutureAlgorithm(QCAlgorithm):
                 profit = self.portfolio.total_unrealized_profit
                 if (5 - abs(profit)) < 0:
                     raise AssertionError(f"Unexpected TotalUnrealizedProfit {self.portfolio.total_unrealized_profit}")
-                # we barely did any difference on the previous trade
+                # we barely made any difference on the previous trade
                 if (5 - abs(self.portfolio.total_profit)) < 0:
                     raise AssertionError(f"Unexpected TotalProfit {self.portfolio.total_profit}")
 

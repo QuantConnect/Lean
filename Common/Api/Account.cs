@@ -34,7 +34,7 @@ namespace QuantConnect.Api
         public decimal CreditBalance { get; set; }
 
         /// <summary>
-        /// The current organizations credit card
+        /// The current organization's credit card
         /// </summary>
         public Card Card { get; set; }
     }

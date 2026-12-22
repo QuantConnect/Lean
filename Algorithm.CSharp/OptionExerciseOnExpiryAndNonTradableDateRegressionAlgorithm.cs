@@ -23,7 +23,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting that options are automatically exercised on expiry regardless on whether
+    /// Regression algorithm asserting that options are automatically exercised on expiry regardless of whether
     /// the day after expiration is tradable or not.
     /// This specific algorithm works with contracts added manually.
     /// </summary>

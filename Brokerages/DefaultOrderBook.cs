@@ -48,7 +48,7 @@ namespace QuantConnect.Brokerages
         public Symbol Symbol { get; }
 
         /// <summary>
-        /// Event fired each time <see cref="BestBidPrice"/> or <see cref="BestAskPrice"/> are changed
+        /// Event fired each time <see cref="BestBidPrice"/> or <see cref="BestAskPrice"/> is changed
         /// </summary>
         public event EventHandler<BestBidAskUpdatedEventArgs> BestBidAskUpdated;
 

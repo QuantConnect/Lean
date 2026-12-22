@@ -99,7 +99,7 @@ namespace QuantConnect.Data
         /// <summary>
         /// Gets the securities mapping mode used for this subscription
         /// </summary>
-        /// <remarks>This is particular useful when generating continuous futures</remarks>
+        /// <remarks>This is particularly useful when generating continuous futures</remarks>
         public DataMappingMode DataMappingMode { get; }
 
         /// <summary>
@@ -185,7 +185,7 @@ namespace QuantConnect.Data
         /// <param name="resolution">Resolution of the asset we're requesting</param>
         /// <param name="dataTimeZone">The time zone the raw data is time stamped in</param>
         /// <param name="exchangeTimeZone">Specifies the time zone of the exchange for the security this subscription is for. This
-        /// is this output time zone, that is, the time zone that will be used on BaseData instances</param>
+        /// is the output time zone, that is, the time zone that will be used on BaseData instances</param>
         /// <param name="fillForward">Fill in gaps with historical data</param>
         /// <param name="extendedHours">Equities only - send in data from 4am - 8pm</param>
         /// <param name="isInternalFeed">Set to true if this subscription is added for the sole purpose of providing currency conversion rates,
@@ -245,13 +245,13 @@ namespace QuantConnect.Data
         /// <summary>
         /// Copy constructor with overrides
         /// </summary>
-        /// <param name="config">The config to copy, then overrides are applied and all option</param>
+        /// <param name="config">The config to copy, then overrides are applied and all optional</param>
         /// <param name="objectType">Type of the data objects.</param>
         /// <param name="symbol">Symbol of the asset we're requesting</param>
         /// <param name="resolution">Resolution of the asset we're requesting</param>
         /// <param name="dataTimeZone">The time zone the raw data is time stamped in</param>
         /// <param name="exchangeTimeZone">Specifies the time zone of the exchange for the security this subscription is for. This
-        /// is this output time zone, that is, the time zone that will be used on BaseData instances</param>
+        /// is the output time zone, that is, the time zone that will be used on BaseData instances</param>
         /// <param name="fillForward">Fill in gaps with historical data</param>
         /// <param name="extendedHours">Equities only - send in data from 4am - 8pm</param>
         /// <param name="isInternalFeed">Set to true if this subscription is added for the sole purpose of providing currency conversion rates,
@@ -263,7 +263,7 @@ namespace QuantConnect.Data
         /// <param name="dataMappingMode">The contract mapping mode to use for the security</param>
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 (default) will use the front month, 1 will use the back month contract</param>
-        /// <param name="mappedConfig">True if this is created as a mapped config. This is useful for continuous contract at live trading
+        /// <param name="mappedConfig">True if this is created as a mapped config. This is useful for continuous contracts in live trading
         /// where we subscribe to the mapped symbol but want to preserve uniqueness</param>
         public SubscriptionDataConfig(SubscriptionDataConfig config,
             Type objectType = null,

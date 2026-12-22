@@ -25,7 +25,7 @@ namespace QuantConnect.Optimizer.Strategies
         private object _locker = new object();
 
         /// <summary>
-        /// Checks whether new lean compute job better than previous and run new iteration if necessary.
+        /// Checks whether new lean compute job is better than previous and runs new iteration if necessary.
         /// </summary>
         /// <param name="result">Lean compute job result and corresponding parameter set</param>
         public override void PushNewResults(OptimizationResult result)

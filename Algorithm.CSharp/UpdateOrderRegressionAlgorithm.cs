@@ -52,7 +52,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly List<OrderTicket> _tickets = new List<OrderTicket>();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -78,7 +78,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             if (!slice.Bars.ContainsKey(symbol)) return;
 
-            // each month make an action
+            // each month take an action
             if (Time.Month != LastMonth)
             {
                 // we'll submit the next type of order from the queue

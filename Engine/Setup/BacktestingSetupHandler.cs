@@ -60,7 +60,7 @@ namespace QuantConnect.Lean.Engine.Setup
         public TimeSpan MaximumRuntime { get; protected set; }
 
         /// <summary>
-        /// Starting capital according to the users initialize routine.
+        /// Starting capital according to the user's initialize routine.
         /// </summary>
         /// <remarks>Set from the user code.</remarks>
         /// <seealso cref="QCAlgorithm.SetCash(decimal)"/>
@@ -152,7 +152,7 @@ namespace QuantConnect.Lean.Engine.Setup
 
             algorithm.Name = job.Name;
 
-            //Make sure the algorithm start date ok.
+            //Make sure the algorithm start date is ok.
             if (job.PeriodStart == default(DateTime))
             {
                 Errors.Add(new AlgorithmSetupException("Algorithm start date was never set"));

@@ -78,7 +78,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Determines the symbol to use to fetch it's factor file
+        /// Determines the symbol to use to fetch its factor file
         /// </summary>
         /// <remarks>This is useful for futures where the symbol to use is the canonical</remarks>
         [EditorBrowsable(EditorBrowsableState.Never)]

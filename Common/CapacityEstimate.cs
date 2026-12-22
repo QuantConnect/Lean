@@ -30,7 +30,7 @@ namespace QuantConnect
     /// <remarks>
     /// Any mention of dollar volume is volume in account currency, but "dollar volume" is used
     /// to maintain consistency with financial terminology and our use
-    /// case of having alphas measured capacity be in USD.
+    /// case of having alphas' measured capacity be in USD.
     /// </remarks>
     public class CapacityEstimate
     {
@@ -186,7 +186,7 @@ namespace QuantConnect
                     }
 
                     // we remove non invested and non tradable (delisted, deselected) securities this will allow the 'smallestAsset'
-                    // to be changing between snapshots, and avoid the collections to grow
+                    // to be changing between snapshots, and avoid the collections growing
                     _capacityBySymbol.Remove(capacity.Security.Symbol);
                     _monitoredSymbolCapacity.Remove(capacity);
                     _monitoredSymbolCapacitySet.Remove(capacity);

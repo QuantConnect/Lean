@@ -36,7 +36,7 @@ namespace QuantConnect.Lean.Engine.RealTime
         /// </summary>
         /// <param name="name">An identifier for this event</param>
         /// <param name="dates">The dates to set events for at the specified time. These act as a base time to which
-        /// the <paramref name="timeOfDay"/> is added to, that is, the implementation does not use .Date before
+        /// the <paramref name="timeOfDay"/> is added, that is, the implementation does not use .Date before
         /// the addition</param>
         /// <param name="timeOfDay">The time each tradeable date to fire the event</param>
         /// <param name="callback">The delegate to call when an event fires</param>
@@ -61,7 +61,7 @@ namespace QuantConnect.Lean.Engine.RealTime
         /// <param name="end">The date to end the events</param>
         /// <param name="endOfDayDelta">The time difference between the market close and the event, positive time will fire before market close</param>
         /// <param name="currentUtcTime">Specifies the current time in UTC, before which, no events will be scheduled. Specify null to skip this filter.</param>
-        /// <returns>The new <see cref="ScheduledEvent"/> that will fire near market close each tradeable dat</returns>
+        /// <returns>The new <see cref="ScheduledEvent"/> that will fire near market close each tradeable date</returns>
         [Obsolete("This method is deprecated. It will generate ScheduledEvents for the deprecated IAlgorithm.OnEndOfDay()")]
         public static ScheduledEvent EveryAlgorithmEndOfDay(IAlgorithm algorithm, IResultHandler resultHandler, DateTime start, DateTime end, TimeSpan endOfDayDelta, DateTime? currentUtcTime = null)
         {
@@ -112,7 +112,7 @@ namespace QuantConnect.Lean.Engine.RealTime
         /// <param name="end">The date to end the events</param>
         /// <param name="endOfDayDelta">The time difference between the market close and the event, positive time will fire before market close</param>
         /// <param name="currentUtcTime">Specifies the current time in UTC, before which, no events will be scheduled. Specify null to skip this filter.</param>
-        /// <returns>The new <see cref="ScheduledEvent"/> that will fire near market close each tradeable dat</returns>
+        /// <returns>The new <see cref="ScheduledEvent"/> that will fire near market close each tradeable date</returns>
         public static ScheduledEvent EverySecurityEndOfDay(IAlgorithm algorithm, IResultHandler resultHandler, Security security, DateTime start, DateTime end, TimeSpan endOfDayDelta, DateTime? currentUtcTime = null)
         {
             if (endOfDayDelta >= Time.OneDay)

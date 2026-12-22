@@ -137,7 +137,7 @@ namespace QuantConnect.Data.UniverseSelection
         /// decisions on the security
         /// </summary>
         /// <param name="utcTime">The current utc time</param>
-        /// <param name="security">The security to check if its ok to remove</param>
+        /// <param name="security">The security to check if it's ok to remove</param>
         /// <returns>True if we can remove the security, false otherwise</returns>
         public override bool CanRemoveMember(DateTime utcTime, Security security)
         {

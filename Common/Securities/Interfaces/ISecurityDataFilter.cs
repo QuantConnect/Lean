@@ -22,8 +22,8 @@ namespace QuantConnect.Securities.Interfaces
     /// </summary>
     /// <remarks>
     ///     Intended for use primarily with US equities tick data. The tick data is provided in raw 
-    ///     and complete format which is more information that more retail feeds provide. In order to match
-    ///     retail feeds the ticks much be filtered to show only public-on market trading.
+    ///     and complete format which is more information than most retail feeds provide. In order to match
+    ///     retail feeds the ticks must be filtered to show only public-on market trading.
     /// 
     ///     For tradebars this filter has already been done.
     /// </remarks>

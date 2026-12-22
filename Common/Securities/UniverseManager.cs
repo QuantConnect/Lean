@@ -66,7 +66,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Updates an element with the provided key and value to the dictionary
+        /// Updates an element with the provided key and value in the dictionary
         /// </summary>
         public void Update(Symbol key, Universe value, NotifyCollectionChangedAction action)
         {

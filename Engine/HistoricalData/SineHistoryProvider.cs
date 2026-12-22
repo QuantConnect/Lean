@@ -27,7 +27,7 @@ using HistoryRequest = QuantConnect.Data.HistoryRequest;
 namespace QuantConnect.Lean.Engine.HistoricalData
 {
     /// <summary>
-    /// Implements a History provider that always return a IEnumerable of Slice with prices following a sine function
+    /// Implements a History provider that always returns an IEnumerable of Slice with prices following a sine function
     /// </summary>
     public class SineHistoryProvider : HistoryProviderBase
     {

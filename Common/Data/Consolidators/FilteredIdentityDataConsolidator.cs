@@ -19,8 +19,8 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Data.Consolidators
 {
     /// <summary>
-    /// Provides an implementation of <see cref="IDataConsolidator"/> that preserve the input
-    /// data unmodified. The input data is filtering by the specified predicate function
+    /// Provides an implementation of <see cref="IDataConsolidator"/> that preserves the input
+    /// data unmodified. The input data is filtered by the specified predicate function
     /// </summary>
     /// <typeparam name="T">The type of data</typeparam>
     public class FilteredIdentityDataConsolidator<T> : IdentityDataConsolidator<T>

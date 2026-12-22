@@ -34,7 +34,7 @@ namespace QuantConnect.Tests.Common.Statistics
         private readonly DateTime _startTime = new DateTime(2015, 08, 06, 15, 30, 0);
 
         /// <summary>
-        /// TradingDaysPerYear: Use like backward compatibility
+        /// TradingDaysPerYear: Use for backward compatibility
         /// </summary>
         /// <remarks><see cref="Interfaces.IAlgorithmSettings.TradingDaysPerYear"></remarks>
         protected const int _tradingDaysPerYear = 252;
@@ -287,10 +287,10 @@ namespace QuantConnect.Tests.Common.Statistics
         }
 
         /// <summary>
-        /// Initialize and return Portfolio Statistics depends on input data
+        /// Initialize and return Portfolio Statistics depending on input data
         /// </summary>
         /// <param name="win">create profitable trade or not</param>
-        /// <param name="tradingDaysPerYear">amount days per year for brokerage (e.g. crypto exchange use 365 days)</param>
+        /// <param name="tradingDaysPerYear">amount of days per year for brokerage (e.g. crypto exchange uses 365 days)</param>
         /// <param name="listPerformance">The list of algorithm performance values</param>
         /// <param name="listBenchmark">The list of benchmark values</param>
         /// <returns>The <see cref="PortfolioStatistics"/> class represents a set of statistics calculated from equity and benchmark samples</returns>

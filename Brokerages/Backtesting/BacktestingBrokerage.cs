@@ -32,13 +32,13 @@ using System.Collections.Specialized;
 namespace QuantConnect.Brokerages.Backtesting
 {
     /// <summary>
-    /// Represents a brokerage to be used during backtesting. This is intended to be only be used with the BacktestingTransactionHandler
+    /// Represents a brokerage to be used during backtesting. This is intended to only be used with the BacktestingTransactionHandler
     /// </summary>
     [BrokerageFactory(typeof(BacktestingBrokerageFactory))]
     public class BacktestingBrokerage : Brokerage
     {
         // flag used to indicate whether or not we need to scan for
-        // fills, this is purely a performance concern is ConcurrentDictionary.IsEmpty
+        // fills, this is purely a performance concern as ConcurrentDictionary.IsEmpty
         // is not exactly the fastest operation and Scan gets called at least twice per
         // time loop
         private bool _needsScan;
@@ -251,7 +251,7 @@ namespace QuantConnect.Brokerages.Backtesting
                 var stillNeedsScan = false;
 
                 // process each pending order to produce fills/fire events, by id. When more than one member of the same OCO/OUO contingency
-                // could fill with the same data we can't know which one would of happen first, so we make the pessimistic assumption:
+                // could fill with the same data we can't know which one would have happened first, so we make the pessimistic assumption:
                 // stop orders, like the stop loss, go first and the rest of the members, like the take profit, are processed last
                 foreach (var kvp in _pending.SafeEnumeration().OrderBy(x => x.Value != null && !x.Value.Type.IsStopOrder() && x.Value.GetSiblingLink() != null
                     ? x.Key + (long)int.MaxValue
@@ -312,7 +312,7 @@ namespace QuantConnect.Brokerages.Backtesting
                         continue;
                     }
 
-                    // verify sure we have enough cash to perform the fill
+                    // make sure we have enough cash to perform the fill
                     HasSufficientBuyingPowerForOrderResult hasSufficientBuyingPowerResult;
                     try
                     {
@@ -599,7 +599,7 @@ namespace QuantConnect.Brokerages.Backtesting
                 _needsScan |= updates != null;
             }
 
-            // the transaction handler applies them to the orders, which are the same instances the pending ones
+            // the transaction handler applies them to the orders, which are the same instances as the pending ones
             for (var i = 0; i < updates?.Count; i++)
             {
                 OnOrderUpdated(updates[i]);
@@ -674,7 +674,7 @@ namespace QuantConnect.Brokerages.Backtesting
                     OnDelistingNotification(new DelistingNotificationEventArgs(delisting.Symbol));
                 }
 
-                // the subscription are getting removed from the data feed because they end
+                // the subscriptions are getting removed from the data feed because they end
                 // remove security from all universes
                 foreach (var ukvp in Algorithm.UniverseManager)
                 {

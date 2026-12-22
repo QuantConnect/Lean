@@ -17,7 +17,7 @@ from OptionModelsConsistencyRegressionAlgorithm import OptionModelsConsistencyRe
 
 ### <summary>
 ### Algorithm asserting that when setting custom models for canonical index options, a one-time warning is sent
-### informing the user that the contracts models are different (not the custom ones).
+### informing the user that the contracts' models are different (not the custom ones).
 ### </summary>
 class IndexOptionModelsConsistencyRegressionAlgorithm(OptionModelsConsistencyRegressionAlgorithm):
 

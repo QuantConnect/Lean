@@ -30,7 +30,7 @@ namespace QuantConnect.Data.Auxiliary
         where T : IFactorRow
     {
         /// <summary>
-        /// Keeping a reversed version is more performant that reversing it each time we need it
+        /// Keeping a reversed version is more performant than reversing it each time we need it
         /// </summary>
         protected List<DateTime> ReversedFactorFileDates { get; }
 
@@ -119,7 +119,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
-        /// <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        /// <returns>An <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<IFactorRow> GetEnumerator()
         {

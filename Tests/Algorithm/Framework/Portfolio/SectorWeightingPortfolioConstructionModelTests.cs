@@ -132,7 +132,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
                         : (int)direction * Math.Floor(amount / x.Value.Price))));
             }
 
-            // Do no include SPY in the insights
+            // Do not include SPY in the insights
             insights = Algorithm.Securities.Keys.Where(x => x.Value != "SPY")
                 .Select(x => GetInsight(x, direction, Algorithm.UtcTime)).ToArray();
 
@@ -181,7 +181,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
                         : (int)direction * Math.Floor(amount / x.Value.Price))));
             }
 
-            // Do no include SPY in the insights
+            // Do not include SPY in the insights
             insights = Algorithm.Securities.Keys.Where(x => x.Value != "SPY")
                 .Select(x => GetInsight(x, direction, Algorithm.UtcTime)).ToArray();
 
@@ -241,7 +241,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
         {
             SetPortfolioConstruction(language);
 
-            // create two insights whose weights sums up to 2
+            // create two insights whose weights sum up to 2
             var insights = Algorithm.Securities
                 .Select(x => GetInsight(x.Key, InsightDirection.Up, Algorithm.UtcTime))
                 .ToArray();

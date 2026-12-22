@@ -17,7 +17,7 @@
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// IDataManager is the engines view of the Data Manager.
+    /// IDataManager is the engine's view of the Data Manager.
     /// </summary>
     public interface IDataManager
     {

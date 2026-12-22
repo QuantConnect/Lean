@@ -55,7 +55,7 @@ namespace QuantConnect.Orders.Fills
             var utcTime = asset.LocalTime.ConvertToUtc(asset.Exchange.TimeZone);
             var fill = new OrderEvent(order, utcTime, OrderFee.Zero);
 
-            //If its cancelled don't need anymore checks:
+            //If it's cancelled don't need anymore checks:
             if (order.Status == OrderStatus.Canceled) return fill;
 
             // Fill only if open or extended
@@ -154,7 +154,7 @@ namespace QuantConnect.Orders.Fills
                     fillPrice = GetBestEffortAskPrice(asset, order.Time, out fillMessage, out stalePrice, out staleDataEndTimeUtc, subscribedTypes) + slip;
                     break;
                 case OrderDirection.Sell:
-                    //Order [fill]price for a buy market order model is the current security bid price
+                    //Order [fill]price for a sell market order model is the current security bid price
                     fillPrice = GetBestEffortBidPrice(asset, order.Time, out fillMessage, out stalePrice, out staleDataEndTimeUtc, subscribedTypes) - slip;
                     break;
             }
@@ -194,7 +194,7 @@ namespace QuantConnect.Orders.Fills
         ///
         /// A Buy Stop order is always placed above the current market price.
         /// We assume a fluid, high volume market. Therefore, it is filled at the stop trigger price
-        /// if the current high price of trades is greater or equal than this price.
+        /// if the current high price of trades is greater than or equal to this price.
         ///
         /// The continuous market assumption is not valid if the market opens with an unfavorable gap.
         /// In this case, a new bar opens below/above the stop trigger price, and the order is filled with the opening price.
@@ -283,7 +283,7 @@ namespace QuantConnect.Orders.Fills
             var utcTime = asset.LocalTime.ConvertToUtc(asset.Exchange.TimeZone);
             var fill = new OrderEvent(order, utcTime, OrderFee.Zero);
 
-            //If its cancelled don't need anymore checks:
+            //If it's cancelled don't need anymore checks:
             if (order.Status == OrderStatus.Canceled) return fill;
 
             // make sure the exchange is open before filling -- allow pre/post market fills to occur
@@ -381,7 +381,7 @@ namespace QuantConnect.Orders.Fills
         /// We assume a fluid, high volume market. Therefore, it is filled at the limit price
         /// if the current high price of trades is greater than this price.
         ///
-        /// This model does not trigger the limit order when the limit is attained (equals to).
+        /// This model does not trigger the limit order when the limit is attained (equal to).
         /// Since the order may not be filled in reality if it is not the top of the order book
         /// (first come, first served), we assume our order is the last in the book with its limit price,
         /// thus it will be filled when the limit price is penetrated.
@@ -409,7 +409,7 @@ namespace QuantConnect.Orders.Fills
             var utcTime = asset.LocalTime.ConvertToUtc(asset.Exchange.TimeZone);
             var fill = new OrderEvent(order, utcTime, OrderFee.Zero);
 
-            //If its cancelled don't need anymore checks:
+            //If it's cancelled don't need anymore checks:
             if (order.Status == OrderStatus.Canceled) return fill;
 
             // make sure the exchange is open before filling -- allow pre/post market fills to occur
@@ -488,7 +488,7 @@ namespace QuantConnect.Orders.Fills
 
             // MOO should never fill on the same bar or on stale data
             // Imagine the case where we have a thinly traded equity, ASUR, and another liquid
-            // equity, say SPY, SPY gets data every minute but ASUR, if not on fill forward, maybe
+            // equity, say SPY, SPY gets data every minute but ASUR, if not on fill forward, may
             // have large gaps, in which case the currentBar.EndTime will be in the past
             // ASUR  | | |      [order]        | | | | | | |
             //  SPY  | | | | | | | | | | | | | | | | | | | |
@@ -567,7 +567,7 @@ namespace QuantConnect.Orders.Fills
 
             if (localOrderTime >= endTime) return fill;
 
-            // if the MOO was submitted during market the previous day, wait for a day to turn over
+            // if the MOO was submitted during market hours the previous day, wait for a day to turn over
             // The date of the order and the trade data end time cannot be the same.
             // Note that the security local time can be ahead of the data end time.
             if (asset.Exchange.DateTimeIsOpen(localOrderTime) && localOrderTime.Date == endTime.Date)
@@ -649,7 +649,7 @@ namespace QuantConnect.Orders.Fills
                     .Where(x => x.TickType == TickType.Trade)
                     .OrderBy(x => x.EndTime).ToList();
 
-                // Get the last valid (non-zero) tick of trade type from an close market
+                // Get the last valid (non-zero) tick of trade type from a closed market
                 var tick = trades
                     .LastOrDefault(x =>
                         !string.IsNullOrWhiteSpace(x.SaleCondition) &&
@@ -1040,7 +1040,7 @@ namespace QuantConnect.Orders.Fills
         }
 
         /// <summary>
-        /// This is required due to a limitation in PythonNet to resolved
+        /// This is required due to a limitation in PythonNet to resolve
         /// overridden methods. <see cref="GetPrices"/>
         /// </summary>
         protected override Prices GetPricesCheckingPythonWrapper(Security asset, OrderDirection direction)

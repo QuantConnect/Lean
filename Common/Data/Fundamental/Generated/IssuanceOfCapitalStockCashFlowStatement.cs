@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The cash inflow from offering common stock, which is the additional capital contribution to the entity during the PeriodAsByte.
+    /// The cash inflow from offering common stock, which is the additional capital contribution to the entity during the period.
     /// </summary>
     public class IssuanceOfCapitalStockCashFlowStatement : MultiPeriodField
     {

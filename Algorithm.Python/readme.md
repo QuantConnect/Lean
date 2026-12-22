@@ -25,7 +25,7 @@ In addition, you can use [Skylight](https://www.quantconnect.com/skylight) to au
 
 ------
 
-# Setup Lean Locally with Python
+# Set Up Lean Locally with Python
 Before setting up python support, follow the [installation instructions](https://github.com/QuantConnect/Lean#installation-instructions) to get LEAN running C# algorithms on your machine. 
 
 
@@ -71,7 +71,7 @@ Next we must prepare a Python installation for Lean to use. Follow the instructi
 
 ### [Linux](https://github.com/QuantConnect/Lean#linux-debian-ubuntu)
 
-1. Install Python using miniconda by following these commands; by default, **miniconda** is installed in the users home directory (`$HOME`):
+1. Install Python using miniconda by following these commands; by default, **miniconda** is installed in the user's home directory (`$HOME`):
 ```
 export PATH="$HOME/miniconda3/bin:$PATH"
 wget https://cdn.quantconnect.com/miniconda/Miniconda3-py311_24.9.2-0-Linux-x86_64.sh
@@ -104,13 +104,13 @@ conda create -n qc_lean python=3.11.11 pandas=2.2.3 wrapt=1.16.0
     "algorithm-location": "../../../Algorithm.Python/BasicTemplateAlgorithm.py",
     ```
  2. Build LEAN.
- 3. Run LEAN. You should see the same result of the C# algorithm you tested earlier.
+ 3. Run LEAN. You should see the same result as the C# algorithm you tested earlier.
 
 ------
 
 # Python.NET development - Python.Runtime.dll compilation
 
-LEAN users do **not** need to compile `Python.Runtime.dll`. The information below is targeted to developers who wish to improve it. Download [QuantConnect/pythonnet](https://github.com/QuantConnect/pythonnet/) github clone or downloading the zip. If downloading the zip - unzip to a local pathway.
+LEAN users do **not** need to compile `Python.Runtime.dll`. The information below is targeted to developers who wish to improve it. Download [QuantConnect/pythonnet](https://github.com/QuantConnect/pythonnet/) with a github clone or by downloading the zip. If downloading the zip - unzip to a local pathway.
 
 **Note:** QuantConnect's version of pythonnet is an enhanced version of [pythonnet](https://github.com/pythonnet/pythonnet) with added support for `System.Decimal` and `System.DateTime`.
 

@@ -18,12 +18,12 @@ STUBS_DIR="$LEAN_BIN_DIR/generated-stubs"
 # If you do this, know that PyPI and TestPyPI require different API tokens
 PYPI_REPO="pypi"
 
-# For our all additional repos we want to include in our stubs
+# For all our additional repos we want to include in our stubs
 # Passed in env secret of repos is one long string that needs to be split
 ADDITIONAL_REPOS=$(echo $ADDITIONAL_STUBS_REPOS | tr ";" "\n")
 ADDITIONAL_REPOS_DIR="$LEAN_DIR/ADDITIONAL_STUBS"
 
-# This function essentially loads in additional repo into our Lean directory
+# This function essentially loads in an additional repo into our Lean directory
 # which will then be included in our generation of stubs
 function prepare_additional_repos {
     if [ ! -d $ADDITIONAL_REPOS_DIR ]; then

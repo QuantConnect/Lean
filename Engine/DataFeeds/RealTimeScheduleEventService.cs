@@ -21,7 +21,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Allows to setup a real time scheduled event, internally using a <see cref="Thread"/>,
+    /// Allows setting up a real time scheduled event, internally using a <see cref="Thread"/>,
     /// that is guaranteed to trigger at or after the requested time, never before.
     /// </summary>
     /// <remarks>This class is of value because <see cref="Timer"/> could fire the
@@ -93,7 +93,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// </summary>
         /// <param name="dueTime">The desired due time</param>
         /// <param name="utcNow">Current utc time</param>
-        /// <remarks>Scheduling a new event will try to disable previous scheduled event,
+        /// <remarks>Scheduling a new event will try to disable the previous scheduled event,
         /// but it is not guaranteed.</remarks>
         public void ScheduleEvent(TimeSpan dueTime, DateTime utcNow)
         {

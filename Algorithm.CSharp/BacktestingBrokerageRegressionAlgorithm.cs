@@ -137,7 +137,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// To verify Market orders is process correctly
+        /// To verify Market orders are processed correctly
         /// </summary>
         /// <param name="order">Order object to analyze</param>
         public void VerifyMarketOrder(Order order, OrderEvent orderEvent)
@@ -174,12 +174,12 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// To verify OptionExercise orders is process correctly
+        /// To verify OptionExercise orders are processed correctly
         /// </summary>
         /// <param name="order">Order object to analyze</param>
         public void VerifyOptionExercise(Order order, OrderEvent orderEvent)
         {
-            // If the option price isn't the same as the strike price, its incorrect
+            // If the option price isn't the same as the strike price, it's incorrect
             if (order.Price != _optionStrikePrice)
             {
                 throw new RegressionTestException("OptionExercise order price should be strike price!!");

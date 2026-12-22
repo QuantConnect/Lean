@@ -30,7 +30,7 @@ namespace QuantConnect.Algorithm.CSharp
         private SymbolChangedEvent _changedEvent;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -67,7 +67,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
             if (_changedEvent == null)
             {
-                throw new RegressionTestException("We got not symbol change event! 'SPWR' should of been mapped");
+                throw new RegressionTestException("We got not symbol change event! 'SPWR' should have been mapped");
             }
         }
 

@@ -129,7 +129,7 @@ namespace QuantConnect.Api
         public int? Price { get; set; }
 
         /// <summary>
-        /// The type associated to this price entry if any
+        /// The type associated with this price entry if any
         /// </summary>
         public string Type { get; set; }
 

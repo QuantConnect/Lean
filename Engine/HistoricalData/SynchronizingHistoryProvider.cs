@@ -56,7 +56,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
         /// </summary>
         protected IEnumerable<Slice> CreateSliceEnumerableFromSubscriptions(List<Subscription> subscriptions, DateTimeZone sliceTimeZone)
         {
-            // required by TimeSlice.Create, but we don't need it's behavior
+            // required by TimeSlice.Create, but we don't need its behavior
             var frontier = DateTime.MinValue;
             // never changes, there's no selection during a history request
             var universeSelectionData = new Dictionary<Universe, BaseDataCollection>();
@@ -79,7 +79,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
                     {
                         if (packet == null)
                         {
-                            // for performance, lets be selfish about creating a new instance
+                            // for performance, let's be selfish about creating a new instance
                             packet = new DataFeedPacket(subscription.Security, subscription.Configuration);
 
                             // only add if we have data
@@ -96,7 +96,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
                     // update our early bird ticks (next frontier time)
                     if (subscription.Current != null)
                     {
-                        // take the earliest between the next piece of data or the next tz discontinuity
+                        // take the earliest between the next piece of data and the next tz discontinuity
                         earlyBirdTicks = Math.Min(earlyBirdTicks, subscription.Current.EmitTimeUtc.Ticks);
                     }
                 }

@@ -98,7 +98,7 @@ namespace QuantConnect.Securities
         /// Constructs BaseOptionFilterUniverse
         /// </summary>
         /// <param name="allData">All data for the option contracts</param>
-        /// <param name="underlying">The current underlying last data point</param>
+        /// <param name="underlying">The current underlying's last data point</param>
         /// <param name="localTime">The current local time</param>
         /// <param name="underlyingScaleFactor">The option strike multiplier, see <see cref="SymbolProperties.StrikeMultiplier"/></param>
         protected BaseOptionFilterUniverse(IReadOnlyList<TData> allData, BaseData underlying, DateTime localTime, decimal underlyingScaleFactor = 1)
@@ -114,7 +114,7 @@ namespace QuantConnect.Securities
         /// Refreshes this option filter universe and allows specifying if the exchange date changed from last call
         /// </summary>
         /// <param name="allContractsData">All data for the option contracts</param>
-        /// <param name="underlying">The current underlying last data point</param>
+        /// <param name="underlying">The current underlying's last data point</param>
         /// <param name="localTime">The current local time</param>
         public void Refresh(IReadOnlyList<TData> allContractsData, BaseData underlying, DateTime localTime)
         {
@@ -144,7 +144,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Adjusts the date to the next trading day if the current date is not a trading day, so that expiration filter is properly applied.
-        /// e.g. Selection for Mondays happen on Friday midnight (Saturday start), so if the minimum time to expiration is, say 0,
+        /// e.g. Selection for Mondays happens on Friday midnight (Saturday start), so if the minimum time to expiration is, say 0,
         /// contracts expiring on Monday would be filtered out if the date is not properly adjusted to the next trading day (Monday).
         /// </summary>
         /// <param name="referenceDate">The date to be adjusted</param>
@@ -222,7 +222,7 @@ namespace QuantConnect.Securities
 
             // find the current price in the list of strikes
             // When computing the strike prices we need to take into account
-            // that some option's strike prices are based on a fraction of
+            // that some options' strike prices are based on a fraction of
             // the underlying. Thus we need to scale the underlying internal
             // price so that we can find it among the strike prices
             // using BinarySearch() method(as it is used below)
@@ -441,7 +441,7 @@ namespace QuantConnect.Securities
         /// Sets universe of a single call contract with the closest match to criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeFromAtm">The desire strike price distance from the current underlying price</param>
+        /// <param name="strikeFromAtm">The desired strike price distance from the current underlying price</param>
         /// <remarks>Applicable to Naked Call, Covered Call, and Protective Call Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse NakedCall(int minDaysTillExpiry = 30, decimal strikeFromAtm = 0)
@@ -453,7 +453,7 @@ namespace QuantConnect.Securities
         /// Sets universe of a single put contract with the closest match to criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeFromAtm">The desire strike price distance from the current underlying price</param>
+        /// <param name="strikeFromAtm">The desired strike price distance from the current underlying price</param>
         /// <remarks>Applicable to Naked Put, Covered Put, and Protective Put Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse NakedPut(int minDaysTillExpiry = 30, decimal strikeFromAtm = 0)
@@ -487,8 +487,8 @@ namespace QuantConnect.Securities
         /// Sets universe of 2 call contracts with the same expiry and different strike prices, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="higherStrikeFromAtm">The desire strike price distance from the current underlying price of the higher strike price</param>
-        /// <param name="lowerStrikeFromAtm">The desire strike price distance from the current underlying price of the lower strike price</param>
+        /// <param name="higherStrikeFromAtm">The desired strike price distance from the current underlying price of the higher strike price</param>
+        /// <param name="lowerStrikeFromAtm">The desired strike price distance from the current underlying price of the lower strike price</param>
         /// <remarks>Applicable to Bear Call Spread and Bull Call Spread Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse CallSpread(int minDaysTillExpiry = 30, decimal higherStrikeFromAtm = 5, decimal? lowerStrikeFromAtm = null)
@@ -500,8 +500,8 @@ namespace QuantConnect.Securities
         /// Sets universe of 2 put contracts with the same expiry and different strike prices, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="higherStrikeFromAtm">The desire strike price distance from the current underlying price of the higher strike price</param>
-        /// <param name="lowerStrikeFromAtm">The desire strike price distance from the current underlying price of the lower strike price</param>
+        /// <param name="higherStrikeFromAtm">The desired strike price distance from the current underlying price of the higher strike price</param>
+        /// <param name="lowerStrikeFromAtm">The desired strike price distance from the current underlying price of the lower strike price</param>
         /// <remarks>Applicable to Bear Put Spread and Bull Put Spread Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse PutSpread(int minDaysTillExpiry = 30, decimal higherStrikeFromAtm = 5, decimal? lowerStrikeFromAtm = null)
@@ -553,7 +553,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Sets universe of 2 call contracts with the same strike price and different expiration dates, with closest match to the criteria given
         /// </summary>
-        /// <param name="strikeFromAtm">The desire strike price distance from the current underlying price</param>
+        /// <param name="strikeFromAtm">The desired strike price distance from the current underlying price</param>
         /// <param name="minNearDaysTillExpiry">The minimum days till expiry of the closer contract from the current time, closest expiry will be selected</param>
         /// <param name="minFarDaysTillExpiry">The minimum days till expiry of the further contract from the current time, closest expiry will be selected</param>
         /// <remarks>Applicable to Long and Short Call Calendar Spread Option Strategy</remarks>
@@ -566,7 +566,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Sets universe of 2 put contracts with the same strike price and different expiration dates, with closest match to the criteria given
         /// </summary>
-        /// <param name="strikeFromAtm">The desire strike price distance from the current underlying price</param>
+        /// <param name="strikeFromAtm">The desired strike price distance from the current underlying price</param>
         /// <param name="minNearDaysTillExpiry">The minimum days till expiry of the closer contract from the current time, closest expiry will be selected</param>
         /// <param name="minFarDaysTillExpiry">The minimum days till expiry of the further contract from the current time, closest expiry will be selected</param>
         /// <remarks>Applicable to Long and Short Put Calendar Spread Option Strategy</remarks>
@@ -619,8 +619,8 @@ namespace QuantConnect.Securities
         /// Sets universe of an OTM call contract and an OTM put contract with the same expiry, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="callStrikeFromAtm">The desire strike price distance from the current underlying price of the OTM call. It must be positive.</param>
-        /// <param name="putStrikeFromAtm">The desire strike price distance from the current underlying price of the OTM put. It must be negative.</param>
+        /// <param name="callStrikeFromAtm">The desired strike price distance from the current underlying price of the OTM call. It must be positive.</param>
+        /// <param name="putStrikeFromAtm">The desired strike price distance from the current underlying price of the OTM put. It must be negative.</param>
         /// <remarks>Applicable to Long and Short Strangle Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse Strangle(int minDaysTillExpiry = 30, decimal callStrikeFromAtm = 5, decimal putStrikeFromAtm = -5)
@@ -653,8 +653,8 @@ namespace QuantConnect.Securities
         /// Sets universe of a call contract and a put contract with the same expiry but lower strike price, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="callStrikeFromAtm">The desire strike price distance from the current underlying price of the call.</param>
-        /// <param name="putStrikeFromAtm">The desire strike price distance from the current underlying price of the put.</param>
+        /// <param name="callStrikeFromAtm">The desired strike price distance from the current underlying price of the call.</param>
+        /// <param name="putStrikeFromAtm">The desired strike price distance from the current underlying price of the put.</param>
         /// <remarks>Applicable to Protective Collar Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse ProtectiveCollar(int minDaysTillExpiry = 30, decimal callStrikeFromAtm = 5, decimal putStrikeFromAtm = -5)
@@ -681,7 +681,7 @@ namespace QuantConnect.Securities
         /// Sets universe of a call contract and a put contract with the same expiry and strike price, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeFromAtm">The desire strike price distance from the current underlying price</param>
+        /// <param name="strikeFromAtm">The desired strike price distance from the current underlying price</param>
         /// <remarks>Applicable to Conversion and Reverse Conversion Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse Conversion(int minDaysTillExpiry = 30, decimal strikeFromAtm = 5)
@@ -727,7 +727,7 @@ namespace QuantConnect.Securities
         /// Sets universe of an ITM call, an ATM call, and an OTM call with the same expiry and equal strike price distance, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeSpread">The desire strike price distance of the ITM call and the OTM call from the current underlying price</param>
+        /// <param name="strikeSpread">The desired strike price distance of the ITM call and the OTM call from the current underlying price</param>
         /// <remarks>Applicable to Long and Short Call Butterfly Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse CallButterfly(int minDaysTillExpiry = 30, decimal strikeSpread = 5)
@@ -739,7 +739,7 @@ namespace QuantConnect.Securities
         /// Sets universe of an ITM put, an ATM put, and an OTM put with the same expiry and equal strike price distance, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeSpread">The desire strike price distance of the ITM put and the OTM put from the current underlying price</param>
+        /// <param name="strikeSpread">The desired strike price distance of the ITM put and the OTM put from the current underlying price</param>
         /// <remarks>Applicable to Long and Short Put Butterfly Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse PutButterfly(int minDaysTillExpiry = 30, decimal strikeSpread = 5)
@@ -791,7 +791,7 @@ namespace QuantConnect.Securities
         /// Sets universe of an OTM call, an ATM call, an ATM put, and an OTM put with the same expiry and equal strike price distance, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeSpread">The desire strike price distance of the OTM call and the OTM put from the current underlying price</param>
+        /// <param name="strikeSpread">The desired strike price distance of the OTM call and the OTM put from the current underlying price</param>
         /// <remarks>Applicable to Long and Short Iron Butterfly Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse IronButterfly(int minDaysTillExpiry = 30, decimal strikeSpread = 5)
@@ -843,8 +843,8 @@ namespace QuantConnect.Securities
         /// and equal strike price distance between both calls and both puts, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="nearStrikeSpread">The desire strike price distance of the near-to-expiry call and the near-to-expiry put from the current underlying price</param>
-        /// <param name="farStrikeSpread">The desire strike price distance of the further-to-expiry call and the further-to-expiry put from the current underlying price</param>
+        /// <param name="nearStrikeSpread">The desired strike price distance of the near-to-expiry call and the near-to-expiry put from the current underlying price</param>
+        /// <param name="farStrikeSpread">The desired strike price distance of the further-to-expiry call and the further-to-expiry put from the current underlying price</param>
         /// <remarks>Applicable to Long and Short Iron Condor Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse IronCondor(int minDaysTillExpiry = 30, decimal nearStrikeSpread = 5, decimal farStrikeSpread = 10)
@@ -906,7 +906,7 @@ namespace QuantConnect.Securities
         /// The OTM call has the same strike as the ITM put, while the same holds for the ITM call and the OTM put
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="strikeSpread">The desire strike price distance of the OTM call and the OTM put from the current underlying price</param>
+        /// <param name="strikeSpread">The desired strike price distance of the OTM call and the OTM put from the current underlying price</param>
         /// <remarks>Applicable to Long and Short Box Spread Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse BoxSpread(int minDaysTillExpiry = 30, decimal strikeSpread = 5)
@@ -946,7 +946,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Sets universe of 2 call and 2 put contracts with the same strike price and 2 expiration dates, with closest match to the criteria given
         /// </summary>
-        /// <param name="strikeFromAtm">The desire strike price distance from the current underlying price</param>
+        /// <param name="strikeFromAtm">The desired strike price distance from the current underlying price</param>
         /// <param name="minNearDaysTillExpiry">The minimum days till expiry of the closer contract from the current time, closest expiry will be selected</param>
         /// <param name="minFarDaysTillExpiry">The minimum days till expiry of the further contract from the current time, closest expiry will be selected</param>
         /// <remarks>Applicable to Long and Short Jelly Roll Option Strategy</remarks>
@@ -1002,9 +1002,9 @@ namespace QuantConnect.Securities
         /// Sets universe of 3 call contracts with the same expiry and different strike prices, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="higherStrikeFromAtm">The desire strike price distance from the current underlying price of the higher strike price</param>
-        /// <param name="middleStrikeFromAtm">The desire strike price distance from the current underlying price of the middle strike price</param>
-        /// <param name="lowerStrikeFromAtm">The desire strike price distance from the current underlying price of the lower strike price</param>
+        /// <param name="higherStrikeFromAtm">The desired strike price distance from the current underlying price of the higher strike price</param>
+        /// <param name="middleStrikeFromAtm">The desired strike price distance from the current underlying price of the middle strike price</param>
+        /// <param name="lowerStrikeFromAtm">The desired strike price distance from the current underlying price of the lower strike price</param>
         /// <remarks>Applicable to Bear Call Ladder and Bull Call Ladder Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse CallLadder(int minDaysTillExpiry, decimal higherStrikeFromAtm, decimal middleStrikeFromAtm, decimal lowerStrikeFromAtm)
@@ -1016,9 +1016,9 @@ namespace QuantConnect.Securities
         /// Sets universe of 3 put contracts with the same expiry and different strike prices, with closest match to the criteria given
         /// </summary>
         /// <param name="minDaysTillExpiry">The minimum days till expiry from the current time, closest expiry will be selected</param>
-        /// <param name="higherStrikeFromAtm">The desire strike price distance from the current underlying price of the higher strike price</param>
-        /// <param name="middleStrikeFromAtm">The desire strike price distance from the current underlying price of the middle strike price</param>
-        /// <param name="lowerStrikeFromAtm">The desire strike price distance from the current underlying price of the lower strike price</param>
+        /// <param name="higherStrikeFromAtm">The desired strike price distance from the current underlying price of the higher strike price</param>
+        /// <param name="middleStrikeFromAtm">The desired strike price distance from the current underlying price of the middle strike price</param>
+        /// <param name="lowerStrikeFromAtm">The desired strike price distance from the current underlying price of the lower strike price</param>
         /// <remarks>Applicable to Bear Put Ladder and Bull Put Ladder Option Strategy</remarks>
         /// <returns>Universe with filter applied</returns>
         public TUniverse PutLadder(int minDaysTillExpiry, decimal higherStrikeFromAtm, decimal middleStrikeFromAtm, decimal lowerStrikeFromAtm)
@@ -1027,7 +1027,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Delta between the given range
+        /// Applies the filter to the universe selecting the contracts with Delta within the given range
         /// </summary>
         /// <param name="min">The minimum Delta value</param>
         /// <param name="max">The maximum Delta value</param>
@@ -1039,7 +1039,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Delta between the given range.
+        /// Applies the filter to the universe selecting the contracts with Delta within the given range.
         /// Alias for <see cref="Delta(decimal, decimal)"/>
         /// </summary>
         /// <param name="min">The minimum Delta value</param>
@@ -1051,7 +1051,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Gamma between the given range
+        /// Applies the filter to the universe selecting the contracts with Gamma within the given range
         /// </summary>
         /// <param name="min">The minimum Gamma value</param>
         /// <param name="max">The maximum Gamma value</param>
@@ -1063,7 +1063,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Gamma between the given range.
+        /// Applies the filter to the universe selecting the contracts with Gamma within the given range.
         /// Alias for <see cref="Gamma(decimal, decimal)"/>
         /// </summary>
         /// <param name="min">The minimum Gamma value</param>
@@ -1075,7 +1075,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Theta between the given range
+        /// Applies the filter to the universe selecting the contracts with Theta within the given range
         /// </summary>
         /// <param name="min">The minimum Theta value</param>
         /// <param name="max">The maximum Theta value</param>
@@ -1087,7 +1087,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Theta between the given range.
+        /// Applies the filter to the universe selecting the contracts with Theta within the given range.
         /// Alias for <see cref="Theta(decimal, decimal)"/>
         /// </summary>
         /// <param name="min">The minimum Theta value</param>
@@ -1099,7 +1099,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Vega between the given range
+        /// Applies the filter to the universe selecting the contracts with Vega within the given range
         /// </summary>
         /// <param name="min">The minimum Vega value</param>
         /// <param name="max">The maximum Vega value</param>
@@ -1111,7 +1111,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Vega between the given range.
+        /// Applies the filter to the universe selecting the contracts with Vega within the given range.
         /// Alias for <see cref="Vega(decimal, decimal)"/>
         /// </summary>
         /// <param name="min">The minimum Vega value</param>
@@ -1123,7 +1123,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Rho between the given range
+        /// Applies the filter to the universe selecting the contracts with Rho within the given range
         /// </summary>
         /// <param name="min">The minimum Rho value</param>
         /// <param name="max">The maximum Rho value</param>
@@ -1135,7 +1135,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with Rho between the given range.
+        /// Applies the filter to the universe selecting the contracts with Rho within the given range.
         /// Alias for <see cref="Rho(decimal, decimal)"/>
         /// </summary>
         /// <param name="min">The minimum Rho value</param>
@@ -1147,7 +1147,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with implied volatility between the given range
+        /// Applies the filter to the universe selecting the contracts with implied volatility within the given range
         /// </summary>
         /// <param name="min">The minimum implied volatility value</param>
         /// <param name="max">The maximum implied volatility value</param>
@@ -1159,7 +1159,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with implied volatility between the given range.
+        /// Applies the filter to the universe selecting the contracts with implied volatility within the given range.
         /// Alias for <see cref="ImpliedVolatility(decimal, decimal)"/>
         /// </summary>
         /// <param name="min">The minimum implied volatility value</param>
@@ -1171,7 +1171,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies the filter to the universe selecting the contracts with open interest between the given range.
+        /// Applies the filter to the universe selecting the contracts with open interest within the given range.
         /// Not supported for future options
         /// </summary>
         /// <param name="min">The minimum open interest value</param>
@@ -1434,8 +1434,8 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Filters universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
-        /// <param name="predicate">Bool function to determine which Symbol are filtered</param>
+        /// <param name="universe">Universe to apply the filter to</param>
+        /// <param name="predicate">Bool function to determine which Symbols are filtered</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse Where(this OptionFilterUniverse universe, Func<OptionUniverse, bool> predicate)
         {
@@ -1445,8 +1445,8 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Filters universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
-        /// <param name="predicate">Bool function to determine which Symbol are filtered</param>
+        /// <param name="universe">Universe to apply the filter to</param>
+        /// <param name="predicate">Bool function to determine which Symbols are filtered</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse Where(this OptionFilterUniverse universe, PyObject predicate)
         {
@@ -1456,7 +1456,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Maps universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="mapFunc">Symbol function to determine which Symbols are filtered</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse Select(this OptionFilterUniverse universe, Func<OptionUniverse, Symbol> mapFunc)
@@ -1467,7 +1467,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Maps universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="mapFunc">Symbol function to determine which Symbols are filtered</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse Select(this OptionFilterUniverse universe, PyObject mapFunc)
@@ -1478,7 +1478,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Binds universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="mapFunc">Symbol function to determine which Symbols are filtered</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse SelectMany(this OptionFilterUniverse universe, Func<OptionUniverse, IEnumerable<Symbol>> mapFunc)
@@ -1489,7 +1489,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Binds universe
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="mapFunc">Symbol function to determine which Symbols are filtered</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse SelectMany(this OptionFilterUniverse universe, PyObject mapFunc)
@@ -1500,7 +1500,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Updates universe to only contain the symbols in the list
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="filterList">List of Symbols to keep in the Universe</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse WhereContains(this OptionFilterUniverse universe, List<Symbol> filterList)
@@ -1511,7 +1511,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Updates universe to only contain the symbols in the list
         /// </summary>
-        /// <param name="universe">Universe to apply the filter too</param>
+        /// <param name="universe">Universe to apply the filter to</param>
         /// <param name="filterList">List of Symbols to keep in the Universe</param>
         /// <returns>Universe with filter applied</returns>
         public static OptionFilterUniverse WhereContains(this OptionFilterUniverse universe, PyObject filterList)

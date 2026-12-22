@@ -40,7 +40,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Initializes a new instance of the <see cref="IVolatilityModel"/> using
         /// the specified <paramref name="indicator"/>. The <paramref name="indicator"/>
-        /// is assumed to but updated externally from this model, such as being registered
+        /// is assumed to be updated externally from this model, such as being registered
         /// into the consolidator system.
         /// </summary>
         /// <param name="indicator">The auto-updating indicator</param>
@@ -52,7 +52,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Initializes a new instance of the <see cref="IVolatilityModel"/> using
         /// the specified <paramref name="indicator"/>. The <paramref name="indicator"/>
-        /// is assumed to but updated externally from this model, such as being registered
+        /// is assumed to be updated externally from this model, such as being registered
         /// into the consolidator system.
         /// </summary>
         /// <param name="indicator">The auto-updating indicator</param>

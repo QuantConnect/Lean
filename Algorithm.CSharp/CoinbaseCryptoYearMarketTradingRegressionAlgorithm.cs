@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.CSharp
     public class CoinbaseCryptoYearMarketTradingRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
         /// <summary>
-        /// The Average amount of day in year
+        /// The Average amount of days in a year
         /// </summary>
         /// <remarks>Regardless of calendar</remarks>
         private const int _daysInYear = 365;
@@ -41,9 +41,9 @@ namespace QuantConnect.Algorithm.CSharp
         private Crypto _BTCUSD;
 
         /// <summary>
-        /// Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
-        /// <remarks>In fact, you can assign custom value for <see cref="IAlgorithmSettings.TradingDaysPerYear"/></remarks>
+        /// <remarks>In fact, you can assign a custom value for <see cref="IAlgorithmSettings.TradingDaysPerYear"/></remarks>
         public override void Initialize()
         {
             SetStartDate(2015, 01, 13);

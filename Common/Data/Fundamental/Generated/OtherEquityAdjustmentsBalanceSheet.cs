@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Other adjustments to stockholders' equity that is not otherwise classified, including other reserves.
+    /// Other adjustments to stockholders' equity that are not otherwise classified, including other reserves.
     /// </summary>
     public class OtherEquityAdjustmentsBalanceSheet : MultiPeriodField
     {

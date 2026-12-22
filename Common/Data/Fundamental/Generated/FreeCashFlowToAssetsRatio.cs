@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This ratio represents the value of a company's free cash flow relative to its total assets. This can be used to measure a company's ability to transfer each dollar worth of assets into cash. This is calculated using the Free Cash Flow (TTM) divided by Average Total Assets.
+    /// This ratio represents the value of a company's free cash flow relative to its total assets. This can be used to measure a company's ability to transfer each dollar's worth of assets into cash. This is calculated using the Free Cash Flow (TTM) divided by Average Total Assets.
     /// </summary>
     public class FreeCashFlowToAssetsRatio : MultiPeriodField
     {

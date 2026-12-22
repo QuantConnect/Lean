@@ -64,7 +64,7 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Resets tracked assets to its initial state
+        /// Resets tracked assets to their initial state
         /// </summary>
         public override void Reset()
         {

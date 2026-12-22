@@ -40,7 +40,7 @@ using HistoryRequest = QuantConnect.Data.HistoryRequest;
 namespace QuantConnect.Tests
 {
     /// <summary>
-    /// Provides methods for running an algorithm and testing it's performance metrics
+    /// Provides methods for running an algorithm and testing its performance metrics
     /// </summary>
     public static class AlgorithmRunner
     {

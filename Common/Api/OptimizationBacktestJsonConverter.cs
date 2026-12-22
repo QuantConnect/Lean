@@ -64,7 +64,7 @@ namespace QuantConnect.Api
             .Select(kvp => kvp.Key)
             .ToArray();
 
-        // Only 21 Lean statistics where supported when the serialized statistics where a json array
+        // Only 21 Lean statistics were supported when the serialized statistics were a json array
         private static int ArrayStatisticsCount = 21;
 
         /// <summary>

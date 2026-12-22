@@ -103,7 +103,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             if (_subscriptions.TryRemove(configuration, out subscription))
             {
                 // for user friendliness only look at removals triggered by the user not those that are due to a data feed ending because of no more data,
-                // let's try to respect the users original FF enumerator request
+                // let's try to respect the user's original FF enumerator request
                 if (!subscription.EndOfStream)
                 {
                     UpdateFillForwardResolution(FillForwardResolutionOperation.AfterRemove, configuration);
@@ -184,7 +184,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 ||
                     (operation == FillForwardResolutionOperation.AfterRemove // We are removing
                     && configuration.Increment == _fillForwardResolution.Value // True: We are removing the resolution we were using
-                    // False: there is at least another one equal, no need to update, but we only look at those valid configuration which are the ones which set the FF resolution
+                    // False: there is at least another one equal, no need to update, but we only look at those valid configurations which are the ones which set the FF resolution
                     && _subscriptions.Keys.All(x => !ValidateFillForwardResolution(x) || x.Resolution != configuration.Resolution)))
                 )
             {

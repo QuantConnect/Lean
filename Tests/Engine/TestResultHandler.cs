@@ -154,13 +154,13 @@ namespace QuantConnect.Tests.Engine
                 //Add these samples to this chart.
                 foreach (var series in update.Series.Values)
                 {
-                    //If we don't already have this record, its the first packet
+                    //If we don't already have this record, it's the first packet
                     if (!Charts[update.Name].Series.ContainsKey(series.Name))
                     {
                         Charts[update.Name].Series.Add(series.Name, new Series(series.Name, series.SeriesType, series.Index, series.Unit));
                     }
 
-                    //We already have this record, so just the new samples to the end:
+                    //We already have this record, so just add the new samples to the end:
                     Charts[update.Name].Series[series.Name].Values.AddRange(series.Values);
                 }
             }

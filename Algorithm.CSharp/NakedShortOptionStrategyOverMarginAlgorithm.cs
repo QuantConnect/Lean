@@ -101,7 +101,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         public override void OnEndOfAlgorithm()
         {
-            // Make sure only 4 orders where placed, 2 for the strategy and 2 for the liquidation.
+            // Make sure only 4 orders were placed, 2 for the strategy and 2 for the liquidation.
             // The first combo order should have been invalid.
             var filledOrdersCount = Transactions.GetOrders(o => o.Status.IsFill()).Count();
             var expectedFilledOrdersCount = 2 * _optionStrategy.OptionLegs.Count;

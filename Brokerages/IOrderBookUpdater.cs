@@ -21,14 +21,14 @@ namespace QuantConnect.Brokerages
 {
     /// <summary>
     /// Represents an orderbook updater interface for a security.
-    /// Provides the ability to update orderbook price level and to be alerted about updates
+    /// Provides the ability to update orderbook price levels and to be alerted about updates
     /// </summary>
     /// <typeparam name="K">Price level identifier</typeparam>
     /// <typeparam name="V">Size at the price level</typeparam>
     public interface IOrderBookUpdater<K, V>
     {
         /// <summary>
-        /// Event fired each time BestBidPrice or BestAskPrice are changed
+        /// Event fired each time BestBidPrice or BestAskPrice is changed
         /// </summary>
         event EventHandler<BestBidAskUpdatedEventArgs> BestBidAskUpdated;
 

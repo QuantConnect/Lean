@@ -22,7 +22,7 @@ All pull requests must be accompanied by unit tests. If it is a new feature, the
 
 ## Guidelines for Framework Modules Contributions
 
-Contributions of [Algorithm Framework](https://www.quantconnect.com/docs/algorithm-framework/overview) Modules needs to follow certain extra patterns, since QuantConnect users can use them in their algorithms.
+Contributions of [Algorithm Framework](https://www.quantconnect.com/docs/algorithm-framework/overview) Modules need to follow certain extra patterns, since QuantConnect users can use them in their algorithms.
 
 Generally modules should do one focused, specific role well. For example, combining risk control logic with [notifications](https://www.quantconnect.com/docs/live-trading/notifications) or placing orders outside execution models violates the general programming rule 'separation of concerns'. Keep each module doing one specific task and if you want to consider additional functionality add event handlers that users can bind to from their Algorithm instance.
 
@@ -109,7 +109,7 @@ You can push your changes to your fork's topic branch using:
 $ git push origin bug-123-short-issue-description
 ```
 
-When committing, be sure to follow [best practices](https://github.com/erlang/otp/wiki/Writing-good-commit-messages) writing good commit descriptions.
+When committing, be sure to follow [best practices](https://github.com/erlang/otp/wiki/Writing-good-commit-messages) for writing good commit descriptions.
 
 After performing some work you'll want to merge in changes from the **upstream/master**. You can use the following two commands in order to assist upstream merging:
 

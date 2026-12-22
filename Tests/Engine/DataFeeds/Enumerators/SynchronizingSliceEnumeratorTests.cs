@@ -53,7 +53,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             var tradeBar1 = new TradeBar { Symbol = Symbols.SPY, Time = time };
             var tradeBar2 = new TradeBar { Symbol = Symbols.AAPL, Time = time, Open = 23 };
             var stream1 = Enumerable.Range(0, 20)
-                // return null except the last value and check if its emitted
+                // return null except the last value and check if it's emitted
                 .Select(x => x == 19 ? new Slice(time.AddSeconds(x * 1), new BaseData[] { tradeBar1, tradeBar2 }, utcTime: time.AddSeconds(x * 1)) : null
             ).GetEnumerator();
             var stream2 = Enumerable.Range(0, 5).Select(x => new Slice(time.AddSeconds(x * 2), new List<BaseData>(), utcTime: time.AddSeconds(x * 2))).GetEnumerator();

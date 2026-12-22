@@ -113,7 +113,7 @@ namespace QuantConnect.Tests.Common.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SecurityChanges"/> class all none internal
+        /// Initializes a new instance of the <see cref="SecurityChanges"/> class all non internal
         /// </summary>
         /// <param name="addedSecurities">Added symbols list</param>
         /// <param name="removedSecurities">Removed symbols list</param>

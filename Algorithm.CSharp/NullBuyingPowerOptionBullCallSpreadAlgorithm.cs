@@ -25,7 +25,7 @@ using QuantConnect.Securities.Positions;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Shows how setting to use the SecurityMarginModel.Null (or BuyingPowerModel.Null)
+    /// Shows how to use the SecurityMarginModel.Null (or BuyingPowerModel.Null)
     /// to disable the sufficient margin call verification.
     /// See also: <see cref="OptionEquityBullCallSpreadRegressionAlgorithm"/>
     /// </summary>

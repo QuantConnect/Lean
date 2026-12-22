@@ -87,7 +87,7 @@ namespace QuantConnect.Algorithm.CSharp
             return Time.Date < new DateTime(2014, 4, 4)
                 // IndustryTemplateCode of AAPL and IBM is N and AIG is I
                 ? _targets.Keys.Take(3)
-                // IndustryTemplateCode of GOOG is N and BAC is B. SPY have no fundamentals
+                // IndustryTemplateCode of GOOG is N and BAC is B. SPY has no fundamentals
                 : _targets.Keys.Skip(3);
         }
 

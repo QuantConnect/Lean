@@ -122,7 +122,7 @@ namespace QuantConnect.Statistics
         public decimal SortinoRatio { get; set; }
 
         /// <summary>
-        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationshio (beta) with the benchmark returns.
+        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationship (beta) with the benchmark returns.
         /// </summary>
         [JsonConverter(typeof(JsonRoundingConverter))]
         public decimal Alpha { get; set; }
@@ -154,7 +154,7 @@ namespace QuantConnect.Statistics
         /// <summary>
         /// Information ratio - risk adjusted return
         /// </summary>
-        /// <remarks>(risk = tracking error volatility, a volatility measures that considers the volatility of both algo and benchmark)</remarks>
+        /// <remarks>(risk = tracking error volatility, a volatility measure that considers the volatility of both algo and benchmark)</remarks>
         [JsonConverter(typeof(JsonRoundingConverter))]
         public decimal InformationRatio { get; set; }
 

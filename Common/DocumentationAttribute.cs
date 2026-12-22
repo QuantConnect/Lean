@@ -57,7 +57,7 @@ namespace QuantConnect
         public string FileName { get; }
 
         /// <summary>
-        /// The attributes type id, we override it to ignore it when serializing
+        /// The attribute's type id, we override it to ignore it when serializing
         /// </summary>
         [JsonIgnore]
         public override object TypeId => base.TypeId;

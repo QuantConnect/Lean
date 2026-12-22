@@ -19,7 +19,7 @@ from AlgorithmImports import *
 class FundamentalCustomSelectionTimeRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self._month_start_selection = 0
         self._month_end_selection = 0

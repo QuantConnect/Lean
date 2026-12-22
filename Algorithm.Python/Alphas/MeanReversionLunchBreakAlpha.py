@@ -19,7 +19,7 @@ from AlgorithmImports import *
 # more volatile as order flow is reduced and tend to mean-revert during lunch-break.
 #
 # This alpha aims to capture the mean-reversion effect of ETFs during lunch-break by ranking 20 ETFs
-# on their return between the close of the previous day to 12:00 the day after and predicting mean-reversion
+# on their return between the close of the previous day and 12:00 the day after and predicting mean-reversion
 # in price during lunch-break.
 #
 # Source:  Lunina, V. (June 2011). The Intraday Dynamics of Stock Returns and Trading Activity: Evidence from OMXS 30 (Master's Essay, Lund University).
@@ -63,7 +63,7 @@ class MeanReversionLunchBreakAlpha(QCAlgorithm):
 
 
 class MeanReversionLunchBreakAlphaModel(AlphaModel):
-    '''Uses the price return between the close of previous day to 12:00 the day after to
+    '''Uses the price return between the close of previous day and 12:00 the day after to
     predict mean-reversion of stock price during lunch break and creates direction prediction
     for insights accordingly.'''
 

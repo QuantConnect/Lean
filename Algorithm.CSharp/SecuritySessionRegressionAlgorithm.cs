@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm to validate Security.Session functionality.
-    /// Verifies that daily session bars (Open, High, Low, Close, Volume) are correctly
+    /// Verifies that daily session bars (Open, High, Low, Close, Volume) are correct
     /// </summary>
     public class SecuritySessionRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

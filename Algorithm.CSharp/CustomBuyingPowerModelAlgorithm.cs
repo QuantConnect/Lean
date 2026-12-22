@@ -77,7 +77,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // if portfolio doesn't have enough buying power:
                 //     parameters.Insufficient()
 
-                // this model never allows a lack of funds get in the way of buying securities
+                // this model never allows a lack of funds to get in the way of buying securities
                 return parameters.Sufficient();
             }
 

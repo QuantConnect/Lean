@@ -19,7 +19,7 @@ from AlgorithmImports import *
 class BasicTemplateFutureRolloverAlgorithm(QCAlgorithm):
 
     ### <summary>
-    ### Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    ### Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     ### </summary>
     def initialize(self):
         self.set_start_date(2013, 10, 8)
@@ -70,7 +70,7 @@ class BasicTemplateFutureRolloverAlgorithm(QCAlgorithm):
 class SymbolData:
     
     ### <summary>
-    ### Constructor to instantiate the information needed to be hold
+    ### Constructor to instantiate the information needed to be held
     ### </summary>
     def __init__(self, algorithm, future):
         self._algorithm = algorithm

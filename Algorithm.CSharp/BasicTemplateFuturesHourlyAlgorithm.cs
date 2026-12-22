@@ -19,7 +19,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regressions tests the BasicTemplateFuturesDailyAlgorithm with hour data
+    /// This regression tests the BasicTemplateFuturesDailyAlgorithm with hour data
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="benchmarks" />

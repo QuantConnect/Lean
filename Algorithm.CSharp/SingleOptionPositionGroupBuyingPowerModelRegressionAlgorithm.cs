@@ -95,7 +95,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // positive delta and expected quantity, to increment the position towards the current side
                 var deltaBuyingPower = initialMarginPerUnit * expectedQuantity * 1.05m;
                 // Adjust the delta buying power:
-                // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and used that as a target margin,
+                // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and use that as a target margin,
                 // but then GetMaximumLotsForTargetBuyingPower will work with initial margin requirement so we make sure the resulting quantity
                 // can be ordered. In order to match this, we need to adjust the delta buying power by the difference between the initial margin
                 // requirement  and maintenance margin.

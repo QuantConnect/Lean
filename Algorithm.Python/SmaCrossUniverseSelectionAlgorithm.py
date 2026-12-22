@@ -66,7 +66,7 @@ class SmaCrossUniverseSelectionAlgorithm(QCAlgorithm):
             # Update returns true when the indicators are ready, so don't accept until they are
             if avg.update(cf.end_time, price):
                value = avg.current.value
-               # only pick symbols who have their price over their 100 day sma
+               # only pick symbols that have their price over their 100 day sma
                if value > price * self._tolerance:
                     score[symbol] = (value - price) / ((value + price) / 2)
 

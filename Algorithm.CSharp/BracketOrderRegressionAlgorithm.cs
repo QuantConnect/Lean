@@ -32,7 +32,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly List<OrderEvent> _orderEvents = new();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -91,7 +91,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             foreach (var child in new[] { takeProfit, stopLoss })
             {
-                // the entry already filled so they should of been triggered and be working
+                // the entry already filled so they should have been triggered and be working
                 if (child.Contingency.IsWaitingForTrigger || child.Status != OrderStatus.Submitted || child.Contingency.Links.Count != 2
                     || !child.Contingency.Links.Any(link => link.Type == ContingencyType.OneTriggersOther && link.Role == ContingencyRole.Child && link.Id == parent.Id
                         && link.Triggered && link.TriggeredTime == UtcTime)

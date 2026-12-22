@@ -118,7 +118,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Hold 1 lot of the underlying, sell 1 call contract and buy 1 put contract.
-        /// The strike price of the call and put are the same, with the same expiration.
+        /// The strike prices of the call and put are the same, with the same expiration.
         /// </summary>
         /// <remarks>A special case of <see cref="ProtectiveCollar"/></remarks>
         public static OptionStrategyDefinition Conversion { get; }
@@ -130,7 +130,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Hold 1 lot of the underlying, sell 1 call contract and buy 1 put contract.
-        /// The strike price of the call and put are the same, with the same expiration.
+        /// The strike prices of the call and put are the same, with the same expiration.
         /// </summary>
         /// <remarks>Inverse of <see cref="Conversion"/></remarks>
         public static OptionStrategyDefinition ReverseConversion { get; }
@@ -305,7 +305,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
             );
 
         /// <summary>
-        /// Call Calendar Spread strategy is a short one call option and long a second call option with a more distant
+        /// Call Calendar Spread strategy is short one call option and long a second call option with a more distant
         /// expiration.
         /// </summary>
         public static OptionStrategyDefinition CallCalendarSpread { get; }
@@ -328,7 +328,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
             );
 
         /// <summary>
-        /// Put Calendar Spread strategy is a short one put option and long a second put option with a more distant
+        /// Put Calendar Spread strategy is short one put option and long a second put option with a more distant
         /// expiration.
         /// </summary>
         public static OptionStrategyDefinition PutCalendarSpread { get; }
@@ -352,7 +352,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Iron Butterfly strategy consists of a short ATM call, a short ATM put, a long OTM call, and a long OTM put.
-        /// The strike spread between ATM and OTM call and put are the same. All at the same expiration date.
+        /// The strike spreads between ATM and OTM call and put are the same. All at the same expiration date.
         /// </summary>
         public static OptionStrategyDefinition IronButterfly { get; }
             = OptionStrategyDefinition.Create("Iron Butterfly",
@@ -367,7 +367,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Short Iron Butterfly strategy consists of a long ATM call, a long ATM put, a short OTM call, and a short OTM put.
-        /// The strike spread between ATM and OTM call and put are the same. All at the same expiration date.
+        /// The strike spreads between ATM and OTM call and put are the same. All at the same expiration date.
         /// </summary>
         public static OptionStrategyDefinition ShortIronButterfly { get; }
             = OptionStrategyDefinition.Create("Short Iron Butterfly",
@@ -412,7 +412,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Long Box Spread strategy is long 1 call and short 1 put with the same strike,
-        /// while short 1 call and long 1 put with a higher, same strike. All options have the same expiry.
+        /// while short 1 call and long 1 put with a higher, same strike. All options have the same
         /// expiration.
         /// </summary>
         public static OptionStrategyDefinition BoxSpread { get; }
@@ -428,7 +428,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Short Box Spread strategy is short 1 call and long 1 put with the same strike,
-        /// while long 1 call and short 1 put with a higher, same strike. All options have the same expiry.
+        /// while long 1 call and short 1 put with a higher, same strike. All options have the same
         /// expiration.
         /// </summary>
         public static OptionStrategyDefinition ShortBoxSpread { get; }

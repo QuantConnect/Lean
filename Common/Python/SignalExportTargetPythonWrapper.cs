@@ -31,7 +31,7 @@ namespace QuantConnect.Python
         public SignalExportTargetPythonWrapper(PyObject instance) : base(instance) { }
 
         /// <summary>
-        /// Interface to send positions holdings to different 3rd party API's
+        /// Interface to send position holdings to different 3rd party APIs
         /// </summary>
         public bool Send(SignalExportTargetParameters parameters)
         {

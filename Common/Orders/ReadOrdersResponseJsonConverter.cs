@@ -27,7 +27,7 @@ namespace QuantConnect.Orders
     public class ReadOrdersResponseJsonConverter : JsonConverter
     {
         /// <summary>
-        /// Determines if can convert the given open type
+        /// Determines if it can convert the given object type
         /// </summary>
         public override bool CanConvert(Type objectType)
         {

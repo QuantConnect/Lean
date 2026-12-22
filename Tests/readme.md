@@ -1,17 +1,17 @@
 QuantConnect Testing
 =============
 
-Before starting any testing, follow the [installation instructions](https://github.com/QuantConnect/Lean#installation-instructions) to get LEAN running C# algorithms in your machine. 
+Before starting any testing, follow the [installation instructions](https://github.com/QuantConnect/Lean#installation-instructions) to get LEAN running C# algorithms on your machine. 
 For any Python related tests please ensure you have followed the setup as described [here](https://github.com/QuantConnect/Lean/tree/master/Algorithm.Python#install-python-36).
 
-If the above installation, build, and initial run was successful than we can move forward to testing.
+If the above installation, build, and initial run were successful then we can move forward to testing.
 
 
 ## Visual Studio:
 
 ### Locating Tests
 
-- Open Visual Studios
+- Open Visual Studio
 - Open Test Explorer ("Test" > "Test Explorer")
 - The list should populate itself as it reads all the tests it found during the build process. If not, press "Run All Tests" and let VS find all of the tests.
 - From here select the tests you would like to run and begin running them.

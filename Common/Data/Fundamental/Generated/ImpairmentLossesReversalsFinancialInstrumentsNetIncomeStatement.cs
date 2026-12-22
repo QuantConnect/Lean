@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Impairment or reversal of impairment on financial instrument such as derivative. This is a contra account under Total Revenue in banks.
+    /// Impairment or reversal of impairment on financial instruments such as derivatives. This is a contra account under Total Revenue in banks.
     /// </summary>
     public class ImpairmentLossesReversalsFinancialInstrumentsNetIncomeStatement : MultiPeriodField
     {

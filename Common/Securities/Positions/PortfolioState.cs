@@ -24,7 +24,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Securities.Positions
 {
     /// <summary>
-    /// Snapshot of an algorithms portfolio state
+    /// Snapshot of an algorithm's portfolio state
     /// </summary>
     public class PortfolioState
     {
@@ -44,7 +44,7 @@ namespace QuantConnect.Securities.Positions
         public decimal TotalMarginUsed { get; set; }
 
         /// <summary>
-        /// The different positions groups
+        /// The different position groups
         /// </summary>
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
         public List<PositionGroupState> PositionGroups { get; set; }
@@ -129,7 +129,7 @@ namespace QuantConnect.Securities.Positions
         public string Name { get; set; }
 
         /// <summary>
-        /// Currently margin used
+        /// Current margin used
         /// </summary>
         public decimal MarginUsed { get; set; }
 

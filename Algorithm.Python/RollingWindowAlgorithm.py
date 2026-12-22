@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Using rolling windows for efficient storage of historical data; which automatically clears after a period of time.
+### Using rolling windows for efficient storage of historical data; which automatically clear after a period of time.
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="history and warm up" />
@@ -25,7 +25,7 @@ from AlgorithmImports import *
 class RollingWindowAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10,1)  #Set Start Date
         self.set_end_date(2013,11,1)    #Set End Date
@@ -33,7 +33,7 @@ class RollingWindowAlgorithm(QCAlgorithm):
         # Find more symbols here: http://quantconnect.com/data
         self.add_equity("SPY", Resolution.DAILY)
 
-        # Creates a Rolling Window indicator to keep the 2 TradeBar
+        # Creates a Rolling Window indicator to keep the 2 TradeBars
         self._window = RollingWindow(2)    # For other security types, use QuoteBar
 
         # Creates an indicator and adds to a rolling window when it is updated
@@ -50,17 +50,17 @@ class RollingWindowAlgorithm(QCAlgorithm):
     def on_data(self, data):
         '''OnData event is the primary entry point for your algorithm. Each new data point will be pumped in here.'''
 
-        # Add SPY TradeBar in rollling window
+        # Add SPY TradeBar in rolling window
         self._window.add(data["SPY"])
 
         # Wait for windows to be ready.
         if not (self._window.is_ready and self._sma_win.is_ready): return
 
-        curr_bar = self._window[0]                        # Current bar had index zero.
+        curr_bar = self._window[0]                        # Current bar has index zero.
         past_bar = self._window[1]                        # Past bar has index one.
         self.log(f"Price: {past_bar.time} -> {past_bar.close} ... {curr_bar.time} -> {curr_bar.close}")
 
-        curr_sma = self._sma_win[0]                       # Current SMA had index zero.
+        curr_sma = self._sma_win[0]                       # Current SMA has index zero.
         past_sma = self._sma_win[self._sma_win.count-1]   # Oldest SMA has index of window count minus 1.
         self.log(f"SMA:   {past_sma.time} -> {past_sma.value} ... {curr_sma.time} -> {curr_sma.value}")
 

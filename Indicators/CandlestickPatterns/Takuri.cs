@@ -28,7 +28,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// - very long lower shadow
     /// The meaning of "doji", "very short" and "very long" is specified with SetCandleSettings
     /// The returned value is always positive(+1) but this does not mean it is bullish: takuri must be considered
-    /// relatively to the trend
+    /// relative to the trend
     /// </remarks>
     public class Takuri : CandlestickPattern
     {

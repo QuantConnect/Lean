@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The increase or decrease between periods of the account payables.
+    /// The increase or decrease between periods of the accounts payable.
     /// </summary>
     public class ChangeInAccountPayableCashFlowStatement : MultiPeriodField
     {

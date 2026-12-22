@@ -58,8 +58,8 @@ namespace QuantConnect
             public static string NotPermittedExpectedSubstring = "are not permitted;";
 
             /// <summary>
-            /// Returns a string message saying: Trying to include an invalid token/character in any statement throws s SyntaxError
-            /// exception. It also contains an advice to prevent that exception
+            /// Returns a string message saying: Trying to include an invalid token/character in any statement throws a SyntaxError
+            /// exception. It also contains advice to prevent that exception
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string InterpretException(PythonException exception)
@@ -151,7 +151,7 @@ namespace QuantConnect
 
             /// <summary>
             /// String message saying a Python class cannot inherit from multiple classes when one of them is a C# class.
-            /// It also contains an advice on how to fix it
+            /// It also contains advice on how to fix it
             /// </summary>
             public static string InvalidMultipleInheritance =
                 "A Python class cannot inherit from multiple classes when one of them is a C# class, like QCAlgorithm. " +
@@ -170,8 +170,8 @@ namespace QuantConnect
             public static string NoMethodMatchExpectedSubstring = "No method match";
 
             /// <summary>
-            /// Returns a string message saying the given method does not exists. It also contains the exception
-            /// thrown is this case and an advice on how to prevent it
+            /// Returns a string message saying the given method does not exist. It also contains the exception
+            /// thrown in this case and advice on how to prevent it
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string AttemptedToAccessMethodThatDoesNotExist(string methodName)

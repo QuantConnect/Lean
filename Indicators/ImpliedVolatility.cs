@@ -24,7 +24,7 @@ using System;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Implied Volatility indicator that calculate the IV of an option using Black-Scholes Model
+    /// Implied Volatility indicator that calculates the IV of an option using Black-Scholes Model
     /// </summary>
     public class ImpliedVolatility : OptionIndicatorBase
     {
@@ -51,9 +51,9 @@ namespace QuantConnect.Indicators
         {
             if (mirrorOption != null)
             {
-                // Default smoothing function will be assuming Law of One Price hold,
+                // Default smoothing function will be assuming Law of One Price holds,
                 // so both call and put will have the same IV
-                // and using on OTM/ATM options to calculate the IV
+                // and using OTM/ATM options to calculate the IV
                 // by assuming extra volatility coming from extrinsic value
                 SmoothingFunction = (impliedVol, mirrorImpliedVol) =>
                 {
@@ -73,7 +73,7 @@ namespace QuantConnect.Indicators
                 (iv) =>
                 {
                     // Volatility is zero, price is not changing, can return current theoretical price.
-                    // This also allows us avoid errors in calculation when IV is zero.
+                    // This also allows us to avoid errors in calculation when IV is zero.
                     if (iv.Value == 0m)
                     {
                         return TheoreticalPrice.Current.Value;

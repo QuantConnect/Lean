@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Investments backed by the central government, it usually carries less risk than other investments.
+    /// Investments backed by the central government, they usually carry less risk than other investments.
     /// </summary>
     public class TreasuryBillsandOtherEligibleBillsBalanceSheet : MultiPeriodField
     {

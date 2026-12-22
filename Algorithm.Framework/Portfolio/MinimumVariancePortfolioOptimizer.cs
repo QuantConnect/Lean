@@ -22,10 +22,10 @@ using Accord.Statistics;
 namespace QuantConnect.Algorithm.Framework.Portfolio
 {
     /// <summary>
-    /// Provides an implementation of a minimum variance portfolio optimizer that calculate the optimal weights
-    /// with the weight range from -1 to 1 and minimize the portfolio variance with a target return of 2%
+    /// Provides an implementation of a minimum variance portfolio optimizer that calculates the optimal weights
+    /// with the weight range from -1 to 1 and minimizes the portfolio variance with a target return of 2%
     /// </summary>
-    /// <remarks>The budged constrain is scaled down/up to ensure that the sum of the absolute value of the weights is 1.</remarks>
+    /// <remarks>The budget constraint is scaled down/up to ensure that the sum of the absolute value of the weights is 1.</remarks>
     public class MinimumVariancePortfolioOptimizer : IPortfolioOptimizer
     {
         private double _lower;
@@ -46,10 +46,10 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Sum of all weight is one: 1^T w = 1 / Σw = 1
+        /// Sum of all weights is one: 1^T w = 1 / Σw = 1
         /// </summary>
         /// <param name="size">number of variables</param>
-        /// <returns>linear constaraint object</returns>
+        /// <returns>linear constraint object</returns>
         protected LinearConstraint GetBudgetConstraint(int size)
         {
             return new LinearConstraint(size)
@@ -64,7 +64,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         /// Boundary constraints on weights: lw ≤ w ≤ up
         /// </summary>
         /// <param name="size">number of variables</param>
-        /// <returns>enumeration of linear constaraint objects</returns>
+        /// <returns>enumeration of linear constraint objects</returns>
         protected IEnumerable<LinearConstraint> GetBoundaryConditions(int size)
         {
             for (var i = 0; i < size; i++)

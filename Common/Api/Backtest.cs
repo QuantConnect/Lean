@@ -183,7 +183,7 @@ namespace QuantConnect.Api
         public DateTime? BacktestEnd { get; set; }
 
         /// <summary>
-        /// Indicates if the backtest has error during initialization
+        /// Indicates if the backtest has an error during initialization
         /// </summary>
         public bool HasInitializeError { get; set; }
 
@@ -203,7 +203,7 @@ namespace QuantConnect.Api
         public DateTime? OutOfSampleMaxEndDate { get; set; }
 
         /// <summary>
-        /// Number of days of out of sample days
+        /// Number of out of sample days
         /// </summary>
         public int? OutOfSampleDays { get; set; }
 
@@ -230,7 +230,7 @@ namespace QuantConnect.Api
         public decimal? SharpeRatio { get; set; }
 
         /// <summary>
-        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationshio (beta) with the benchmark returns
+        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationship (beta) with the benchmark returns
         /// </summary>
         public decimal? Alpha { get; set; }
 

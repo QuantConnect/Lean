@@ -1,8 +1,8 @@
 {
   // this configuration file works by first loading all top-level
   // configuration items and then will load the specified environment
-  // on top, this provides a layering affect. environment names can be
-  // anything, and just require definition in this file. There's
+  // on top, this provides a layering effect. environment names can be
+  // anything, and just require definition in this file. There are
   // two predefined environments, 'backtesting' and 'live', feel free
   // to add more!
 
@@ -72,8 +72,8 @@
   "maximum-data-points-per-chart-series": 1000000,
   "maximum-chart-series": 30,
 
-  // if one uses true in following token, market hours will remain open all hours and all days.
-  // if one uses false will make lean operate only during regular market hours.
+  // if one uses true in the following token, market hours will remain open all hours and all days.
+  // if one uses false it will make lean operate only during regular market hours.
   "force-exchange-always-open": false,
 
   // save list of transactions to the specified csv file
@@ -333,7 +333,7 @@
   // To get your access token go to https://polygon.io
   "polygon-api-key": "",
 
-  // zerodha configuration goto https://kite.trade
+  // zerodha configuration go to https://kite.trade
   "zerodha-access-token": "",
   "zerodha-api-key": "",
   "zerodha-product-type": "MIS", //MIS(Intraday) or CNC(Delivery) or NRML(Carry Forward)

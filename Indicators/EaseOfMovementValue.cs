@@ -45,7 +45,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the EaseOfMovement class using the specified period
         /// </summary>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         /// <param name="scale">The size of the number outputted by EMV</param>
         public EaseOfMovementValue(int period = 1, int scale = 10000)
             : this($"EMV({period}, {scale})", period, scale)
@@ -55,7 +55,7 @@ namespace QuantConnect.Indicators
         /// Creates a new EaseOfMovement indicator with the specified period
         /// </summary>
         /// <param name="name">The name of this indicator</param>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         /// <param name="scale">The size of the number outputted by EMV</param>
         public EaseOfMovementValue(string name, int period, int scale)
             : base(name)

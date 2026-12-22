@@ -42,7 +42,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly int _slowEmaPeriod = 26;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -97,7 +97,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // if we wanted to liquidate our positions
-            // 1. Call EmitInsights with insights create in the correct direction -- Flat
+            // 1. Call EmitInsights with insights created in the correct direction -- Flat
         
             // EmitInsights(
                    // Creates an insight for our symbol, predicting that it will move down or up within the fast ema period number of days, depending on our current position

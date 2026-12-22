@@ -138,7 +138,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
 
         /// <summary>
         /// Provides an implementation of <see cref="IFillModel"/> that creates a specific
-        /// number of partial fills for marke orders only. All other order types reuse the
+        /// number of partial fills for market orders only. All other order types reuse the
         /// <see cref="ImmediateFillModel"/> behavior. This model will emit one partial fill
         /// per time step.
         /// NOTE: If the desired number of fills is very large, then a few more fills may be issued

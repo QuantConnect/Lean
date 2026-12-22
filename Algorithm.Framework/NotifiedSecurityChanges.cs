@@ -22,7 +22,7 @@ using QuantConnect.Util;
 namespace QuantConnect.Algorithm.Framework
 {
     /// <summary>
-    /// Provides convenience methods for updating collections in responses to securities changed events
+    /// Provides convenience methods for updating collections in response to securities changed events
     /// </summary>
     public static class NotifiedSecurityChanges
     {

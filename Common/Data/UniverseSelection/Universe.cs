@@ -30,7 +30,7 @@ namespace QuantConnect.Data.UniverseSelection
     public abstract class Universe : IDisposable
     {
         /// <summary>
-        /// Used to round the members time in universe <see cref="CanRemoveMember"/>, this is
+        /// Used to round the member's time in universe <see cref="CanRemoveMember"/>, this is
         /// done because we can not guarantee exact selection time in live mode, see GH issue 3287
         /// </summary>
         private TimeSpan? _minimumTimeInUniverseRoundingInterval;
@@ -158,7 +158,7 @@ namespace QuantConnect.Data.UniverseSelection
         /// decisions on the security
         /// </summary>
         /// <param name="utcTime">The current utc time</param>
-        /// <param name="security">The security to check if its ok to remove</param>
+        /// <param name="security">The security to check if it's ok to remove</param>
         /// <returns>True if we can remove the security, false otherwise</returns>
         public virtual bool CanRemoveMember(DateTime utcTime, Security security)
         {
@@ -179,7 +179,7 @@ namespace QuantConnect.Data.UniverseSelection
             {
                 if (_minimumTimeInUniverseRoundingInterval == null)
                 {
-                    // lets set _minimumTimeInUniverseRoundingInterval once
+                    // let's set _minimumTimeInUniverseRoundingInterval once
                     _minimumTimeInUniverseRoundingInterval = UniverseSettings.MinimumTimeInUniverse;
                     AdjustMinimumTimeInUniverseRoundingInterval();
                 }

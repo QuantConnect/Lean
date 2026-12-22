@@ -17,7 +17,7 @@
 namespace QuantConnect.Orders
 {
     /// <summary>
-    /// Provides an implementation of the <see cref="OrderProperties"/> specific to Tradier order.
+    /// Provides an implementation of the <see cref="OrderProperties"/> specific to Tradier orders.
     /// </summary>
     public class TradierOrderProperties : OrderProperties
     {

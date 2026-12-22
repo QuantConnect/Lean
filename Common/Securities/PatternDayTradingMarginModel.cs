@@ -16,7 +16,7 @@
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Represents a simple margining model where margin/leverage depends on market state (open or close).
+    /// Represents a simple margining model where margin/leverage depends on market state (open or closed).
     /// During regular market hours, leverage is 4x, otherwise 2x
     /// </summary>
     public class PatternDayTradingMarginModel : SecurityMarginModel
@@ -90,7 +90,7 @@ namespace QuantConnect.Securities
         private decimal GetMarginCorrectionFactor(Security security)
         {
             // when the market is open the base type returns the correct values
-            // when the market is closed or when its closing soon, we need to multiply by a correction factor
+            // when the market is closed or when it's closing soon, we need to multiply by a correction factor
             return security.Exchange.ExchangeOpen && !security.Exchange.ClosingSoon ? 1m :_closedMarginCorrectionFactor;
         }
     }

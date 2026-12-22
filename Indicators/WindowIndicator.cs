@@ -53,7 +53,7 @@ namespace QuantConnect.Indicators
         public override bool IsReady => _window.IsReady;
 
         /// <summary>
-        /// Required period, in data points, to the indicator to be ready and fully initialized
+        /// Required period, in data points, for the indicator to be ready and fully initialized
         /// </summary>
         public virtual int WarmUpPeriod => Period;
 

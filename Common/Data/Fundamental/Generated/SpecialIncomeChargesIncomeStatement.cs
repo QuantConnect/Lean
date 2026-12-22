@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Earnings or losses attributable to occurrences or actions by the firm that is either infrequent or unusual.
+    /// Earnings or losses attributable to occurrences or actions by the firm that are either infrequent or unusual.
     /// </summary>
     public class SpecialIncomeChargesIncomeStatement : MultiPeriodField
     {

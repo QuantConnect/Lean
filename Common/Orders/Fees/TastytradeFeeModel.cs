@@ -53,7 +53,7 @@ namespace QuantConnect.Orders.Fees
         /// </summary>
         /// <param name="parameters">The parameters including the security and order details.</param>
         /// <returns>
-        /// A <see cref="OrderFee"/> instance representing the total fee for the order,
+        /// An <see cref="OrderFee"/> instance representing the total fee for the order,
         /// or <see cref="OrderFee.Zero"/> if no fee is applicable.
         /// </returns>
         public override OrderFee GetOrderFee(OrderFeeParameters parameters)

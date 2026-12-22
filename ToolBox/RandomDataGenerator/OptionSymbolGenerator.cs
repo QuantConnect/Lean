@@ -54,8 +54,8 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         /// </summary>
         /// <param name="ticker">Optionally can provide a ticker that should be used</param>
         /// <remarks>
-        /// Standard contracts expiry on the third Friday.
-        /// Weekly contracts expiry every week on Friday
+        /// Standard contracts expire on the third Friday.
+        /// Weekly contracts expire every week on Friday
         /// </remarks>
         /// <returns>A new option contract Symbol within the specified expiration and strike price parameters along with its underlying symbol</returns>
         protected override IEnumerable<Symbol> GenerateAsset(string ticker = null)
@@ -94,7 +94,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         }
 
         /// <summary>
-        /// Returns the number of symbols with the specified parameters can be generated.
+        /// Returns the number of symbols with the specified parameters that can be generated.
         /// There is no limit for the options.
         /// </summary>
         /// <returns>returns int.MaxValue</returns>

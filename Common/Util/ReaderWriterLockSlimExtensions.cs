@@ -38,7 +38,7 @@ namespace QuantConnect.Util
         /// Opens the write lock
         /// </summary>
         /// <param name="readerWriterLockSlim">The lock to open for write</param>
-        /// <returns>A disposale reference which will release thelock upon disposal</returns>
+        /// <returns>A disposable reference which will release the lock upon disposal</returns>
         public static IDisposable Write(this ReaderWriterLockSlim readerWriterLockSlim)
         {
             return new WriteLockToken(readerWriterLockSlim);

@@ -42,7 +42,7 @@ namespace QuantConnect.Packets
         { }
 
         /// <summary>
-        /// Create a new instance of the algorithm tags up[date packet
+        /// Create a new instance of the algorithm tags update packet
         /// </summary>
         public AlgorithmNameUpdatePacket(string algorithmId, string name)
             : base(PacketType.AlgorithmNameUpdate)

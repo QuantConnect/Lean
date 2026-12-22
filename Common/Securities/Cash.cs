@@ -229,7 +229,7 @@ namespace QuantConnect.Securities
             )
         {
             // this gets called every time we add securities using universe selection,
-            // so must of the time we've already resolved the value and don't need to again
+            // so most of the time we've already resolved the value and don't need to again
             if (CurrencyConversion.DestinationCurrency != null)
             {
                 return null;
@@ -267,7 +267,7 @@ namespace QuantConnect.Securities
             {
                 // Put additional logic for dYdX crypto futures as they don't have Crypto (Spot) market
                 // Also need to add them first to give the priority
-                // TODO: remove once dydx SPOT market will be implemented
+                // TODO: remove once dydx SPOT market is implemented
                 cryptoEntries = GetAvailableSymbolPropertiesDatabaseEntries(SecurityType.CryptoFuture, marketMap, markets).Concat(cryptoEntries);
             }
 

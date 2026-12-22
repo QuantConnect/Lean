@@ -23,7 +23,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Event provider who will emit <see cref="SymbolChangedEvent"/> events
+    /// Event provider that will emit <see cref="SymbolChangedEvent"/> events
     /// </summary>
     /// <remarks>Only special behavior is that it will refresh map file on each new tradable date event</remarks>
     public class LiveMappingEventProvider : MappingEventProvider

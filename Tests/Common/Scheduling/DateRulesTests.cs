@@ -194,7 +194,7 @@ namespace QuantConnect.Tests.Common.Scheduling
 
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 10, 8, 8, 10, 8, 8 }, 5)]
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 20, 17, 17, 19, 17, 19 }, 12)] // Contains holiday 1/17
-        [TestCase(Symbols.SymbolsKey.SPY, new[] { 31, 29, 31, 28, 31, 30 }, 25)] // Always last trading day of the month (25 > than trading days)
+        [TestCase(Symbols.SymbolsKey.SPY, new[] { 31, 29, 31, 28, 31, 30 }, 25)] // Always last trading day of the month (25 > trading days)
         [TestCase(Symbols.SymbolsKey.BTCUSD, new[] { 6, 6, 6, 6, 6, 6 }, 5)]
         [TestCase(Symbols.SymbolsKey.EURUSD, new[] { 7, 7, 7, 7, 7, 7 }, 5)]
         public void StartOfMonthWithSymbolWithOffset(Symbols.SymbolsKey symbolKey, int[] expectedDays, int offset)
@@ -294,7 +294,7 @@ namespace QuantConnect.Tests.Common.Scheduling
 
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 24, 22, 24, 20, 23, 23 }, 5)] // This case contains two Holidays 4/21 & 5/29
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 12, 10, 15, 11, 12, 14 }, 12)] // Contains holiday 1/17
-        [TestCase(Symbols.SymbolsKey.SPY, new[] { 3, 1, 1, 3, 1, 1 }, 25)] // Always first trading day of the month (25 > than trading days)
+        [TestCase(Symbols.SymbolsKey.SPY, new[] { 3, 1, 1, 3, 1, 1 }, 25)] // Always first trading day of the month (25 > trading days)
         [TestCase(Symbols.SymbolsKey.BTCUSD, new[] { 26, 24, 26, 25, 26, 25 }, 5)]
         [TestCase(Symbols.SymbolsKey.EURUSD, new[] { 25, 23, 26, 24, 25, 25 }, 5)]
         public void EndOfMonthWithSymbolWithOffset(Symbols.SymbolsKey symbolKey, int[] expectedDays, int offset)
@@ -681,7 +681,7 @@ namespace QuantConnect.Tests.Common.Scheduling
 
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 21, 21, 23, 23, 23 }, 5)] // This case contains two Holidays 12/25 & 12/29
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 12, 12, 12, 12, 14 }, 12)] // Contains holiday 1/25
-        [TestCase(Symbols.SymbolsKey.SPY, new[] { 1, 3, 3, 3, 3 }, 19)] // Always first trading day of the month (25 > than trading days)
+        [TestCase(Symbols.SymbolsKey.SPY, new[] { 1, 3, 3, 3, 3 }, 19)] // Always first trading day of the month (25 > trading days)
         [TestCase(Symbols.SymbolsKey.BTCUSD, new[] { 26, 26, 26, 26, 26 }, 5)]
         [TestCase(Symbols.SymbolsKey.EURUSD, new[] { 25, 25, 25, 25, 26 }, 5)]
         public void EndOfYearWithSymbolWithOffset(Symbols.SymbolsKey symbolKey, int[] expectedDays, int offset)
@@ -738,7 +738,7 @@ namespace QuantConnect.Tests.Common.Scheduling
                 Assert.AreEqual(expectedDayOfWeek, date.DayOfWeek);
             }
 
-            // There are 53 saturday and sundays in 2000, otherwise we expect only 52
+            // There are 53 saturdays and sundays in 2000, otherwise we expect only 52
             int expected = expectedDayOfWeek == DayOfWeek.Saturday || expectedDayOfWeek == DayOfWeek.Sunday ? 53 : 52;
             Assert.AreEqual(expected, count);
         }
@@ -844,7 +844,7 @@ namespace QuantConnect.Tests.Common.Scheduling
         public void StartOfWeekSameWeekSchedule(int startingDateDay, bool expectNone)
         {
             // Related to issue #5678, Assert that even though starting date may not be
-            // not monday we still schedule for that week.
+            // monday we still schedule for that week.
 
             // For this test and the EndOfWeek counterpart we will use the week of
             // 1/3/2000 Monday to 1/9/2000 Sunday; with our variable date applied.
@@ -992,7 +992,7 @@ namespace QuantConnect.Tests.Common.Scheduling
         public void EndOfWeekSameWeekSchedule(int endDateDay, bool expectNone)
         {
             // Related to issue #5678, Assert that even though starting date may not be
-            // not monday we still schedule for that week.
+            // monday we still schedule for that week.
 
             // For this test and the EndOfWeek counterpart we will use the week of
             // 1/3/2000 Monday to 1/9/2000 Sunday; with our variable date applied.

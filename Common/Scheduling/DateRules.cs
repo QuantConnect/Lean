@@ -441,7 +441,7 @@ namespace QuantConnect.Scheduling
             var securitySchedule = GetSecurityExchangeHours(symbol);
             var tradingDays = GetTradingDaysOfWeek(securitySchedule);
 
-            // Limit offsets to securities weekly schedule
+            // Limit offsets to security's weekly schedule
             if (daysOffset > tradingDays.Count - 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(daysOffset),
@@ -494,7 +494,7 @@ namespace QuantConnect.Scheduling
             var securitySchedule = GetSecurityExchangeHours(symbol);
             var tradingDays = GetTradingDaysOfWeek(securitySchedule);
 
-            // Limit offsets to securities weekly schedule
+            // Limit offsets to security's weekly schedule
             if (daysOffset > tradingDays.Count - 1)
             {
                 throw new ArgumentOutOfRangeException(nameof(daysOffset),
@@ -537,7 +537,7 @@ namespace QuantConnect.Scheduling
             // By default the scheduled date is the given day
             var scheduledDate = baseDay;
 
-            // If its not a trading day find the next one by searching in the given direction. A day that only holds the start
+            // If it's not a trading day find the next one by searching in the given direction. A day that only holds the start
             // of the next day's session, like the evening before, is not a trading day itself
             if (!securityExchangeHours.IsTradingDay(scheduledDate, extendedMarketHours))
             {
@@ -587,7 +587,7 @@ namespace QuantConnect.Scheduling
             Func<DateTime, DateTime> boundaryDateFunc,
             bool extendedMarketHours)
         {
-            // No schedule means no security, set to open everyday
+            // No schedule means no security, set to open every day
             if (securitySchedule == null)
             {
                 securitySchedule = SecurityExchangeHours.AlwaysOpen(TimeZones.NewYork);
@@ -603,7 +603,7 @@ namespace QuantConnect.Scheduling
                 {
                     var scheduledDay = GetScheduledDay(securitySchedule, baseDate, offset, searchForward, extendedMarketHours, boundaryDate);
 
-                    // Ensure the date is within our schedules range
+                    // Ensure the date is within our schedule's range
                     if (scheduledDay >= start && scheduledDay <= end)
                     {
                         yield return scheduledDay;
@@ -695,7 +695,7 @@ namespace QuantConnect.Scheduling
             DayOfWeek weeklyBoundaryDay;
             if (securitySchedule == null)
             {
-                // No schedule means no security, set to open everyday
+                // No schedule means no security, set to open every day
                 securitySchedule = SecurityExchangeHours.AlwaysOpen(TimeZones.NewYork);
 
                 // Searching forward Monday is baseDay, with boundary being the following Sunday
@@ -705,7 +705,7 @@ namespace QuantConnect.Scheduling
             }
             else
             {
-                // Fetch the securities schedule 
+                // Fetch the security's schedule 
                 var weeklySchedule = GetTradingDaysOfWeek(securitySchedule);
 
                 // Determine our weekly base day and boundary for this security
@@ -728,7 +728,7 @@ namespace QuantConnect.Scheduling
                 var boundary = date.AddDays(weeklyBoundaryDay - weeklyBaseDay);
                 var scheduledDay = GetScheduledDay(securitySchedule, date, offset, searchForward, extendedMarketHours, boundary);
 
-                // Ensure the date is within our schedules range
+                // Ensure the date is within our schedule's range
                 if (scheduledDay >= start && scheduledDay <= end)
                 {
                     yield return scheduledDay;

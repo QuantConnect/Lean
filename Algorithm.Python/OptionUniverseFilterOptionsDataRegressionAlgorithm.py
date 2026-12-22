@@ -36,13 +36,13 @@ class OptionUniverseFilterOptionsDataRegressionAlgorithm(OptionUniverseFilterGre
             .open_interest(self._min_open_interest, self._max_open_interest)
         '''
 
-        # These contracts list will already be filtered by the strikes and expirations,
-        # since those filters where applied before this one.
+        # This contracts list will already be filtered by the strikes and expirations,
+        # since those filters were applied before this one.
         return universe \
             .contracts(lambda contracts: [
                 contract for contract in contracts
-                # Can access the contract data here and do some filtering based on it is needed.
-                # More complex math can be done here for filtering, but will be simple here for demonstration sake:
+                # Can access the contract data here and do some filtering based on it if needed.
+                # More complex math can be done here for filtering, but will be simple here for demonstration's sake:
                 if (contract.Greeks.Delta > self._min_delta and contract.Greeks.Delta < self._max_delta and
                     contract.Greeks.Gamma > self._min_gamma and contract.Greeks.Gamma < self._max_gamma and
                     contract.Greeks.Vega > self._min_vega and contract.Greeks.Vega < self._max_vega and

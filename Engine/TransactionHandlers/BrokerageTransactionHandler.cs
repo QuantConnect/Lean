@@ -95,13 +95,13 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
         /// <summary>
         /// The _completeOrders dictionary holds all orders.
-        /// Once the transaction thread has worked on them they get put here while witing for fill updates.
+        /// Once the transaction thread has worked on them they get put here while waiting for fill updates.
         /// </summary>
         private readonly ConcurrentDictionary<int, Order> _completeOrders = new ConcurrentDictionary<int, Order>();
 
         /// <summary>
         /// The orders dictionary holds orders which are open. Status: New, Submitted, PartiallyFilled, None, CancelPending
-        /// Once the transaction thread has worked on them they get put here while witing for fill updates.
+        /// Once the transaction thread has worked on them they get put here while waiting for fill updates.
         /// </summary>
         private readonly ConcurrentDictionary<int, OpenOrderState> _openOrders = new ConcurrentDictionary<int, OpenOrderState>();
 
@@ -275,7 +275,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         public bool IsActive => _threadPool?.IsActive ?? false;
 
         /// <summary>
-        /// Create and start the transaction thread, who will be in charge of processing
+        /// Create and start the transaction thread, which will be in charge of processing
         /// the order requests
         /// </summary>
         protected virtual void InitializeTransactionThread()
@@ -579,7 +579,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         }
 
         /// <summary>
-        /// Gets and enumerable of <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
+        /// Gets an enumerable of <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
         /// </summary>
         /// <param name="filter">The filter predicate used to find the required order tickets</param>
         /// <returns>An enumerable of <see cref="OrderTicket"/> matching the specified <paramref name="filter"/></returns>
@@ -589,7 +589,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         }
 
         /// <summary>
-        /// Gets and enumerable of opened <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
+        /// Gets an enumerable of opened <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
         /// </summary>
         /// <param name="filter">The filter predicate used to find the required order tickets</param>
         /// <returns>An enumerable of opened <see cref="OrderTicket"/> matching the specified <paramref name="filter"/></returns>
@@ -834,7 +834,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
 
         /// <summary>
-        /// Signal a end of thread request to stop monitoring the transactions.
+        /// Signal an end of thread request to stop monitoring the transactions.
         /// </summary>
         public void Exit()
         {
@@ -851,7 +851,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         /// <param name="security">The security</param>
         /// <returns>
         /// The projected holdings for the specified security, which is the sum of the current holdings
-        /// plus the sum of the open orders quantity.
+        /// plus the sum of the open orders' quantity.
         /// </returns>
         public ProjectedHoldings GetProjectedHoldings(Security security)
         {
@@ -921,7 +921,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             // rounds the order prices
             RoundOrderPrices(order, security, comboIsReady, securities);
 
-            // drops order properties values that do not belong on this order
+            // drops order property values that do not belong on this order
             SanitizeOrderProperties(order, security);
 
             // Set order price adjustment mode
@@ -939,7 +939,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             if (order.Contingency != null)
             {
                 // the order is part of a set of contingent orders (OCO, OTO, OUO, brackets), which can hold combo orders too:
-                // they are validated and placed together once they have all arrived. The brokerage is responsible of handling
+                // they are validated and placed together once they have all arrived. The brokerage is responsible for handling
                 // their lifecycle: holding the children until their parent fills, canceling siblings, etc.
                 if (!order.TryGetContingentOrders(GetComboOrderLeg, out orders))
                 {
@@ -1325,7 +1325,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
                 var fillsToProcess = new List<OrderEvent>(orderEvents.Count);
 
-                // now lets update the orders
+                // now let's update the orders
                 for (var i = 0; i < orderEvents.Count; i++)
                 {
                     var orderEvent = orderEvents[i];
@@ -1374,7 +1374,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                             break;
                     }
 
-                    // lets always set current Quantity, Limit and Stop prices in the order event so that it's easier for consumers
+                    // let's always set current Quantity, Limit and Stop prices in the order event so that it's easier for consumers
                     // to know the current state and detect any update
                     orderEvent.Quantity = order.Quantity;
                     switch (order.Type)
@@ -1420,7 +1420,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                             && orderEvent.OrderFee.Value.Currency == baseCurrency)
                         {
                             // fees are in the base currency, so we have to subtract them from the filled quantity
-                            // else the virtual position will bigger than the real size and we might no be able to liquidate
+                            // else the virtual position will be bigger than the real size and we might not be able to liquidate
                             orderEvent.FillQuantity -= orderEvent.OrderFee.Value.Amount;
                             orderEvent.OrderFee = new ModifiedFillQuantityOrderFee(orderEvent.OrderFee.Value, quoteCurrency, openOrder.Security.SymbolProperties.ContractMultiplier);
 
@@ -1646,8 +1646,8 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         }
 
         /// <summary>
-        /// Brokerages can send account updates, this include cash balance updates. Since it is of
-        /// utmost important to always have an accurate picture of reality, we'll trust this information
+        /// Brokerages can send account updates, this includes cash balance updates. Since it is of
+        /// utmost importance to always have an accurate picture of reality, we'll trust this information
         /// as truth
         /// </summary>
         private void HandleAccountChanged(AccountEvent account)
@@ -1859,7 +1859,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
                             var quantity = -security.Holdings.Quantity;
 
-                            // If the quantity is already 0 for Lean and the brokerage there is nothing else todo here
+                            // If the quantity is already 0 for Lean and the brokerage there is nothing else to do here
                             if (quantity != 0)
                             {
                                 var exerciseOrder = GenerateOptionExerciseOrder(security, quantity, e.Tag);
@@ -1914,7 +1914,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                                 // so we get ALL orders for this symbol that were placed or got an update in the last 'orderWindowSeconds'
 
                                 const int orderWindowSeconds = 10;
-                                // NOTE: We do this checks for actual live trading only to handle the race condition stated above
+                                // NOTE: We do these checks for actual live trading only to handle the race condition stated above
                                 // for actual brokerages (excluding paper trading with PaperBrokerage).
                                 // TODO: If we confirm this race condition applies for IB only, we could move this to the brokerage itself.
                                 if (_brokerageIsBacktesting ||
@@ -2054,7 +2054,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         }
 
         /// <summary>
-        /// Rounds the order prices to its security minimum price variation.
+        /// Rounds the order prices to its security's minimum price variation.
         /// <remarks>
         /// This procedure is needed to meet brokerage precision requirements.
         /// </remarks>
@@ -2068,7 +2068,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         }
 
         /// <summary>
-        /// Rounds the order prices to its security minimum price variation.
+        /// Rounds the order prices to its security's minimum price variation.
         /// <remarks>
         /// This procedure is needed to meet brokerage precision requirements.
         /// </remarks>

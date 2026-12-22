@@ -21,7 +21,7 @@ namespace QuantConnect.Util
 {
     /// <summary>
     /// Provides useful infrastructure methods to the <see cref="Security"/> class.
-    /// These are added in this way to avoid mudding the class's public API
+    /// These are added in this way to avoid muddying the class's public API
     /// </summary>
     public static class SecurityExtensions
     {

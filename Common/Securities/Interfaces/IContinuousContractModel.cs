@@ -36,7 +36,7 @@ namespace QuantConnect.Securities.Interfaces
     };
 
     /// <summary>
-    /// Continuous contract model interface. Interfaces is implemented by different classes
+    /// Continuous contract model interface. Interface is implemented by different classes
     /// realizing various methods for modeling continuous security series. Primarily, modeling of continuous futures.
     /// Continuous contracts are used in backtesting of otherwise expiring derivative contracts.
     /// Continuous contracts are not traded, and are not products traded on exchanges.

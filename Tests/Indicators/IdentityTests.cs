@@ -28,7 +28,7 @@ namespace QuantConnect.Tests.Indicators
         [Test]
         public void TestIdentityInvariants()
         {
-            // the invariants of the identity indicator is to be ready after
+            // the invariants of the identity indicator are to be ready after
             // a single sample has been added, and always produce the same value
             // as the last ingested value
 

@@ -46,7 +46,7 @@ namespace QuantConnect.Orders.Fees
         public const decimal Tier1FxFee = 0.002m;
 
         /// <summary>
-        /// Fiats and stablecoins list that have own fee.
+        /// Fiats and stablecoins list that have their own fee.
         /// </summary>
         public List<string> FxStablecoinList { get; init; } = new() {"CAD", "EUR", "GBP", "JPY", "USD", "USDT", "DAI", "USDC"};
  
@@ -56,7 +56,7 @@ namespace QuantConnect.Orders.Fees
         /// If buy - fees in quote currency
         /// It can be defined manually in <see cref="KrakenOrderProperties"/>
         /// </summary>
-        /// <param name="parameters">A <see cref="OrderFeeParameters"/> object
+        /// <param name="parameters">An <see cref="OrderFeeParameters"/> object
         /// containing the security and order</param>
         /// <returns>The fee of the order</returns>
         public override OrderFee GetOrderFee(OrderFeeParameters parameters)

@@ -18,7 +18,7 @@ from CustomDataRegressionAlgorithm import Bitcoin
 ### Regression algorithm reproducing data type bugs in the RegisterIndicator API. Related to GH 4205.
 ### </summary>
 class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     def initialize(self):
         self.set_start_date(2020, 1, 5)
         self.set_end_date(2020, 1, 10)
@@ -30,7 +30,7 @@ class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
         # this collection will hold all indicators and at the end of the algorithm we will assert that all of them are ready
         self._indicators = []
 
-        # this collection will be used to determine if the Selectors were called, we will assert so at the end of algorithm
+        # this collection will be used to determine if the Selectors were called, we will assert so at the end of the algorithm
         self._selector_called = [ False, False, False, False, False, False ]
 
         # First we will test that we can register our custom indicator using a QuoteBar consolidator
@@ -46,7 +46,7 @@ class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
         self.register_indicator(_symbol, indicator2, consolidator, lambda bar: self.set_selector_called(0) and bar)
         self._indicators.append(indicator2)
 
-        # We use a IndicatorBase<IndicatorDataPoint> with QuoteBar data and a custom selector
+        # We use an IndicatorBase<IndicatorDataPoint> with QuoteBar data and a custom selector
         indicator3 = SimpleMovingAverage(10)
         consolidator = self.resolve_consolidator(_symbol, timedelta(minutes=1), QuoteBar)
         self.register_indicator(_symbol, indicator3, consolidator, lambda bar: self.set_selector_called(1) and (bar.ask.high - bar.bid.low))
@@ -100,7 +100,7 @@ class RegisterIndicatorRegressionAlgorithm(QCAlgorithm):
 
     def on_end_of_algorithm(self):
         if any(not was_called for was_called in self._selector_called):
-            raise ValueError("All selectors should of been called")
+            raise ValueError("All selectors should have been called")
         if any(not indicator.is_ready for indicator in self._indicators):
             raise ValueError("All indicators should be ready")
         self.log(f'Total of {len(self._indicators)} are ready')

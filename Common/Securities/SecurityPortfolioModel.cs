@@ -65,8 +65,8 @@ namespace QuantConnect.Securities
                 }
 
                 // apply the funds using the current settlement model
-                // we don't adjust funds for futures and CFDs: it is zero upfront payment derivative (margin applies though)
-                // We do however apply funds for futures options, pay/gained premium, since they affect our cash balance the moment they are purchased/sold.
+                // we don't adjust funds for futures and CFDs: they are zero upfront payment derivatives (margin applies though)
+                // We do however apply funds for futures options, paid/gained premium, since they affect our cash balance the moment they are purchased/sold.
                 if (security.Type != SecurityType.Future && security.Type != SecurityType.Cfd && security.Type != SecurityType.CryptoFuture)
                 {
                     security.SettlementModel.ApplyFunds(new ApplyFundsSettlementModelParameters(portfolio, security, fill.UtcTime, new CashAmount(-fill.FillQuantity * fill.FillPrice * security.SymbolProperties.ContractMultiplier, quoteCash.Symbol), fill));

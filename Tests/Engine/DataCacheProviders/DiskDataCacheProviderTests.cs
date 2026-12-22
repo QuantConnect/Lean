@@ -49,7 +49,7 @@ namespace QuantConnect.Tests.Engine.DataCacheProviders
             // Verify it exists
             Assert.IsTrue(File.Exists(filePath));
 
-            // Open the file are verify we have the expected results
+            // Open the file and verify we have the expected results
             using var zip = new ZipFile(filePath);
             Assert.AreEqual(1, zip.Count);
             Assert.IsNotNull(zip.GetEntry(entryName));

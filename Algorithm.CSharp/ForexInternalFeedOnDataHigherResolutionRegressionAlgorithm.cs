@@ -22,7 +22,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This algorithm is a test case for adding forex symbols at a higher resolution of an existing internal feed.
+    /// This algorithm is a test case for adding forex symbols at a higher resolution than an existing internal feed.
     /// The second symbol is added in the OnData method.
     /// </summary>
     public class ForexInternalFeedOnDataHigherResolutionRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
         private DateTime lastDataTime = DateTime.MinValue;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

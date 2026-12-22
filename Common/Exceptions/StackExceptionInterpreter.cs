@@ -103,7 +103,7 @@ namespace QuantConnect.Exceptions
         /// Combines the exception messages from this exception and all inner exceptions.
         /// </summary>
         /// <param name="exception">The exception to create a collated message from</param>
-        /// <returns>The collate exception message</returns>
+        /// <returns>The collated exception message</returns>
         public string GetExceptionMessageHeader(Exception exception)
         {
             return string.Join(" ", InnersAndSelf(exception).Select(e => e.Message));

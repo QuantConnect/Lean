@@ -22,10 +22,10 @@ namespace QuantConnect.Data.Consolidators
     /// <summary>
     /// This consolidator can transform a stream of <see cref="IBaseData"/> instances into a stream of <see cref="RangeBar"/>.
     /// The difference between this consolidator and <see cref="RangeConsolidator"/>, is that this last one creates intermediate/
-    /// phantom RangeBar's (RangeBar's with zero volume) if the price rises up or falls down by above/below two times the range 
-    /// size. Therefore, <see cref="RangeConsolidator"/> leaves no space between two adyacent RangeBar's since it always start 
+    /// phantom RangeBars (RangeBars with zero volume) if the price rises up or falls down by above/below two times the range 
+    /// size. Therefore, <see cref="RangeConsolidator"/> leaves no space between two adjacent RangeBars since it always starts 
     /// a new RangeBar one range above the last RangeBar's High value or one range below the last RangeBar's Low value, where 
-    /// one range equals to one minimum price change.
+    /// one range equals one minimum price change.
     /// </summary>
     public class ClassicRangeConsolidator : RangeConsolidator
     {
@@ -33,7 +33,7 @@ namespace QuantConnect.Data.Consolidators
         /// Initializes a new instance of the <see cref="ClassicRangeConsolidator" /> class.
         /// </summary>
         /// <param name="range">The Range interval sets the range in which the price moves, which in turn initiates the formation of a new bar.
-        /// One range equals to one minimum price change, where this last value is defined depending of the RangeBar's symbol</param>
+        /// One range equals one minimum price change, where this last value is defined depending on the RangeBar's symbol</param>
         /// <param name="selector">Extracts the value from a data instance to be formed into a <see cref="RangeBar"/>. The default
         /// value is (x => x.Value) the <see cref="IBaseData.Value"/> property on <see cref="IBaseData"/></param>
         /// <param name="volumeSelector">Extracts the volume from a data instance. The default value is null which does
@@ -50,7 +50,7 @@ namespace QuantConnect.Data.Consolidators
         /// Initializes a new instance of the <see cref="RangeConsolidator" /> class.
         /// </summary>
         /// <param name="range">The Range interval sets the range in which the price moves, which in turn initiates the formation of a new bar.
-        /// One range equals to one minimum price change, where this last value is defined depending of the RangeBar's symbol</param>
+        /// One range equals one minimum price change, where this last value is defined depending on the RangeBar's symbol</param>
         /// <param name="selector">Extracts the value from a data instance to be formed into a <see cref="RangeBar"/>. The default
         /// value is (x => x.Value) the <see cref="IBaseData.Value"/> property on <see cref="IBaseData"/></param>
         /// <param name="volumeSelector">Extracts the volume from a data instance. The default value is null which does

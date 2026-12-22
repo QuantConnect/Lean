@@ -72,7 +72,7 @@ namespace QuantConnect.Tests.Common.Util
 
             foreach (var date in commonDateTimes.Keys)
             {
-                // All early open or late close dates in the common entry should have been added to the specific entry.
+                // All early close or late open dates in the common entry should have been added to the specific entry.
                 // e.g. Index-usa-[*] early closes and late opens should have been added to Index-usa-VIX
                 Assert.IsTrue(specificDateTimes.ContainsKey(date));
 

@@ -230,7 +230,7 @@ namespace QuantConnect.Lean.Engine
         /// </summary>
         /// <param name="composer">The composer instance to obtain implementations from</param>
         /// <param name="researchMode">True for research mode, false otherwise</param>
-        /// <returns>A fully hydrates <see cref="LeanEngineSystemHandlers"/> instance.</returns>
+        /// <returns>A fully hydrated <see cref="LeanEngineSystemHandlers"/> instance.</returns>
         /// <exception cref="CompositionException">Throws a CompositionException during failure to load</exception>
         public static LeanEngineAlgorithmHandlers FromConfiguration(Composer composer, bool researchMode = false)
         {

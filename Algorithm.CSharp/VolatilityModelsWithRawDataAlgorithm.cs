@@ -65,7 +65,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // This is expected only in this case, 0.6 is not a magical number of any kind.
-            // Just making sure we don't get big jumps on volatility
+            // Just making sure we don't get big jumps in volatility
             if (Securities[_aapl].VolatilityModel.Volatility > 0.6m)
             {
                 throw new RegressionTestException(

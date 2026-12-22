@@ -21,7 +21,7 @@ using QuantConnect.Data;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Option Rho indicator that calculate the rho of an option
+    /// Option Rho indicator that calculates the rho of an option
     /// </summary>
     /// <remarks>sensitivity of option price on interest rate changes</remarks>
     public class Rho : OptionGreeksIndicatorBase

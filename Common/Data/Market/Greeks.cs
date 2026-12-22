@@ -27,7 +27,7 @@ namespace QuantConnect.Data.Market
         /// Gets the delta.
         /// <para>
         /// Delta measures the rate of change of the option value with respect to changes in
-        /// the underlying asset'sprice. (∂V/∂S)
+        /// the underlying asset's price. (∂V/∂S)
         /// </para>
         /// </summary>
         public virtual decimal Delta { get; set; }
@@ -36,7 +36,7 @@ namespace QuantConnect.Data.Market
         /// Gets the gamma.
         /// <para>
         /// Gamma measures the rate of change of Delta with respect to changes in
-        /// the underlying asset'sprice. (∂²V/∂S²)
+        /// the underlying asset's price. (∂²V/∂S²)
         /// </para>
         /// </summary>
         public virtual decimal Gamma { get; set; }

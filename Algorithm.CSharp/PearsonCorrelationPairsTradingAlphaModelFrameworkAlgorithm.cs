@@ -44,7 +44,7 @@ namespace QuantConnect.Algorithm.CSharp
             // Manually add SPY and AIG when the algorithm starts
             SetUniverseSelection(new ManualUniverseSelectionModel(symbols.Take(2)));
 
-            // At midnight, add all securities every day except on the last data
+            // At midnight, add all securities every day except on the last date
             // With this procedure, the Alpha Model will experience multiple universe changes
             AddUniverseSelection(new ScheduledUniverseSelectionModel(
                 DateRules.EveryDay(), TimeRules.Midnight,

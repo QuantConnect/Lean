@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This is the simple average of the company's ROA over the last 5 years. Return on asset is calculated by dividing a company's annual earnings by its average total assets.
+    /// This is the simple average of the company's ROA over the last 5 years. Return on assets is calculated by dividing a company's annual earnings by its average total assets.
     /// </summary>
     public class ROA5YrAvg : MultiPeriodField
     {

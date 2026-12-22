@@ -192,7 +192,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(quantity, portfolio.TotalMarginUsed);
             Assert.AreEqual(quantity, portfolio.TotalPortfolioValue);
 
-            // we shouldn't be able to place a trader
+            // we shouldn't be able to place a trade
             var newOrder = new MarketOrder(Symbols.AAPL, 1, time.AddSeconds(1)) {Price = buyPrice};
             var hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, newOrder).IsSufficient;
             Assert.IsFalse(hasSufficientBuyingPower);
@@ -208,7 +208,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(quantity * 2, portfolio.TotalMarginUsed);
             Assert.AreEqual(quantity * 2, portfolio.TotalPortfolioValue);
 
-            // we shouldn't be able to place a trader
+            // we shouldn't be able to place a trade
             var anotherOrder = new MarketOrder(Symbols.AAPL, 1, time.AddSeconds(1)) { Price = highPrice };
             hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, anotherOrder).IsSufficient;
             Assert.IsFalse(hasSufficientBuyingPower);
@@ -234,7 +234,7 @@ namespace QuantConnect.Tests.Common.Securities
             // simulate a loan - when we fill using leverage it will set a negative cash amount
             portfolio.CashBook[Currencies.USD].SetAmount(-250);
 
-            // Stock price increase by minimum variation
+            // Stock price increases by minimum variation
             const decimal newPrice = lowPrice + 0.01m;
             security.SetMarketPrice(new Tick(time, Symbols.AAPL, newPrice, newPrice));
             portfolio.InvalidateTotalPortfolioValue();

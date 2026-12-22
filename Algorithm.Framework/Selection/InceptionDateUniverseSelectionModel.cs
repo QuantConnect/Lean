@@ -21,7 +21,7 @@ using Python.Runtime;
 namespace QuantConnect.Algorithm.Framework.Selection
 {
     /// <summary>
-    /// Inception Date Universe that accepts a Dictionary of DateTime keyed by String that represent
+    /// Inception Date Universe that accepts a Dictionary of DateTime keyed by String that represents
     /// the Inception date for each ticker
     /// </summary>
     public class InceptionDateUniverseSelectionModel : CustomUniverseSelectionModel
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.Framework.Selection
         /// Initializes a new instance of the <see cref="InceptionDateUniverseSelectionModel"/> class
         /// </summary>
         /// <param name="name">A unique name for this universe</param>
-        /// <param name="tickersByDate">Dictionary of DateTime keyed by String that represent the Inception date for each ticker</param>
+        /// <param name="tickersByDate">Dictionary of DateTime keyed by String that represents the Inception date for each ticker</param>
         public InceptionDateUniverseSelectionModel(string name, Dictionary<string, DateTime> tickersByDate) :
             base(name, (Func<DateTime, IEnumerable<string>>)null)
         {
@@ -45,7 +45,7 @@ namespace QuantConnect.Algorithm.Framework.Selection
         /// Initializes a new instance of the <see cref="InceptionDateUniverseSelectionModel"/> class
         /// </summary>
         /// <param name="name">A unique name for this universe</param>
-        /// <param name="tickersByDate">Dictionary of DateTime keyed by String that represent the Inception date for each ticker</param>
+        /// <param name="tickersByDate">Dictionary of DateTime keyed by String that represents the Inception date for each ticker</param>
         public InceptionDateUniverseSelectionModel(string name, PyObject tickersByDate) :
             this(name, tickersByDate.ConvertToDictionary<string, DateTime>())
         {
@@ -70,7 +70,7 @@ namespace QuantConnect.Algorithm.Framework.Selection
             }
 
             // If no pending for addition found, return Universe Unchanged
-            // Otherwise adds to list of current tickers and return it
+            // Otherwise add to list of current tickers and return it
             if (added.Count == 0)
             {
                 return Universe.Unchanged;

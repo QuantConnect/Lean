@@ -93,7 +93,7 @@ namespace QuantConnect.Algorithm
         /// Creates a new Acceleration Bands indicator.
         /// </summary>
         /// <param name="symbol">The symbol whose Acceleration Bands we want.</param>
-        /// <param name="period">The period of the three moving average (middle, upper and lower band).</param>
+        /// <param name="period">The period of the three moving averages (middle, upper and lower band).</param>
         /// <param name="width">A coefficient specifying the distance between the middle band and upper or lower bands.</param>
         /// <param name="movingAverageType">Type of the moving average.</param>
         /// <param name="resolution">The resolution.</param>
@@ -147,7 +147,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates a Alpha indicator for the given target symbol in relation with the reference used.
+        /// Creates an Alpha indicator for the given target symbol in relation with the reference used.
         /// The indicator will be automatically updated on the given resolution.
         /// </summary>
         /// <param name="target">The target symbol whose Alpha value we want</param>
@@ -570,7 +570,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol whose Chande Kroll Stop we seek.</param>
         /// <param name="atrPeriod">The period over which to compute the average true range.</param>
-        /// <param name="atrMult">The ATR multiplier to be used to compute stops distance.</param>
+        /// <param name="atrMult">The ATR multiplier to be used to compute stops' distance.</param>
         /// <param name="period">The period over which to compute the max of high stop and min of low stop.</param>
         /// <param name="resolution">The resolution.</param>
         /// <param name="movingAverageType">The type of smoothing used to smooth the true range values</param>
@@ -729,7 +729,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose Donchian Channel we seek.</param>
         /// <param name="period">The period over which to compute the Donchian Channel.</param>
         /// <param name="resolution">The resolution.</param>
-        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a IBaseDataBar</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to an IBaseDataBar</param>
         /// <returns>The Donchian Channel indicator for the requested symbol.</returns>
         [DocumentationAttribute(Indicators)]
         public DonchianChannel DCH(Symbol symbol, int period, Resolution? resolution = null, Func<IBaseData, IBaseDataBar> selector = null)
@@ -897,7 +897,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol whose values we want as an indicator</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         /// <param name="fieldName">The name of the field being selected</param>
         /// <returns>A new FilteredIdentity indicator for the specified symbol and selector</returns>
         [DocumentationAttribute(Indicators)]
@@ -914,7 +914,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose values we want as an indicator</param>
         /// <param name="resolution">The desired resolution of the data</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         /// <param name="fieldName">The name of the field being selected</param>
         /// <returns>A new FilteredIdentity indicator for the specified symbol and selector</returns>
         [DocumentationAttribute(Indicators)]
@@ -933,7 +933,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose values we want as an indicator</param>
         /// <param name="resolution">The desired resolution of the data</param>
         /// <param name="selector">Selects a value from the BaseData, if null defaults to the .Value property (x => x.Value)</param>
-        /// <param name="filter">Filters the IBaseData send into the indicator, if null defaults to true (x => true) which means no filter</param>
+        /// <param name="filter">Filters the IBaseData sent into the indicator, if null defaults to true (x => true) which means no filter</param>
         /// <param name="fieldName">The name of the field being selected</param>
         /// <returns>A new FilteredIdentity indicator for the specified symbol and selector</returns>
         [DocumentationAttribute(Indicators)]
@@ -966,7 +966,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an FisherTransform indicator for the symbol.
+        /// Creates a FisherTransform indicator for the symbol.
         /// The indicator will be automatically updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose FisherTransform we want</param>
@@ -986,7 +986,7 @@ namespace QuantConnect.Algorithm
 
 
         /// <summary>
-        /// Creates an FractalAdaptiveMovingAverage (FRAMA) indicator for the symbol. The indicator will be automatically
+        /// Creates a FractalAdaptiveMovingAverage (FRAMA) indicator for the symbol. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose FRAMA we want</param>
@@ -1109,7 +1109,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates a new HullMovingAverage indicator. The Hull moving average is a series of nested weighted moving averages, is fast and smooth.
+        /// Creates a new HullMovingAverage indicator. The Hull moving average is a series of nested weighted moving averages, and is fast and smooth.
         /// </summary>
         /// <param name="symbol">The symbol whose Hull moving average we want</param>
         /// <param name="period">The period over which to compute the Hull moving average</param>
@@ -1277,7 +1277,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an KaufmanEfficiencyRatio indicator for the symbol. The indicator will be automatically
+        /// Creates a KaufmanEfficiencyRatio indicator for the symbol. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose EF we want</param>
@@ -1352,7 +1352,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol whose KVO we want</param>
         /// <param name="fastPeriod">The period of the fast EMA used to calculate KVO</param>
-        /// <param name="slowPeriod">The period of the slow EMA used to calculate KVO, default to 13</param>
+        /// <param name="slowPeriod">The period of the slow EMA used to calculate KVO, defaults to 13</param>
         /// <param name="signalPeriod">The period of the signal EMA of the raw KVO value</param>
         /// <param name="resolution">The resolution.</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
@@ -1501,13 +1501,13 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an Market Profile indicator for the symbol with Volume Profile (VOL) mode. The indicator will be automatically
+        /// Creates a Market Profile indicator for the symbol with Volume Profile (VOL) mode. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose VP we want</param>
         /// <param name="period">The period of the VP</param>
         /// <param name="valueAreaVolumePercentage">The percentage of volume contained in the value area</param>
-        /// <param name="priceRangeRoundOff">How many digits you want to round and the precision. i.e 0.01 round to two digits exactly.</param>
+        /// <param name="priceRangeRoundOff">How many digits you want to round and the precision. i.e 0.01 rounds to two digits exactly.</param>
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
         /// <returns>The Volume Profile indicator for the given parameters</returns>
@@ -1522,13 +1522,13 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an Market Profile indicator for the symbol with Time Price Opportunity (TPO) mode. The indicator will be automatically
+        /// Creates a Market Profile indicator for the symbol with Time Price Opportunity (TPO) mode. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose TP we want</param>
         /// <param name="period">The period of the TP</param>
         /// <param name="valueAreaVolumePercentage">The percentage of volume contained in the value area</param>
-        /// <param name="priceRangeRoundOff">How many digits you want to round and the precision. i.e 0.01 round to two digits exactly.</param>
+        /// <param name="priceRangeRoundOff">How many digits you want to round and the precision. i.e 0.01 rounds to two digits exactly.</param>
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
         /// <returns>The Time Profile indicator for the given parameters</returns>
@@ -1568,7 +1568,7 @@ namespace QuantConnect.Algorithm
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null and the symbol is of type TradeBar defaults to the High property,
         /// otherwise it defaults to Value property of BaseData (x => x.Value)</param>
-        /// <returns>A Maximum indicator that compute the max value and the periods since the max value</returns>
+        /// <returns>A Maximum indicator that computes the max value and the periods since the max value</returns>
         [DocumentationAttribute(Indicators)]
         public Maximum MAX(Symbol symbol, int period, Resolution? resolution = null, Func<IBaseData, decimal> selector = null)
         {
@@ -1614,7 +1614,7 @@ namespace QuantConnect.Algorithm
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose Mass Index we want.</param>
-        /// <param name="emaPeriod">The period used by both EMA.</param>
+        /// <param name="emaPeriod">The period used by both EMAs.</param>
         /// <param name="sumPeriod">The sum period.</param>
         /// <param name="resolution">The resolution.</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
@@ -1673,7 +1673,7 @@ namespace QuantConnect.Algorithm
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null and the symbol is of type TradeBar defaults to the Low property,
         /// otherwise it defaults to Value property of BaseData (x => x.Value)</param>
-        /// <returns>A Minimum indicator that compute the in value and the periods since the min value</returns>
+        /// <returns>A Minimum indicator that computes the min value and the periods since the min value</returns>
         [DocumentationAttribute(Indicators)]
         public Minimum MIN(Symbol symbol, int period, Resolution? resolution = null, Func<IBaseData, decimal> selector = null)
         {
@@ -1776,7 +1776,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbols">The symbols whose NHNL we want</param>
         /// <param name="period">The period over which to compute the NHNL</param>
         /// <param name="resolution">The resolution</param>
-        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a IBaseDataBar</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to an IBaseDataBar</param>
         /// <returns>The NewHighsNewLows indicator for the requested symbols over the specified period</returns>
         [DocumentationAttribute(Indicators)]
         public NewHighsNewLows NHNL(IEnumerable<Symbol> symbols, int period, Resolution? resolution = null, Func<IBaseData, IBaseDataBar> selector = null)
@@ -1816,7 +1816,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Creates a new On Balance Volume indicator. This will compute the cumulative total volume
-        /// based on whether the close price being higher or lower than the previous period.
+        /// based on whether the close price is higher or lower than the previous period.
         /// The indicator will be automatically updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose On Balance Volume we seek</param>
@@ -1914,11 +1914,11 @@ namespace QuantConnect.Algorithm
         /// Creates a new RegressionChannel indicator which will compute the LinearRegression, UpperChannel and LowerChannel lines, the intercept and slope
         /// </summary>
         /// <param name="symbol">The symbol whose RegressionChannel we seek</param>
-        /// <param name="period">The period of the standard deviation and least square moving average (linear regression line)</param>
+        /// <param name="period">The period of the standard deviation and least squares moving average (linear regression line)</param>
         /// <param name="k">The number of standard deviations specifying the distance between the linear regression and upper or lower channel lines</param>
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
-        /// <returns>A Regression Channel configured with the specified period and number of standard deviation</returns>
+        /// <returns>A Regression Channel configured with the specified period and number of standard deviations</returns>
         [DocumentationAttribute(Indicators)]
         public RegressionChannel RC(Symbol symbol, int period, decimal k, Resolution? resolution = null, Func<IBaseData, decimal> selector = null)
         {
@@ -1936,7 +1936,7 @@ namespace QuantConnect.Algorithm
         /// <param name="period">The period of the relative moving average</param>
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
-        /// <returns>A relative moving average configured with the specified period and number of standard deviation</returns>
+        /// <returns>A relative moving average configured with the specified period and number of standard deviations</returns>
         [DocumentationAttribute(Indicators)]
         public RelativeMovingAverage RMA(Symbol symbol, int period, Resolution? resolution = null, Func<IBaseData, decimal> selector = null)
         {
@@ -2044,7 +2044,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an RelativeDailyVolume indicator for the symbol. The indicator will be automatically
+        /// Creates a RelativeDailyVolume indicator for the symbol. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose RDV we want</param>
@@ -2132,7 +2132,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol whose SuperTrend indicator we want.</param>
         /// <param name="period">The smoothing period for average true range.</param>
-        /// <param name="multiplier">Multiplier to calculate basic upper and lower bands width.</param>
+        /// <param name="multiplier">Multiplier to calculate basic upper and lower bands' width.</param>
         /// <param name="movingAverageType">Smoother type for average true range, defaults to Wilders.</param>
         /// <param name="resolution">The resolution.</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
@@ -2153,7 +2153,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose RSR we want</param>
         /// <param name="sharpePeriod">Period of historical observation for sharpe ratio calculation</param>
         /// <param name="riskFreeRate">
-        /// Risk-free rate for sharpe ratio calculation. If not specified, it will use the algorithms' <see cref="RiskFreeInterestRateModel"/>
+        /// Risk-free rate for sharpe ratio calculation. If not specified, it will use the algorithm's <see cref="RiskFreeInterestRateModel"/>
         /// </param>
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
@@ -2242,7 +2242,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an SimpleMovingAverage indicator for the symbol. The indicator will be automatically
+        /// Creates a SimpleMovingAverage indicator for the symbol. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose SMA we want</param>
@@ -2349,7 +2349,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbol">The symbol whose TomDemark Sequential we want</param>
         /// <param name="resolution">The resolution</param>
-        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a IBaseDataBar</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to an IBaseDataBar</param>
         /// <returns>The TomDemark Sequential indicator for the requested symbol over the specified period</returns>
         public TomDemarkSequential TDS(Symbol symbol, Resolution? resolution = null, Func<IBaseData, IBaseDataBar> selector = null)
         {
@@ -2437,9 +2437,9 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to use for calculations</param>
         /// <param name="period">The period of the calculation</param>
         /// <param name="delta">The delta scale of the BandStop or BandPass</param>
-        /// <param name="tool">The tool os the Swiss Army Knife</param>
+        /// <param name="tool">The tool of the Swiss Army Knife</param>
         /// <param name="resolution">The resolution</param>
-        /// <param name="selector">elects a value from the BaseData to send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
         /// <returns>The calculation using the given tool</returns>
         [DocumentationAttribute(Indicators)]
         public SwissArmyKnife SWISS(Symbol symbol, int period, double delta, SwissArmyKnifeTool tool, Resolution? resolution = null, Func<IBaseData, decimal> selector = null)
@@ -2740,7 +2740,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates an VolumeWeightedAveragePrice (VWAP) indicator for the symbol. The indicator will be automatically
+        /// Creates a VolumeWeightedAveragePrice (VWAP) indicator for the symbol. The indicator will be automatically
         /// updated on the given resolution.
         /// </summary>
         /// <param name="symbol">The symbol whose VWAP we want</param>
@@ -2971,7 +2971,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Creates a new Advance/Decline Volume Ratio indicator
         /// </summary>
-        /// <param name="symbols">The symbol whose A/D Volume Rate we want</param>
+        /// <param name="symbols">The symbols whose A/D Volume Rate we want</param>
         /// <param name="resolution">The resolution</param>
         /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to casting the input value to a TradeBar</param>
         /// <returns>The Advance/Decline Volume Ratio indicator for the requested symbol over the specified period</returns>
@@ -3166,7 +3166,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol this indicator is registered to</param>
         /// <param name="type">The indicator type, for example, 'SMA(5)'</param>
         /// <param name="resolution">The resolution requested</param>
-        /// <returns>A unique for the given parameters</returns>
+        /// <returns>A unique name for the given parameters</returns>
         [DocumentationAttribute(Indicators)]
         public string CreateIndicatorName(Symbol symbol, FormattableString type, Resolution? resolution)
         {
@@ -3179,7 +3179,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol this indicator is registered to</param>
         /// <param name="type">The indicator type, for example, 'SMA(5)'</param>
         /// <param name="resolution">The resolution requested</param>
-        /// <returns>A unique for the given parameters</returns>
+        /// <returns>A unique name for the given parameters</returns>
         [DocumentationAttribute(Indicators)]
         public string CreateIndicatorName(Symbol symbol, string type, Resolution? resolution)
         {
@@ -3318,7 +3318,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="consolidator">The consolidator to receive raw subscription data</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to the Value property of BaseData (x => x.Value)</param>
         [DocumentationAttribute(ConsolidatingData)]
         [DocumentationAttribute(Indicators)]
         public void RegisterIndicator(Symbol symbol, IndicatorBase<IndicatorDataPoint> indicator, IDataConsolidator consolidator, Func<IBaseData, decimal> selector = null)
@@ -3358,7 +3358,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="resolution">The resolution at which to send data to the indicator, null to use the same resolution as the subscription</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(ConsolidatingData)]
         [DocumentationAttribute(Indicators)]
         public void RegisterIndicator<T>(Symbol symbol, IndicatorBase<T> indicator, Resolution? resolution, Func<IBaseData, T> selector)
@@ -3374,7 +3374,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="resolution">The resolution at which to send data to the indicator, null to use the same resolution as the subscription</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(ConsolidatingData)]
         [DocumentationAttribute(Indicators)]
         public void RegisterIndicator<T>(Symbol symbol, IndicatorBase<T> indicator, TimeSpan? resolution, Func<IBaseData, T> selector = null)
@@ -3390,7 +3390,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol to register against</param>
         /// <param name="indicator">The indicator to receive data from the consolidator</param>
         /// <param name="consolidator">The consolidator to receive raw subscription data</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(ConsolidatingData)]
         [DocumentationAttribute(Indicators)]
         public void RegisterIndicator<T>(Symbol symbol, IndicatorBase<T> indicator, IDataConsolidator consolidator, Func<IBaseData, T> selector = null)
@@ -3428,7 +3428,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Will unregister an indicator and it's associated consolidator instance so they stop receiving data updates
+        /// Will unregister an indicator and its associated consolidator instance so they stop receiving data updates
         /// </summary>
         /// <param name="indicator">The indicator instance to unregister</param>
         [DocumentationAttribute(ConsolidatingData)]
@@ -3439,7 +3439,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Will deregister an indicator and it's associated consolidator instance so they stop receiving data updates
+        /// Will deregister an indicator and its associated consolidator instance so they stop receiving data updates
         /// </summary>
         /// <param name="indicator">The indicator instance to deregister</param>
         [DocumentationAttribute(ConsolidatingData)]
@@ -3625,7 +3625,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">The symbol whose indicator we want</param>
         /// <param name="indicator">The indicator we want to warm up</param>
         /// <param name="period">The necessary period to warm up the indicator</param>
-        /// <param name="selector">Selects a value from the BaseData send into the indicator, if null defaults to a cast (x => (T)x)</param>
+        /// <param name="selector">Selects a value from the BaseData to send into the indicator, if null defaults to a cast (x => (T)x)</param>
         [DocumentationAttribute(HistoricalData)]
         [DocumentationAttribute(Indicators)]
         public void WarmUpIndicator<T>(Symbol symbol, IndicatorBase<T> indicator, TimeSpan period, Func<IBaseData, T> selector = null)
@@ -3871,7 +3871,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3884,7 +3884,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3897,7 +3897,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3910,7 +3910,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3924,7 +3924,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3932,7 +3932,7 @@ namespace QuantConnect.Algorithm
         public IDataConsolidator Consolidate<T>(Symbol symbol, TimeSpan period, Action<T> handler)
             where T : class, IBaseData
         {
-            // only infer TickType from T if it's not abstract (for example IBaseData, BaseData), else if will end up being TradeBar let's not take that
+            // only infer TickType from T if it's not abstract (for example IBaseData, BaseData), else it will end up being TradeBar let's not take that
             // decision here (default type), it will be taken later by 'GetSubscription' so we keep it centralized
             // This could happen when a user passes in a generic 'Action<BaseData>' handler
             var tickType = typeof(T).IsAbstract ? (TickType?)null : LeanData.GetCommonTickTypeForCommonDataTypes(typeof(T), symbol.SecurityType);
@@ -3943,7 +3943,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -3959,7 +3959,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="period">The consolidation period</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -3974,7 +3974,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -3987,7 +3987,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -4001,7 +4001,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
         /// <returns>A new consolidator matching the requested parameters with the handler already registered</returns>
@@ -4009,7 +4009,7 @@ namespace QuantConnect.Algorithm
         public IDataConsolidator Consolidate<T>(Symbol symbol, Func<DateTime, CalendarInfo> calendar, Action<T> handler)
             where T : class, IBaseData
         {
-            // only infer TickType from T if it's not abstract (for example IBaseData, BaseData), else if will end up being TradeBar let's not take that
+            // only infer TickType from T if it's not abstract (for example IBaseData, BaseData), else it will end up being TradeBar let's not take that
             // decision here (default type), it will be taken later by 'GetSubscription' so we keep it centralized
             // This could happen when a user passes in a generic 'Action<BaseData>' handler
             var tickType = typeof(T).IsAbstract ? (TickType?)null : LeanData.GetCommonTickTypeForCommonDataTypes(typeof(T), symbol.SecurityType);
@@ -4020,7 +4020,7 @@ namespace QuantConnect.Algorithm
         /// Registers the <paramref name="handler"/> to receive consolidated data for the specified symbol and tick type.
         /// The handler and tick type must match.
         /// </summary>
-        /// <param name="symbol">The symbol who's data is to be consolidated</param>
+        /// <param name="symbol">The symbol whose data is to be consolidated</param>
         /// <param name="calendar">The consolidation calendar</param>
         /// <param name="tickType">The tick type of subscription used as data source for consolidator. Specify null to use first subscription found.</param>
         /// <param name="handler">Data handler receives new consolidated data when generated</param>
@@ -4237,7 +4237,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Gets the historical data of an indicator and convert it into pandas.DataFrame
+        /// Gets the historical data of an indicator and converts it into pandas.DataFrame
         /// </summary>
         /// <param name="indicator">The target indicator</param>
         /// <param name="history">Historical data used to calculate the indicator</param>
@@ -4251,7 +4251,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Gets the historical data of an bar indicator and convert it into pandas.DataFrame
+        /// Gets the historical data of a bar indicator and converts it into pandas.DataFrame
         /// </summary>
         /// <param name="indicator">Bar indicator</param>
         /// <param name="history">Historical data used to calculate the indicator</param>
@@ -4469,7 +4469,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Creates a new consolidator identity consolidator for the requested output type.
+        /// Creates a new identity consolidator for the requested output type.
         /// </summary>
         private static IDataConsolidator CreateIdentityConsolidator(Type consolidatorInputType)
         {

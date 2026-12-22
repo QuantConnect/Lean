@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Carrying amount as of the balance sheet data of unprocessed items to be consumed in the manufacturing or production process. This item is available for manufacturing and mining industries.
+    /// Carrying amount as of the balance sheet date of unprocessed items to be consumed in the manufacturing or production process. This item is available for manufacturing and mining industries.
     /// </summary>
     public class RawMaterialsBalanceSheet : MultiPeriodField
     {

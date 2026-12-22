@@ -18,7 +18,7 @@ using System;
 namespace QuantConnect.Python
 {
     /// <summary>
-    /// Attribute to indicate the pandas converter to ignore all members of the class when converting an instance to a pandas DataFrame row.
+    /// Attribute to indicate to the pandas converter to ignore all members of the class when converting an instance to a pandas DataFrame row.
     /// </summary>
     [AttributeUsage(AttributeTargets.Class, Inherited = false)]
     public sealed class PandasIgnoreMembersAttribute : Attribute

@@ -26,7 +26,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 {
     /// <summary>
     /// Transaction handlers define how the transactions are processed and set the order fill information.
-    /// The pass this information back to the algorithm portfolio and ensure the cash and portfolio are synchronized.
+    /// They pass this information back to the algorithm portfolio and ensure the cash and portfolio are synchronized.
     /// </summary>
     [InheritedExport(typeof(ITransactionHandler))]
     public interface ITransactionHandler : IOrderProcessor, IOrderEventProvider
@@ -67,7 +67,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         void Initialize(IAlgorithm algorithm, IBrokerage brokerage, IResultHandler resultHandler);
 
         /// <summary>
-        /// Signal a end of thread request to stop monitoring the transactions.
+        /// Signal an end of thread request to stop monitoring the transactions.
         /// </summary>
         void Exit();
 

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The estimated future tax obligations, which usually arise when different accounting methods are used for financial statements and tax statement It is also an add-back to the cash flow statement. Deferred income taxes include accumulated tax deferrals due to accelerated depreciation and investment credit.
+    /// The estimated future tax obligations, which usually arise when different accounting methods are used for financial statements and tax statements It is also an add-back to the cash flow statement. Deferred income taxes include accumulated tax deferrals due to accelerated depreciation and investment credit.
     /// </summary>
     public class NonCurrentDeferredTaxesLiabilitiesBalanceSheet : MultiPeriodField
     {

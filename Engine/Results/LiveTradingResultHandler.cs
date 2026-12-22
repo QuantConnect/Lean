@@ -363,7 +363,7 @@ namespace QuantConnect.Lean.Engine.Results
                 }
 
                 //Set the new update time after we've finished processing.
-                // The processing can takes time depending on how large the packets are.
+                // The processing can take time depending on how large the packets are.
                 _nextUpdate = DateTime.UtcNow.Add(MainUpdateInterval);
             } // End Update Charts:
         }
@@ -506,7 +506,7 @@ namespace QuantConnect.Lean.Engine.Results
                     statistics = GenerateStatisticsResults(chartComplete, profitLoss);
                 }
 
-                // sample the entire charts with a 12 hours resolution
+                // sample the entire charts with a 12 hour resolution
                 var dailySampler = new SeriesSampler(TimeSpan.FromHours(12));
                 chartComplete = dailySampler.SampleCharts(chartComplete, Time.Start, Time.EndOfTime);
 
@@ -640,7 +640,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <summary>
         /// Log string messages and send them to the console.
         /// </summary>
-        /// <param name="message">String message wed like logged.</param>
+        /// <param name="message">String message we'd like logged.</param>
         /// <remarks>When there are already 500 messages in the queue it stops adding new messages.</remarks>
         public void LogMessage(string message)
         {
@@ -652,7 +652,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Send an error message back to the browser console and highlight it read.
+        /// Send an error message back to the browser console and highlight it red.
         /// </summary>
         /// <param name="message">Message we'd like shown in console.</param>
         /// <param name="stacktrace">Stacktrace to show in the console.</param>
@@ -665,7 +665,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Send a runtime error back to the users browser and highlight it red.
+        /// Send a runtime error back to the user's browser and highlight it red.
         /// </summary>
         /// <param name="message">Runtime error message</param>
         /// <param name="stacktrace">Associated error stack trace.</param>
@@ -691,7 +691,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         /// <param name="chartName">String chart name to place the sample.</param>
         /// <param name="seriesName">Series name for the chart.</param>
-        /// <param name="seriesIndex">Series chart index - which chart should this series belong</param>
+        /// <param name="seriesIndex">Series chart index - which chart should this series belong to</param>
         /// <param name="seriesType">Series type for the chart.</param>
         /// <param name="value">Value for the chart sample.</param>
         /// <param name="unit">Unit for the chart axis</param>
@@ -727,7 +727,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Add a range of samples from the users algorithms to the end of our current list.
+        /// Add a range of samples from the user's algorithms to the end of our current list.
         /// </summary>
         /// <param name="updates">Chart updates since the last request.</param>
         /// <seealso cref="Sample(string,string,int,SeriesType,ISeriesPoint,string)"/>
@@ -762,7 +762,7 @@ namespace QuantConnect.Lean.Engine.Results
                             }
                             else
                             {
-                                //We already have this record, so just the new samples to the end:
+                                //We already have this record, so just add the new samples to the end:
                                 thisSeries.Values.AddRange(series.Values);
                             }
                         }
@@ -772,7 +772,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Set the algorithm of the result handler after its been initialized.
+        /// Set the algorithm of the result handler after it's been initialized.
         /// </summary>
         /// <param name="algorithm">Algorithm object matching IAlgorithm interface</param>
         /// <param name="startingPortfolioValue">Algorithm starting capital for statistics calculations</param>
@@ -791,7 +791,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Send a algorithm status update to the user of the algorithms running state.
+        /// Send an algorithm status update to the user of the algorithm's running state.
         /// </summary>
         /// <param name="status">Status enum of the algorithm.</param>
         /// <param name="message">Optional string message describing reason for status change.</param>
@@ -884,7 +884,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Process the log entries and save it to permanent storage
+        /// Process the log entries and save them to permanent storage
         /// </summary>
         /// <param name="id">Id that will be incorporated into the algorithm log name</param>
         /// <param name="logs">Log list</param>
@@ -928,7 +928,7 @@ namespace QuantConnect.Lean.Engine.Results
                     {
                         // we store order events separately
                         StoreOrderEvents(_currentUtcDate, live.Results.OrderEvents);
-                        // lets null the orders events so that they aren't stored again and generate a giant file
+                        // let's null the order events so that they aren't stored again and generate a giant file
                         live.Results.OrderEvents = null;
                     }
 
@@ -1104,7 +1104,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// Escape the chartname so that it can be saved to a file system
         /// </summary>
         /// <param name="chartName">The name of a chart</param>
-        /// <returns>The name of the chart will all escape all characters except RFC 2396 unreserved characters</returns>
+        /// <returns>The name of the chart will escape all characters except RFC 2396 unreserved characters</returns>
         protected virtual string CreateSafeChartName(string chartName)
         {
             return Uri.EscapeDataString(chartName);
@@ -1169,7 +1169,7 @@ namespace QuantConnect.Lean.Engine.Results
                 RuntimeStatistic(pair.Key, pair.Value);
             }
 
-            //Send all the notification messages but timeout within a second, or if this is a force process, wait till its done.
+            //Send all the notification messages but timeout within a second, or if this is a force process, wait till it's done.
             var timeout = DateTime.UtcNow.AddSeconds(1);
             while (!Algorithm.Notify.Messages.IsEmpty && (DateTime.UtcNow < timeout || forceProcess))
             {
@@ -1193,7 +1193,7 @@ namespace QuantConnect.Lean.Engine.Results
 
         /// <summary>
         /// Event fired each time that we add/remove securities from the data feed.
-        /// On Security change we re determine when should we sample charts, if the user added Crypto, Forex or an extended market hours subscription
+        /// On Security change we re determine when we should sample charts, if the user added Crypto, Forex or an extended market hours subscription
         /// we will always sample charts. Else, we will keep the exchange per market to query later on demand
         /// </summary>
         public override void OnSecuritiesChanged(SecurityChanges changes)
@@ -1231,7 +1231,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// True if user exchange are open and we should update portfolio and benchmark value
+        /// True if user exchanges are open and we should update portfolio and benchmark value
         /// </summary>
         /// <remarks>Useful so that live trading implementation can freeze the returned value if there is no user exchange open
         /// so we ignore extended market hours updates</remarks>
@@ -1256,7 +1256,7 @@ namespace QuantConnect.Lean.Engine.Results
             {
                 if (exchangeHour.IsOpen(utcDateTime.ConvertFromUtc(exchangeHour.TimeZone), false))
                 {
-                    // one of the users exchanges is open
+                    // one of the user's exchanges is open
                     _userExchangeIsOpen = true;
                     return true;
                 }
@@ -1320,8 +1320,8 @@ namespace QuantConnect.Lean.Engine.Results
             foreach (var security in securities
                 // If we are invested we send it always, if not, we send non internal, non canonical and tradable securities. When securities are removed they are marked as non tradable.
                 .Where(s => s.Invested || !onlyInvested && (!s.IsInternalFeed() && s.IsTradable && !s.Symbol.IsCanonical()
-                    // Continuous futures are different because it's mapped securities are internal and the continuous contract is canonical and non tradable but we want to send them anyways
-                    // but we don't want to sent non canonical, non tradable futures, these would be the future chain assets, or continuous mapped contracts that have been removed
+                    // Continuous futures are different because their mapped securities are internal and the continuous contract is canonical and non tradable but we want to send them anyways
+                    // but we don't want to send non canonical, non tradable futures, these would be the future chain assets, or continuous mapped contracts that have been removed
                     || s.Symbol.SecurityType == QuantConnect.SecurityType.Future && (s.IsTradable || s.Symbol.IsCanonical() && subscriptionDataConfigService.GetSubscriptionDataConfigs(s.Symbol).Any())))
                 .OrderBy(x => x.Symbol.Value))
             {

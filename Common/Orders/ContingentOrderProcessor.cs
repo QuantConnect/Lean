@@ -133,7 +133,7 @@ namespace QuantConnect.Orders
         /// <param name="order">The order which was filled or closed</param>
         /// <param name="member">The link of the order to its siblings</param>
         /// <param name="contingentOrders">The orders in the set</param>
-        /// <param name="status">The status of the order, the reason of the cancelation</param>
+        /// <param name="status">The status of the order, the reason for the cancelation</param>
         /// <param name="actions">The actions to add to</param>
         private static void CancelSiblings(Order order, ContingencyLink member, List<Order> contingentOrders, OrderStatus status, Actions actions)
         {

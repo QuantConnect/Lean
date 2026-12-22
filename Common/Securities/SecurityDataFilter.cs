@@ -32,7 +32,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Filter the data packet passing through this method by returning true to accept, or false to fail/reject the data point.
         /// </summary>
-        /// <param name="data">BasData data object we're filtering</param>
+        /// <param name="data">BaseData data object we're filtering</param>
         /// <param name="vehicle">Security vehicle for filter</param>
         public virtual bool Filter(Security vehicle, BaseData data)
         {

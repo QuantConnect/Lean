@@ -42,9 +42,9 @@ class VolumeShareSlippageModelAlgorithm(QCAlgorithm):
 
     def on_data(self, slice: Slice) -> None:
         # Equally invest into the selected stocks to evenly dissipate capital risk.
-        # Dollar neutral of long and short stocks to eliminate systematic risk, only capitalize the popularity gap.
+        # Dollar neutral of long and short stocks to eliminate systematic risk, only capitalize on the popularity gap.
         targets = [PortfolioTarget(symbol, 0.05) for symbol in self._longs]
         targets += [PortfolioTarget(symbol, -0.05) for symbol in self._shorts]
 
-        # Liquidate the ones not being the most and least popularity stocks to release fund for higher expected return trades.
+        # Liquidate the ones not being the most and least popular stocks to release funds for higher expected return trades.
         self.set_holdings(targets, liquidate_existing_holdings=True)

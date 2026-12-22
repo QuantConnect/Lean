@@ -24,7 +24,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Orders
 {
     /// <summary>
-    /// Order Event - Messaging class signifying a change in an order state and record the change in the user's algorithm portfolio
+    /// Order Event - Messaging class signifying a change in an order state and recording the change in the user's algorithm portfolio
     /// </summary>
     [ProtoContract(SkipConstructor = true)]
     public class OrderEvent
@@ -101,7 +101,7 @@ namespace QuantConnect.Orders
         public string FillPriceCurrency { get; set; }
 
         /// <summary>
-        /// Number of shares of the order that was filled in this event.
+        /// Number of shares of the order that were filled in this event.
         /// </summary>
         [ProtoMember(9)]
         public decimal FillQuantity
@@ -260,7 +260,7 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
-        /// The order ticket associated to the order
+        /// The order ticket associated with the order
         /// </summary>
         [JsonIgnore]
         public OrderTicket Ticket { get; set; }

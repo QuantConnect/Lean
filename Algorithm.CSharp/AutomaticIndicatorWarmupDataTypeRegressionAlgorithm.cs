@@ -62,7 +62,7 @@ namespace QuantConnect.Algorithm.CSharp
             // We add the symbol
             AddFutureContract(_symbol);
             AddEquity("SPY");
-            // force spy for use Raw data mode so that it matches the used when unsubscribed which uses the universe settings
+            // force spy to use Raw data mode so that it matches the one used when unsubscribed which uses the universe settings
             SubscriptionManager.SubscriptionDataConfigService.GetSubscriptionDataConfigs(spy).SetDataNormalizationMode(DataNormalizationMode.Raw);
 
             // Test case: custom IndicatorBase<QuoteBar> indicator using Future subscribed symbol

@@ -25,14 +25,14 @@ namespace QuantConnect.Algorithm.CSharp
     /// <summary>
     /// This algorithm showcases two margin related event handlers.
     /// OnMarginCallWarning: Fired when a portfolio's remaining margin dips below 5% of the total portfolio value
-    /// OnMarginCall: Fired immediately before margin call orders are executed, this gives the algorithm a change to regain margin on its own through liquidation
+    /// OnMarginCall: Fired immediately before margin call orders are executed, this gives the algorithm a chance to regain margin on its own through liquidation
     /// </summary>
     /// <meta name="tag" content="securities and portfolio" />
     /// <meta name="tag" content="margin models" />
     public class MarginCallEventsAlgorithm : QCAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

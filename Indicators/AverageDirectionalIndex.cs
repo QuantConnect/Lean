@@ -22,8 +22,8 @@ namespace QuantConnect.Indicators
     /// This indicator computes Average Directional Index which measures trend strength without regard to trend direction.
     /// Firstly, it calculates the Directional Movement and the True Range value, and then the values are accumulated and smoothed
     /// using a custom smoothing method proposed by Wilder. For an n period smoothing, 1/n of each period's value is added to the total period.
-    /// From these accumulated values we are therefore able to derived the 'Positive Directional Index' (+DI) and 'Negative Directional Index' (-DI)
-    /// which is used to calculate the Average Directional Index.
+    /// From these accumulated values we are therefore able to derive the 'Positive Directional Index' (+DI) and 'Negative Directional Index' (-DI)
+    /// which are used to calculate the Average Directional Index.
     /// Computation source:
     /// https://stockcharts.com/school/doku.php?id=chart_school:technical_indicators:average_directional_index_adx
     /// </summary>

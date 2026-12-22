@@ -138,7 +138,7 @@ namespace QuantConnect.Notifications
         /// <summary>
         /// Default constructor for sending an email notification
         /// </summary>
-        /// <param name="address">Address to send to, if null will default to users email. Will throw <see cref="ArgumentException"/> if invalid
+        /// <param name="address">Address to send to, if null will default to user's email. Will throw <see cref="ArgumentException"/> if invalid
         /// <see cref="Validate.EmailAddress"/></param>
         /// <param name="subject">Subject of the email. Will set to <see cref="string.Empty"/> if null</param>
         /// <param name="message">Message body of the email. Will set to <see cref="string.Empty"/> if null</param>
@@ -187,7 +187,7 @@ namespace QuantConnect.Notifications
         /// or group ID. Note: The bot must have an open chat with the user or be
         /// added to the group for messages to deliver.
         /// </summary>
-        /// <param name="id">User Id or Group Id to send the message too</param>
+        /// <param name="id">User Id or Group Id to send the message to</param>
         /// <param name="message">Message to send</param>
         /// <param name="token">Bot token to use, if null defaults to "telegram-token"
         /// in config on send</param>
@@ -273,7 +273,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Constructor for a notification to sent as a file to an FTP server using password authentication.
+        /// Constructor for a notification to be sent as a file to an FTP server using password authentication.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -295,7 +295,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Constructor for a notification to sent as a file to an FTP server over SFTP using SSH keys.
+        /// Constructor for a notification to be sent as a file to an FTP server over SFTP using SSH keys.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -319,7 +319,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Constructor for a notification to sent as a file to an FTP server using password authentication.
+        /// Constructor for a notification to be sent as a file to an FTP server using password authentication.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -335,7 +335,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Constructor for a notification to sent as a file to an FTP server over SFTP using SSH keys.
+        /// Constructor for a notification to be sent as a file to an FTP server over SFTP using SSH keys.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>

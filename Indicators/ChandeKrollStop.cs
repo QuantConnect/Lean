@@ -18,7 +18,7 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// This indicator computes the short stop and lower stop values of the Chande Kroll Stop Indicator.
+    /// This indicator computes the short stop and long stop values of the Chande Kroll Stop Indicator.
     /// It is used to determine the optimal placement of a stop-loss order.
     /// </summary>
     public class ChandeKrollStop : BarIndicator, IIndicatorWarmUpPeriodProvider
@@ -53,7 +53,7 @@ namespace QuantConnect.Indicators
         /// Initializes a new instance of the <see cref="ChandeKrollStop"/> class.
         /// </summary>
         /// <param name="atrPeriod">The period over which to compute the average true range.</param>
-        /// <param name="atrMult">The ATR multiplier to be used to compute stops distance.</param>
+        /// <param name="atrMult">The ATR multiplier to be used to compute stops' distance.</param>
         /// <param name="period">The period over which to compute the max of high stop and min of low stop.</param>
         /// <param name="movingAverageType">The type of smoothing used to smooth the true range values</param>
         public ChandeKrollStop(int atrPeriod, decimal atrMult, int period, MovingAverageType movingAverageType = MovingAverageType.Wilders)
@@ -66,7 +66,7 @@ namespace QuantConnect.Indicators
         /// </summary>
         /// <param name="name">The name.</param>
         /// <param name="atrPeriod">The period over which to compute the average true range.</param>
-        /// <param name="atrMult">The ATR multiplier to be used to compute stops distance.</param>
+        /// <param name="atrMult">The ATR multiplier to be used to compute stops' distance.</param>
         /// <param name="period">The period over which to compute the max of high stop and min of low stop.</param>
         /// <param name="movingAverageType">The type of smoothing used to smooth the true range values</param>
         public ChandeKrollStop(string name, int atrPeriod, decimal atrMult, int period, MovingAverageType movingAverageType = MovingAverageType.Wilders)

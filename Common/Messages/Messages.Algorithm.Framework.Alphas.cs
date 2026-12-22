@@ -31,7 +31,7 @@ namespace QuantConnect
         public static class Insight
         {
             /// <summary>
-            /// Returns a string message saying: Insight barCount must be grater than zero
+            /// Returns a string message saying: Insight barCount must be greater than zero
             /// </summary>
             public static string InvalidBarCount = "Insight barCount must be greater than zero.";
 

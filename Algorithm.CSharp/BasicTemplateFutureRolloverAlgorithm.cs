@@ -31,7 +31,7 @@ namespace QuantConnect.Algorithm.CSharp
         private Dictionary<Symbol, SymbolData> _symbolDataBySymbol = new();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -106,12 +106,12 @@ namespace QuantConnect.Algorithm.CSharp
             public Symbol Mapped => _future.Mapped;
 
             /// <summary>
-            /// Check if symbolData class object are ready for trading
+            /// Check if symbolData class object is ready for trading
             /// </summary>
             public bool IsReady => Mapped != null && EMA.IsReady;
 
             /// <summary>
-            /// Constructor to instantiate the information needed to be hold
+            /// Constructor to instantiate the information needed to be held
             /// </summary>
             public SymbolData(QCAlgorithm algorithm, Future future)
             {

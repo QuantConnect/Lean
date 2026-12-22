@@ -77,7 +77,7 @@ namespace QuantConnect.Securities
         /// <param name="updateFrequency">Frequency at which we insert new values into the rolling window for the standard deviation calculation</param>
         /// <remarks>
         /// The volatility model will be updated with the most granular/highest resolution data that was added to your algorithm.
-        /// That means that if I added <see cref="Resolution.Tick"/> data for my Futures strategy, that this model will be
+        /// That means that if I added <see cref="Resolution.Tick"/> data for my Futures strategy, this model will be
         /// updated using <see cref="Resolution.Tick"/> data as the algorithm progresses in time.
         ///
         /// Keep this in mind when setting the period and update frequency. The Resolution parameter is only used for live mode, or for
@@ -110,7 +110,7 @@ namespace QuantConnect.Securities
         /// <param name="updateFrequency">Frequency at which we insert new values into the rolling window for the standard deviation calculation</param>
         /// <remarks>
         /// The volatility model will be updated with the most granular/highest resolution data that was added to your algorithm.
-        /// That means that if I added <see cref="Resolution.Tick"/> data for my Futures strategy, that this model will be
+        /// That means that if I added <see cref="Resolution.Tick"/> data for my Futures strategy, this model will be
         /// updated using <see cref="Resolution.Tick"/> data as the algorithm progresses in time.
         ///
         /// Keep this in mind when setting the period and update frequency. The Resolution parameter is only used for live mode, or for
@@ -149,7 +149,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Returns history requirements for the volatility model expressed in the form of history request
+        /// Returns history requirements for the volatility model expressed in the form of history requests
         /// </summary>
         /// <param name="security">The security of the request</param>
         /// <param name="utcTime">The date of the request</param>

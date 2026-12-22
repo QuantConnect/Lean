@@ -27,7 +27,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <remarks>
         /// A DTO is used to handle updates to the symbol properties. Since some properties are decimals,
-        /// which is not thread-safe, we get around it by creating a new instance of the DTO and assigning to this property
+        /// which are not thread-safe, we get around it by creating a new instance of the DTO and assigning to this property
         /// </remarks>
         private SymbolPropertiesHolder _properties;
 

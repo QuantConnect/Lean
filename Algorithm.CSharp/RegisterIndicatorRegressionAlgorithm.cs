@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
         private Symbol _symbol;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -47,7 +47,7 @@ namespace QuantConnect.Algorithm.CSharp
             // this collection will hold all indicators and at the end of the algorithm we will assert that all of them are ready
             _indicators = new List<IIndicator>();
 
-            // Test the different APIs for IndicatorBase<QuoteBar> works correctly.
+            // Test the different APIs for IndicatorBase<QuoteBar> work correctly.
             // Should be able to determine the correct consolidator and not throw an exception
             var indicator = new CustomIndicator();
             RegisterIndicator(_symbol, indicator, Resolution.Minute);

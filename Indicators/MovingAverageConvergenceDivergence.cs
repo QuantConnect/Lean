@@ -39,7 +39,7 @@ namespace QuantConnect.Indicators
 
         /// <summary>
         /// Developed by Thomas Aspray in 1986, the MACD-Histogram measures the distance between MACD and its signal line, 
-        /// is an oscillator that fluctuates above and below the zero line.
+        /// and is an oscillator that fluctuates above and below the zero line.
         /// Bullish or bearish divergences in the MACD-Histogram can alert chartists to an imminent signal line crossover in MACD.
         /// </summary>
         public IndicatorBase<IndicatorDataPoint> Histogram { get; }

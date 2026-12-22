@@ -63,7 +63,7 @@ namespace QuantConnect.Statistics
         FIFO,
 
         /// <summary>
-        /// Last In Last Out fill matching method (1)
+        /// Last In First Out fill matching method (1)
         /// </summary>
         LIFO
     }

@@ -29,7 +29,7 @@ namespace QuantConnect.Data.Consolidators
         private decimal _minimumPriceVariation;
 
         /// <summary>
-        /// Symbol properties database to use to get the minimum price variation of certain symbol
+        /// Symbol properties database to use to get the minimum price variation of a certain symbol
         /// </summary>
         private static SymbolPropertiesDatabase _symbolPropertiesDatabase = SymbolPropertiesDatabase.FromDataFolder();
 
@@ -39,7 +39,7 @@ namespace QuantConnect.Data.Consolidators
         protected override RangeBar CurrentBar { get; set; }
 
         /// <summary>
-        /// Range for each RangeBar, this is, the difference between the High and Low for each
+        /// Range for each RangeBar, that is, the difference between the High and Low for each
         /// RangeBar
         /// </summary>
         public decimal RangeSize { get; private set; }
@@ -63,7 +63,7 @@ namespace QuantConnect.Data.Consolidators
         /// Initializes a new instance of the <see cref="RangeConsolidator" /> class.
         /// </summary>
         /// <param name="range">The Range interval sets the range in which the price moves, which in turn initiates the formation of a new bar.
-        /// One range equals to one minimum price change, where this last value is defined depending of the RangeBar's symbol</param>
+        /// One range equals one minimum price change, where this last value is defined depending on the RangeBar's symbol</param>
         /// <param name="selector">Extracts the value from a data instance to be formed into a <see cref="RangeBar"/>. The default
         /// value is (x => x.Value) the <see cref="IBaseData.Value"/> property on <see cref="IBaseData"/></param>
         /// <param name="volumeSelector">Extracts the volume from a data instance. The default value is null which does
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.Consolidators
         /// Initializes a new instance of the <see cref="RangeConsolidator" /> class.
         /// </summary>
         /// <param name="range">The Range interval sets the range in which the price moves, which in turn initiates the formation of a new bar.
-        /// One range equals to one minimum price change, where this last value is defined depending of the RangeBar's symbol</param>
+        /// One range equals one minimum price change, where this last value is defined depending on the RangeBar's symbol</param>
         /// <param name="selector">Extracts the value from a data instance to be formed into a <see cref="RangeBar"/>. The default
         /// value is (x => x.Value) the <see cref="IBaseData.Value"/> property on <see cref="IBaseData"/></param>
         /// <param name="volumeSelector">Extracts the volume from a data instance. The default value is null which does
@@ -131,7 +131,7 @@ namespace QuantConnect.Data.Consolidators
             {
                 OnDataConsolidated(CurrentBar);
                 CurrentBar = new RangeBar(CurrentBar.Symbol, CurrentBar.EndTime, RangeSize, isRising ? CurrentBar.High + _minimumPriceVariation : CurrentBar.Low - _minimumPriceVariation);
-                CurrentBar.Update(time, currentValue, Math.Abs(CurrentBar.Low - currentValue) > RangeSize ? 0 : volume); // Intermediate/phantom RangeBar's have zero volume
+                CurrentBar.Update(time, currentValue, Math.Abs(CurrentBar.Low - currentValue) > RangeSize ? 0 : volume); // Intermediate/phantom RangeBars have zero volume
             }
         }
 

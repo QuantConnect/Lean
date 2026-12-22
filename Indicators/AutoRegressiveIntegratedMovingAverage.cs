@@ -302,7 +302,7 @@ namespace QuantConnect.Indicators
                     // aforementioned matrix and b is the data. Thus, the size of the response x is n
                     //
                     // It's worth saying that if intercept flag is set to true, the number of columns of the initial
-                    // matrix (appendedData) is increased in one. For more information, please see the implementation
+                    // matrix (appendedData) is increased by one. For more information, please see the implementation
                     // of Fit.MultiDim() method (Ctrl + right click)
                     // Each row is _arOrder AR lags followed by _maOrder lagged errors, which
                     // is the width even when there are no rows at all to read it off.

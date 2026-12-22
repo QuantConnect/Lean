@@ -124,7 +124,7 @@ namespace QuantConnect.Python
             var baseData = data as IBaseData;
 
             // in the case we get a list/collection of data we take the first data point to determine the type
-            // but it's also possible to get a data which supports enumerating we don't care about those cases
+            // but it's also possible to get data which supports enumerating we don't care about those cases
             if (baseData == null && data is IEnumerable enumerable)
             {
                 foreach (var item in enumerable)
@@ -197,7 +197,7 @@ namespace QuantConnect.Python
                 touchedSeriesCount += AddToSeries("value", endTime, value, overrideValues);
 
                 foreach (var kvp in storage.Where(x => x.Key != "value"
-                    // if this is a PythonData instance we add in '__typename' which we don't want into the data frame
+                    // if this is a PythonData instance we add in '__typename' which we don't want in the data frame
                     && !x.Key.StartsWith("__", StringComparison.InvariantCulture)))
                 {
                     touchedSeriesCount += AddToSeries(kvp.Key, endTime, kvp.Value, overrideValues);
@@ -324,7 +324,7 @@ namespace QuantConnect.Python
 
             names = new PyList(names.SkipLast(names.Count() > 1 && _timeAsColumn ? 1 : 0).ToArray());
 
-            // creating the pandas MultiIndex is expensive so we keep a cash
+            // creating the pandas MultiIndex is expensive so we keep a cache
             var indexCache = new Dictionary<IReadOnlyCollection<DateTime>, PyObject>(new ListComparer<DateTime>());
             // Returns a dictionary keyed by column name where values are pandas.Series objects
             using var pyDict = new PyDict();
@@ -509,7 +509,7 @@ namespace QuantConnect.Python
                 if (data is DynamicData)
                 {
                     columnNames = (data as DynamicData)?.GetStorageDictionary()
-                        // if this is a PythonData instance we add in '__typename' which we don't want into the data frame
+                        // if this is a PythonData instance we add in '__typename' which we don't want in the data frame
                         .Where(x => !x.Key.StartsWith("__", StringComparison.InvariantCulture)).ToHashSet(x => x.Key);
                     columnNames.Add("value");
                     members = EmptyDataTypeMembers;
@@ -573,7 +573,7 @@ namespace QuantConnect.Python
 
         /// <summary>
         /// Gets the <see cref="DataTypeMember"/> instances corresponding to the members of the given type.
-        /// It will try to unwrap properties which types are classes unless they are marked either to be ignored or to be added as a whole
+        /// It will try to unwrap properties whose types are classes unless they are marked either to be ignored or to be added as a whole
         /// </summary>
         private static IEnumerable<DataTypeMember> GetDataTypeMembers(Type type, string[] forcedInclusionMembers)
         {
@@ -626,7 +626,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Adds the member value to the corresponding series, making sure unwrapped values a properly added
+        /// Adds the member value to the corresponding series, making sure unwrapped values are properly added
         /// by checking the children members and adding their values to their own series
         /// </summary>
         private int AddMembersData(object instance, IEnumerable<DataTypeMember> members, DateTime endTime, bool overrideValues)

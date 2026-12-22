@@ -40,7 +40,7 @@ namespace QuantConnect.ToolBox
     public static class DataProcessor
     {
         /// <summary>
-        /// Creates a new data processor that will filter in input data before piping it into the specified processor
+        /// Creates a new data processor that will filter input data before piping it into the specified processor
         /// </summary>
         public static IDataProcessor FilteredBy(this IDataProcessor processor, Func<IBaseData, bool> predicate)
         {

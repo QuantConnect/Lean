@@ -32,7 +32,7 @@ class IndexOptionCallITMExpiryRegressionAlgorithm(QCAlgorithm):
 
         self.spx = self.add_index("SPX", Resolution.MINUTE).symbol
 
-        # Select an index option expiring ITM, and adds it to the algorithm.
+        # Select an index option expiring ITM, and add it to the algorithm.
         self.spx_options = list(self.option_chain(self.spx))
         self.spx_options = [i for i in self.spx_options if i.id.strike_price <= 3200 and i.id.option_right == OptionRight.CALL and i.id.date.year == 2021 and i.id.date.month == 1]
         self.spx_option_contract = list(sorted(self.spx_options, key=lambda x: x.id.strike_price, reverse=True))[0]
@@ -97,7 +97,7 @@ class IndexOptionCallITMExpiryRegressionAlgorithm(QCAlgorithm):
             raise AssertionError(f"Holdings were found after exercising option contract {option.symbol}")
 
     ### <summary>
-    ### Ran at the end of the algorithm to ensure the algorithm has no holdings
+    ### Run at the end of the algorithm to ensure the algorithm has no holdings
     ### </summary>
     ### <exception cref="Exception">The algorithm has holdings</exception>
     def on_end_of_algorithm(self):

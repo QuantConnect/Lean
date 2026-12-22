@@ -47,7 +47,7 @@ namespace QuantConnect.Algorithm.CSharp.RegressionTests
             var canceledOrdersCount = orders.Where(order => order.Status == OrderStatus.Canceled).Count();
 
             // Expectation 1: There should be exactly 4 canceled orders.
-            // This occurs because Rebalance is called twice, and each call to Rebalance
+            // This occurs because Rebalance is called twice, and each call to Rebalance places orders
             // (e.g., LimitOrder or MarketOrder) that get canceled due to the Liquidate call in SetHoldings.
             if (canceledOrdersCount != 4)
             {

@@ -18,7 +18,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Orders.Fees
 {
     /// <summary>
-    /// An order fee where the fee quantity has already been subtracted from the filled quantity so instead we subtracted
+    /// An order fee where the fee quantity has already been subtracted from the filled quantity so instead we subtract it
     /// from the quote currency when applied to the portfolio
     /// </summary>
     /// <remarks>

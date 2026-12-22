@@ -26,7 +26,7 @@ using QuantConnect.Orders;
 namespace QuantConnect.Algorithm.Framework.Execution
 {
     /// <summary>
-    /// Execution model that submits orders while the current market prices is at least the configured number of standard
+    /// Execution model that submits orders while the current market price is at least the configured number of standard
     /// deviations away from the mean in the favorable direction (below/above for buy/sell respectively)
     /// </summary>
     public class StandardDeviationExecutionModel : ExecutionModel
@@ -111,7 +111,7 @@ namespace QuantConnect.Algorithm.Framework.Execution
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

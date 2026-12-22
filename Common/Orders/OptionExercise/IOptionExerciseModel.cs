@@ -28,7 +28,7 @@ namespace QuantConnect.Orders.OptionExercise
         /// <summary>
         /// Model the option exercise 
         /// </summary>
-        /// <param name="option">Option we're trading this order</param>
+        /// <param name="option">Option we're trading with this order</param>
         /// <param name="order">Order to update</param>
         /// <returns>Order fill information detailing the average price and quantity filled.</returns>
         IEnumerable<OrderEvent> OptionExercise(Option option, OptionExerciseOrder order);

@@ -18,7 +18,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Orders.Slippage
 {
     /// <summary>
-    /// Null slippage model, which provider no slippage
+    /// Null slippage model, which provides no slippage
     /// </summary>
     public sealed class NullSlippageModel : ISlippageModel
     {

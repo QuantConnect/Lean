@@ -22,14 +22,14 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// This regression algorithm aims to test the TotalPortfolioValue,
-    /// verifying its correctly updated (GH issue 3272)
+    /// verifying it's correctly updated (GH issue 3272)
     /// </summary>
     public class  TotalPortfolioValueRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
         private List<Symbol> _symbols = new List<Symbol>();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm.CSharp
                         $" Expected: {totalPortfolioValueSnapshot * 1.1m}");
                 }
 
-                // lets remove part of what we added
+                // let's remove part of what we added
                 Portfolio.CashBook[AccountCurrency].AddAmount(-existingAmount * 0.05m);
 
                 if (totalPortfolioValueSnapshot * 1.05m != Portfolio.TotalPortfolioValue)
@@ -89,7 +89,7 @@ namespace QuantConnect.Algorithm.CSharp
                         $" Expected: {totalPortfolioValueSnapshot * 1.05m}");
                 }
 
-                // lets set amount back to original value
+                // let's set amount back to original value
                 Portfolio.CashBook[AccountCurrency].SetAmount(existingAmount);
                 if (totalPortfolioValueSnapshot != Portfolio.TotalPortfolioValue)
                 {

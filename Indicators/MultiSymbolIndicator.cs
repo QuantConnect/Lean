@@ -149,8 +149,8 @@ namespace QuantConnect.Indicators
 
         /// <summary>
         /// Determines the resolution of the input data based on the time difference between its start and end times.
-        /// Resolution will <see cref="Resolution.Daily"/> if the difference exceeds 1 hour; otherwise, calculates a higher equivalent resolution.
-        /// Then it sets the resolution to the symbols data so that the time alignment is performed correctly.
+        /// Resolution will be <see cref="Resolution.Daily"/> if the difference exceeds 1 hour; otherwise, calculates a higher equivalent resolution.
+        /// Then it sets the resolution to the symbols' data so that the time alignment is performed correctly.
         /// </summary>
         private void SetResolution(TInput input)
         {
@@ -191,7 +191,7 @@ namespace QuantConnect.Indicators
 
             /// <summary>
             /// Data points for the symbol.
-            /// This only hold the data points that have been used to calculate the indicator,
+            /// This only holds the data points that have been used to calculate the indicator,
             /// which are those that had matching end times for every symbol.
             /// </summary>
             public RollingWindow<TInput> DataPoints { get; }

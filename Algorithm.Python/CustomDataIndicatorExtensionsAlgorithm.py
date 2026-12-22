@@ -15,7 +15,7 @@ from AlgorithmImports import *
 from HistoryAlgorithm import *
 
 ### <summary>
-### The algorithm creates new indicator value with the existing indicator method by Indicator Extensions
+### The algorithm creates a new indicator value with the existing indicator method by Indicator Extensions
 ### Demonstration of using the external custom data to request the IBM and SPY daily data
 ### </summary>
 ### <meta name="tag" content="using data" />

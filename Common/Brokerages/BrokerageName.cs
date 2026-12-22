@@ -146,7 +146,7 @@ namespace QuantConnect.Brokerages
         BinanceFutures,
 
         /// <summary>
-        /// Binance Futures COIN-Margined contracts are settled and collateralized in their based cryptocurrency.
+        /// Binance Futures COIN-Margined contracts are settled and collateralized in their base cryptocurrency.
         /// </summary>
         BinanceCoinFutures,
 

@@ -135,7 +135,7 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
-            // validate stop orders prices
+            // validate stop order prices
             var stopMarket = order as StopMarketOrder;
             if (stopMarket != null)
             {

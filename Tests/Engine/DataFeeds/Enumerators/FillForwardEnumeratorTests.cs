@@ -863,7 +863,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             var exchange = new SecurityExchange(MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType));
             bool isExtendedMarketHours = false;
             var fillForwardEnumerator = new FillForwardEnumerator(enumerator, exchange, Ref.Create(TimeSpan.FromDays(1)), isExtendedMarketHours,
-                // we add a tenth of a day to reproduce a bug where we would fill forward beyoned the expected end time
+                // we add a tenth of a day to reproduce a bug where we would fill forward beyond the expected end time
                 reference, data.Last().EndTime.AddDays(1.10), dataResolution, exchange.TimeZone, strictEndTimes);
 
             var dataReferenceTime = reference.AddDays(1);
@@ -1132,7 +1132,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             // we expect 7 daily bars here, beginning tues, wed, thurs, fri, mon, tues, wed
             Assert.AreEqual(7, dailyBars);
 
-            // we expect 6 days worth of ff hourly bars at 7 bars a day
+            // we expect 6 days' worth of ff hourly bars at 7 bars a day
             Assert.AreEqual(42, hourlyBars);
             fillForwardEnumerator.Dispose();
         }
@@ -2455,7 +2455,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             {
                 Assert.NotNull(fillForwardEnumerator.Current);
                 // we don't care about .Time because lean only uses .EndTime
-                // in case some auxiliary data point comes in it will respect endtime being ascendant but it's time == endtime
+                // in case some auxiliary data point comes in it will respect endtime being ascending but its time == endtime
                 Assert.GreaterOrEqual(fillForwardEnumerator.Current.EndTime, previous?.EndTime ?? DateTime.MinValue);
                 Assert.AreEqual(
                     fillForwardEnumerator.Current.DataType != MarketDataType.Auxiliary,

@@ -116,7 +116,7 @@ namespace QuantConnect.Data.Fundamental
         /// Creates a new fundamental universe for the USA market
         /// </summary>
         /// <param name="selector">The selector function</param>
-        /// <param name="universeSettings">The universe settings to use, will default to algorithms if not provided</param>
+        /// <param name="universeSettings">The universe settings to use, will default to algorithm's if not provided</param>
         /// <returns>A configured new universe instance</returns>
         public static FundamentalUniverseFactory USA(Func<IEnumerable<Fundamental>, IEnumerable<Symbol>> selector, UniverseSettings universeSettings = null)
         {
@@ -127,7 +127,7 @@ namespace QuantConnect.Data.Fundamental
         /// Creates a new fundamental universe for the USA market
         /// </summary>
         /// <param name="selector">The selector function</param>
-        /// <param name="universeSettings">The universe settings to use, will default to algorithms if not provided</param>
+        /// <param name="universeSettings">The universe settings to use, will default to algorithm's if not provided</param>
         /// <returns>A configured new universe instance</returns>
         public static FundamentalUniverseFactory USA(PyObject selector, UniverseSettings universeSettings = null)
         {
@@ -138,7 +138,7 @@ namespace QuantConnect.Data.Fundamental
         /// Creates a new fundamental universe for the USA market
         /// </summary>
         /// <param name="selector">The selector function</param>
-        /// <param name="universeSettings">The universe settings to use, will default to algorithms if not provided</param>
+        /// <param name="universeSettings">The universe settings to use, will default to algorithm's if not provided</param>
         /// <returns>A configured new universe instance</returns>
         public static FundamentalUniverseFactory USA(Func<IEnumerable<Fundamental>, object> selector, UniverseSettings universeSettings = null)
         {

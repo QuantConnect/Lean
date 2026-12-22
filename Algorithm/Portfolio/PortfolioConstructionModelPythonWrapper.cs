@@ -95,7 +95,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -116,8 +116,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Determines if the portfolio should be rebalanced base on the provided rebalancing func,
-        /// if any security change have been taken place or if an insight has expired or a new insight arrived
+        /// Determines if the portfolio should be rebalanced based on the provided rebalancing func,
+        /// if any security change has taken place or if an insight has expired or a new insight arrived
         /// If the rebalancing function has not been provided will return true.
         /// </summary>
         /// <param name="insights">The insights to create portfolio targets from</param>

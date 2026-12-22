@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.Framework.Risk
 {
     /// <summary>
     /// Provides an implementation of <see cref="IRiskManagementModel"/> that combines multiple risk
-    /// models into a single risk management model and properly sets each insights 'SourceModel' property.
+    /// models into a single risk management model and properly sets each insight's 'SourceModel' property.
     /// </summary>
     public class CompositeRiskManagementModel : RiskManagementModel
     {
@@ -81,7 +81,7 @@ namespace QuantConnect.Algorithm.Framework.Risk
 
         /// <summary>
         /// Manages the algorithm's risk at each time step.
-        /// This method patches this call through the each of the wrapped models.
+        /// This method patches this call through each of the wrapped models.
         /// </summary>
         /// <param name="algorithm">The algorithm instance</param>
         /// <param name="targets">The current portfolio targets to be assessed for risk</param>
@@ -101,8 +101,8 @@ namespace QuantConnect.Algorithm.Framework.Risk
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed.
-        /// This method patches this call through the each of the wrapped models.
+        /// Event fired each time we add/remove securities from the data feed.
+        /// This method patches this call through each of the wrapped models.
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

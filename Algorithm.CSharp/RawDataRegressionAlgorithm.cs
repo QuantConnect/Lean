@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // Assert our volume matches what we expected
                 if (_expectedRawPrices.Current != googlData.Close)
                 {
-                    // Our values don't match lets try and give a reason why
+                    // Our values don't match let's try and give a reason why
                     var dayFactor = _factorFile.GetPriceFactor(googlData.Time, DataNormalizationMode.Adjusted);
                     var probableRawPrice = googlData.Close / dayFactor; // Undo adjustment
 

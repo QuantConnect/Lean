@@ -122,7 +122,7 @@ namespace QuantConnect
         /// <summary>
         /// Constructor taking candlestick values and time in DateTime format
         /// </summary>
-        /// <param name="bar">Bar which data will be used to create the candlestick</param>
+        /// <param name="bar">Bar whose data will be used to create the candlestick</param>
         public Candlestick(TradeBar bar)
             : this(bar.EndTime, bar.Open, bar.High, bar.Low, bar.Close)
         {
@@ -132,7 +132,7 @@ namespace QuantConnect
         /// Constructor taking candlestick values and time in DateTime format
         /// </summary>
         /// <param name="time">Candlestick time in seconds</param>
-        /// <param name="bar">Bar which data will be used to create the candlestick</param>
+        /// <param name="bar">Bar whose data will be used to create the candlestick</param>
         public Candlestick(DateTime time, Bar bar)
             : this(time, bar.Open, bar.High, bar.Low, bar.Close)
         {

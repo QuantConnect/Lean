@@ -72,7 +72,7 @@ namespace QuantConnect
             {
                 if (!task.IsCompleted)
                 {
-                    // lets free the wrapper task even if the worker thread didn't finish
+                    // let's free the wrapper task even if the worker thread didn't finish
                     workerThread?.FinishedWorkItem.Set();
                 }
                 throw;

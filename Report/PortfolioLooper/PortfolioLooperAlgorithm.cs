@@ -24,7 +24,7 @@ using System.Reflection;
 namespace QuantConnect.Report
 {
     /// <summary>
-    /// Fake algorithm that initializes portfolio and algorithm securities. Never ran.
+    /// Fake algorithm that initializes portfolio and algorithm securities. Never run.
     /// </summary>
     public class PortfolioLooperAlgorithm : QCAlgorithm
     {

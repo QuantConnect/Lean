@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Gain on sale of any loans investment.
+    /// Gain on sale of any loan investment.
     /// </summary>
     public class GainonSaleofLoansIncomeStatement : MultiPeriodField
     {

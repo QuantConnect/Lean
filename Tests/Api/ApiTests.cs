@@ -23,7 +23,7 @@ namespace QuantConnect.Tests.API
 {
     /// <summary>
     /// API Object tests
-    /// Tests APIs ability to connect to Web API
+    /// Tests API's ability to connect to Web API
     /// </summary>
     [TestFixture]
     public class ApiTest : ApiTestBase

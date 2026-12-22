@@ -320,7 +320,7 @@ namespace QuantConnect.Algorithm.CSharp
             var updateProjectFileContent = ApiClient.UpdateProjectFileContent(project.Projects.First().ProjectId, file.Name, file.Code);
             Assert.IsTrue(updateProjectFileContent.Success);
 
-            // Download the project again to validate its got the new file
+            // Download the project again to validate it's got the new file
             var verifyRead = ApiClient.ReadProject(project.Projects.First().ProjectId);
             Assert.IsTrue(verifyRead.Success);
 
@@ -384,14 +384,14 @@ namespace QuantConnect.Algorithm.CSharp
                 Assert.GreaterOrEqual(listBacktests.Backtests.Count, 1);
                 Assert.AreEqual(backtestName, listBacktests.Backtests[0].Name);
 
-                // Update the backtest name and test its been updated
+                // Update the backtest name and test it's been updated
                 backtestName += "-Amendment";
                 var renameBacktest = ApiClient.UpdateBacktest(project.Projects.First().ProjectId, backtest.BacktestId, backtestName);
                 Assert.IsTrue(renameBacktest.Success);
                 backtestRead = ApiClient.ReadBacktest(project.Projects.First().ProjectId, backtest.BacktestId);
                 Assert.AreEqual(backtestName, backtestRead.Name);
 
-                //Update the note and make sure its been updated:
+                //Update the note and make sure it's been updated:
                 var newNote = DateTime.Now.ToStringInvariant("yyyy-MM-dd HH-mm-ss");
                 var noteBacktest = ApiClient.UpdateBacktest(project.Projects.First().ProjectId, backtest.BacktestId, note: newNote);
                 Assert.IsTrue(noteBacktest.Success);

@@ -77,11 +77,11 @@ namespace QuantConnect.Tests.Indicators
         }
 
         /// <summary> 
-        /// Get the simulated number of advance and decline asset
+        /// Get the simulated number of advancing and declining assets
         /// </summary>
-        /// <param name="adDifference">Number of advancing asset minus that of declining ones</param>
-        /// <param name="advance">Simulated number of advancing asset</param>
-        /// <param name="decline">Simulated number of declining asset</param>
+        /// <param name="adDifference">Number of advancing assets minus that of declining ones</param>
+        /// <param name="advance">Simulated number of advancing assets</param>
+        /// <param name="decline">Simulated number of declining assets</param>
         public static bool GetAdvanceDeclineNumber(decimal adDifference, out int advance, out int decline)
         {
             // x + (3000 - x) = adDifference

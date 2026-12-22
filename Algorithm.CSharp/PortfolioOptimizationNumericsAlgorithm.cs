@@ -25,7 +25,7 @@ using static QuantConnect.StringExtensions;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This algorithm uses Math.NET Numerics library, specifically Linear Algebra object (Vector and Matrix) and operations, in order to solve a portfolio optimization problem.
+    /// This algorithm uses Math.NET Numerics library, specifically Linear Algebra objects (Vector and Matrix) and operations, in order to solve a portfolio optimization problem.
     /// </summary>
     /// <meta name="tag" content="strategy example" />
     /// <meta name="tag" content="portfolio optimization" />
@@ -55,7 +55,7 @@ namespace QuantConnect.Algorithm.CSharp
 
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

@@ -34,7 +34,7 @@ namespace QuantConnect.Indicators
         /// Initializes a new instance of the <see cref="MassIndex"/> class.
         /// </summary>
         /// <param name="name">The name for this instance.</param>
-        /// <param name="emaPeriod">The period used by both EMA.</param>
+        /// <param name="emaPeriod">The period used by both EMAs.</param>
         /// <param name="sumPeriod">The sum period.</param>
         public MassIndex(string name, int emaPeriod, int sumPeriod)
             : base(name)
@@ -48,7 +48,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the <see cref="MassIndex"/> class.
         /// </summary>
-        /// <param name="emaPeriod">The period used by both EMA.</param>
+        /// <param name="emaPeriod">The period used by both EMAs.</param>
         /// <param name="sumPeriod">The sum period.</param>
         public MassIndex(int emaPeriod = 9, int sumPeriod = 25)
             : this($"MASS({emaPeriod},{sumPeriod})", emaPeriod, sumPeriod)

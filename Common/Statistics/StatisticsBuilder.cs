@@ -136,7 +136,7 @@ namespace QuantConnect.Statistics
             }
 
             // Convert our benchmark values into a percentage daily performance of the benchmark, this will shorten the series by one since
-            // its the percentage change between each entry (No day 0 sample)
+            // it's the percentage change between each entry (No day 0 sample)
             var benchmarkEnumerable = CreateBenchmarkDifferences(benchmark, fromDate, toDate);
 
             var listBenchmark = benchmarkEnumerable.Select(x => x.Value).ToList();

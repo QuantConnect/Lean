@@ -35,11 +35,11 @@ class IndexOptionBullCallSpreadAlgorithm(QCAlgorithm):
         if not self.portfolio[self.spy].invested:
             self.market_order(self.spy, 100)
         
-        # Return if hedge position presents
+        # Return if hedge position is present
         if any([self.portfolio[x.symbol].invested for x in self.tickets]):
             return
 
-        # Return if hedge position presents
+        # Return if hedge position is present
         chain = slice.option_chains.get(self.spxw)
         if not chain: return
 

@@ -15,7 +15,7 @@ from AlgorithmImports import *
 from Selection.UniverseSelectionModel import UniverseSelectionModel
 
 class OptionUniverseSelectionModel(UniverseSelectionModel):
-    '''Provides an implementation of IUniverseSelectionMode that subscribes to option chains'''
+    '''Provides an implementation of IUniverseSelectionModel that subscribes to option chains'''
     def __init__(self,
                  refreshInterval,
                  optionChainSymbolSelector,

@@ -62,12 +62,12 @@ namespace QuantConnect.AlgorithmFactory
         private static readonly Type AlgorithmInterfaceType = typeof (IAlgorithm);
 
         /// <summary>
-        /// The full type name of QCAlgorithm, this is so we don't pick him up when querying for types
+        /// The full type name of QCAlgorithm, this is so we don't pick it up when querying for types
         /// </summary>
         private const string AlgorithmBaseTypeFullName = "QuantConnect.Algorithm.QCAlgorithm";
 
         /// <summary>
-        /// The full type name of QCAlgorithmFramework, this is so we don't pick him up when querying for types
+        /// The full type name of QCAlgorithmFramework, this is so we don't pick it up when querying for types
         /// </summary>
         private const string FrameworkBaseTypeFullName = "QuantConnect.Algorithm.Framework.QCAlgorithmFramework";
 

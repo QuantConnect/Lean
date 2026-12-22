@@ -110,7 +110,7 @@ namespace QuantConnect.Brokerages
                 return false;
             }
 
-            // validate stop/limit orders prices
+            // validate stop/limit order prices
             var limit = order as LimitOrder;
             if (limit != null)
             {
@@ -160,7 +160,7 @@ namespace QuantConnect.Brokerages
             var newQuantity = request.Quantity ?? order.Quantity;
             var direction = newQuantity > 0 ? OrderDirection.Buy : OrderDirection.Sell;
 
-            // use security.Price if null, allows to pass checks
+            // use security.Price if null, allows us to pass checks
             var stopPrice = request.StopPrice ?? security.Price;
             var limitPrice = request.LimitPrice ?? security.Price;
 

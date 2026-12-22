@@ -20,7 +20,7 @@ from AlgorithmImports import *
 ### </summary>
 class ETFConstituentUniverseRSIAlphaModelAlgorithm(QCAlgorithm):
     ### <summary>
-    ### Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    ### Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     ### </summary>
     def initialize(self):
         self.set_start_date(2020, 12, 1)

@@ -29,7 +29,7 @@ namespace QuantConnect.Indicators
         /// This indicator is used to smooth the ForceIndex computation
         /// </summary>
         /// <remarks>This is not exposed publicly since it is the same value as this indicator, meaning
-        /// that this '_smoother' computers the ForceIndex directly, so exposing it publicly would be duplication</remarks>
+        /// that this '_smoother' computes the ForceIndex directly, so exposing it publicly would be duplication</remarks>
         private readonly IndicatorBase<IndicatorDataPoint> _smoother;
 
 
@@ -60,8 +60,8 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Creates a new ForceIndex indicator using the specified period and moving average type
         /// </summary>
-        /// <param name="period">The smoothing period used to smooth the instantenous force index values</param>
-        /// <param name="movingAverageType">The type of smoothing used to smooth the instantenous force index values</param>
+        /// <param name="period">The smoothing period used to smooth the instantaneous force index values</param>
+        /// <param name="movingAverageType">The type of smoothing used to smooth the instantaneous force index values</param>
         public ForceIndex(int period, MovingAverageType movingAverageType = MovingAverageType.Exponential)
             : this($"FI({period})", period, movingAverageType)
         {

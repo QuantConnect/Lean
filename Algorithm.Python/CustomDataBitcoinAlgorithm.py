@@ -37,9 +37,9 @@ class CustomDataBitcoinAlgorithm(QCAlgorithm):
 
         close = data["BTC"].close
 
-        # If we don't have any weather "SHARES" -- invest"
+        # If we don't have any bitcoin "SHARES" -- invest"
         if not self.portfolio.invested:
-            # Weather used as a tradable asset, like stocks, futures etc.
+            # Bitcoin used as a tradable asset, like stocks, futures etc.
             # It's only OK to use SetHoldings with crypto when using custom data. When trading with built-in crypto data, 
             # use the cashbook. Reference https://github.com/QuantConnect/Lean/blob/master/Algorithm.python/BasicTemplateCryptoAlgorithm.py 
             self.set_holdings("BTC", 1) 

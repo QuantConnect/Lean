@@ -76,12 +76,12 @@ namespace QuantConnect.Indicators
     }
 
     /// <summary>
-    /// Internal carrier of an indicator values by property name
+    /// Internal carrier of an indicator's values by property name
     /// </summary>
     public class InternalIndicatorValues : IEnumerable<IndicatorDataPoint>
     {
         /// <summary>
-        /// The name of the values associated to this dto
+        /// The name of the values associated with this dto
         /// </summary>
         public string Name { get; }
 

@@ -117,14 +117,14 @@ namespace QuantConnect.Algorithm.CSharp
             _minCustom = MIN(_customSymbol, 14, Resolution.Daily);
             _maxCustom = MAX(_customSymbol, 14, Resolution.Daily);
 
-            // in addition to defining indicators on a single security, you can all define 'composite' indicators.
+            // in addition to defining indicators on a single security, you can also define 'composite' indicators.
             // these are indicators that require multiple inputs. the most common of which is a ratio.
             // suppose we seek the ratio of BTC to SPY, we could write the following:
             var spyClose = Identity(_symbol);
             var ibmClose = Identity(_customSymbol);
             // this will create a new indicator whose value is FB/SPY
             _ratio = ibmClose.Over(spyClose);
-            // we can also easily plot our indicators each time they update using th PlotIndicator function
+            // we can also easily plot our indicators each time they update using the PlotIndicator function
             PlotIndicator("Ratio", _ratio);
         }
 

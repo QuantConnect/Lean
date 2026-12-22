@@ -54,7 +54,7 @@ namespace QuantConnect.Indicators
         /// <returns>A new value for this indicator</returns>
         protected override decimal ComputeNextValue(IBaseDataBar input)
         {
-            // PSAR is special case of SAR except it always positive
+            // PSAR is a special case of SAR except it's always positive
             return Math.Abs(base.ComputeNextValue(input));
 
         }

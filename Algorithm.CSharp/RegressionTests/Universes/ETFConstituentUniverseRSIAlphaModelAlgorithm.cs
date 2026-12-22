@@ -34,7 +34,7 @@ namespace QuantConnect.Algorithm.CSharp
     public class ETFConstituentUniverseRSIAlphaModelAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
         /// <summary>
-        /// Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialize the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm.CSharp
             /// </summary>
             /// <param name="algorithm">Algorithm</param>
             /// <param name="data">Current data</param>
-            /// <returns>Enumerable of insights for assets to invest with a specific weight</returns>
+            /// <returns>Enumerable of insights for assets to invest in with a specific weight</returns>
             public override IEnumerable<Insight> Update(QCAlgorithm algorithm, Slice data)
             {
                 // Cast first, and then access the constituents collection defined in our algorithm.

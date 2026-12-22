@@ -38,7 +38,7 @@ class FutureOptionCallITMExpiryRegressionAlgorithm(QCAlgorithm):
             ),
             Resolution.MINUTE).symbol
 
-        # Select a future option expiring ITM, and adds it to the algorithm.
+        # Select a future option expiring ITM, and add it to the algorithm.
         self.es_option = self.add_future_option_contract(
             list(
                 sorted([x for x in self.option_chain(self.es19m20) if x.id.strike_price <= 3200.0 and x.id.option_right == OptionRight.CALL],

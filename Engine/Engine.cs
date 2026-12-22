@@ -43,7 +43,7 @@ namespace QuantConnect.Lean.Engine
     /// <summary>
     /// LEAN ALGORITHMIC TRADING ENGINE: ENTRY POINT.
     ///
-    /// The engine loads new tasks, create the algorithms and threads, and sends them
+    /// The engine loads new tasks, creates the algorithms and threads, and sends them
     /// to Algorithm Manager to be executed. It is the primary operating loop.
     /// </summary>
     public class Engine
@@ -127,7 +127,7 @@ namespace QuantConnect.Lean.Engine
 
                     algorithm.ProjectId = job.ProjectId;
 
-                    // share the deployment details with the algorithm right away so it's available during initialization
+                    // share the deployment details with the algorithm right away so they're available during initialization
                     algorithm.SetDeploymentDetails(AlgorithmHandlers.Results.DeploymentDetails);
 
                     // Set algorithm in ILeanManager
@@ -187,7 +187,7 @@ namespace QuantConnect.Lean.Engine
                     // Set the algorithm's object store before initializing the data feed, which might use it
                     algorithm.SetObjectStore(AlgorithmHandlers.ObjectStore);
 
-                    // Initialize the data feed before we initialize so he can intercept added securities/universes via events
+                    // Initialize the data feed before we initialize so it can intercept added securities/universes via events
                     AlgorithmHandlers.DataFeed.Initialize(
                         algorithm,
                         job,
@@ -606,9 +606,9 @@ namespace QuantConnect.Lean.Engine
         private static MarketHoursDatabase StaticInitializations()
         {
             SymbolPropertiesDatabase.FromDataFolder();
-            // This is slow because it create all static timezones
+            // This is slow because it creates all static timezones
             _ = TimeZones.NewYork;
-            // slow because if goes to disk and parses json
+            // slow because it goes to disk and parses json
             return MarketHoursDatabase.FromDataFolder();
         }
 

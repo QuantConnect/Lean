@@ -21,7 +21,7 @@ namespace QuantConnect.Data.Consolidators
 {
     /// <summary>
     /// Represents a timeless consolidator which depends on the given values. This consolidator
-    /// is meant to consolidate data into bars that do not depend on time, e.g., RangeBar's.
+    /// is meant to consolidate data into bars that do not depend on time, e.g., RangeBars.
     /// </summary>
     public abstract class BaseTimelessConsolidator<T> : ConsolidatorBase
         where T : IBaseData
@@ -154,7 +154,7 @@ namespace QuantConnect.Data.Consolidators
         /// </summary>
         /// <param name="data">The new data for the bar</param>
         /// <param name="currentValue">The new value for the bar</param>
-        /// <param name="volume">The new volume to the bar</param>
+        /// <param name="volume">The new volume for the bar</param>
         protected abstract void CreateNewBar(IBaseData data, decimal currentValue, decimal volume);
 
         /// <summary>

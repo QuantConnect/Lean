@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Cost of tangible assets held by the company under a lease arrangement that cannot be delineated under its respective category in the above. Includes: Net book value if accumulated depreciation is not reported
+    /// Cost of tangible assets held by the company under a lease arrangement that cannot be delineated under their respective categories in the above. Includes: Net book value if accumulated depreciation is not reported
     /// </summary>
     public class LeasedPropertyPlantAndEquipmentBalanceSheet : MultiPeriodField
     {

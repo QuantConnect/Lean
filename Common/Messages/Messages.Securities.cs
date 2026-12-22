@@ -103,7 +103,7 @@ namespace QuantConnect
             }
             
             /// <summary>
-            /// Returns a string message warning the user that the Portfolio rebalance result ignored as it resulted in
+            /// Returns a string message warning the user that the Portfolio rebalance result was ignored as it resulted in
             /// a single share trade recommendation which can generate high fees.
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -114,7 +114,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying that the order quantity is less that the lot size of the given security
+            /// Returns a string message saying that the order quantity is less than the lot size of the given security
             /// and that it has been rounded to zero
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -141,7 +141,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message containing basic information related with the underlying security such as the price,
+            /// Returns a string message containing basic information related to the underlying security such as the price,
             /// the holdings and the average price of them
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -166,7 +166,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message containing basic information related with the underlying security such as the price,
+            /// Returns a string message containing basic information related to the underlying security such as the price,
             /// the holdings and the average price of them
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -350,8 +350,8 @@ namespace QuantConnect
             public static string InvalidSecurity = $"The security type must be {nameof(SecurityType.Crypto)}or {nameof(SecurityType.Forex)}.";
 
             /// <summary>
-            /// Returns a string message saying: The security is not supported by this cash model. It also mentioned that
-            /// currently just crypt and forex securities are supported
+            /// Returns a string message saying: The security is not supported by this cash model. It also mentions that
+            /// currently just crypto and forex securities are supported
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string UnsupportedSecurity(Securities.Security security)
@@ -362,7 +362,7 @@ namespace QuantConnect
 
             /// <summary>
             /// Returns a string message saying Cash Modeling trading does not permit short holdings as well as portfolio
-            /// holdings and an advise to ensure the user is selling only what it has
+            /// holdings and advice to ensure the user is selling only what it has
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string SellOrderShortHoldingsNotSupported(decimal totalQuantity, decimal openOrdersReservedQuantity, decimal orderQuantity,
@@ -403,7 +403,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string mesasge saying the contract multiplier for the given security is zero
+            /// Returns a string message saying the contract multiplier for the given security is zero
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string ZeroContractMultiplier(Securities.Security security)
@@ -463,7 +463,7 @@ namespace QuantConnect
         public static class DynamicSecurityData
         {
             /// <summary>
-            /// String message saying: DynamicSecurityData is a view of the SecurityCache. It is readonly, properties can not bet set
+            /// String message saying: DynamicSecurityData is a view of the SecurityCache. It is readonly, properties can not be set
             /// </summary>
             public static string PropertiesCannotBeSet =
                 "DynamicSecurityData is a view of the SecurityCache. It is readonly, properties can not be set";
@@ -639,7 +639,7 @@ namespace QuantConnect
 
             /// <summary>
             /// Returns a string message saying it was impossible to locate exchange hours for the given key. It also
-            /// mentiones the available keys
+            /// mentions the available keys
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string ExchangeHoursNotFound(Securities.SecurityDatabaseKey key,
@@ -900,7 +900,7 @@ namespace QuantConnect
         {
             /// <summary>
             /// Returns a string message saying Portfolio object is an adaptor for Security Manager and that to add a new asset
-            /// the required data should added during initialization
+            /// the required data should be added during initialization
             /// </summary>
             public static string DictionaryAddNotImplemented =
                 "Portfolio object is an adaptor for Security Manager. To add a new asset add the required data during initialization.";
@@ -964,7 +964,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the total margin information, this is, the total margin used as well as the
+            /// Returns a string message saying the total margin information, that is, the total margin used as well as the
             /// margin remaining
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -974,7 +974,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the order request margin information, this is, the margin used and the margin remaining
+            /// Returns a string message saying the order request margin information, that is, the margin used and the margin remaining
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string OrderRequestMarginInformation(decimal marginUsed, decimal marginRemaining)
@@ -1013,7 +1013,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the ticket for the given order ID could not be localized
+            /// Returns a string message saying the ticket for the given order ID could not be located
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string UnableToLocateOrderTicket(int orderId)
@@ -1107,7 +1107,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string saying the given symbol properties file could not be localized
+            /// Returns a string saying the given symbol properties file could not be located
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string DatabaseFileNotFound(string file)

@@ -47,7 +47,7 @@ public static class Program
     private static TimeSpan _logDisplayInterval = TimeSpan.FromSeconds(5);
 
     /// <summary>
-    /// Provides access to exchange hours and raw data times zones in various markets
+    /// Provides access to exchange hours and raw data time zones in various markets
     /// </summary>
     private static readonly MarketHoursDatabase _marketHoursDatabase = MarketHoursDatabase.FromDataFolder();
 

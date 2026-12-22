@@ -122,7 +122,7 @@ namespace QuantConnect.Securities.Future
 
         /// <summary>
         /// Get the maximum market order quantity to obtain a delta in the buying power used by a security.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
@@ -182,7 +182,7 @@ namespace QuantConnect.Securities.Future
         /// Gets the margin currently allotted to the specified holding
         /// </summary>
         /// <param name="parameters">An object containing the security</param>
-        /// <returns>The maintenance margin required for the </returns>
+        /// <returns>The maintenance margin required for the holding </returns>
         public override MaintenanceMargin GetMaintenanceMargin(MaintenanceMarginParameters parameters)
         {
             if (parameters.Quantity == 0m)
@@ -330,7 +330,7 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// For live deployments we don't want to have stale margin requirements to we refresh them every day
+        /// For live deployments we don't want to have stale margin requirements so we refresh them every day
         /// </summary>
         private static void ClearMarginCache()
         {

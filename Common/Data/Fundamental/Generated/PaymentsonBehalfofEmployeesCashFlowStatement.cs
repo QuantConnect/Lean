@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Cash paid in a form of salaries or other benefits to employees of the company, in the direct cash flow.
+    /// Cash paid in the form of salaries or other benefits to employees of the company, in the direct cash flow.
     /// </summary>
     public class PaymentsonBehalfofEmployeesCashFlowStatement : MultiPeriodField
     {

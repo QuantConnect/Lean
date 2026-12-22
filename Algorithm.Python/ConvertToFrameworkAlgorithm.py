@@ -30,7 +30,7 @@ class ConvertToFrameworkAlgorithm(QCAlgorithm):
     slow_ema_period = 26
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2004, 1, 1)
         self.set_end_date(2015, 1, 1)
@@ -77,7 +77,7 @@ class ConvertToFrameworkAlgorithm(QCAlgorithm):
             self.set_holdings(self._symbol, -1)
 
         # if we wanted to liquidate our positions
-        ## 1. Call emit_insights with insights create in the correct direction -- Flat
+        ## 1. Call emit_insights with insights created in the correct direction -- Flat
 
         #self.emit_insights(
             # Creates an insight for our symbol, predicting that it will move down or up within the fast ema period number of days, depending on our current position

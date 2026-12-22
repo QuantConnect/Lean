@@ -67,8 +67,8 @@ namespace QuantConnect.Report
             var backtestConfiguration = backtest?.AlgorithmConfiguration;
             var liveConfiguration = live?.AlgorithmConfiguration;
 
-            // Earlier we use constant's value tradingDaysPerYear = 252
-            // backtestConfiguration?.TradingDaysPerYear equal liveConfiguration?.TradingDaysPerYear
+            // Earlier we used the constant's value tradingDaysPerYear = 252
+            // backtestConfiguration?.TradingDaysPerYear equals liveConfiguration?.TradingDaysPerYear
             var tradingDayPerYear = backtestConfiguration?.TradingDaysPerYear ?? 252;
 
             Log.Trace($"QuantConnect.Report.Report(): Processing backtesting orders");
@@ -192,7 +192,7 @@ namespace QuantConnect.Report
         /// <summary>
         /// Gets the regex pattern in the given input string
         /// </summary>
-        /// <param name="pattern">Regex pattern to be find the input string</param>
+        /// <param name="pattern">Regex pattern to find in the input string</param>
         /// <param name="input">Input string that may contain the regex pattern</param>
         /// <returns>The regex pattern in the input string if found. Otherwise, null</returns>
         public static string GetRegexInInput(string pattern, string input)

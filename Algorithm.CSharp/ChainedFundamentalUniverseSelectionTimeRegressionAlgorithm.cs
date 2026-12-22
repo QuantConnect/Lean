@@ -42,7 +42,7 @@ namespace QuantConnect.Algorithm.CSharp
             SetCash(100000);
 
             UniverseSettings.Resolution = Resolution.Daily;
-            // so we can compare the raw fundamental price with the daily bars close
+            // so we can compare the raw fundamental price with the daily bar's close
             UniverseSettings.DataNormalizationMode = DataNormalizationMode.Raw;
 
             var spy = QuantConnect.Symbol.Create("SPY", SecurityType.Equity, Market.USA);

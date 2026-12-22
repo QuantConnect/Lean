@@ -108,7 +108,7 @@ In VS Code run build task (Ctrl+Shift+B or "Terminal" dropdown); there are a few
 
 - __Build__ - basic build task, just builds Lean once
 - __Rebuild__ - rebuild task, completely rebuilds the project. Use if having issues with debugging symbols being loaded for your algorithms.
-- __Clean__ - deletes out all project build files
+- __Clean__ - deletes all project build files
 - __Test__ - runs the unit tests (requires building first)
 
 **Note:** VS Code will prompt you to install the recommended extensions (C#, C# Dev Kit, Python) when you first open the workspace. You can also install them manually or via the `extensions.json` file.
@@ -160,6 +160,6 @@ _Figure 2: Python Debugger Messages_
 <h1>Common Issues</h1>
 Here we will cover some common issues with setting this up. This section will expand as we get user feedback!
 
-- The "project file cannot be loaded" and "nuget packages not found" errors occurs when the project files are open by another process in the host. Closing all applications and/or restarting the computer solve the issue.
+- The "project file cannot be loaded" and "nuget packages not found" errors occur when the project files are opened by another process in the host. Closing all applications and/or restarting the computer solves the issue.
 - Autocomplete and reference finding with omnisharp can sometimes be buggy, if this occurs use the command palette to restart omnisharp. (Ctrl+Shift+P "OmniSharp: Restart OmniSharp")
 - Any error messages about building in VSCode that point to comments in JSON. Either select **ignore** or follow steps described [here](https://stackoverflow.com/questions/47834825/in-vs-code-disable-error-comments-are-not-permitted-in-json) to remove the errors entirely.

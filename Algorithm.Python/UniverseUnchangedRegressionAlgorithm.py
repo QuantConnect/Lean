@@ -14,14 +14,14 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Regression algorithm used to test a fine and coarse selection methods returning Universe.UNCHANGED
+### Regression algorithm used to test fine and coarse selection methods returning Universe.UNCHANGED
 ### </summary>
 class UniverseUnchangedRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self):
         self.universe_settings.resolution = Resolution.DAILY
 
-        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
         # Commented so regression algorithm is more sensitive
         #self.settings.minimum_order_margin_portfolio_percentage = 0.005
         self.set_start_date(2014,3,25)
@@ -48,7 +48,7 @@ class UniverseUnchangedRegressionAlgorithm(QCAlgorithm):
             sorted_by_pe_ratio = sorted(fine, key=lambda x: x.valuation_ratios.pe_ratio, reverse=True)
             return [ x.symbol for x in sorted_by_pe_ratio[:self.number_of_symbols_fine] ]
 
-        # the second selection will return unchanged, in the following fine selection will be skipped
+        # the second selection will return unchanged, the following fine selection will be skipped
         return Universe.UNCHANGED
 
     # assert security changes, throw if called more than once

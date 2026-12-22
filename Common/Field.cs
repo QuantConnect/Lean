@@ -198,7 +198,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Gets a selector that selectors the Volume value
+        /// Gets a selector that selects the Volume value
         /// </summary>
         public static Func<IBaseData, decimal> Volume
         {

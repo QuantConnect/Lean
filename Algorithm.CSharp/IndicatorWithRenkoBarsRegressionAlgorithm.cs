@@ -23,7 +23,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm to assert we can update indicators that inherit from <see cref="IndicatorBase"/> with RenkoBar's
+    /// Regression algorithm to assert we can update indicators that inherit from <see cref="IndicatorBase"/> with RenkoBars
     /// </summary>
     public class IndicatorWithRenkoBarsRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

@@ -69,7 +69,7 @@ class ComboOrdersFillModelAlgorithm(QCAlgorithm):
 
 
 class CustomPartialFillModel(FillModel):
-    '''Implements a custom fill model that inherit from FillModel. Overrides combo_market_fill, combo_limit_fill and combo_leg_limit_fill
+    '''Implements a custom fill model that inherits from FillModel. Overrides combo_market_fill, combo_limit_fill and combo_leg_limit_fill
        methods to test FillModelPythonWrapper works as expected'''
 
     def __init__(self) -> None:

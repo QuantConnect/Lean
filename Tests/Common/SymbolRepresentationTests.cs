@@ -97,7 +97,7 @@ namespace QuantConnect.Tests.Common
         [Test]
         public void ParseFuturesTickers()
         {
-            // ticker contains two digits year of expiration, no day expiration
+            // ticker contains two digit year of expiration, no day expiration
             var result = SymbolRepresentation.ParseFutureTicker("EX20");
             Assert.AreEqual(result.Underlying, "E");
             Assert.AreEqual(result.ExpirationDay, 1);
@@ -111,7 +111,7 @@ namespace QuantConnect.Tests.Common
             Assert.AreEqual(result.ExpirationYearShort, 1);
             Assert.AreEqual(result.ExpirationMonth, 12); // December
 
-            // ticker contains two digits year of expiration, with day expiration
+            // ticker contains two digit year of expiration, with day expiration
             result = SymbolRepresentation.ParseFutureTicker("ED01X20");
             Assert.AreEqual(result.Underlying, "ED");
             Assert.AreEqual(result.ExpirationDay, 1);
@@ -132,7 +132,7 @@ namespace QuantConnect.Tests.Common
             const string ticker = @"ED";
             var result = SymbolRepresentation.GenerateFutureTicker(ticker, new DateTime(2016, 12, 12));
 
-            // ticker contains two digits year of expiration
+            // ticker contains two digit year of expiration
             Assert.AreEqual(result, "ED12Z16");
 
             // ticker contains one digit year of expiration
@@ -295,7 +295,7 @@ namespace QuantConnect.Tests.Common
         public void GenerateFutureSymbolFromTickerUnknownYear(string ticker)
         {
             var result = SymbolRepresentation.ParseFutureSymbol(ticker);
-            // When the future year is not provided, we have an ambiguous case (1923 or 2023) and default 2000
+            // When the future year is not provided, we have an ambiguous case (1923 or 2023) and default to 2000
             Assert.AreEqual(new DateTime(2023, 12, 15), result.ID.Date.Date);
         }
 

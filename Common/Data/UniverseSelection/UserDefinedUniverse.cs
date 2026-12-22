@@ -27,7 +27,7 @@ namespace QuantConnect.Data.UniverseSelection
     /// Represents the universe defined by the user's algorithm. This is
     /// the default universe where manually added securities live by
     /// market/security type. They can also be manually generated and
-    /// can be configured to fire on certain interval and will always
+    /// can be configured to fire on a certain interval and will always
     /// return the internal list of symbols.
     /// </summary>
     public class UserDefinedUniverse : Universe, INotifyCollectionChanged, ITimeTriggeredUniverse
@@ -70,7 +70,7 @@ namespace QuantConnect.Data.UniverseSelection
             _interval = interval;
             _symbols = symbols.ToHashSet();
             UniverseSettings = universeSettings;
-            // the selector Func will be the union of the provided symbols and the added symbols or subscriptions data configurations
+            // the selector Func will be the union of the provided symbols and the added symbols or subscription data configurations
             _selector = time => {
                 lock(_lock)
                 {
@@ -123,7 +123,7 @@ namespace QuantConnect.Data.UniverseSelection
             var added = false;
             lock (_lock)
             {
-                // let's not call the event having the lock if we don't need too
+                // let's not call the event having the lock if we don't need to
                 added = _symbols.Add(symbol);
             }
 
@@ -145,7 +145,7 @@ namespace QuantConnect.Data.UniverseSelection
             var added = false;
             lock (_lock)
             {
-                // let's not call the event having the lock if we don't need too
+                // let's not call the event having the lock if we don't need to
                 added = _subscriptionDataConfigs.Add(subscriptionDataConfig);
                 // re-adding a configuration pending removal keeps its existing data subscription
                 if (added && ContainsMember(subscriptionDataConfig.Symbol) && !_pendingRemovedConfigs.Remove(subscriptionDataConfig))

@@ -34,7 +34,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// The returned value for the confirmation bar is equal to 1 + the bullish hikkake result or -1 - the bearish hikkake result
     /// Note: if confirmation and a new hikkake come at the same bar, only the new hikkake is reported(the new hikkake
     /// overwrites the confirmation of the old hikkake);
-    /// The user should consider that modified hikkake is a reversal pattern, while hikkake could be both a reversal
+    /// The user should consider that modified hikkake is a reversal pattern, while hikkake could be either a reversal
     /// or a continuation pattern, so bullish(bearish) modified hikkake is significant when appearing in a downtrend(uptrend)
     /// </remarks>
     public class HikkakeModified : CandlestickPattern
@@ -102,7 +102,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
                          ||
                          // (bear) 4th: higher high and higher low
                          (input.High > window[1].High && input.Low > window[1].Low &&
-                          // (bull) 2nd: close near the top
+                          // (bear) 2nd: close near the top
                           window[2].Close >= window[2].High - GetCandleAverage(CandleSettingType.Near, _nearPeriodTotal, window[2])
                              )
                             )
@@ -147,7 +147,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
                  ||
                  // (bear) 4th: higher high and higher low
                  (input.High > window[1].High && input.Low > window[1].Low &&
-                  // (bull) 2nd: close near the top
+                  // (bear) 2nd: close near the top
                   window[2].Close >= window[2].High - GetCandleAverage(CandleSettingType.Near, _nearPeriodTotal, window[2])
                      )
                     )

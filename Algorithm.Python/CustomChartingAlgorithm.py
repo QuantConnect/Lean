@@ -75,7 +75,7 @@ class CustomChartingAlgorithm(QCAlgorithm):
             self.plot("Average Cross", "FastMA", self.fast_ma)
             self.plot("Average Cross", "SlowMA", self.slow_ma)
 
-        # On the 5th days when not invested buy:
+        # On the 5th day when not invested buy:
         if not self.portfolio.invested and self.time.day % 13 == 0:
         	self.order("SPY", (int)(self.portfolio.margin_remaining / self.last_price))
         	self.plot("Trade Plot", "Buy", self.last_price)

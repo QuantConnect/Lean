@@ -101,7 +101,7 @@ namespace QuantConnect.Securities.Positions
 
             foreach (var security in _securities.Values)
             {
-                // if any security already present let's wire the holdings change event
+                // if any security is already present let's wire the holdings change event
                 security.Holdings.QuantityChanged += HoldingsOnQuantityChanged;
             }
 
@@ -163,7 +163,7 @@ namespace QuantConnect.Securities.Positions
         {
             var newPositions = orders.Select(order => order.CreatePositions(_securities)).SelectMany(x => x).ToList();
 
-            // We send new and current positions to try resolve any strategy being executed by multiple orders
+            // We send new and current positions to try to resolve any strategy being executed by multiple orders
             // else the PositionGroup we will get out here will just be the default in those cases
             if (!_resolver.TryGroup(newPositions, Groups, out group))
             {

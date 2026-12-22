@@ -64,7 +64,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Alphas
             Algorithm.SetStartDate(2013, 10, 08);
             Algorithm.SetUniverseSelection(new ManualUniverseSelectionModel());
 
-            // Create a EmaCrossAlphaModel for the test
+            // Create an EmaCrossAlphaModel for the test
             var model = new TestEmaCrossAlphaModel();
 
             // Set the alpha model

@@ -74,7 +74,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Determines the position groups that would be evaluated for grouping of the specified
+        /// Determines the position groups that would be evaluated for grouping if the specified
         /// positions were passed into the <see cref="IPositionGroupResolver.Resolve"/> method.
         /// </summary>
         /// <remarks>

@@ -27,7 +27,7 @@ using QuantConnect.Data;
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Provides access to a security's data via it's type. This implementation supports dynamic access
+    /// Provides access to a security's data via its type. This implementation supports dynamic access
     /// by type name.
     /// </summary>
     public class DynamicSecurityData : IDynamicMetaObjectProvider
@@ -167,7 +167,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Get all implementation that covers both Python and C#
+        /// Get all implementations that cover both Python and C#
         /// </summary>
         private dynamic GetAllImpl(Type type)
         {

@@ -23,7 +23,7 @@ using QuantConnect.Securities.Option;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Example demonstrating how to access to options history for a given underlying equity security.
+    /// Example demonstrating how to access options history for a given underlying equity security.
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="options" />
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
     {
         public override void Initialize()
         {
-            // this test opens position in the first day of trading, lives through stock split (7 for 1), and closes adjusted position on the second day
+            // this test opens position on the first day of trading, lives through stock split (7 for 1), and closes adjusted position on the second day
             SetStartDate(2015, 12, 24);
             SetEndDate(2015, 12, 24);
             SetCash(1000000);

@@ -3,7 +3,7 @@
 
 QuantConnect hosts options data provided by [AlgoSeek](https://algoseek.com/). The data contains *quotes*, *trades*, and *open interest* data. You can explore options data on our website at https://www.quantconnect.com/data/tree/option/
 
-The data are stored as compressed ZIP files, each containing multiple CSV entries, varying on the option style, e.g. call/put, strike price, and expiration date. 
+The data are stored as compressed ZIP files, each containing multiple CSV entries, varying by the option style, e.g. call/put, strike price, and expiration date. 
 
 Options data can be used with the following Resolutions:
 

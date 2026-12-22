@@ -45,7 +45,7 @@ class TensorFlowNeuralNetworkAlgorithm(QCAlgorithm):
         # Daily historical data is used to train the machine learning model
         history = self.history(self.symbols, self.lookback + 1, Resolution.DAILY)
         
-        # model: use prices_x to fit prices_y; key: symbol; value: according price
+        # model: use prices_x to fit prices_y; key: symbol; value: corresponding price
         self.prices_x, self.prices_y = {}, {}
         
         # key: symbol; values: prices for sell or buy 
@@ -54,7 +54,7 @@ class TensorFlowNeuralNetworkAlgorithm(QCAlgorithm):
         for symbol in self.symbols:
             if not history.empty:
                 # Daily historical data is used to train the machine learning model 
-                # use open prices to predict the next days'
+                # use open prices to predict the next day's
                 self.prices_x[symbol] = list(history.loc[symbol.value]['open'][:-1])
                 self.prices_y[symbol] = list(history.loc[symbol.value]['open'][1:])
         

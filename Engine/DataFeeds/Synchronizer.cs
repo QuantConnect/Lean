@@ -124,7 +124,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 if (timeSlice.IsTimePulse && Algorithm.UtcTime == timeSlice.Time)
                 {
                     previousWasTimePulse = timeSlice.IsTimePulse;
-                    // skip time pulse when algorithms already at that time
+                    // skip time pulse when algorithm's already at that time
                     continue;
                 }
 
@@ -144,7 +144,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 }
                 else
                 {
-                    // if the slice has data lets retry just once more... this could happen
+                    // if the slice has data let's retry just once more... this could happen
                     // with subscriptions added after initialize using algorithm.AddSecurity() API,
                     // where the subscription start time is the current time loop (but should just happen once)
                     if (!timeSlice.Slice.HasData || retried)

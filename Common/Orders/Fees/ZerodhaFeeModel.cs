@@ -56,7 +56,7 @@ namespace QuantConnect.Orders.Fees
         protected override decimal StampChargesMultiplier => 0.00003M;
 
         /// <summary>
-        /// Checks if Stamp Charges is calculated from order valur or turnover
+        /// Checks if Stamp Charges are calculated from order value or turnover
         /// </summary>
         protected override bool IsStampChargesFromOrderValue => true;
     }

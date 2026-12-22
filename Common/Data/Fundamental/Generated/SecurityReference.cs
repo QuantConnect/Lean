@@ -38,7 +38,7 @@ namespace QuantConnect.Data.Fundamental
         public string SecuritySymbol => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.SecurityReference_SecuritySymbol);
 
         /// <summary>
-        /// The Id representing the stock exchange that the particular share class is trading. See separate reference document for Exchange Mappings.
+        /// The Id representing the stock exchange that the particular share class is trading on. See separate reference document for Exchange Mappings.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 1002
@@ -130,7 +130,7 @@ namespace QuantConnect.Data.Fundamental
         public bool IsPrimaryShare => FundamentalService.Get<bool>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.SecurityReference_IsPrimaryShare);
 
         /// <summary>
-        /// Shareholder election plan to re-invest cash dividend into additional shares.
+        /// Shareholder election plan to re-invest cash dividends into additional shares.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 1016
@@ -157,7 +157,7 @@ namespace QuantConnect.Data.Fundamental
         public string InvestmentId => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.SecurityReference_InvestmentId);
 
         /// <summary>
-        /// IPO offer price indicates the price at which an issuer sells its shares under an initial public offering (IPO). The offer price is set by issuer and its underwriters.
+        /// IPO offer price indicates the price at which an issuer sells its shares under an initial public offering (IPO). The offer price is set by the issuer and its underwriters.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 1019

@@ -20,7 +20,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
     /// <summary>
     /// When decoding leg predicates, we extract the value we're comparing against
     /// If we're comparing against another leg's value (such as legs[0].Strike), then
-    /// we'll create a OptionStrategyLegPredicateReferenceValue. If we're comparing against a literal/constant value,
+    /// we'll create an OptionStrategyLegPredicateReferenceValue. If we're comparing against a literal/constant value,
     /// then we'll create a ConstantOptionStrategyLegPredicateReferenceValue. These reference values are used to slice
     /// the <see cref="OptionPositionCollection"/> to only include positions matching the
     /// predicate.

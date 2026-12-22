@@ -25,14 +25,14 @@ namespace QuantConnect
     public interface IIsolatorLimitResultProvider
     {
         /// <summary>
-        /// Determines whether or not a custom isolator limit has be reached.
+        /// Determines whether or not a custom isolator limit has been reached.
         /// </summary>
         IsolatorLimitResult IsWithinLimit();
 
         /// <summary>
         /// Requests additional time from the isolator result provider. This is intended
         /// to prevent <see cref="IsWithinLimit"/> from returning an error result.
-        /// This method will throw a <see cref="TimeoutException"/> if there is insufficient
+        /// This method will throw a <see cref="TimeoutException"/> if there are insufficient
         /// resources available to fulfill the specified number of minutes.
         /// </summary>
         /// <param name="minutes">The number of additional minutes to request</param>
@@ -41,7 +41,7 @@ namespace QuantConnect
         /// <summary>
         /// Attempts to request additional time from the isolator result provider. This is intended
         /// to prevent <see cref="IsWithinLimit"/> from returning an error result.
-        /// This method will only return false if there is insufficient resources available to fulfill
+        /// This method will only return false if there are insufficient resources available to fulfill
         /// the specified number of minutes.
         /// </summary>
         /// <param name="minutes">The number of additional minutes to request</param>

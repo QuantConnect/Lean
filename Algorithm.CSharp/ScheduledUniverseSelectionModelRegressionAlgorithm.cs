@@ -34,7 +34,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             UniverseSettings.Resolution = Resolution.Hour;
 
-            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
             // Commented so regression algorithm is more sensitive
             //Settings.MinimumOrderMarginPortfolioPercentage = 0.005m;
 
@@ -84,7 +84,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
         }
 
-        // some days of the week have different behavior the first time -- less securities to remove
+        // some days of the week have different behavior the first time -- fewer securities to remove
         private readonly HashSet<DayOfWeek> _seenDays = new HashSet<DayOfWeek>();
         public override void OnSecuritiesChanged(SecurityChanges changes)
         {

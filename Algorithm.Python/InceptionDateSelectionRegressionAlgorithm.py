@@ -29,7 +29,7 @@ class InceptionDateSelectionRegressionAlgorithm(QCAlgorithm):
 
         # select IBM once a week, empty universe the other days
         self.add_universe_selection(CustomUniverseSelectionModel("my-custom-universe", lambda dt: ["IBM"] if dt.day % 7 == 0 else []))
-        # Adds SPY 5 days after StartDate and keep it in Universe
+        # Adds SPY 5 days after StartDate and keeps it in Universe
         self.add_universe_selection(InceptionDateUniverseSelectionModel("spy-inception", {"SPY": self.start_date + timedelta(5)}))
 
 

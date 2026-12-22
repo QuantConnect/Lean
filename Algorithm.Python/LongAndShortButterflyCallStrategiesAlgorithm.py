@@ -18,7 +18,7 @@ import itertools
 from OptionStrategyFactoryMethodsBaseAlgorithm import *
 
 ### <summary>
-### This algorithm demonstrate how to use OptionStrategies helper class to batch send orders for common strategies.
+### This algorithm demonstrates how to use OptionStrategies helper class to batch send orders for common strategies.
 ### In this case, the algorithm tests the Butterfly Call and Short Butterfly Call strategies.
 ### </summary>
 class LongAndShortButterflyCallStrategiesAlgorithm(OptionStrategyFactoryMethodsBaseAlgorithm):

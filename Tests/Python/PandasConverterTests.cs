@@ -4778,7 +4778,7 @@ $"           2013-10-08 00:02:01     110.0    112.0   105.0    110.0     98.0   
                         data.SetProperty(property, 0m);
                         _propertyNames.Add(property);
                     }
-                    // Returns null at this point where we are only reading the properties names
+                    // Returns null at this point where we are only reading the property names
                     return null;
                 }
 

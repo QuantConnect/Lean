@@ -47,7 +47,7 @@ namespace QuantConnect.Tests.Indicators
                 ema4.Update(new IndicatorDataPoint(DateTime.UtcNow.AddSeconds(i), values[i]));
                 if (i == period - 1)
                 {
-                    // The indicator is ready after the first full period, the first value should be a SMA of the first period
+                    // The indicator is ready after the first full period, the first value should be an SMA of the first period
                     expectedCurrent = values.Take(period).Sum() / period;
                 }
                 if (i >= period)

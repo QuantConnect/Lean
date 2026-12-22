@@ -115,7 +115,7 @@ namespace QuantConnect
         /// Removes the mapping for the specified symbol from the cache
         /// </summary>
         /// <param name="symbol">The symbol whose mappings are to be removed</param>
-        /// <returns>True if the symbol mapping were removed from the cache</returns>
+        /// <returns>True if the symbol mapping was removed from the cache</returns>
         /// <remarks>Just used for testing</remarks>
         public static bool TryRemove(Symbol symbol)
         {
@@ -129,7 +129,7 @@ namespace QuantConnect
         /// Removes the mapping for the specified symbol from the cache
         /// </summary>
         /// <param name="ticker">The ticker whose mappings are to be removed</param>
-        /// <returns>True if the symbol mapping were removed from the cache</returns>
+        /// <returns>True if the symbol mapping was removed from the cache</returns>
         /// <remarks>Just used for testing</remarks>
         public static bool TryRemove(string ticker)
         {
@@ -193,8 +193,8 @@ namespace QuantConnect
         /// Attempts to resolve the ticker to a Symbol via the cache. If not found in the
         /// cache then
         /// </summary>
-        /// <param name="ticker">The ticker to resolver to a symbol</param>
-        /// <param name="symbol">The resolves symbol</param>
+        /// <param name="ticker">The ticker to resolve to a symbol</param>
+        /// <param name="symbol">The resolved symbol</param>
         /// <returns>True if we successfully resolved a symbol, false otherwise</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         private static bool TryGetSymbolCached(string ticker, out Symbol symbol)

@@ -451,7 +451,7 @@ namespace QuantConnect.Securities
             public const string GroupThreeULSDPlattsVsNYHarborULSD = "AA6";
 
             /// <summary>
-            /// Group Three Sub-octane Gasoliine (Platts) vs. RBOB Futures
+            /// Group Three Sub-octane Gasoline (Platts) vs. RBOB Futures
             /// </summary>
             /// <returns>The symbol</returns>
             public const string GroupThreeSuboctaneGasolinePlattsVsRBOB = "AA8";
@@ -619,7 +619,7 @@ namespace QuantConnect.Securities
             public const string WTIFinancial = "CSX";
 
             /// <summary>
-            /// Chicago Ethaanol (Platts) Futures
+            /// Chicago Ethanol (Platts) Futures
             /// </summary>
             /// <returns>The symbol</returns>
             public const string ChicagoEthanolPlatts = "CU";
@@ -924,7 +924,7 @@ namespace QuantConnect.Securities
             public const string GroupThreeULSDPlattsVsNYHarborULSD = "AA6";
 
             /// <summary>
-            /// Group Three Sub-octane Gasoliine (Platts) vs. RBOB Futures
+            /// Group Three Sub-octane Gasoline (Platts) vs. RBOB Futures
             /// </summary>
             /// <returns>The symbol</returns>
             public const string GroupThreeSuboctaneGasolinePlattsVsRBOB = "AA8";
@@ -1092,7 +1092,7 @@ namespace QuantConnect.Securities
             public const string WTIFinancial = "CSX";
 
             /// <summary>
-            /// Chicago Ethaanol (Platts) Futures
+            /// Chicago Ethanol (Platts) Futures
             /// </summary>
             /// <returns>The symbol</returns>
             public const string ChicagoEthanolPlatts = "CU";
@@ -1644,7 +1644,7 @@ namespace QuantConnect.Securities
             public const string DAX50 = "FSDX";
 
             /// <summary>
-            /// Div DAX futureFutures
+            /// Div DAX Futures
             /// </summary>
             public const string DivDAX = "FDIV";
 

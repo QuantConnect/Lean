@@ -41,18 +41,18 @@ namespace QuantConnect.Algorithm.CSharp
 
             return universe.Contracts(contracts =>
             {
-                // These contracts list will already be filtered by the strikes and expirations,
-                // since those filters where applied before this one.
+                // This contracts list will already be filtered by the strikes and expirations,
+                // since those filters were applied before this one.
 
                 return contracts
                     .Where(contract =>
                     {
-                        // Can access the contract data here and do some filtering based on it is needed:
+                        // Can access the contract data here and do some filtering based on it if needed:
                         var greeks = contract.Greeks;
                         var iv = contract.ImpliedVolatility;
                         var openInterest = contract.OpenInterest;
 
-                        // More complex math can be done here for filtering, but will be simple here for demonstration sake:
+                        // More complex math can be done here for filtering, but will be simple here for demonstration's sake:
                         return greeks.Delta > MinDelta && greeks.Delta < MaxDelta &&
                             greeks.Gamma > MinGamma && greeks.Gamma < MaxGamma &&
                             greeks.Vega > MinVega && greeks.Vega < MaxVega &&

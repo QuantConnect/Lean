@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Measures the amount a company is investing in its business relative to EBITDA generated in a given PeriodAsByte.
+    /// Measures the amount a company is investing in its business relative to EBITDA generated in a given period.
     /// </summary>
     public class CapitalExpendituretoEBITDA : MultiPeriodField
     {

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The amount of pension and other (such as medical, dental and life insurance) postretirement benefit costs recognized during the PeriodAsByte.
+    /// The amount of pension and other (such as medical, dental and life insurance) postretirement benefit costs recognized during the period.
     /// </summary>
     public class PensionAndEmployeeBenefitExpenseCashFlowStatement : MultiPeriodField
     {

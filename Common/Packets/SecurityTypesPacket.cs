@@ -20,12 +20,12 @@ using Newtonsoft.Json;
 namespace QuantConnect.Packets
 {
     /// <summary>
-    /// Security types packet contains information on the markets the user data has requested.
+    /// Security types packet contains information on the markets the user has requested.
     /// </summary>
     public class SecurityTypesPacket : Packet
     {
         /// <summary>
-        /// List of Security Type the user has requested (Equity, Forex, Futures etc).
+        /// List of Security Types the user has requested (Equity, Forex, Futures etc).
         /// </summary>
         public List<SecurityType> Types { get; set; } = new List<SecurityType>();
 

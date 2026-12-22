@@ -24,7 +24,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Event provider who will emit <see cref="Dividend"/> events
+    /// Event provider that will emit <see cref="Dividend"/> events
     /// </summary>
     public class DividendEventProvider : ITradableDateEventProvider
     {
@@ -65,7 +65,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         }
 
         /// <summary>
-        /// Check for dividends and returns them
+        /// Checks for dividends and returns them
         /// </summary>
         /// <param name="eventArgs">The new tradable day event arguments</param>
         /// <returns>New Dividend event if any</returns>

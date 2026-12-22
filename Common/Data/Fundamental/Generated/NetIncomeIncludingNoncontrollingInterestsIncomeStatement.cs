@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Net income of the group after the adjustment of all expenses and benefit.
+    /// Net income of the group after the adjustment of all expenses and benefits.
     /// </summary>
     public class NetIncomeIncludingNoncontrollingInterestsIncomeStatement : MultiPeriodField
     {

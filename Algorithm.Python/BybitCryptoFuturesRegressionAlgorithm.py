@@ -20,7 +20,7 @@ from AlgorithmImports import *
 class BybitCryptoFuturesRegressionAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2022, 12, 13)
         self.set_end_date(2022, 12, 13)
@@ -87,7 +87,7 @@ class BybitCryptoFuturesRegressionAlgorithm(QCAlgorithm):
                 margin_used = self.portfolio.total_margin_used - margin_used
                 btc_usdt_holdings = self.btc_usdt.holdings
 
-                # USDT futures value is based on it's price
+                # USDT futures value is based on its price
                 holdings_value_usdt = self.btc_usdt.price * self.btc_usdt.symbol_properties.contract_multiplier * 0.01
 
                 if abs(btc_usdt_holdings.total_sale_volume - holdings_value_usdt) > 1:
@@ -114,7 +114,7 @@ class BybitCryptoFuturesRegressionAlgorithm(QCAlgorithm):
 
             self.sell(self.btc_usdt.symbol, 0.03)
 
-            # USDT futures value is based on it's price
+            # USDT futures value is based on its price
             holdings_value_usdt = self.btc_usdt.price * self.btc_usdt.symbol_properties.contract_multiplier * 0.02
             if abs(self.btc_usdt.holdings.absolute_holdings_cost - holdings_value_usdt) > 1:
                 raise AssertionError(f"Unexpected holdings cost {self.btc_usdt.holdings.holdings_cost}")
@@ -123,7 +123,7 @@ class BybitCryptoFuturesRegressionAlgorithm(QCAlgorithm):
             profit = self.portfolio.total_unrealized_profit
             if (5 - abs(profit)) < 0:
                 raise AssertionError(f"Unexpected TotalUnrealizedProfit {self.portfolio.total_unrealized_profit}")
-            # we barely did any difference on the previous trade
+            # we barely made any difference on the previous trade
             if (5 - abs(self.portfolio.total_profit)) < 0:
                 raise AssertionError(f"Unexpected TotalProfit {self.portfolio.total_profit}")
 

@@ -71,7 +71,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Creates a consolidator to produce a new 'OpenInterest'
         /// </summary>
-        /// <param name="func">Func that defines the start time of a consolidated data</param>
+        /// <param name="func">Func that defines the start time of consolidated data</param>
         public OpenInterestConsolidator(Func<DateTime, CalendarInfo> func)
             : base(func)
         {
@@ -80,7 +80,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Creates a consolidator to produce a new 'OpenInterest'
         /// </summary>
-        /// <param name="pyfuncobj">Python function object that defines the start time of a consolidated data</param>
+        /// <param name="pyfuncobj">Python function object that defines the start time of consolidated data</param>
         public OpenInterestConsolidator(PyObject pyfuncobj)
             : base(pyfuncobj)
         {

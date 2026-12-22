@@ -172,7 +172,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 try
                 {
-                    // call move next each enumerator and invoke the appropriate handlers
+                    // call move next on each enumerator and invoke the appropriate handlers
                     _manualResetEventSlim.Reset();
                     var handled = false;
                     foreach (var kvp in _enumerators)
@@ -254,7 +254,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             /// Initializes a new instance of the <see cref="EnumeratorHandler"/> class
             /// </summary>
             /// <param name="symbol">The symbol to identify this enumerator</param>
-            /// <param name="enumerator">The enumeator this handler handles</param>
+            /// <param name="enumerator">The enumerator this handler handles</param>
             /// <param name="shouldMoveNext">Predicate function used to determine if we should call move next
             /// on the symbol's enumerator</param>
             /// <param name="handleData">Handler for data if HandlesData=true</param>

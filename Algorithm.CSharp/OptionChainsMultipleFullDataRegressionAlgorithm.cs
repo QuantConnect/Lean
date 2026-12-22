@@ -26,7 +26,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm illustrating the usage of the <see cref="QCAlgorithm.OptionChains(IEnumerable{Symbol})"/> method
-    /// to get multiple option chains, which contains additional data besides the symbols, including prices, implied volatility and greeks.
+    /// to get multiple option chains, which contain additional data besides the symbols, including prices, implied volatility and greeks.
     /// It also shows how this data can be used to filter the contracts based on certain criteria.
     /// </summary>
     public class OptionChainsMultipleFullDataRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

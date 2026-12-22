@@ -125,10 +125,10 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     configuration: new SubscriptionDataConfig(request.Configuration, resolution: _algorithm.Settings.WarmupResolution));
                 IEnumerator<BaseData> warmupEnumerator = null;
                 if (warmupRequest.TradableDaysInDataTimeZone.Any()
-                    // since we change the resolution, let's validate it's still valid configuration (example daily equity quotes are not!)
+                    // since we change the resolution, let's validate it's still a valid configuration (example daily equity quotes are not!)
                     && LeanData.IsValidConfiguration(warmupRequest.Configuration.SecurityType, warmupRequest.Configuration.Resolution, warmupRequest.Configuration.TickType))
                 {
-                    // let them overlap a day if possible to avoid data gaps since each request will FFed it's own since they are different resolutions
+                    // let them overlap a day if possible to avoid data gaps since each request will FF its own since they are different resolutions
                     pivotTimeUtc = Time.GetStartTimeForTradeBars(request.Security.Exchange.Hours,
                         _algorithm.StartDate.ConvertTo(_algorithm.TimeZone, request.Security.Exchange.TimeZone),
                         Time.OneDay,
@@ -285,7 +285,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 var fillForwardSpan = _subscriptions.UpdateAndGetFillForwardResolution(request.Configuration);
                 if (fillForwardResolution != null && fillForwardResolution != Resolution.Tick)
                 {
-                    // if we are giving a FFspan we use it instead of the collection based one. This is useful during warmup when the warmup resolution has been set
+                    // if we are given a FFspan we use it instead of the collection based one. This is useful during warmup when the warmup resolution has been set
                     fillForwardSpan = Ref.Create(fillForwardResolution.Value.ToTimeSpan());
                 }
 

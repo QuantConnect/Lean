@@ -23,7 +23,7 @@ namespace QuantConnect.Scheduling
     public class TimeConsumer
     {
         /// <summary>
-        /// True if the consumer already finished it's work and no longer consumes time
+        /// True if the consumer already finished its work and no longer consumes time
         /// </summary>
         public bool Finished { get; set; }
 
@@ -38,8 +38,8 @@ namespace QuantConnect.Scheduling
         public IIsolatorLimitResultProvider IsolatorLimitProvider { get; set; }
 
         /// <summary>
-        /// The next time, base on the <see cref="TimeProvider"/>, that time should be requested
-        /// to be <see cref="IsolatorLimitProvider"/>
+        /// The next time, based on the <see cref="TimeProvider"/>, that time should be requested
+        /// from <see cref="IsolatorLimitProvider"/>
         /// </summary>
         public DateTime? NextTimeRequest { get; set; }
 

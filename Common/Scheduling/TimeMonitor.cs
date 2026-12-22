@@ -92,7 +92,7 @@ namespace QuantConnect.Scheduling
         /// Process the TimeConsumer object in TimeConsumers list
         /// </summary>
         /// <param name="consumer">The TimeConsumer object to be processed</param>
-        /// <remarks>This method is protected because it's overrode by a test class
+        /// <remarks>This method is protected because it's overridden by a test class
         /// in `IsolatorLimitResultProviderTests.cs`</remarks>
         protected virtual void ProcessConsumer(TimeConsumer consumer)
         {
@@ -107,7 +107,7 @@ namespace QuantConnect.Scheduling
                 consumer.NextTimeRequest = consumer.NextTimeRequest.Value.AddMinutes(1);
                 try
                 {
-                    // this will notify the isolator that we've exceed the limits
+                    // this will notify the isolator that we've exceeded the limits
                     consumer.IsolatorLimitProvider.RequestAdditionalTime(minutes: 1);
                 }
                 catch
@@ -136,7 +136,7 @@ namespace QuantConnect.Scheduling
         /// <summary>
         /// Remove all TimeConsumer objects where the `Finished` field is marked as true
         /// </summary>
-        /// <remarks>This method is protected because it's overrode by a test class in 
+        /// <remarks>This method is protected because it's overridden by a test class in 
         /// `IsolatorLimitResultProviderTests.cs`</remarks>
         protected virtual void RemoveAll()
         {

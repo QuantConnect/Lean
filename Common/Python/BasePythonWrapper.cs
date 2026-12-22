@@ -145,7 +145,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Gets the Python instances method with the specified name and caches it
+        /// Gets the Python instance's method with the specified name and caches it
         /// </summary>
         /// <param name="methodName">The name of the method</param>
         /// <param name="pythonOnly">Whether to only return python methods</param>
@@ -166,7 +166,7 @@ namespace QuantConnect.Python
         /// </summary>
         /// <param name="methodName">The name of the method</param>
         /// <param name="args">The arguments to call the method with</param>
-        /// <returns>The returned valued converted to the given type</returns>
+        /// <returns>The returned value converted to the given type</returns>
         public T InvokeMethod<T>(string methodName, params object[] args)
         {
             var method = GetMethod(methodName);
@@ -200,7 +200,7 @@ namespace QuantConnect.Python
         /// </summary>
         /// <param name="methodName">The name of the method</param>
         /// <param name="args">The arguments to call the method with</param>
-        /// <returns>The returned valued converted to the given type</returns>
+        /// <returns>The returned value converted to the given type</returns>
         public IEnumerable<T> InvokeMethodAndEnumerate<T>(string methodName, params object[] args)
         {
             var method = GetMethod(methodName);
@@ -212,7 +212,7 @@ namespace QuantConnect.Python
         /// </summary>
         /// <param name="methodName">The name of the method</param>
         /// <param name="args">The arguments to call the method with</param>
-        /// <returns>The returned valued converted to the given type</returns>
+        /// <returns>The returned value converted to the given type</returns>
         public Dictionary<TKey, TValue> InvokeMethodAndGetDictionary<TKey, TValue>(string methodName, params object[] args)
         {
             var method = GetMethod(methodName);
@@ -224,9 +224,9 @@ namespace QuantConnect.Python
         /// </summary>
         /// <param name="methodName">The name of the method</param>
         /// <param name="outParametersTypes">The types of the out parameters</param>
-        /// <param name="outParameters">The out parameters values</param>
+        /// <param name="outParameters">The out parameters' values</param>
         /// <param name="args">The arguments to call the method with</param>
-        /// <returns>The returned valued converted to the given type</returns>
+        /// <returns>The returned value converted to the given type</returns>
         public T InvokeMethodWithOutParameters<T>(string methodName, Type[] outParametersTypes, out object[] outParameters, params object[] args)
         {
             var method = GetMethod(methodName);
@@ -393,7 +393,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Set of helper methods to invoke Python methods with runtime checks for return values and out parameter's conversions.
+        /// Set of helper methods to invoke Python methods with runtime checks for return values and out parameters' conversions.
         /// </summary>
         public class PythonRuntimeChecker
         {
@@ -438,7 +438,7 @@ namespace QuantConnect.Python
                 if (result.TryConvert(out dict))
                 {
                     // this is required if the python implementation is actually returning a C# dict, not common,
-                    // but could happen if its actually calling a base C# implementation
+                    // but could happen if it's actually calling a base C# implementation
                     return dict;
                 }
 
@@ -495,7 +495,7 @@ namespace QuantConnect.Python
                 using var result = method.Invoke(args);
 
                 // Since pythonnet does not support out parameters, the methods return
-                // a tuple where the out parameter come after the other returned values
+                // a tuple where the out parameters come after the other returned values
                 if (!PyTuple.IsTupleType(result))
                 {
                     throw new ArgumentException(

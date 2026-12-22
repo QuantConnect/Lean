@@ -72,7 +72,7 @@ def should_ignore(line: str, prev_line_ignored: bool) -> bool:
         'Too many arguments for "update" of "IndicatorBase"',
         'Signature of "update" incompatible with supertype "IndicatorBase"',
         'Signature of "update" incompatible with supertype "QuantConnect.Indicators.IndicatorBase"',
-        # This methods take an indicator and consolidator which might be instances of custom
+        # This method takes an indicator and consolidator which might be instances of custom
         # indicator/consolidator Python classes that don't inherit from PythonIndicator or IDataConsolidator
         'No overload variant of "register_indicator" of "QCAlgorithm" matches argument types',
         'No overload variant of "warm_up_indicator" of "QCAlgorithm" matches argument types'
@@ -82,12 +82,12 @@ def should_ignore(line: str, prev_line_ignored: bool) -> bool:
         ('None' in line and '[func-returns-value]' not in line):
         return True
 
-    # Ignore accessing specific order types properties
+    # Ignore accessing specific order types' properties
     order_attributes_match = re.search(r'error: "Order" has no attribute "([^"]+)"', line)
     if order_attributes_match and order_attributes_match.group(1) in specific_order_attributes:
         return True
 
-    # Ignore accessing specific properties of common data types derived from IBaseData, like Tick, TradeBar and QoteBar
+    # Ignore accessing specific properties of common data types derived from IBaseData, like Tick, TradeBar and QuoteBar
     base_data_attributes_match = re.search(r'error: "IBaseData" has no attribute "([^"]+)"', line)
     if base_data_attributes_match and base_data_attributes_match.group(1) in specific_ibase_data_attributes:
         return True

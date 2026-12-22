@@ -82,7 +82,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // Assert our volume matches what we expect
                 if (_expectedAdjustedVolume.MoveNext() && _expectedAdjustedVolume.Current != aaplData.Volume)
                 {
-                    // Our values don't match lets try and give a reason why
+                    // Our values don't match let's try and give a reason why
                     var dayFactor = _factorFile.GetPriceScale(aaplData.Time, DataNormalizationMode.SplitAdjusted);
                     var probableAdjustedVolume = aaplData.Volume / dayFactor;
 
@@ -106,7 +106,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // Assert our askSize matches what we expect
                 if (_expectedAdjustedAskSize.MoveNext() && _expectedAdjustedAskSize.Current != aaplQuoteData.LastAskSize)
                 {
-                    // Our values don't match lets try and give a reason why
+                    // Our values don't match let's try and give a reason why
                     var dayFactor = _factorFile.GetPriceScale(aaplQuoteData.Time, DataNormalizationMode.SplitAdjusted);
                     var probableAdjustedAskSize = aaplQuoteData.LastAskSize / dayFactor;
 
@@ -125,7 +125,7 @@ namespace QuantConnect.Algorithm.CSharp
                 // Assert our bidSize matches what we expect
                 if (_expectedAdjustedBidSize.MoveNext() && _expectedAdjustedBidSize.Current != aaplQuoteData.LastBidSize)
                 {
-                    // Our values don't match lets try and give a reason why
+                    // Our values don't match let's try and give a reason why
                     var dayFactor = _factorFile.GetPriceScale(aaplQuoteData.Time, DataNormalizationMode.SplitAdjusted);
                     var probableAdjustedBidSize = aaplQuoteData.LastBidSize / dayFactor;
 

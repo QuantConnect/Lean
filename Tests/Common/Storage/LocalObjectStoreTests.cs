@@ -1570,7 +1570,7 @@ namespace QuantConnect.Tests.Common.Storage
 
             using (var store = new TestLocalObjectStore())
             {
-                // Check that the dir still exists, it had files so it shouldn't have deleted
+                // Check that the dir still exists, it had files so it shouldn't have been deleted
                 Assert.IsTrue(Directory.Exists("./LocalObjectStoreTests"));
                 store.Initialize(0, 0, "", new Controls());
 

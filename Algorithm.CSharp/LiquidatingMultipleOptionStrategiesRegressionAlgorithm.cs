@@ -32,7 +32,7 @@ namespace QuantConnect.Algorithm.CSharp
     ///
     /// The algorithm works in two steps:
     ///     1. Buy a bull call and a bear put spread.
-    ///     2. Liquidate both spreads bough in step 1.
+    ///     2. Liquidate both spreads bought in step 1.
     ///        - The issue was on this step, the algorithm failed with the following error when attempting to liquidate the first spread:
     ///            Unable to create group for orders: [5,6]
     /// </summary>

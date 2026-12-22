@@ -136,8 +136,8 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <param name="time">The reference time, the open returned will be the first open after the specified time if there are multiple market open segments</param>
         /// <param name="extendedMarketHours">True to include extended market hours, false for regular market hours</param>
-        /// <param name="previousDayLastSegment">The previous days last segment. This is used when the potential next market open is the first segment of the day
-        /// so we need to check that segment is not part of previous day last segment. If null, it means there were no segments on the last day</param>
+        /// <param name="previousDayLastSegment">The previous day's last segment. This is used when the potential next market open is the first segment of the day
+        /// so we need to check that segment is not part of the previous day's last segment. If null, it means there were no segments on the last day</param>
         /// <returns>The market's opening time of day</returns>
         public TimeSpan? GetMarketOpen(TimeSpan time, bool extendedMarketHours, TimeSpan? previousDayLastSegment = null)
         {
@@ -182,7 +182,7 @@ namespace QuantConnect.Securities
         /// <param name="time">The reference time, the close returned will be the first close after the specified time if there are multiple market open segments</param>
         /// <param name="extendedMarketHours">True to include extended market hours, false for regular market hours</param>
         /// <param name="nextDaySegmentStart">Next day first segment start. This is used when the potential next market close is
-        /// the last segment of the day so we need to check that segment is not continued on next day first segment.
+        /// the last segment of the day so we need to check that segment is not continued on the next day's first segment.
         /// If null, it means there are no segments on the next day</param>
         /// <returns>The market's closing time of day</returns>
         public TimeSpan? GetMarketClose(TimeSpan time, bool extendedMarketHours, TimeSpan? nextDaySegmentStart = null)
@@ -197,7 +197,7 @@ namespace QuantConnect.Securities
         /// <param name="extendedMarketHours">True to include extended market hours, false for regular market hours</param>
         /// <param name="lastClose">True if the last available close of the date should be returned, else the first will be used</param>
         /// <param name="nextDaySegmentStart">Next day first segment start. This is used when the potential next market close is
-        /// the last segment of the day so we need to check that segment is not continued on next day first segment.
+        /// the last segment of the day so we need to check that segment is not continued on the next day's first segment.
         /// If null, it means there are no segments on the next day</param>
         /// <returns>The market's closing time of day</returns>
         public TimeSpan? GetMarketClose(TimeSpan time, bool extendedMarketHours, bool lastClose, TimeSpan? nextDaySegmentStart = null)
@@ -371,7 +371,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <param name="previousSegmentEnd">Previous segment end time before the current segment</param>
         /// <param name="nextSegmentStart">The next segment start time</param>
-        /// <param name="prevSegmentIsFromPrevDay">Indicated whether the previous segment is from the previous day or not
+        /// <param name="prevSegmentIsFromPrevDay">Indicates whether the previous segment is from the previous day or not
         /// (then it is from the same day as the next segment). Defaults to true</param>
         /// <returns>True if indeed the given segment is part of the last segment. False otherwise</returns>
         public static bool IsContinuousMarketOpen(TimeSpan? previousSegmentEnd, TimeSpan? nextSegmentStart, bool prevSegmentIsFromPrevDay = true)

@@ -170,7 +170,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
                 return new PortfolioTarget(x.Key, quantity);
             });
 
-            // Do no include SPY in the insights
+            // Do not include SPY in the insights
             insights = _algorithm.Securities.Keys.Where(x => x.Value != "SPY")
                 .Select(x => GetInsight(x, direction, _algorithm.UtcTime)).ToArray();
 
@@ -286,7 +286,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
                 return new PortfolioTarget(x.Key, quantity);
             });
 
-            // Do no include SPY in the insights
+            // Do not include SPY in the insights
             insights = _algorithm.Securities.Keys.Where(x => x.Value != "SPY")
                 .Select(x => GetInsight(x, direction, _algorithm.UtcTime)).ToArray();
 
@@ -303,7 +303,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
         {
             SetPortfolioConstruction(language, _algorithm);
 
-            // create two insights whose confidences sums up to 2
+            // create two insights whose confidences sum up to 2
             var insights = new[]
             {
                 GetInsight(Symbols.SPY, InsightDirection.Down, _algorithm.UtcTime, confidence:1),

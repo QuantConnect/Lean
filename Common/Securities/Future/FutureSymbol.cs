@@ -34,7 +34,7 @@ namespace QuantConnect.Securities.Future
 
             try
             {
-                // Use our FutureExpiryFunctions to determine standard contracts dates.
+                // Use our FutureExpiryFunctions to determine standard contracts' dates.
                 var expiryFunction = FuturesExpiryFunctions.FuturesExpiryFunction(symbol);
                 var contractMonth = FuturesExpiryUtilityFunctions.GetFutureContractMonth(symbol);
 

@@ -37,7 +37,7 @@ namespace QuantConnect.Securities.Option
         /// Creates a new instance
         /// </summary>
         /// <param name="requiredInTheMoneyPercent">The percent in the money the option has to be to trigger the option assignment</param>
-        /// <param name="priorExpiration">For <see cref="OptionStyle.American"/>, the time span prior to expiration were we will try to evaluate option assignment</param>
+        /// <param name="priorExpiration">For <see cref="OptionStyle.American"/>, the time span prior to expiration where we will try to evaluate option assignment</param>
         public DefaultOptionAssignmentModel(decimal requiredInTheMoneyPercent = 0.05m, TimeSpan? priorExpiration = null)
         {
             _priorExpiration = priorExpiration ?? new TimeSpan(4, 0, 0, 0);

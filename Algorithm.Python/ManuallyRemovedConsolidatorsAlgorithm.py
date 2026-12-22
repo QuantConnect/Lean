@@ -87,7 +87,7 @@ class CustomQuoteBarConsolidator(PythonConsolidator):
     def update(self, data):
         '''Updates this consolidator with the specified data'''
 
-        #If we don't have bar yet, create one
+        #If we don't have a bar yet, create one
         if self.working_data is None:
             self.working_data = QuoteBar(data.time,data.symbol,data.bid,data.last_bid_size,
                 data.ask,data.last_ask_size,self.period)

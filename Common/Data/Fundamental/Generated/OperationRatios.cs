@@ -459,7 +459,7 @@ namespace QuantConnect.Data.Fundamental
         private GrossMargin5YrAvg _grossMargin5YrAvg;
 
         /// <summary>
-        /// This is the simple average of the company's Annual Post Tax Margin over the last 5 years. Post tax margin is Post tax divided by total revenue for the same period.
+        /// This is the simple average of the company's Annual Post Tax Margin over the last 5 years. Post tax margin is Post tax income divided by total revenue for the same period.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 12021
@@ -469,7 +469,7 @@ namespace QuantConnect.Data.Fundamental
         private PostTaxMargin5YrAvg _postTaxMargin5YrAvg;
 
         /// <summary>
-        /// This is the simple average of the company's Annual Pre Tax Margin over the last 5 years. Pre tax margin is Pre tax divided by total revenue for the same period.
+        /// This is the simple average of the company's Annual Pre Tax Margin over the last 5 years. Pre tax margin is Pre tax income divided by total revenue for the same period.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 12022
@@ -499,7 +499,7 @@ namespace QuantConnect.Data.Fundamental
         private ROE5YrAvg _rOE5YrAvg;
 
         /// <summary>
-        /// This is the simple average of the company's ROA over the last 5 years. Return on asset is calculated by dividing a company's annual earnings by its average total assets.
+        /// This is the simple average of the company's ROA over the last 5 years. Return on assets is calculated by dividing a company's annual earnings by its average total assets.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 12025
@@ -551,7 +551,7 @@ namespace QuantConnect.Data.Fundamental
         private CashRatio _cashRatio;
 
         /// <summary>
-        /// Represents the percentage of a company's total assets is in cash.
+        /// Represents the percentage of a company's total assets that is in cash.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 12030
@@ -571,7 +571,7 @@ namespace QuantConnect.Data.Fundamental
         private CapitalExpendituretoEBITDA _capitalExpendituretoEBITDA;
 
         /// <summary>
-        /// Indicates the percentage of a company's operating cash flow is free to be invested in its business after capital expenditures.
+        /// Indicates the percentage of a company's operating cash flow that is free to be invested in its business after capital expenditures.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 12032
@@ -751,7 +751,7 @@ namespace QuantConnect.Data.Fundamental
         private NormalizedReturnOnAsset _normalizedReturnOnAsset;
 
         /// <summary>
-        /// This ratio represents the value of company's total assets relative to its total equity. This can be used to measure a company's financial leverage and is often referred to as the Financial Leverage Ratio. This is calculated using Total Assets divided by Total Equity.
+        /// This ratio represents the value of a company's total assets relative to its total equity. This can be used to measure a company's financial leverage and is often referred to as the Financial Leverage Ratio. This is calculated using Total Assets divided by Total Equity.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQ3K3
@@ -811,7 +811,7 @@ namespace QuantConnect.Data.Fundamental
         private LongTermDebtToAssetsRatio _longTermDebtToAssetsRatio;
 
         /// <summary>
-        /// This ratio represents the value of a company's interest expense relative to the sum of it's Total Debt and Total Equity. This can be used to measure cost of borrowing in proportion to all capital invested in the company. This is calculated using Interest expenses divided by Invested Capital.
+        /// This ratio represents the value of a company's interest expense relative to the sum of its Total Debt and Total Equity. This can be used to measure cost of borrowing in proportion to all capital invested in the company. This is calculated using Interest expenses divided by Invested Capital.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQYEI
@@ -991,7 +991,7 @@ namespace QuantConnect.Data.Fundamental
         private DegreeOfOperatingLeverage _degreeOfOperatingLeverage;
 
         /// <summary>
-        /// This ratio represents the value of a company's free cash flow relative to its total assets. This can be used to measure a company's ability to transfer each dollar worth of assets into cash. This is calculated using the Free Cash Flow (TTM) divided by Average Total Assets.
+        /// This ratio represents the value of a company's free cash flow relative to its total assets. This can be used to measure a company's ability to transfer each dollar's worth of assets into cash. This is calculated using the Free Cash Flow (TTM) divided by Average Total Assets.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQV5G
@@ -1031,7 +1031,7 @@ namespace QuantConnect.Data.Fundamental
         private NetDebtToEBITDARatio _netDebtToEBITDARatio;
 
         /// <summary>
-        /// This ratio represents the value of a company's free cash flow relative to its total equity. This can be used to measure the amount of cash available for distribution for each dollar worth of equity. This is calculated using the Free Cash Flow (TTM) divided by Average Total Equity.
+        /// This ratio represents the value of a company's free cash flow relative to its total equity. This can be used to measure the amount of cash available for distribution for each dollar's worth of equity. This is calculated using the Free Cash Flow (TTM) divided by Average Total Equity.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQ1JN

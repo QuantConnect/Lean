@@ -41,7 +41,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         private readonly DataQueueHandlerSubscriptionManager _subscriptionManager;
 
         /// <summary>
-        /// Gets the subscriptions configurations currently being managed by the queue handler
+        /// Gets the subscription configurations currently being managed by the queue handler
         /// </summary>
         public List<SubscriptionDataConfig> SubscriptionDataConfigs
         {
@@ -49,7 +49,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Gets the subscriptions Symbols currently being managed by the queue handler
+        /// Gets the subscription Symbols currently being managed by the queue handler
         /// </summary>
         public List<Symbol> Subscriptions => _subscriptionManager.GetSubscribedSymbols().ToList();
 
@@ -62,7 +62,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         /// <summary>
         /// Initializes a new instance of the <see cref="FuncDataQueueHandler"/> class
         /// </summary>
-        /// <param name="getNextTicksFunction">The functional implementation to get ticks function</param>
+        /// <param name="getNextTicksFunction">The functional implementation for the get ticks function</param>
         /// <param name="timeProvider">The time provider to use</param>
         public FuncDataQueueHandler(Func<FuncDataQueueHandler, IEnumerable<BaseData>> getNextTicksFunction, ITimeProvider timeProvider, IAlgorithmSettings algorithmSettings)
         {

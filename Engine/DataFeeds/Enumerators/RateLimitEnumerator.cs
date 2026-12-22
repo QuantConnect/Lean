@@ -56,7 +56,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         /// <exception cref="T:System.InvalidOperationException">The collection was modified after the enumerator was created. </exception><filterpriority>2</filterpriority>
         public bool MoveNext()
         {
-            // determine time since last successful call, do this on units of the minimum time
+            // determine time since last successful call, do this in units of the minimum time
             // this will give us nice round emit times
             var currentTime = _timeProvider.GetUtcNow().RoundDown(_minimumTimeBetweenCalls);
             var timeBetweenCalls = currentTime - _lastCallTime;

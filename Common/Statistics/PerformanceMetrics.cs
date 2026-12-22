@@ -21,7 +21,7 @@ namespace QuantConnect.Statistics
     public static class PerformanceMetrics
     {
         /// <summary>
-        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationshio (beta) with the benchmark returns.
+        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationship (beta) with the benchmark returns.
         /// </summary>
         public const string Alpha = "Alpha";
 

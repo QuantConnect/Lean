@@ -30,7 +30,7 @@ namespace QuantConnect.Tests.Common
         [TestCase(typeof(string), null, typeof(decimal), 0)]
         public void ConvertInvariant(Type sourceType, string sourceString, Type conversionType, object expected)
         {
-            // we can't put a decimal in the attribute, so this ensure the runtime types are correct
+            // we can't put a decimal in the attribute, so this ensures the runtime types are correct
             expected = Convert.ChangeType(expected, conversionType, CultureInfo.InvariantCulture);
             Assert.IsInstanceOf(conversionType, expected);
 
@@ -106,7 +106,7 @@ namespace QuantConnect.Tests.Common
             var format = "-20:P2";
             var expected = string.Format(CultureInfo.InvariantCulture, "{0,-20:P2}", value);
 
-            // the usage of the InvariantCulture add a space between the number of the percent sign
+            // the usage of the InvariantCulture adds a space between the number and the percent sign
             Assert.AreEqual("567.80 %            ", expected);
 
             var actual = value.ToStringInvariant(format);

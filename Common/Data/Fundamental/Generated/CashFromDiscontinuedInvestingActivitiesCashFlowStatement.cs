@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The net cash inflow (outflow) from discontinued investing activities over the designated time PeriodAsByte.
+    /// The net cash inflow (outflow) from discontinued investing activities over the designated time period.
     /// </summary>
     public class CashFromDiscontinuedInvestingActivitiesCashFlowStatement : MultiPeriodField
     {

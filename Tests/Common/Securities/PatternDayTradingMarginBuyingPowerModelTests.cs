@@ -133,7 +133,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual((double)expected, (double)model.GetInitialMarginRequiredForOrder(
                 new InitialMarginRequiredForOrderParameters(new IdentityCurrencyConverter(Currencies.USD), security, order)).Value, 1e-3);
 
-            // Market is Closed on Monday, Feb, 15th 2016 at Noon (US President Day)
+            // Market is Closed on Monday, Feb, 15th 2016 at Noon (US Presidents' Day)
             security = CreateSecurity(model.SecurityModel, NoonHoliday);
             order = new MarketOrder(security.Symbol, 100, security.LocalTime);
 
@@ -167,7 +167,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual((double)expected, (double)model.GetInitialMarginRequiredForOrder(
                 new InitialMarginRequiredForOrderParameters(new IdentityCurrencyConverter(Currencies.USD), security, order)).Value, 1e-3);
 
-            // Market is Closed on Monday, Feb, 15th 2016 at Noon (US President Day)
+            // Market is Closed on Monday, Feb, 15th 2016 at Noon (US Presidents' Day)
             security = CreateSecurity(model.SecurityModel, NoonHoliday);
             order = new MarketOrder(security.Symbol, 100, security.LocalTime);
 
