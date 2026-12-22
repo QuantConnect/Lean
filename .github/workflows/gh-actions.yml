@@ -22,7 +22,7 @@ jobs:
           QC_GIT_TOKEN: ${{ secrets.QC_GIT_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Ensures we fetch all history
 

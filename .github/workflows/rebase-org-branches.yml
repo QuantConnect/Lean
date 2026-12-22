@@ -12,7 +12,7 @@ jobs:
         image: quantconnect/lean:foundation
         options: --cpus 12 --memory 12g
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
