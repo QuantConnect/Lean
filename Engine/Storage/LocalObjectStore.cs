@@ -264,6 +264,11 @@ namespace QuantConnect.Lean.Engine.Storage
                 throw new InvalidOperationException($"LocalObjectStore.ContainsKey(): {NoReadPermissionsError}");
             }
 
+            if (HasParentComponent(path))
+            {
+                return false;
+            }
+
             path = NormalizePath(path);
             if (_storage.ContainsKey(path))
             {
@@ -448,6 +453,11 @@ namespace QuantConnect.Lean.Engine.Storage
             if (!Controls.StorageAccess.Delete)
             {
                 throw new InvalidOperationException($"LocalObjectStore.Delete(): {NoDeletePermissionsError}");
+            }
+
+            if (HasParentComponent(path))
+            {
+                return false;
             }
 
             path = NormalizePath(path);
@@ -664,6 +674,14 @@ namespace QuantConnect.Lean.Engine.Storage
                 return path;
             }
             return path.TrimStart('.').TrimStart('/', '\\').Replace('\\', '/');
+        }
+
+        /// <summary>
+        /// Whether the key has a '..' component, with either separator: such keys aren't supported, wherever they resolve
+        /// </summary>
+        private static bool HasParentComponent(string path)
+        {
+            return path.Split('/', '\\').Contains("..");
         }
 
         private bool TryCreateObjectStoreEntry(string filePath, string path, out ObjectStoreEntry objectStoreEntry)
