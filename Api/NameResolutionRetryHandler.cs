@@ -24,7 +24,7 @@ namespace QuantConnect.Api
     /// <summary>
     /// Retries once a request which failed to resolve the host name. It was never sent, so it's safe for any request
     /// </summary>
-    public class NameResolutionRetryHandler : DelegatingHandler
+    internal class NameResolutionRetryHandler : DelegatingHandler
     {
         /// <summary>
         /// Creates a new instance
