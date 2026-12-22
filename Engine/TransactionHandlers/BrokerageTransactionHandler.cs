@@ -76,6 +76,8 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         private const int MaxCashSyncAttempts = 5;
         private int _failedCashSyncAttempts;
 
+        private readonly OrderLatencyTracker _orderLatencyTracker = new();
+
         /// <summary>
         /// Runs order requests on worker threads that pull from a single shared queue, keeping each order's
         /// requests in order while growing the pool on demand as the threads get saturated.
@@ -746,6 +748,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             }
 
             _signalExport.Flush(CurrentTimeUtc);
+            _orderLatencyTracker.Report(CurrentTimeUtc);
 
             // check if the brokerage should perform cash sync now
             if (!_algorithm.IsWarmingUp && _brokerage.ShouldPerformCashSync(CurrentTimeUtc))
@@ -838,6 +841,8 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             // Dispose drains the queued requests (CompleteAdding) and waits for the threads before stopping;
             // past its deadline the requests still queued are invalidated instead of processed
             _threadPool.DisposeSafely();
+            // report what's left without waiting for its minute to be over
+            _orderLatencyTracker.Report(DateTime.MaxValue);
         }
 
         /// <summary>
@@ -992,7 +997,14 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
             var error = string.Empty;
             try
             {
-                orderPlaced = orders.All(o => _brokerage.PlaceOrder(o));
+                orderPlaced = orders.All(o =>
+                {
+                    if (_algorithm.LiveMode)
+                    {
+                        _orderLatencyTracker.OnOrderPlaced(o, CurrentTimeUtc);
+                    }
+                    return _brokerage.PlaceOrder(o);
+                });
             }
             catch (Exception err)
             {
@@ -1269,6 +1281,12 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
 
         private void HandleOrderEvents(List<OrderEvent> orderEvents)
         {
+            if (_algorithm.LiveMode)
+            {
+                // before taking the lock, which a slow OnOrderEvent can hold
+                _orderLatencyTracker.OnOrderEvents(orderEvents, CurrentTimeUtc);
+            }
+
             lock (_lockHandleOrderEvent)
             {
                 // Get orders and tickets
