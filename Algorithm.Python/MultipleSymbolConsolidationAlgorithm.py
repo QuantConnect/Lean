@@ -107,7 +107,7 @@ class SymbolData(object):
         # The period used when populating the Bars rolling window
         self.bar_period = bar_period
         # A rolling window of data, data needs to be pumped into Bars by using Bars.update( trade_bar ) and can be accessed like:
-        # my_symbol_data.bars[0] - first most recent piece of data
+        # my_symbol_data.bars[0] - most recent piece of data
         # my_symbol_data.bars[5] - the sixth most recent piece of data (zero based indexing)
         self.bars = RollingWindow(window_size)
         # The simple moving average indicator for our symbol

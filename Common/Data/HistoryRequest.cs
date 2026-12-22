@@ -169,7 +169,7 @@ namespace QuantConnect.Data
         /// Initializes a new instance of the <see cref="HistoryRequest"/> class with new Symbol, StartTimeUtc, EndTimeUtc
         /// </summary>
         /// <param name="request">Represents a request for historical data</param>
-        /// <param name="newStartTimeUtc">The end time for this request</param>
+        /// <param name="newStartTimeUtc">The start time for this request</param>
         /// <param name="newEndTimeUtc">The end time for this request</param>
         public HistoryRequest(HistoryRequest request, Symbol newSymbol, DateTime newStartTimeUtc, DateTime newEndTimeUtc)
             : this (newStartTimeUtc, newEndTimeUtc, request.DataType, newSymbol, request.Resolution, request.ExchangeHours, request.DataTimeZone, request.FillForwardResolution,
