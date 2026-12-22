@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// It represents carrying amount of long-lived asset under construction that includes construction costs to date on capital projects. Assets constructed, but not completed.
+    /// It represents the carrying amount of a long-lived asset under construction that includes construction costs to date on capital projects. Assets constructed, but not completed.
     /// </summary>
     public class ConstructionInProgressBalanceSheet : MultiPeriodField
     {

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposits.
+    /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposit.
     /// </summary>
     public class DecreaseInInterestBearingDepositsInBankCashFlowStatement : MultiPeriodField
     {

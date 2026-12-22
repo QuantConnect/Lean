@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The amount for the other plant related to the utility industry fix assets.
+    /// The amount for the other plant related to the utility industry fixed assets.
     /// </summary>
     public class CommonUtilityPlantBalanceSheet : MultiPeriodField
     {

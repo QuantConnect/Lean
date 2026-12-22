@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The increase or decrease between periods of the accounts receivables.
+    /// The increase or decrease between periods of the accounts receivable.
     /// </summary>
     public class ChangesInAccountReceivablesCashFlowStatement : MultiPeriodField
     {

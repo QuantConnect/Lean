@@ -155,7 +155,7 @@ namespace QuantConnect.Data.Fundamental
         public double GrowthScore => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.AssetClassification_GrowthScore);
 
         /// <summary>
-        /// A high value score indicates that a stock's price is relatively low, given the anticipated per-sharing earnings, book value, revenues, cash flow, and dividends that the stock provides to investors. A high price relative to these measures indicates that a stock's value orientation is weak, but it does not necessarily mean that the stock is growth-oriented.
+        /// A high value score indicates that a stock's price is relatively low, given the anticipated per-share earnings, book value, revenues, cash flow, and dividends that the stock provides to investors. A high price relative to these measures indicates that a stock's value orientation is weak, but it does not necessarily mean that the stock is growth-oriented.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 3014

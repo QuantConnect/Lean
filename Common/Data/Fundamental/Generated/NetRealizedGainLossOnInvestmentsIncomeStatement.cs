@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Gain or loss realized during the period of time for all kinds of investment securities. In might include trading, available-for-sale, or held-to-maturity securities. This item is usually only available for insurance industry.
+    /// Gain or loss realized during the period of time for all kinds of investment securities. It might include trading, available-for-sale, or held-to-maturity securities. This item is usually only available for insurance industry.
     /// </summary>
     public class NetRealizedGainLossOnInvestmentsIncomeStatement : MultiPeriodField
     {

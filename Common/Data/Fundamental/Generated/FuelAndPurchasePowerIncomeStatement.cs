@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Cost of fuel, purchase power and gas associated with revenue generation. This item is usually only available for utility industry.
+    /// Cost of fuel, purchased power and gas associated with revenue generation. This item is usually only available for utility industry.
     /// </summary>
     public class FuelAndPurchasePowerIncomeStatement : MultiPeriodField
     {

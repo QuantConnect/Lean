@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This is the simple average of the company's Annual Post Tax Margin over the last 5 years. Post tax margin is Post tax divided by total revenue for the same period.
+    /// This is the simple average of the company's Annual Post Tax Margin over the last 5 years. Post tax margin is Post tax income divided by total revenue for the same period.
     /// </summary>
     public class PostTaxMargin5YrAvg : MultiPeriodField
     {

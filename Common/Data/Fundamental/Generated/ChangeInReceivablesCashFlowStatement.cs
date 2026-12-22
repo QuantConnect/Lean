@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The increase or decrease between periods of the receivables. Receivables are amounts due to be paid to the company from clients and other.
+    /// The increase or decrease between periods of the receivables. Receivables are amounts due to be paid to the company from clients and others.
     /// </summary>
     public class ChangeInReceivablesCashFlowStatement : MultiPeriodField
     {

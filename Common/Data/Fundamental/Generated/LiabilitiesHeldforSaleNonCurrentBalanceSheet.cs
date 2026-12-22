@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Liabilities related to an asset classified as held for sale excluding the portion due the next 12 months or operating cycle.
+    /// Liabilities related to an asset classified as held for sale excluding the portion due in the next 12 months or operating cycle.
     /// </summary>
     public class LiabilitiesHeldforSaleNonCurrentBalanceSheet : MultiPeriodField
     {

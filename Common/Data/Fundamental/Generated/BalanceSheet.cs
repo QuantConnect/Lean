@@ -129,7 +129,7 @@ namespace QuantConnect.Data.Fundamental
         private AdditionalPaidInCapitalBalanceSheet _additionalPaidInCapital;
 
         /// <summary>
-        /// A contra account sets aside as an allowance for bad loans (e.g. customer defaults).
+        /// A contra account set aside as an allowance for bad loans (e.g. customer defaults).
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23016
@@ -139,7 +139,7 @@ namespace QuantConnect.Data.Fundamental
         private AllowanceForLoansAndLeaseLossesBalanceSheet _allowanceForLoansAndLeaseLosses;
 
         /// <summary>
-        /// For an unclassified balance sheet, this item represents equity securities categorized neither as held-to-maturity nor trading. Equity securities represent ownership interests or the right to acquire ownership interests in corporations and other legal entities which ownership interest is represented by shares of common or preferred stock (which is not mandatory redeemable or redeemable at the option of the holder), convertible securities, stock rights, or stock warrants. This category includes preferred stocks, available- for-sale and common stock, available-for-sale.
+        /// For an unclassified balance sheet, this item represents equity securities categorized neither as held-to-maturity nor trading. Equity securities represent ownership interests or the right to acquire ownership interests in corporations and other legal entities whose ownership interest is represented by shares of common or preferred stock (which is not mandatorily redeemable or redeemable at the option of the holder), convertible securities, stock rights, or stock warrants. This category includes preferred stocks, available- for-sale and common stock, available-for-sale.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23020
@@ -333,7 +333,7 @@ namespace QuantConnect.Data.Fundamental
         private DeferredPolicyAcquisitionCostsBalanceSheet _deferredPolicyAcquisitionCosts;
 
         /// <summary>
-        /// Represents collections of cash or other assets related to revenue producing activity for which revenue has not yet been recognized. Generally, an entity records deferred revenue when it receives consideration from a customer before achieving certain criteria that must be met for revenue to be recognized in conformity with GAAP. It can be either current or non-current item. Also called unearned revenue.
+        /// Represents collections of cash or other assets related to revenue producing activity for which revenue has not yet been recognized. Generally, an entity records deferred revenue when it receives consideration from a customer before achieving certain criteria that must be met for revenue to be recognized in conformity with GAAP. It can be either a current or non-current item. Also called unearned revenue.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23061
@@ -343,7 +343,7 @@ namespace QuantConnect.Data.Fundamental
         private CurrentDeferredRevenueBalanceSheet _currentDeferredRevenue;
 
         /// <summary>
-        /// The non-current portion of deferred revenue amount as of the balance sheet date. Deferred revenue is a liability related to revenue producing activity for which revenue has not yet been recognized, and is not expected be recognized in the next twelve months.
+        /// The non-current portion of deferred revenue amount as of the balance sheet date. Deferred revenue is a liability related to revenue producing activity for which revenue has not yet been recognized, and is not expected to be recognized in the next twelve months.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23062
@@ -383,7 +383,7 @@ namespace QuantConnect.Data.Fundamental
         private CurrentDeferredTaxesLiabilitiesBalanceSheet _currentDeferredTaxesLiabilities;
 
         /// <summary>
-        /// A result of timing differences between taxable incomes reported on the income statement and taxable income from the company's tax return. Depending on the positioning of deferred income taxes, the field may be either current (within current assets) or non- current (below total current assets). Typically a company will have two deferred income taxes fields.
+        /// A result of timing differences between taxable income reported on the income statement and taxable income from the company's tax return. Depending on the positioning of deferred income taxes, the field may be either current (within current assets) or non- current (below total current assets). Typically a company will have two deferred income taxes fields.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23066
@@ -393,7 +393,7 @@ namespace QuantConnect.Data.Fundamental
         private NonCurrentDeferredTaxesAssetsBalanceSheet _nonCurrentDeferredTaxesAssets;
 
         /// <summary>
-        /// The estimated future tax obligations, which usually arise when different accounting methods are used for financial statements and tax statement It is also an add-back to the cash flow statement. Deferred income taxes include accumulated tax deferrals due to accelerated depreciation and investment credit.
+        /// The estimated future tax obligations, which usually arise when different accounting methods are used for financial statements and tax statements It is also an add-back to the cash flow statement. Deferred income taxes include accumulated tax deferrals due to accelerated depreciation and investment credit.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23067
@@ -435,7 +435,7 @@ namespace QuantConnect.Data.Fundamental
         private FederalFundsSoldAndSecuritiesPurchaseUnderAgreementsToResellBalanceSheet _federalFundsSoldAndSecuritiesPurchaseUnderAgreementsToResell;
 
         /// <summary>
-        /// This asset refers to types of investments that may be contained within the fixed maturity category which securities are having a stated final repayment date. Examples of items within this category may include bonds, including convertibles and bonds with warrants, and redeemable preferred stocks.
+        /// This asset refers to types of investments that may be contained within the fixed maturity category which are securities having a stated final repayment date. Examples of items within this category may include bonds, including convertibles and bonds with warrants, and redeemable preferred stocks.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23089
@@ -475,7 +475,7 @@ namespace QuantConnect.Data.Fundamental
         private GoodwillBalanceSheet _goodwill;
 
         /// <summary>
-        /// Rights or economic benefits, such as patents and goodwill, that is not physical in nature. They are those that are neither physical nor financial in nature, nevertheless, have value to the company. Intangibles are listed net of accumulated amortization.
+        /// Rights or economic benefits, such as patents and goodwill, that are not physical in nature. They are those that are neither physical nor financial in nature, nevertheless, have value to the company. Intangibles are listed net of accumulated amortization.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23098
@@ -525,7 +525,7 @@ namespace QuantConnect.Data.Fundamental
         private IncomeTaxPayableBalanceSheet _incomeTaxPayable;
 
         /// <summary>
-        /// The aggregate of all domestic and foreign deposits in the bank that earns interests.
+        /// The aggregate of all domestic and foreign deposits in the bank that earn interest.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23105
@@ -605,7 +605,7 @@ namespace QuantConnect.Data.Fundamental
         private LongTermDebtAndCapitalLeaseObligationBalanceSheet _longTermDebtAndCapitalLeaseObligation;
 
         /// <summary>
-        /// Often referred to simply as "investments". Long-term investments are to be held for many years and are not intended to be disposed in the near future. This group usually consists of four types of investments.
+        /// Often referred to simply as "investments". Long-term investments are to be held for many years and are not intended to be disposed of in the near future. This group usually consists of four types of investments.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23126
@@ -725,7 +725,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherIntangibleAssetsBalanceSheet _otherIntangibleAssets;
 
         /// <summary>
-        /// The aggregate amount of short term investments, which will be expired within one year that are not specifically classified as Available-for-Sale, Held-to-Maturity, nor Trading investments.
+        /// The aggregate amount of short term investments, which will be expired within one year that are not specifically classified as Available-for-Sale, Held-to-Maturity, or Trading investments.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23163
@@ -735,7 +735,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherShortTermInvestmentsBalanceSheet _otherShortTermInvestments;
 
         /// <summary>
-        /// The sum of all payables owed and expected to be paid within one year or one operating cycle, including accounts payables, taxes payable, dividends payable and all other current payables.
+        /// The sum of all payables owed and expected to be paid within one year or one operating cycle, including accounts payable, taxes payable, dividends payable and all other current payables.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23165
@@ -1075,7 +1075,7 @@ namespace QuantConnect.Data.Fundamental
         private InvestedCapitalBalanceSheet _investedCapital;
 
         /// <summary>
-        /// Payments that will be assigned as expenses with one accounting period, but that are paid in advance and temporarily set up as current assets on the balance sheet.
+        /// Payments that will be assigned as expenses within one accounting period, but that are paid in advance and temporarily set up as current assets on the balance sheet.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23252
@@ -1115,7 +1115,7 @@ namespace QuantConnect.Data.Fundamental
         private TotalLiabilitiesNetMinorityInterestBalanceSheet _totalLiabilitiesNetMinorityInterest;
 
         /// <summary>
-        /// Total obligations, net minority interest, incurred as part of normal operations that is expected to be repaid beyond the following twelve months or one business cycle; excludes minority interest.
+        /// Total obligations, net minority interest, incurred as part of normal operations that are expected to be repaid beyond the following twelve months or one business cycle; excludes minority interest.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23260
@@ -1285,7 +1285,7 @@ namespace QuantConnect.Data.Fundamental
         private CommonStockEquityBalanceSheet _commonStockEquity;
 
         /// <summary>
-        /// It represents carrying amount of long-lived asset under construction that includes construction costs to date on capital projects. Assets constructed, but not completed.
+        /// It represents the carrying amount of a long-lived asset under construction that includes construction costs to date on capital projects. Assets constructed, but not completed.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23282
@@ -1395,7 +1395,7 @@ namespace QuantConnect.Data.Fundamental
         private FederalFundsSoldBalanceSheet _federalFundsSold;
 
         /// <summary>
-        /// Federal Home Loan Bank stock represents an equity interest in a FHLB. It does not have a readily determinable fair value because its ownership is restricted and it lacks a market (liquidity). This item is typically available for the bank industry.
+        /// Federal Home Loan Bank stock represents an equity interest in an FHLB. It does not have a readily determinable fair value because its ownership is restricted and it lacks a market (liquidity). This item is typically available for the bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23297
@@ -1455,7 +1455,7 @@ namespace QuantConnect.Data.Fundamental
         private ForeclosedAssetsBalanceSheet _foreclosedAssets;
 
         /// <summary>
-        /// Changes to accumulated comprehensive income that results from the process of translating subsidiary financial statements and foreign equity investments into functional currency of the reporting company.
+        /// Changes to accumulated comprehensive income that result from the process of translating subsidiary financial statements and foreign equity investments into the functional currency of the reporting company.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23304
@@ -1645,7 +1645,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherCurrentBorrowingsBalanceSheet _otherCurrentBorrowings;
 
         /// <summary>
-        /// Other adjustments to stockholders' equity that is not otherwise classified, including other reserves.
+        /// Other adjustments to stockholders' equity that are not otherwise classified, including other reserves.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23335
@@ -1665,7 +1665,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherInventoriesBalanceSheet _otherInventories;
 
         /// <summary>
-        /// An item represents all the other investments or/and securities that cannot be defined into any category above. This item is typically available for the insurance industry.
+        /// An item that represents all the other investments or/and securities that cannot be defined into any category above. This item is typically available for the insurance industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23338
@@ -1775,7 +1775,7 @@ namespace QuantConnect.Data.Fundamental
         private LongTermProvisionsBalanceSheet _longTermProvisions;
 
         /// <summary>
-        /// Carrying amount as of the balance sheet data of unprocessed items to be consumed in the manufacturing or production process. This item is available for manufacturing and mining industries.
+        /// Carrying amount as of the balance sheet date of unprocessed items to be consumed in the manufacturing or production process. This item is available for manufacturing and mining industries.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23355
@@ -2015,7 +2015,7 @@ namespace QuantConnect.Data.Fundamental
         private TotalDebtBalanceSheet _totalDebt;
 
         /// <summary>
-        /// The amount for the other plant related to the utility industry fix assets.
+        /// The amount for the other plant related to the utility industry fixed assets.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23388
@@ -2045,7 +2045,7 @@ namespace QuantConnect.Data.Fundamental
         private NaturalGasFuelAndOtherBalanceSheet _naturalGasFuelAndOther;
 
         /// <summary>
-        /// Net utility plant might include water production, electric utility plan, natural gas, fuel and other, common utility plant and accumulated depreciation. This item is usually only available for utility industry.
+        /// Net utility plant might include water production, electric utility plant, natural gas, fuel and other, common utility plant and accumulated depreciation. This item is usually only available for utility industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23391
@@ -2055,7 +2055,7 @@ namespace QuantConnect.Data.Fundamental
         private NetUtilityPlantBalanceSheet _netUtilityPlant;
 
         /// <summary>
-        /// The amount for a facility and plant that provides water which might include wells, reservoirs, pumping stations, and control facilities; and waste water systems which includes the waste treatment and disposal facility and equipment. This item is usually only available for utility industry.
+        /// The amount for a facility and plant that provides water which might include wells, reservoirs, pumping stations, and control facilities; and waste water systems which include the waste treatment and disposal facility and equipment. This item is usually only available for utility industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23392
@@ -2165,7 +2165,7 @@ namespace QuantConnect.Data.Fundamental
         private DuetoRelatedPartiesBalanceSheet _duetoRelatedParties;
 
         /// <summary>
-        /// Amounts owed by the company to a non-arm's length entity that has to be repaid within the company's current operating cycle.
+        /// Amounts owed by the company to a non-arm's length entity that have to be repaid within the company's current operating cycle.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23407
@@ -2175,7 +2175,7 @@ namespace QuantConnect.Data.Fundamental
         private DuetoRelatedPartiesCurrentBalanceSheet _duetoRelatedPartiesCurrent;
 
         /// <summary>
-        /// Amounts owed by the company to a non-arm's length entity that has to be repaid after the company's current operating cycle.
+        /// Amounts owed by the company to a non-arm's length entity that have to be repaid after the company's current operating cycle.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23408
@@ -2215,7 +2215,7 @@ namespace QuantConnect.Data.Fundamental
         private InvestmentsinAssociatesatCostBalanceSheet _investmentsinAssociatesatCost;
 
         /// <summary>
-        /// A 50% stake in any company in which remaining 50% belongs to other company.
+        /// A 50% stake in any company in which the remaining 50% belongs to another company.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23413
@@ -2235,7 +2235,7 @@ namespace QuantConnect.Data.Fundamental
         private InvestmentinFinancialAssetsBalanceSheet _investmentinFinancialAssets;
 
         /// <summary>
-        /// Accounts owed to the bank in relation to capital leases. Capital/ finance lease obligation are contractual obligations that arise from obtaining the use of property or equipment via a capital lease contract.
+        /// Accounts owed to the bank in relation to capital leases. Capital/ finance lease obligations are contractual obligations that arise from obtaining the use of property or equipment via a capital lease contract.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23415
@@ -2345,7 +2345,7 @@ namespace QuantConnect.Data.Fundamental
         private LoansandAdvancestoCustomerBalanceSheet _loansandAdvancestoCustomer;
 
         /// <summary>
-        /// Investments backed by the central government, it usually carries less risk than other investments.
+        /// Investments backed by the central government, they usually carry less risk than other investments.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23434
@@ -2407,7 +2407,7 @@ namespace QuantConnect.Data.Fundamental
         private TradingandFinancialLiabilitiesBalanceSheet _tradingandFinancialLiabilities;
 
         /// <summary>
-        /// Any debt financial instrument issued instead of cash loan.
+        /// Any debt financial instrument issued instead of a cash loan.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23440
@@ -2461,7 +2461,7 @@ namespace QuantConnect.Data.Fundamental
         private ClaimsOutstandingBalanceSheet _claimsOutstanding;
 
         /// <summary>
-        /// Liabilities due within the next 12 months related from an asset classified as Held for Sale.
+        /// Liabilities due within the next 12 months related to an asset classified as Held for Sale.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23452
@@ -2471,7 +2471,7 @@ namespace QuantConnect.Data.Fundamental
         private LiabilitiesHeldforSaleCurrentBalanceSheet _liabilitiesHeldforSaleCurrent;
 
         /// <summary>
-        /// Liabilities related to an asset classified as held for sale excluding the portion due the next 12 months or operating cycle.
+        /// Liabilities related to an asset classified as held for sale excluding the portion due in the next 12 months or operating cycle.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23453
@@ -2655,7 +2655,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherLoanAssetsBalanceSheet _otherLoanAssets;
 
         /// <summary>
-        /// Total value collateral assets pledged to the bank that can be sold or used as collateral for other loans.
+        /// Total value of collateral assets pledged to the bank that can be sold or used as collateral for other loans.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23480
@@ -3073,7 +3073,7 @@ namespace QuantConnect.Data.Fundamental
         private DebtDueInYear2BalanceSheet _debtDueInYear2;
 
         /// <summary>
-        /// Debt due within 5 year if the company provide maturity schedule in range e.g. 1-5 years, 2-5 years. Debt due under 5 years according to the debt maturity schedule reported by the company. If a range is reported by the company, the value will be collected under the maximum number of years (eg. 1-5 years, 3-5 years or 5 years will all be collected under this data point.)
+        /// Debt due within 5 years if the company provides a maturity schedule in range e.g. 1-5 years, 2-5 years. Debt due under 5 years according to the debt maturity schedule reported by the company. If a range is reported by the company, the value will be collected under the maximum number of years (eg. 1-5 years, 3-5 years or 5 years will all be collected under this data point.)
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 23549
@@ -3258,7 +3258,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherReceivablesCurrentBalanceSheet _otherReceivablesCurrentBalanceSheet;
 
         /// <summary>
-        /// Cost of tangible assets held by the company under a lease arrangement that cannot be delineated under its respective category in the above. Includes: Net book value if accumulated depreciation is not reported
+        /// Cost of tangible assets held by the company under a lease arrangement that cannot be delineated under their respective categories in the above. Includes: Net book value if accumulated depreciation is not reported
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: EQ1XV

@@ -89,7 +89,7 @@ namespace QuantConnect.Data.Fundamental
         private DepletionIncomeStatement _depletion;
 
         /// <summary>
-        /// The current period non-cash expense recognized on tangible assets used in the normal course of business, by allocating the cost of assets over their useful lives, in the Income Statement. Examples of tangible asset include buildings, production and equipment.
+        /// The current period non-cash expense recognized on tangible assets used in the normal course of business, by allocating the cost of assets over their useful lives, in the Income Statement. Examples of tangible assets include buildings, production and equipment.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20018
@@ -119,7 +119,7 @@ namespace QuantConnect.Data.Fundamental
         private DepreciationAmortizationDepletionIncomeStatement _depreciationAmortizationDepletion;
 
         /// <summary>
-        /// To be classified as discontinued operations, if both of the following conditions are met: 1: The operations and cash flow of the component have been or will be removed from the ongoing operations of the entity as a result of the disposal transaction, and 2: The entity will have no significant continuing involvement in the operations of the component after the disposal transaction. The discontinued operation is reported net of tax. Gains/Loss on Disposal of Discontinued Operations: Any gains or loss recognized on disposal of discontinued operations, which is the difference between the carrying value of the division and its fair value less costs to sell. Provision for Gain/Loss on Disposal: The amount of current expense charged in order to prepare for the disposal of discontinued operations.
+        /// To be classified as discontinued operations, if both of the following conditions are met: 1: The operations and cash flow of the component have been or will be removed from the ongoing operations of the entity as a result of the disposal transaction, and 2: The entity will have no significant continuing involvement in the operations of the component after the disposal transaction. The discontinued operation is reported net of tax. Gains/Loss on Disposal of Discontinued Operations: Any gain or loss recognized on disposal of discontinued operations, which is the difference between the carrying value of the division and its fair value less costs to sell. Provision for Gain/Loss on Disposal: The amount of current expense charged in order to prepare for the disposal of discontinued operations.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20022
@@ -299,7 +299,7 @@ namespace QuantConnect.Data.Fundamental
         private NetInvestmentIncomeIncomeStatement _netInvestmentIncome;
 
         /// <summary>
-        /// All sales, business revenues and income that the company makes from its business operations, net of excise taxes. This applies for all companies and can be used as comparison for all industries. For Normal, Mining, Transportation and Utility templates companies, this is the sum of Operating Revenues, Excise Taxes and Fees. For Bank template companies, this is the sum of Net Interest Income and Non-Interest Income. For Insurance template companies, this is the sum of Premiums, Interest Income, Fees, Investment and Other Income.
+        /// All sales, business revenues and income that the company makes from its business operations, net of excise taxes. This applies for all companies and can be used as comparison for all industries. For Normal, Mining, Transportation and Utility template companies, this is the sum of Operating Revenues, Excise Taxes and Fees. For Bank template companies, this is the sum of Net Interest Income and Non-Interest Income. For Insurance template companies, this is the sum of Premiums, Interest Income, Fees, Investment and Other Income.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20100
@@ -309,7 +309,7 @@ namespace QuantConnect.Data.Fundamental
         private TotalRevenueIncomeStatement _totalRevenue;
 
         /// <summary>
-        /// Any expenses that not related to interest. It includes labor and related expense, occupancy and equipment, commission, professional expense and contract services expenses, selling, general and administrative, research and development depreciation, amortization and depletion, and any other special income/charges.
+        /// Any expenses that are not related to interest. It includes labor and related expense, occupancy and equipment, commission, professional expense and contract services expenses, selling, general and administrative, research and development depreciation, amortization and depletion, and any other special income/charges.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20105
@@ -461,7 +461,7 @@ namespace QuantConnect.Data.Fundamental
         private SellingAndMarketingExpenseIncomeStatement _sellingAndMarketingExpense;
 
         /// <summary>
-        /// The aggregate total costs related to selling a firm's product and services, as well as all other general and administrative expenses. Selling expenses are those directly related to the company's efforts to generate sales (e.g., sales salaries, commissions, advertising, delivery expenses). General and administrative expenses are expenses related to general administration of the company's operation (e.g., officers and office salaries, office supplies, telephone, accounting and legal services, and business licenses and fees).
+        /// The aggregate total costs related to selling a firm's products and services, as well as all other general and administrative expenses. Selling expenses are those directly related to the company's efforts to generate sales (e.g., sales salaries, commissions, advertising, delivery expenses). General and administrative expenses are expenses related to general administration of the company's operation (e.g., officers and office salaries, office supplies, telephone, accounting and legal services, and business licenses and fees).
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20159
@@ -471,7 +471,7 @@ namespace QuantConnect.Data.Fundamental
         private SellingGeneralAndAdministrationIncomeStatement _sellingGeneralAndAdministration;
 
         /// <summary>
-        /// Earnings or losses attributable to occurrences or actions by the firm that is either infrequent or unusual.
+        /// Earnings or losses attributable to occurrences or actions by the firm that are either infrequent or unusual.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20162
@@ -531,7 +531,7 @@ namespace QuantConnect.Data.Fundamental
         private NetIncomeContinuousOperationsNetMinorityInterestIncomeStatement _netIncomeContinuousOperationsNetMinorityInterest;
 
         /// <summary>
-        /// The amount of premiums paid and payable to another insurer as a result of reinsurance arrangements in order to exchange for that company accepting all or part of insurance on a risk or exposure. This item is usually only available for insurance industry.
+        /// The amount of premiums paid and payable to another insurer as a result of reinsurance arrangements in exchange for that company accepting all or part of insurance on a risk or exposure. This item is usually only available for insurance industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20201
@@ -631,7 +631,7 @@ namespace QuantConnect.Data.Fundamental
         private FuelIncomeStatement _fuel;
 
         /// <summary>
-        /// Cost of fuel, purchase power and gas associated with revenue generation. This item is usually only available for utility industry.
+        /// Cost of fuel, purchased power and gas associated with revenue generation. This item is usually only available for utility industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20216
@@ -681,7 +681,7 @@ namespace QuantConnect.Data.Fundamental
         private GrossPremiumsWrittenIncomeStatement _grossPremiumsWritten;
 
         /// <summary>
-        /// Impairments are considered to be permanent, which is a downward revaluation of fixed assets. If the sum of all estimated future cash flows is less than the carrying value of the asset, then the asset would be considered impaired and would have to be written down to its fair value. Once an asset is written down, it may only be written back up under very few circumstances. Usually the company uses the sum of undiscounted future cash flows to determine if the impairment should occur, and uses the sum of discounted future cash flows to make the impairment judgment. The impairment decision emphasizes on capital assets' future profit collection ability.
+        /// Impairments are considered to be permanent, which is a downward revaluation of fixed assets. If the sum of all estimated future cash flows is less than the carrying value of the asset, then the asset would be considered impaired and would have to be written down to its fair value. Once an asset is written down, it may only be written back up under very few circumstances. Usually the company uses the sum of undiscounted future cash flows to determine if the impairment should occur, and uses the sum of discounted future cash flows to make the impairment judgment. The impairment decision emphasizes capital assets' future profit collection ability.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20225
@@ -791,7 +791,7 @@ namespace QuantConnect.Data.Fundamental
         private InterestIncomeFromLoansIncomeStatement _interestIncomeFromLoans;
 
         /// <summary>
-        /// Total interest and fee income generated by loans and lease. This item is usually only available for bank industry.
+        /// Total interest and fee income generated by loans and leases. This item is usually only available for bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20245
@@ -861,7 +861,7 @@ namespace QuantConnect.Data.Fundamental
         private NetPremiumsWrittenIncomeStatement _netPremiumsWritten;
 
         /// <summary>
-        /// Gain or loss realized during the period of time for all kinds of investment securities. In might include trading, available-for-sale, or held-to-maturity securities. This item is usually only available for insurance industry.
+        /// Gain or loss realized during the period of time for all kinds of investment securities. It might include trading, available-for-sale, or held-to-maturity securities. This item is usually only available for insurance industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20258
@@ -881,7 +881,7 @@ namespace QuantConnect.Data.Fundamental
         private OccupancyAndEquipmentIncomeStatement _occupancyAndEquipment;
 
         /// <summary>
-        /// The aggregate amount of operation and maintenance expenses, which is the one important operating expense for the utility industry. It includes any costs related to production and maintenance cost of the property during the revenue generation process. This item is usually only available for mining and utility industries.
+        /// The aggregate amount of operation and maintenance expenses, which is one important operating expense for the utility industry. It includes any costs related to production and maintenance cost of the property during the revenue generation process. This item is usually only available for mining and utility industries.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20262
@@ -891,7 +891,7 @@ namespace QuantConnect.Data.Fundamental
         private OperationAndMaintenanceIncomeStatement _operationAndMaintenance;
 
         /// <summary>
-        /// Represents fees and commissions earned from provide other services. This item is usually only available for bank industry.
+        /// Represents fees and commissions earned from providing other services. This item is usually only available for bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20263
@@ -971,7 +971,7 @@ namespace QuantConnect.Data.Fundamental
         private PolicyholderBenefitsGrossIncomeStatement _policyholderBenefitsGross;
 
         /// <summary>
-        /// Payments made or credits extended to the insured by the company, usually at the end of a policy year results in reducing the net insurance cost to the policyholder. Such dividends may be paid in cash to the insured or applied by the insured as reductions of the premiums due for the next policy year. This item is usually only available for insurance industry.
+        /// Payments made or credits extended to the insured by the company, usually at the end of a policy year resulting in reducing the net insurance cost to the policyholder. Such dividends may be paid in cash to the insured or applied by the insured as reductions of the premiums due for the next policy year. This item is usually only available for insurance industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20275
@@ -1001,7 +1001,7 @@ namespace QuantConnect.Data.Fundamental
         private ProfessionalExpenseAndContractServicesExpenseIncomeStatement _professionalExpenseAndContractServicesExpense;
 
         /// <summary>
-        /// Amount of the current period expense charged against operations, the offset which is generally to the allowance for doubtful accounts for the purpose of reducing receivables, including notes receivable, to an amount that approximates their net realizable value (the amount expected to be collected). The category includes provision for loan losses, provision for any doubtful account receivable, and bad debt expenses. This item is usually not available for bank and insurance industries.
+        /// Amount of the current period expense charged against operations, the offset of which is generally to the allowance for doubtful accounts for the purpose of reducing receivables, including notes receivable, to an amount that approximates their net realizable value (the amount expected to be collected). The category includes provision for loan losses, provision for any doubtful account receivable, and bad debt expenses. This item is usually not available for bank and insurance industries.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20283
@@ -1011,7 +1011,7 @@ namespace QuantConnect.Data.Fundamental
         private ProvisionForDoubtfulAccountsIncomeStatement _provisionForDoubtfulAccounts;
 
         /// <summary>
-        /// Rent fees are the cost of occupying space during the accounting period. Landing fees are a change paid to an airport company for landing at a particular airport. This item is not available for insurance industry.
+        /// Rent fees are the cost of occupying space during the accounting period. Landing fees are a charge paid to an airport company for landing at a particular airport. This item is not available for insurance industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20287
@@ -1055,7 +1055,7 @@ namespace QuantConnect.Data.Fundamental
         private SecuritiesActivitiesIncomeStatement _securitiesActivities;
 
         /// <summary>
-        /// Includes any service charges on following accounts: Demand Deposit; Checking account; Savings account; Deposit in foreign offices; ESCROW accounts; Money Market Certificates &amp; Deposit accounts, CDs (Negotiable Certificates of Deposits); NOW Accounts (Negotiable Order of Withdrawal); IRAs (Individual Retirement Accounts). This item is usually only available for bank industry.
+        /// Includes any service charges on the following accounts: Demand Deposit; Checking account; Savings account; Deposit in foreign offices; ESCROW accounts; Money Market Certificates &amp; Deposit accounts, CDs (Negotiable Certificates of Deposit); NOW Accounts (Negotiable Order of Withdrawal); IRAs (Individual Retirement Accounts). This item is usually only available for bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20295
@@ -1065,7 +1065,7 @@ namespace QuantConnect.Data.Fundamental
         private ServiceChargeOnDepositorAccountsIncomeStatement _serviceChargeOnDepositorAccounts;
 
         /// <summary>
-        /// A broker-dealer or other financial entity may buy and sell securities exclusively for its own account, sometimes referred to as proprietary trading. The profit or loss is measured by the difference between the acquisition cost and the selling price or current market or fair value. The net gain or loss, includes both realized and unrealized, from trading cash instruments, equities and derivative contracts (including commodity contracts) that has been recognized during the accounting period for the broker dealer or other financial entity's own account. This item is typically available for bank industry.
+        /// A broker-dealer or other financial entity may buy and sell securities exclusively for its own account, sometimes referred to as proprietary trading. The profit or loss is measured by the difference between the acquisition cost and the selling price or current market or fair value. The net gain or loss, including both realized and unrealized, from trading cash instruments, equities and derivative contracts (including commodity contracts) that has been recognized during the accounting period for the broker dealer or other financial entity's own account. This item is typically available for bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20298
@@ -1075,7 +1075,7 @@ namespace QuantConnect.Data.Fundamental
         private TradingGainLossIncomeStatement _tradingGainLoss;
 
         /// <summary>
-        /// Bank manages funds on behalf of its customers through the operation of various trust accounts. Any fees earned through managing those funds are called trust fees, which are recognized when earned. This item is typically available for bank industry.
+        /// A bank manages funds on behalf of its customers through the operation of various trust accounts. Any fees earned through managing those funds are called trust fees, which are recognized when earned. This item is typically available for bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20300
@@ -1135,7 +1135,7 @@ namespace QuantConnect.Data.Fundamental
         private NetIncomeFromContinuingAndDiscontinuedOperationIncomeStatement _netIncomeFromContinuingAndDiscontinuedOperation;
 
         /// <summary>
-        /// Occurs if a company has had a net loss from operations on a previous year that can be carried forward to reduce net income for tax purposes.
+        /// Occurs if a company has had a net loss from operations in a previous year that can be carried forward to reduce net income for tax purposes.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20311
@@ -1217,7 +1217,7 @@ namespace QuantConnect.Data.Fundamental
         private GainLossonSaleofAssetsIncomeStatement _gainLossonSaleofAssets;
 
         /// <summary>
-        /// Gain on sale of any loans investment.
+        /// Gain on sale of any loan investment.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20334
@@ -1257,7 +1257,7 @@ namespace QuantConnect.Data.Fundamental
         private EarningsfromEquityInterestNetOfTaxIncomeStatement _earningsfromEquityInterestNetOfTax;
 
         /// <summary>
-        /// Net income of the group after the adjustment of all expenses and benefit.
+        /// Net income of the group after the adjustment of all expenses and benefits.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20346
@@ -1319,7 +1319,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherOperatingIncomeTotalIncomeStatement _otherOperatingIncomeTotal;
 
         /// <summary>
-        /// Total income from the associates and joint venture via investment, accounted for in the Non-Operating section.
+        /// Total income from the associates and joint ventures via investment, accounted for in the Non-Operating section.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20367
@@ -1349,7 +1349,7 @@ namespace QuantConnect.Data.Fundamental
         private GrossDividendPaymentIncomeStatement _grossDividendPayment;
 
         /// <summary>
-        /// Fees and commission income earned by bank and insurance companies on the rendering services.
+        /// Fees and commission income earned by bank and insurance companies on the rendering of services.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20377
@@ -1381,7 +1381,7 @@ namespace QuantConnect.Data.Fundamental
         private NetTradingIncomeIncomeStatement _netTradingIncome;
 
         /// <summary>
-        /// Other costs in incurred in lieu of the employees that cannot be identified by other specific items in the Staff Costs section.
+        /// Other costs incurred in lieu of the employees that cannot be identified by other specific items in the Staff Costs section.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20381
@@ -1435,7 +1435,7 @@ namespace QuantConnect.Data.Fundamental
         private GainLossonDerecognitionofAvailableForSaleFinancialAssetsIncomeStatement _gainLossonDerecognitionofAvailableForSaleFinancialAssets;
 
         /// <summary>
-        /// Negative Goodwill recognized in the Income Statement. Negative Goodwill arises where the net assets at the date of acquisition, fairly valued, falls below the cost of acquisition.
+        /// Negative Goodwill recognized in the Income Statement. Negative Goodwill arises where the net assets at the date of acquisition, fairly valued, fall below the cost of acquisition.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20394
@@ -1457,7 +1457,7 @@ namespace QuantConnect.Data.Fundamental
         private GainsLossesonFinancialInstrumentsDuetoFairValueAdjustmentsinHedgeAccountingTotalIncomeStatement _gainsLossesonFinancialInstrumentsDuetoFairValueAdjustmentsinHedgeAccountingTotal;
 
         /// <summary>
-        /// Impairment or reversal of impairment on financial instrument such as derivative. This is a contra account under Total Revenue in banks.
+        /// Impairment or reversal of impairment on financial instruments such as derivatives. This is a contra account under Total Revenue in banks.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20396
@@ -1595,7 +1595,7 @@ namespace QuantConnect.Data.Fundamental
         private TaxRateForCalcsIncomeStatement _taxRateForCalcs;
 
         /// <summary>
-        /// Tax effect of the usual items
+        /// Tax effect of the unusual items
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20419
@@ -1767,7 +1767,7 @@ namespace QuantConnect.Data.Fundamental
         private DDACostofRevenueIncomeStatement _dDACostofRevenue;
 
         /// <summary>
-        /// The sum of all rent expenses incurred by the company for operating leases during the year, it is a supplemental value which would be reported outside consolidated statements or consolidated statement's footnotes.
+        /// The sum of all rent expenses incurred by the company for operating leases during the year, it is a supplemental value which would be reported outside consolidated statements or consolidated statements' footnotes.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20440
@@ -1797,7 +1797,7 @@ namespace QuantConnect.Data.Fundamental
         private ResearchAndDevelopmentExpensesSupplementalIncomeStatement _researchAndDevelopmentExpensesSupplemental;
 
         /// <summary>
-        /// The current period expense charged against earnings on tangible asset over its useful life. It is a supplemental value which would be reported outside consolidated statements.
+        /// The current period expense charged against earnings on a tangible asset over its useful life. It is a supplemental value which would be reported outside consolidated statements.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20443
@@ -1807,7 +1807,7 @@ namespace QuantConnect.Data.Fundamental
         private DepreciationSupplementalIncomeStatement _depreciationSupplemental;
 
         /// <summary>
-        /// The current period expense charged against earnings on intangible asset over its useful life. It is a supplemental value which would be reported outside consolidated statements.
+        /// The current period expense charged against earnings on an intangible asset over its useful life. It is a supplemental value which would be reported outside consolidated statements.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20444
@@ -1937,7 +1937,7 @@ namespace QuantConnect.Data.Fundamental
         private OperatingExpenseAsReportedIncomeStatement _operatingExpenseAsReported;
 
         /// <summary>
-        /// Earnings adjusted for items that are irregular or unusual in nature, and/or are non-recurring. This can be used to fairly measure a company's profitability. This is as reported by the company, may be the same or not the same as Morningstar's standardized definition.
+        /// Earnings adjusted for items that are irregular or unusual in nature, and/or are non-recurring. This can be used to fairly measure a company's profitability. This is as reported by the company, and may be the same or not the same as Morningstar's standardized definition.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20447
@@ -1947,7 +1947,7 @@ namespace QuantConnect.Data.Fundamental
         private NormalizedIncomeAsReportedIncomeStatement _normalizedIncomeAsReported;
 
         /// <summary>
-        /// EBITDA less Total Unusual Items. This is as reported by the company, may be the same or not the same as Morningstar's standardized definition.
+        /// EBITDA less Total Unusual Items. This is as reported by the company, and may be the same or not the same as Morningstar's standardized definition.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20448
@@ -1957,7 +1957,7 @@ namespace QuantConnect.Data.Fundamental
         private NormalizedEBITDAAsReportedIncomeStatement _normalizedEBITDAAsReported;
 
         /// <summary>
-        /// EBIT less Total Unusual Items. This is as reported by the company, may be the same or not the same as Morningstar's standardized definition.
+        /// EBIT less Total Unusual Items. This is as reported by the company, and may be the same or not the same as Morningstar's standardized definition.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20449
@@ -1967,7 +1967,7 @@ namespace QuantConnect.Data.Fundamental
         private NormalizedEBITAsReportedIncomeStatement _normalizedEBITAsReported;
 
         /// <summary>
-        /// Operating profit adjusted for items that are irregular or unusual in nature, and/or are non-recurring. This can be used to fairly measure a company's profitability. This is as reported by the company, may be the same or not the same as Morningstar's standardized definition.
+        /// Operating profit adjusted for items that are irregular or unusual in nature, and/or are non-recurring. This can be used to fairly measure a company's profitability. This is as reported by the company, and may be the same or not the same as Morningstar's standardized definition.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 20450

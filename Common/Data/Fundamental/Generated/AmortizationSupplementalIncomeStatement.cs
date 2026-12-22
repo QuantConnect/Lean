@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The current period expense charged against earnings on intangible asset over its useful life. It is a supplemental value which would be reported outside consolidated statements.
+    /// The current period expense charged against earnings on an intangible asset over its useful life. It is a supplemental value which would be reported outside consolidated statements.
     /// </summary>
     public class AmortizationSupplementalIncomeStatement : MultiPeriodField
     {

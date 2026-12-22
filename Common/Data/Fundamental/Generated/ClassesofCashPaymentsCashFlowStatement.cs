@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Sum of total cash payment in the direct cash flow.
+    /// Sum of total cash payments in the direct cash flow.
     /// </summary>
     public class ClassesofCashPaymentsCashFlowStatement : MultiPeriodField
     {

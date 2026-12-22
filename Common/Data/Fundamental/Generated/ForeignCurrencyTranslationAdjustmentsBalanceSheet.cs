@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Changes to accumulated comprehensive income that results from the process of translating subsidiary financial statements and foreign equity investments into functional currency of the reporting company.
+    /// Changes to accumulated comprehensive income that result from the process of translating subsidiary financial statements and foreign equity investments into the functional currency of the reporting company.
     /// </summary>
     public class ForeignCurrencyTranslationAdjustmentsBalanceSheet : MultiPeriodField
     {

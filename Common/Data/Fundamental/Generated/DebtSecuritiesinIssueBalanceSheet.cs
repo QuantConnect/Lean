@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Any debt financial instrument issued instead of cash loan.
+    /// Any debt financial instrument issued instead of a cash loan.
     /// </summary>
     public class DebtSecuritiesinIssueBalanceSheet : MultiPeriodField
     {

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Fees and commission income earned by bank and insurance companies on the rendering services.
+    /// Fees and commission income earned by bank and insurance companies on the rendering of services.
     /// </summary>
     public class FeesandCommissionIncomeIncomeStatement : MultiPeriodField
     {

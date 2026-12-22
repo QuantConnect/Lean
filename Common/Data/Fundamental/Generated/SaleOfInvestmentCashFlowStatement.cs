@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Proceeds received from selling all kind of investments, including both long term and short term.
+    /// Proceeds received from selling all kinds of investments, including both long term and short term.
     /// </summary>
     public class SaleOfInvestmentCashFlowStatement : MultiPeriodField
     {

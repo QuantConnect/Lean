@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Amounts owed by the company to a non-arm's length entity that has to be repaid within the company's current operating cycle.
+    /// Amounts owed by the company to a non-arm's length entity that have to be repaid within the company's current operating cycle.
     /// </summary>
     public class DuetoRelatedPartiesCurrentBalanceSheet : MultiPeriodField
     {

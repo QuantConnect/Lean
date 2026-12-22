@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// An item represents all the other investments or/and securities that cannot be defined into any category above. This item is typically available for the insurance industry.
+    /// An item that represents all the other investments or/and securities that cannot be defined into any category above. This item is typically available for the insurance industry.
     /// </summary>
     public class OtherInvestedAssetsBalanceSheet : MultiPeriodField
     {

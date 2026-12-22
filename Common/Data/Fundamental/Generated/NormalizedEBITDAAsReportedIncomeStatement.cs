@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// EBITDA less Total Unusual Items. This is as reported by the company, may be the same or not the same as Morningstar's standardized definition.
+    /// EBITDA less Total Unusual Items. This is as reported by the company, and may be the same or not the same as Morningstar's standardized definition.
     /// </summary>
     public class NormalizedEBITDAAsReportedIncomeStatement : MultiPeriodField
     {
