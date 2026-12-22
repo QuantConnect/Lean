@@ -61,11 +61,33 @@ namespace QuantConnect.Orders.Fees
                 return OrderFee.Zero;
             }
 
-            var quantity = order.AbsoluteQuantity;
-            var tradeValue = quantity * (parameters.FillPrice ?? security.Price);
+            var fee = Math.Max(order.AbsoluteQuantity * _equityFeePerShare, _equityMinimumFee);
+            return new OrderFee(new CashAmount(Math.Min(fee, GetTradeValue(parameters) * _equityMaximumFeeRate), Currencies.USD));
+        }
 
-            var fee = Math.Max(quantity * _equityFeePerShare, _equityMinimumFee);
-            return new OrderFee(new CashAmount(Math.Min(fee, tradeValue * _equityMaximumFeeRate), Currencies.USD));
+        /// <summary>
+        /// Gets the trade value the maximum commission is taken from.
+        /// A filled order is valued at its fill price. Before the fill, a limit or stop limit order is valued
+        /// with its limit price and any other order at the market price.
+        /// </summary>
+        /// <param name="parameters">The parameters including the security and order details.</param>
+        /// <returns>The trade value in USD.</returns>
+        private static decimal GetTradeValue(OrderFeeParameters parameters)
+        {
+            var order = parameters.Order;
+            var security = parameters.Security;
+
+            if (parameters.FillPrice.HasValue)
+            {
+                return order.AbsoluteQuantity * parameters.FillPrice.Value;
+            }
+
+            if (order.Type is OrderType.Limit or OrderType.StopLimit)
+            {
+                return Math.Abs(GetOrderValue(order, security, security.QuoteCurrency.Symbol));
+            }
+
+            return order.AbsoluteQuantity * security.Price;
         }
     }
 }

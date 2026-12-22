@@ -55,6 +55,20 @@ namespace QuantConnect.Tests.Common.Orders.Fees
             Assert.That(fee.Value.Amount, Is.EqualTo(4m));
         }
 
+        [TestCase(OrderType.Limit)]
+        [TestCase(OrderType.StopLimit)]
+        public void GetOrderFeeEquityCapsAtTheLimitPriceOfAnUnfilledOrder(OrderType orderType)
+        {
+            var security = CreateSecurity(SecurityType.Equity, "AAPL", 0.05m);
+            Order order = orderType == OrderType.Limit
+                ? new LimitOrder(security.Symbol, 10000m, 0.04m, DateTime.UtcNow)
+                : new StopLimitOrder(security.Symbol, 10000m, 0.06m, 0.04m, DateTime.UtcNow);
+
+            var fee = _feeModel.GetOrderFee(new OrderFeeParameters(security, order));
+
+            Assert.That(fee.Value.Amount, Is.EqualTo(4m));
+        }
+
         [TestCase(SecurityType.Option, "AAPL")]
         [TestCase(SecurityType.IndexOption, "SPX")]
         public void GetOrderFeeOptionReturnsZero(SecurityType securityType, string ticker)
