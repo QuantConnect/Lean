@@ -23,7 +23,7 @@ jobs:
         volumes:
           - /nas:/Data:ro
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Build
         run: dotnet build --verbosity q /p:Configuration=Release /p:WarningLevel=1 QuantConnect.Lean.sln
@@ -64,7 +64,7 @@ jobs:
 
       - name: Checkout Lean Master
         if: github.event_name == 'pull_request'
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           repository: QuantConnect/Lean
           path: LeanMaster
