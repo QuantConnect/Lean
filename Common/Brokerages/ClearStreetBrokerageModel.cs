@@ -15,6 +15,7 @@
 */
 
 using QuantConnect.Orders;
+using QuantConnect.Orders.Fees;
 using QuantConnect.Orders.TimeInForces;
 using QuantConnect.Securities;
 using System.Collections.Generic;
@@ -44,6 +45,16 @@ namespace QuantConnect.Brokerages
         public ClearStreetBrokerageModel(AccountType accountType = AccountType.Margin)
             : base(accountType)
         {
+        }
+
+        /// <summary>
+        /// Provides the Clear Street fee model
+        /// </summary>
+        /// <param name="security">Security</param>
+        /// <returns>Clear Street fee model</returns>
+        public override IFeeModel GetFeeModel(Security security)
+        {
+            return new ClearStreetFeeModel();
         }
 
         /// <summary>
