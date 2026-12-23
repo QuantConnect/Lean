@@ -139,8 +139,8 @@ namespace QuantConnect.Tests.Common.Util
             Assert.AreEqual(expectedMarketHours, exchangeHours.GetMarketHours(date).ToString());
         }
 
-        // no early close or late open of its own on the market-wide holiday
-        [TestCase(SecurityType.Future, Market.COMEX, "GC", "2020-01-20")]
+        // no early close or late open of its own on the market-wide holiday: gold doesn't trade on Good Friday
+        [TestCase(SecurityType.Future, Market.COMEX, "GC", "2020-04-10")]
         // its own holiday is not overridden by the market-wide early close
         [TestCase(SecurityType.Cfd, Market.Oanda, "HK33HKD", "2018-12-31")]
         public void KeepsHolidaysTheEntryDoesNotTradeOn(SecurityType securityType, string market, string ticker, DateTime date)

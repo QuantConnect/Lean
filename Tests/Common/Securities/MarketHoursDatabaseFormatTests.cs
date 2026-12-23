@@ -45,6 +45,9 @@ namespace QuantConnect.Tests.Common.Securities
         // version 1 is not updated any more: the dates market-hours.json gets from here on are all later than this
         private static readonly DateTime Version1LastUpdate = new DateTime(2026, 12, 5);
 
+        // VX futures trade extended hours only on the US holidays of CFE, which version 1 can't hold, so version 2 alone has them
+        private static readonly SecurityDatabaseKey VxKey = new SecurityDatabaseKey(Market.CFE, "VX", SecurityType.Future);
+
         // the only entry of version 1 that comes before the generic entry of its market, see GetVersion1Hours
         private static readonly SecurityDatabaseKey DaxIndexKey = new SecurityDatabaseKey(Market.EUREX, "DAX", SecurityType.Index);
 
@@ -152,8 +155,8 @@ namespace QuantConnect.Tests.Common.Securities
         /// Version 2 was created from version 1 mechanically, so both have to yield the same hours for every entry and date.
         /// The only entry written by hand is US equities, which differs from the start of its new schedule on. HKFE futures were
         /// corrected in version 2, and only where <see cref="GetVersion1HoursWithCorrections"/> says. The dates version 2
-        /// got later, which version 1 has nothing for, are another difference. And the DAX index has the holidays of the Eurex
-        /// indexes, which version 1 loses.
+        /// got later, which version 1 has nothing for, are another difference. The DAX index has the holidays of the Eurex
+        /// indexes, which version 1 loses. And the VX holiday sessions are in version 2 only, see <see cref="IsVersion2OnlySession"/>.
         /// </summary>
         [Test]
         public void HoursMatchVersion1()
@@ -180,6 +183,10 @@ namespace QuantConnect.Tests.Common.Securities
                 {
                     var expectedHours = ToString(GetVersion1HoursWithCorrections(kvp.Key, expected, date));
                     var actualHours = ToString(actual.ExchangeHours.GetMarketHours(date));
+                    if (IsVersion2OnlySession(kvp.Key, expected, actual.ExchangeHours, date))
+                    {
+                        continue;
+                    }
                     if (expectedHours != actualHours && !IsAddedLater(expected, date) && differences.Count < 20)
                     {
                         differences.Add($"{kvp.Key} {date:yyyy-MM-dd} version 1 [{expectedHours}] version 2 [{actualHours}]");
@@ -223,8 +230,10 @@ namespace QuantConnect.Tests.Common.Securities
                     ? new KeyValuePair<DateTime, TimeSpan>(x.Key, HkfeFuturesEveClose) : x);
 
                 bool IsInVersion1(DateTime date) => !IsAddedLater(expected, date);
-                CollectionAssert.AreEquivalent(expectedHolidays, actual.Holidays.Where(IsInVersion1), $"{kvp.Key} holidays");
-                CollectionAssert.AreEquivalent(expected.BankHolidays, actual.BankHolidays, $"{kvp.Key} bank holidays");
+                // a VX holiday session is a holiday in version 1 and a bank holiday in version 2, as for the other entries that trade on them
+                bool IsVersion2Only(DateTime date) => IsVersion2OnlySession(kvp.Key, expected, actual, date);
+                CollectionAssert.AreEquivalent(expectedHolidays.Where(x => !IsVersion2Only(x)), actual.Holidays.Where(IsInVersion1), $"{kvp.Key} holidays");
+                CollectionAssert.AreEquivalent(expected.BankHolidays, actual.BankHolidays.Where(x => !IsVersion2Only(x)), $"{kvp.Key} bank holidays");
 
                 bool HasEffect(DateTime date) => !holidays.Contains(date) && !expected.MarketHours[date.DayOfWeek].IsClosedAllDay;
                 CollectionAssert.AreEquivalent(expectedEarlyCloses.Where(x => HasEffect(x.Key)),
@@ -315,6 +324,14 @@ namespace QuantConnect.Tests.Common.Securities
         {
             return date > Version1LastUpdate && !version1.Holidays.Contains(date)
                 && !version1.EarlyCloses.ContainsKey(date) && !version1.LateOpens.ContainsKey(date);
+        }
+
+        /// <summary>
+        /// Whether the date is a VX holiday session, which version 2 has and version 1, where it's a holiday, doesn't
+        /// </summary>
+        private static bool IsVersion2OnlySession(SecurityDatabaseKey key, SecurityExchangeHours version1, SecurityExchangeHours current, DateTime date)
+        {
+            return key.Equals(VxKey) && version1.Holidays.Contains(date) && current.BankHolidays.Contains(date) && !current.Holidays.Contains(date);
         }
 
         [Test]

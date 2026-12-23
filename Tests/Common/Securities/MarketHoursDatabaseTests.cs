@@ -265,6 +265,167 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.IsEmpty(failures, string.Join(Environment.NewLine, failures));
         }
 
+        // On a US holiday the grains are closed during the day and reopen in the evening, and the metals and VX trade a
+        // shortened session; the market-wide holiday must not close these roots for the whole day
+        [TestCase("ZS", Market.CBOT, "2014-01-20")]
+        [TestCase("ZS", Market.CBOT, "2016-02-15")]
+        [TestCase("ZS", Market.CBOT, "2022-01-17")]
+        [TestCase("ZS", Market.CBOT, "2024-05-27")]
+        [TestCase("ZW", Market.CBOT, "2022-01-17")]
+        [TestCase("GC", Market.COMEX, "2023-01-16")]
+        [TestCase("GC", Market.COMEX, "2020-05-25")]
+        [TestCase("HG", Market.COMEX, "2023-01-16")]
+        [TestCase("HG", Market.COMEX, "2021-07-05")]
+        [TestCase("PL", Market.NYMEX, "2023-01-16")]
+        [TestCase("PL", Market.NYMEX, "2019-01-21")]
+        [TestCase("VX", Market.CFE, "2023-01-16")]
+        [TestCase("VX", Market.CFE, "2018-01-15")]
+        [TestCase("MGC", Market.COMEX, "2023-01-16")]
+        [TestCase("GC", Market.COMEX, "2007-01-15")]
+        [TestCase("GC", Market.COMEX, "2008-01-21")]
+        [TestCase("SI", Market.COMEX, "2008-01-21")]
+        [TestCase("HG", Market.COMEX, "2008-01-21")]
+        [TestCase("PL", Market.NYMEX, "2008-01-21")]
+        [TestCase("PA", Market.NYMEX, "2008-01-21")]
+        public void FuturesTradeOnUsHolidaySessions(string ticker, string market, string date)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, market);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsTrue(exchangeHours.IsDateOpen(day, true), $"{ticker} {date}");
+        }
+
+        // From 2009 to 2023 the metals closed early on US holidays, at the close of MGC, and reopened at 18:00 New York time
+        [TestCase("GC", Market.COMEX, "2023-01-16", 14, 30)]
+        [TestCase("GC", Market.COMEX, "2020-05-25", 13, 0)]
+        [TestCase("HG", Market.COMEX, "2021-07-05", 13, 0)]
+        [TestCase("PL", Market.NYMEX, "2019-01-21", 13, 0)]
+        public void MetalsCloseEarlyOnUsHolidaysFrom2009(string ticker, string market, string date, int closeHour, int closeMinute)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, market);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+            var close = day.AddHours(closeHour).AddMinutes(closeMinute);
+
+            Assert.IsTrue(exchangeHours.IsOpen(close.AddMinutes(-1), false), $"{ticker} {date} regular before the close");
+            Assert.IsFalse(exchangeHours.IsOpen(close, false), $"{ticker} {date} regular at the close");
+            Assert.IsFalse(exchangeHours.IsOpen(close, true), $"{ticker} {date} extended at the close");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), $"{ticker} {date} 17:30");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(18).AddMinutes(30), true), $"{ticker} {date} 18:30");
+        }
+
+        // Before 2009 the metals traded on US holidays until the 17:15 break and reopened at 18:00 New York time
+        [TestCase("GC", Market.COMEX, "2007-01-15")]
+        [TestCase("GC", Market.COMEX, "2008-01-21")]
+        [TestCase("HG", Market.COMEX, "2008-02-18")]
+        [TestCase("PL", Market.NYMEX, "2008-09-01")]
+        public void MetalsTradeOnUsHolidaysBefore2009(string ticker, string market, string date)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, market);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(12), false), $"{ticker} {date} 12:00");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), $"{ticker} {date} 17:30");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(18).AddMinutes(30), true), $"{ticker} {date} 18:30");
+            // expiration rules still skip the market-wide holiday
+            Assert.IsTrue(exchangeHours.BankHolidays.Contains(day), $"{ticker} {date} bank holiday");
+        }
+
+        // The soybean complex traded the day session and the evening of 2024-01-02, without the overnight session after New Year's Day
+        [TestCase("ZS")]
+        [TestCase("ZL")]
+        [TestCase("ZM")]
+        public void SoybeansTradeTheDayAfterNewYearsDay2024(string ticker)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, Market.CBOT);
+            var day = new DateTime(2024, 1, 2);
+
+            Assert.IsFalse(exchangeHours.Holidays.Contains(day));
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(6), true), "06:00");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(9), false), "09:00");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(13).AddMinutes(30), true), "13:30");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(19).AddMinutes(30), true), "19:30");
+        }
+
+        // On these US holidays CFE trades VX in extended hours only: from the evening before until 10:30 Chicago time, and again
+        // from 17:00 for the next trade date, except on a Friday. There are no regular trading hours that day
+        [TestCase("2018-01-15", true)]
+        [TestCase("2023-11-23", true)]
+        [TestCase("2024-07-04", true)]
+        [TestCase("2025-01-20", true)]
+        [TestCase("2025-11-27", true)]
+        [TestCase("2026-01-19", true)]
+        [TestCase("2020-07-03", false)]
+        [TestCase("2025-07-04", false)]
+        public void VxTradesExtendedHoursOnlyOnUsHolidays(string date, bool reopensInTheEvening)
+        {
+            var exchangeHours = GetFutureExchangeHours("VX", Market.CFE);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(9), false), "09:00 regular");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(9), true), "09:00 extended");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(10).AddMinutes(29), true), "10:29 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(10).AddMinutes(30), true), "10:30 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), false), "17:30 regular");
+            Assert.AreEqual(reopensInTheEvening, exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), "17:30 extended");
+            // expiration rules still skip the market-wide holiday
+            Assert.IsTrue(exchangeHours.BankHolidays.Contains(day));
+        }
+
+        // Before the overnight session started in June 2014, CFE traded VX on US holidays from 02:00 to 10:30 Chicago time only
+        [TestCase("2014-01-20")]
+        [TestCase("2014-02-17")]
+        [TestCase("2014-05-26")]
+        public void VxTradesFromTwoAmOnUsHolidaysBeforeTheOvernightSession(string date)
+        {
+            var exchangeHours = GetFutureExchangeHours("VX", Market.CFE);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(1).AddMinutes(59), true), "01:59 extended");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(2), true), "02:00 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(9), false), "09:00 regular");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(10).AddMinutes(29), true), "10:29 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(10).AddMinutes(30), true), "10:30 extended");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), "17:30 extended");
+        }
+
+        // On Christmas Day and New Year's Day VX only reopens in the evening
+        [TestCase("2017-12-25", 18)]
+        [TestCase("2023-12-25", 18)]
+        [TestCase("2017-01-02", 17)]
+        public void VxReopensInTheEveningOnChristmasAndNewYearsDay(string date, int reopenHour)
+        {
+            var exchangeHours = GetFutureExchangeHours("VX", Market.CFE);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(10), true), "10:00");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(reopenHour).AddMinutes(-1), true), "before the reopening");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(reopenHour).AddMinutes(30), true), "after the reopening");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(reopenHour).AddMinutes(30), false), "regular hours");
+        }
+
+        private static SecurityExchangeHours GetFutureExchangeHours(string ticker, string market)
+        {
+            return MarketHoursDatabase.FromDataFolder()
+                .GetExchangeHours(market, Symbol.Create(ticker, SecurityType.Future, market), SecurityType.Future);
+        }
+
+        // The grains close at 12:05 Chicago time the day after Thanksgiving and on Christmas Eve
+        [TestCase("ZS", "2015-11-27")]
+        [TestCase("ZS", "2018-11-23")]
+        [TestCase("ZS", "2019-12-24")]
+        [TestCase("ZS", "2021-11-26")]
+        [TestCase("ZS", "2024-11-29")]
+        [TestCase("ZW", "2024-11-29")]
+        [TestCase("ZW", "2021-11-26")]
+        public void GrainsCloseEarlyAfterThanksgivingAndOnChristmasEve(string ticker, string date)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, Market.CBOT);
+            var day = Parse.DateTimeExact(date, "yyyy-MM-dd");
+
+            Assert.IsTrue(exchangeHours.EarlyCloses.TryGetValue(day, out var close), $"{ticker} {date} has no early close");
+            Assert.AreEqual(new TimeSpan(12, 5, 0), close, $"{ticker} {date}");
+        }
+
         [TestCase("BIO", Market.CME, true)]
         [TestCase("5YY", Market.CBOT, true)]
         [TestCase("6E", Market.CME, true)]
