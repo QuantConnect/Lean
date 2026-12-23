@@ -27,7 +27,7 @@ namespace QuantConnect.Packets
     /// </summary>
     public class BacktestNodePacket : AlgorithmNodePacket
     {
-        // default random id, static so its one per process
+        // default random id, static so it's one per process
         private static readonly string DefaultId
             = Guid.NewGuid().ToString("N", CultureInfo.InvariantCulture);
 

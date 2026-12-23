@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// All the purchases of business including business acquisitions, investment in subsidiary; investing in affiliated companies, and join venture.
+    /// All the purchases of business including business acquisitions, investment in subsidiary; investing in affiliated companies, and joint ventures.
     /// </summary>
     public class PurchaseOfBusinessCashFlowStatement : MultiPeriodField
     {

@@ -31,7 +31,7 @@ class BaseFrameworkRegressionAlgorithm(QCAlgorithm):
         # Manually add AAPL and AIG when the algorithm starts
         self.set_universe_selection(ManualUniverseSelectionModel(symbols[:2]))
 
-        # At midnight, add all securities every day except on the last data
+        # At midnight, add all securities every day except on the last date
         # With this procedure, the Alpha Model will experience multiple universe changes
         self.add_universe_selection(ScheduledUniverseSelectionModel(
             self.date_rules.every_day(), self.time_rules.midnight,

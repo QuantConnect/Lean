@@ -16,12 +16,12 @@
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting behavior of consolidators while daily strict end time disabled
+    /// Regression algorithm asserting behavior of consolidators while daily strict end time is disabled
     /// </summary>
     public class DailyStrictEndTimeDisabledConsolidatorsRegressionAlgorithm : DailyStrictEndTimeConsolidatorsRegressionAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

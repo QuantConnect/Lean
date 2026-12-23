@@ -23,7 +23,7 @@ class ScheduledUniverseSelectionModelRegressionAlgorithm(QCAlgorithm):
 
         self.universe_settings.resolution = Resolution.HOUR
 
-        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
         # Commented so regression algorithm is more sensitive
         #self.settings.minimum_order_margin_portfolio_percentage = 0.005
 
@@ -40,7 +40,7 @@ class ScheduledUniverseSelectionModelRegressionAlgorithm(QCAlgorithm):
         self.set_alpha(ConstantAlphaModel(InsightType.PRICE, InsightDirection.UP, timedelta(1)))
         self.set_portfolio_construction(EqualWeightingPortfolioConstructionModel())
 
-        # some days of the week have different behavior the first time -- less securities to remove
+        # some days of the week have different behavior the first time -- fewer securities to remove
         self.seen_days = []
 
     def select_symbols(self, dateTime):

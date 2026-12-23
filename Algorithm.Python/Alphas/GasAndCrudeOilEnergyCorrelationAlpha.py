@@ -118,7 +118,7 @@ class PairsAlphaModel(AlphaModel):
                 max_corr = corr
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed
+        '''Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

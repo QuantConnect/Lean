@@ -55,7 +55,7 @@ namespace QuantConnect.Algorithm.CSharp
                 Slow = new ExponentialMovingAverage(300);
             }
 
-            // computes an object score of how much large the fast is than the slow
+            // computes an objective score of how much larger the fast is than the slow
             public decimal ScaledDelta
             {
                 get { return (Fast - Slow)/((Fast + Slow)/2m); }
@@ -69,7 +69,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -83,11 +83,11 @@ namespace QuantConnect.Algorithm.CSharp
             AddUniverse(coarse =>
             {
                 return (from cf in coarse
-                        // grab th SelectionData instance for this symbol
+                        // grab the SelectionData instance for this symbol
                         let avg = _averages.GetOrAdd(cf.Symbol, sym => new SelectionData())
                         // Update returns true when the indicators are ready, so don't accept until they are
                         where avg.Update(cf.EndTime, cf.AdjustedPrice)
-                        // only pick symbols who have their 50 day ema over their 100 day ema
+                        // only pick symbols that have their 50 day ema over their 100 day ema
                         where avg.Fast > avg.Slow*(1 + Tolerance)
                         // prefer symbols with a larger delta by percentage between the two averages
                         orderby avg.ScaledDelta descending
@@ -121,7 +121,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes">Object containing AddedSecurities and RemovedSecurities</param>
         public override void OnSecuritiesChanged(SecurityChanges changes)

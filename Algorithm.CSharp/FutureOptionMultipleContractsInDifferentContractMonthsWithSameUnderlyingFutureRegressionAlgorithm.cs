@@ -22,7 +22,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regression test tests for the loading of futures options contracts with a contract month of 2020-03 can live
+    /// This regression test tests that futures options contracts with a contract month of 2020-03 can live
     /// and be loaded from the same ZIP file that the 2020-04 contract month Future Option contract lives in.
     /// </summary>
     public class FutureOptionMultipleContractsInDifferentContractMonthsWithSameUnderlyingFutureRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

@@ -20,7 +20,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
     /// Interface which will provide an event handler
-    /// who will be fired with each new tradable day
+    /// which will be fired with each new tradable day
     /// </summary>
     public interface ITradableDatesNotifier
     {

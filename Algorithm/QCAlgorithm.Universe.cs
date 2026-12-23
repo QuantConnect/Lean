@@ -74,7 +74,7 @@ namespace QuantConnect.Algorithm
             {
                 if (!_pendingUniverseAdditions && _pendingUserDefinedUniverseSecurityChanges.Count == 0)
                 {
-                    // no point in looping through everything if there's no pending changes
+                    // no point in looping through everything if there are no pending changes
                     return;
                 }
 
@@ -184,7 +184,7 @@ namespace QuantConnect.Algorithm
                 Debug($"Warning: The following securities were set to raw price normalization mode to work with options: " +
                     $"{string.Join(", ", _rawNormalizationWarningSymbols.Take(_rawNormalizationWarningSymbolsMaxCount).Select(x => x.Value))}...");
 
-                // Set our warning list to null to stop emitting these warnings after its done once
+                // Set our warning list to null to stop emitting these warnings after it's done once
                 _rawNormalizationWarningSymbols = null;
             }
         }
@@ -486,7 +486,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Creates a new universe and adds it to the algorithm. This can be used to return a list of string
-        /// symbols retrieved from anywhere and will loads those symbols under the US Equity market.
+        /// symbols retrieved from anywhere and will load those symbols under the US Equity market.
         /// </summary>
         /// <param name="name">A unique name for this universe</param>
         /// <param name="selector">Function delegate that accepts a DateTime and returns a collection of string symbols</param>
@@ -498,7 +498,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Creates a new universe and adds it to the algorithm. This can be used to return a list of string
-        /// symbols retrieved from anywhere and will loads those symbols under the US Equity market.
+        /// symbols retrieved from anywhere and will load those symbols under the US Equity market.
         /// </summary>
         /// <param name="name">A unique name for this universe</param>
         /// <param name="resolution">The resolution this universe should be triggered on</param>
@@ -564,7 +564,7 @@ namespace QuantConnect.Algorithm
         /// Creates a new universe selection model and adds it to the algorithm. This universe selection model will chain to the security
         /// changes of a given <see cref="Universe"/> selection output and create a new <see cref="OptionChainUniverse"/> for each of them
         /// </summary>
-        /// <param name="universe">The universe we want to chain an option universe selection model too</param>
+        /// <param name="universe">The universe we want to chain an option universe selection model to</param>
         /// <param name="optionFilter">The option filter universe to use</param>
         [DocumentationAttribute(Universes)]
         public void AddUniverseOptions(Universe universe, Func<OptionFilterUniverse, OptionFilterUniverse> optionFilter)

@@ -15,7 +15,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-###  This algorithm sends a list of portfolio targets to vBsase API
+###  This algorithm sends a list of portfolio targets to vBase API
 ### </summary>
 class VBaseSignalExportDemonstrationAlgorithm(QCAlgorithm):
 

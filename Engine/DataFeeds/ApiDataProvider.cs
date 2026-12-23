@@ -118,9 +118,9 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
         /// <summary>
         /// Retrieves data to be used in an algorithm.
-        /// If file does not exist, an attempt is made to download them from the api
+        /// If file does not exist, an attempt is made to download it from the api
         /// </summary>
-        /// <param name="key">File path representing where the data requested</param>
+        /// <param name="key">File path representing the data requested</param>
         /// <returns>A <see cref="Stream"/> of the data requested</returns>
         public override Stream Fetch(string key)
         {
@@ -162,7 +162,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 return false;
             }
 
-            // Some security types can't be downloaded, lets attempt to extract that information
+            // Some security types can't be downloaded, let's attempt to extract that information
             if (LeanData.TryParseSecurityType(filePath, out SecurityType securityType, out var market) &&
                 _unsupportedSecurityType.Contains(securityType) &&
                 // We do support universe data for some security types (options and futures)
@@ -223,7 +223,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Attempt to download data using the Api for and return a FileStream of that data.
+        /// Attempt to download data using the Api and return a FileStream of that data.
         /// </summary>
         /// <param name="filePath">The path to store the file</param>
         /// <returns>A FileStream of the data</returns>
@@ -257,7 +257,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Helper method to determine if this file path if for a universe file
+        /// Helper method to determine if this file path is for a universe file
         /// </summary>
         private static bool IsUniverseData(SecurityType securityType, string filepath)
         {

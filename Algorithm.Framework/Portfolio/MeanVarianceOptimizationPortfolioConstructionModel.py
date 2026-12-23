@@ -88,11 +88,11 @@ class MeanVarianceOptimizationPortfolioConstructionModel(PortfolioConstructionMo
 
         symbols = [insight.symbol for insight in active_insights]
 
-        # Create a dictionary keyed by the symbols in the insights with an pandas.series as value to create a data frame
+        # Create a dictionary keyed by the symbols in the insights with a pandas.series as value to create a data frame
         returns = { str(symbol.id) : data.return_ for symbol, data in self.symbol_data_by_symbol.items() if symbol in symbols }
         returns = pd.DataFrame(returns)
 
-        # The portfolio optimizer finds the optional weights for the given data
+        # The portfolio optimizer finds the optimal weights for the given data
         weights = self.optimizer.optimize(returns)
         weights = pd.Series(weights, index = returns.columns)
 
@@ -108,7 +108,7 @@ class MeanVarianceOptimizationPortfolioConstructionModel(PortfolioConstructionMo
         return targets
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed
+        '''Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

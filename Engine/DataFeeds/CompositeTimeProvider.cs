@@ -20,7 +20,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// The composite time provider will source it's current time using the smallest time from the given providers
+    /// The composite time provider will source its current time using the smallest time from the given providers
     /// </summary>
     public class CompositeTimeProvider : ITimeProvider
     {

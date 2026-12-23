@@ -57,7 +57,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         public ISecurityPrice Security { get; init; }
 
         /// <summary>
-        /// Gets the configuration for this subscritions
+        /// Gets the configuration for this subscription
         /// </summary>
         public SubscriptionDataConfig Configuration { get; init; }
 
@@ -136,7 +136,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 if (subscriptionRequest.Universe is UserDefinedUniverse)
                 {
-                    // for different reasons a user defined universe can trigger a subscription request, likes additions/removals
+                    // for different reasons a user defined universe can trigger a subscription request, like additions/removals
                     return false;
                 }
                 throw new Exception("Subscription.AddSubscriptionRequest(): Universe selection" +

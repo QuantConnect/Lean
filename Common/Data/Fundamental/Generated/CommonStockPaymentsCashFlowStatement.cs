@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The cash outflow to reacquire common stock during the PeriodAsByte.
+    /// The cash outflow to reacquire common stock during the period.
     /// </summary>
     public class CommonStockPaymentsCashFlowStatement : MultiPeriodField
     {

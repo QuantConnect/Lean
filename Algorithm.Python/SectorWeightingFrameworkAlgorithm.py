@@ -40,7 +40,7 @@ class SectorWeightingFrameworkAlgorithm(QCAlgorithm):
             self.debug(f"Order event: {order_event}. Holding value: {self.securities[order_event.symbol].holdings.absolute_holdings_value}")
 
     def select_coarse(self, coarse):
-        # IndustryTemplateCode of AAPL, IBM and GOOG is N, AIG is I, BAC is B. SPY have no fundamentals
+        # IndustryTemplateCode of AAPL, IBM and GOOG is N, AIG is I, BAC is B. SPY has no fundamentals
         tickers = ["AAPL", "AIG", "IBM"] if self.time.date() < date(2014, 4, 4) else [ "GOOG", "BAC", "SPY" ]
         return [Symbol.create(x, SecurityType.EQUITY, Market.USA) for x in tickers]
 

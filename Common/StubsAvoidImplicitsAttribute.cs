@@ -18,7 +18,7 @@ using System;
 namespace QuantConnect
 {
     /// <summary>
-    /// Custom attribute used for marking properties, fields or arguments types that should not
+    /// Custom attribute used for marking properties, fields or argument types that should not
     /// be expanded to include other types they can be implicitly converted to.
     /// </summary>
     [AttributeUsage(AttributeTargets.All)]

@@ -27,7 +27,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
     /// Aggregates ticks and bars based on given subscriptions.
-    /// Current implementation is based on <see cref="IDataConsolidator"/> that consolidates ticks and put them into enumerator.
+    /// Current implementation is based on <see cref="IDataConsolidator"/> that consolidates ticks and puts them into enumerator.
     /// </summary>
     public class AggregationManager : IDataAggregator
     {

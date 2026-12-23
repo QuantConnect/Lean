@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
             SetEndDate(2014, 06, 09);
 
             // this line is the key of this test it changed the behavior if the resolution used
-            // is < that Minute which is the Option resolution
+            // is < Minute which is the Option resolution
             AddEquity("SPY", Resolution.Second);
             SetUniverseSelection(new TestOptionUniverseSelectionModel(SelectOptionChainSymbols));
         }

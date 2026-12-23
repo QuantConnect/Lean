@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Other costs in incurred in lieu of the employees that cannot be identified by other specific items in the Staff Costs section.
+    /// Other costs incurred in lieu of the employees that cannot be identified by other specific items in the Staff Costs section.
     /// </summary>
     public class OtherStaffCostsIncomeStatement : MultiPeriodField
     {

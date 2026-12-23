@@ -54,25 +54,25 @@ namespace QuantConnect.Data.UniverseSelection
         /// Defines the minimum amount of time a security must be in
         /// the universe before being removed.
         /// </summary>
-        /// <remarks>When selection takes place, the actual members time in the universe
-        /// will be rounded based on this TimeSpan, so that relative small differences do not
+        /// <remarks>When selection takes place, the actual member's time in the universe
+        /// will be rounded based on this TimeSpan, so that relatively small differences do not
         /// cause an unexpected behavior <see cref="Universe.CanRemoveMember"/></remarks>
         public TimeSpan MinimumTimeInUniverse {  get; set; }
 
         /// <summary>
-        /// Defines how universe data is normalized before being send into the algorithm
+        /// Defines how universe data is normalized before being sent into the algorithm
         /// </summary>
         public DataNormalizationMode DataNormalizationMode { get; set; }
 
         /// <summary>
         /// Defines how universe data is mapped together
         /// </summary>
-        /// <remarks>This is particular useful when generating continuous futures</remarks>
+        /// <remarks>This is particularly useful when generating continuous futures</remarks>
         public DataMappingMode DataMappingMode { get; set; }
 
         /// <summary>
         /// The continuous contract desired offset from the current front month.
-        /// For example, 0 (default) will use the front month, 1 will use the back month contra
+        /// For example, 0 (default) will use the front month, 1 will use the back month contract
         /// </summary>
         public int ContractDepthOffset { get; set; }
 
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.UniverseSelection
         public List<Tuple<Type, TickType>> SubscriptionDataTypes { get; set; }
 
         /// <summary>
-        /// True if universe selection can run asynchronous
+        /// True if universe selection can run asynchronously
         /// </summary>
         public bool? Asynchronous { get; set; }
 
@@ -94,11 +94,11 @@ namespace QuantConnect.Data.UniverseSelection
         /// <param name="fillForward">True to fill data forward, false otherwise</param>
         /// <param name="extendedMarketHours">True to allow extended market hours data, false otherwise</param>
         /// <param name="minimumTimeInUniverse">Defines the minimum amount of time a security must remain in the universe before being removed</param>
-        /// <param name="dataNormalizationMode">Defines how universe data is normalized before being send into the algorithm</param>
+        /// <param name="dataNormalizationMode">Defines how universe data is normalized before being sent into the algorithm</param>
         /// <param name="dataMappingMode">The contract mapping mode to use for the security</param>
         /// <param name="contractDepthOffset">The continuous contract desired offset from the current front month.
         /// For example, 0 (default) will use the front month, 1 will use the back month contract</param>
-        /// <param name="asynchronous">True if universe selection can run asynchronous</param>
+        /// <param name="asynchronous">True if universe selection can run asynchronously</param>
         /// <param name="selectionDateRule">If provided, will be used to determine universe selection schedule</param>
         public UniverseSettings(Resolution resolution, decimal leverage, bool fillForward, bool extendedMarketHours, TimeSpan minimumTimeInUniverse, DataNormalizationMode dataNormalizationMode = DataNormalizationMode.Adjusted,
             DataMappingMode dataMappingMode = DataMappingMode.OpenInterest, int contractDepthOffset = 0, bool? asynchronous = null, IDateRule selectionDateRule = null)

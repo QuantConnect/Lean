@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Represents the percentage of a company's total assets is in cash.
+    /// Represents the percentage of a company's total assets that is in cash.
     /// </summary>
     public class CashtoTotalAssets : MultiPeriodField
     {

@@ -23,13 +23,13 @@ using System.Collections.Generic;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Event provider who will emit <see cref="SymbolChangedEvent"/> events
+    /// Event provider that will emit <see cref="SymbolChangedEvent"/> events
     /// </summary>
     /// <remarks>Only special behavior is that it will refresh factor file on each new tradable date event</remarks>
     public class LiveSplitEventProvider : SplitEventProvider
     {
         /// <summary>
-        /// Check for dividends and returns them
+        /// Checks for dividends and returns them
         /// </summary>
         /// <param name="eventArgs">The new tradable day event arguments</param>
         /// <returns>New Dividend event if any</returns>

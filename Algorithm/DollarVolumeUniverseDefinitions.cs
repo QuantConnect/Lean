@@ -43,7 +43,7 @@ namespace QuantConnect.Algorithm
         /// Creates a new coarse <see cref="Universe"/> that contains the top count of stocks
         /// by daily dollar volume
         /// </summary>
-        /// <param name="count">The number of stock to select</param>
+        /// <param name="count">The number of stocks to select</param>
         /// <param name="universeSettings">The settings for stocks added by this universe.
         /// Defaults to <see cref="QCAlgorithm.UniverseSettings"/></param>
         /// <returns>A new coarse universe for the top count of stocks by dollar volume</returns>

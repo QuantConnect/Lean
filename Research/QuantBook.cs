@@ -331,7 +331,7 @@ namespace QuantConnect.Research
         [Obsolete("Please use the 'UniverseHistory()' API")]
         public dynamic GetFundamental(string ticker, string selector = null, DateTime? start = null, DateTime? end = null)
         {
-            //Check if its Python; PythonNet likes to convert the strings, but for python we want the DataFrame as the return object
+            //Check if it's Python; PythonNet likes to convert the strings, but for python we want the DataFrame as the return object
             //So we must route the function call to the Python version.
             if (_isPythonNotebook)
             {
@@ -357,7 +357,7 @@ namespace QuantConnect.Research
         /// <param name="resolution">The resolution to request</param>
         /// <param name="fillForward">True to fill forward missing data, false otherwise</param>
         /// <param name="extendedMarketHours">True to include extended market hours data, false otherwise</param>
-        /// <returns>A <see cref="OptionHistory"/> object that contains historical option data.</returns>
+        /// <returns>An <see cref="OptionHistory"/> object that contains historical option data.</returns>
         public OptionHistory OptionHistory(Symbol symbol, string targetOption, DateTime start, DateTime? end = null, Resolution? resolution = null,
             bool fillForward = true, bool extendedMarketHours = false)
         {
@@ -376,7 +376,7 @@ namespace QuantConnect.Research
         /// <param name="resolution">The resolution to request</param>
         /// <param name="fillForward">True to fill forward missing data, false otherwise</param>
         /// <param name="extendedMarketHours">True to include extended market hours data, false otherwise</param>
-        /// <returns>A <see cref="OptionHistory"/> object that contains historical option data.</returns>
+        /// <returns>An <see cref="OptionHistory"/> object that contains historical option data.</returns>
         [Obsolete("Please use the 'OptionHistory()' API")]
         public OptionHistory GetOptionHistory(Symbol symbol, string targetOption, DateTime start, DateTime? end = null, Resolution? resolution = null,
             bool fillForward = true, bool extendedMarketHours = false)
@@ -393,7 +393,7 @@ namespace QuantConnect.Research
         /// <param name="resolution">The resolution to request</param>
         /// <param name="fillForward">True to fill forward missing data, false otherwise</param>
         /// <param name="extendedMarketHours">True to include extended market hours data, false otherwise</param>
-        /// <returns>A <see cref="OptionHistory"/> object that contains historical option data.</returns>
+        /// <returns>An <see cref="OptionHistory"/> object that contains historical option data.</returns>
         public OptionHistory OptionHistory(Symbol symbol, DateTime start, DateTime? end = null, Resolution? resolution = null,
             bool fillForward = true, bool extendedMarketHours = false)
         {
@@ -408,7 +408,7 @@ namespace QuantConnect.Research
             IEnumerable<Symbol> symbols;
             if (symbol.IsCanonical())
             {
-                // canonical symbol, lets find the contracts
+                // canonical symbol, let's find the contracts
                 var option = Securities[symbol] as Option;
                 if (!Securities.ContainsKey(symbol.Underlying))
                 {
@@ -477,7 +477,7 @@ namespace QuantConnect.Research
         /// <param name="resolution">The resolution to request</param>
         /// <param name="fillForward">True to fill forward missing data, false otherwise</param>
         /// <param name="extendedMarketHours">True to include extended market hours data, false otherwise</param>
-        /// <returns>A <see cref="OptionHistory"/> object that contains historical option data.</returns>
+        /// <returns>An <see cref="OptionHistory"/> object that contains historical option data.</returns>
         [Obsolete("Please use the 'OptionHistory()' API")]
         public OptionHistory GetOptionHistory(Symbol symbol, DateTime start, DateTime? end = null, Resolution? resolution = null,
             bool fillForward = true, bool extendedMarketHours = false)
@@ -506,7 +506,7 @@ namespace QuantConnect.Research
             var allSymbols = new HashSet<Symbol>();
             if (symbol.IsCanonical())
             {
-                // canonical symbol, lets find the contracts
+                // canonical symbol, let's find the contracts
                 var future = Securities[symbol] as Future;
 
                 foreach (var (date, chainData, _) in GetChainHistory<FutureUniverse>(future, start, end.Value, extendedMarketHours))
@@ -760,7 +760,7 @@ namespace QuantConnect.Research
         /// <param name="func">Optionally the universe selection function</param>
         /// <param name="dateRule">Date rule to apply for the history data</param>
         /// <param name="flatten">Whether to flatten the resulting data frame.
-        /// For universe data, the each row represents a day of data, and the data is stored in a list in a cell of the data frame.
+        /// For universe data, each row represents a day of data, and the data is stored in a list in a cell of the data frame.
         /// If flatten is true, the resulting data frame will contain one row per universe constituent,
         /// and each property of the constituent will be a column in the data frame.</param>
         /// <returns>Enumerable of universe selection data for each date, filtered if the func was provided</returns>
@@ -1047,7 +1047,7 @@ namespace QuantConnect.Research
         /// <returns>DataDictionary of Enumerable IBaseData</returns>
         private Dictionary<DateTime, DataDictionary<dynamic>> GetAllFundamental(IEnumerable<Symbol> symbols, string selector, DateTime? start = null, DateTime? end = null)
         {
-            //SubscriptionRequest does not except nullable DateTimes, so set a startTime and endTime
+            //SubscriptionRequest does not accept nullable DateTimes, so set a startTime and endTime
             var startTime = start.HasValue ? (DateTime)start : QuantConnect.Time.Start;
             var endTime = end.HasValue ? (DateTime)end : DateTime.UtcNow.Date;
 
@@ -1156,7 +1156,7 @@ namespace QuantConnect.Research
                     {
                         yield return processDataPointFunction(dataPoint);
 
-                        // We use each data point just once, this is, we cannot return the same datapoint
+                        // We use each data point just once, that is, we cannot return the same datapoint
                         // twice
                         dataPointWasProcessed = true;
                     }
@@ -1169,7 +1169,7 @@ namespace QuantConnect.Research
                     }
 
                     previousDataPoint = default;
-                    // Search the next target date
+                    // Search for the next target date
                     targetDatesQueue.Dequeue();
                 }
 

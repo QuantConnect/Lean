@@ -193,7 +193,7 @@ namespace QuantConnect.Securities
                     if (addToSymbolCache) SymbolCache.Set(symbol.Underlying.Value, symbol.Underlying);
                     var optionSymbolProperties = new Option.OptionSymbolProperties(symbolProperties);
 
-                    // Future options exercised only gives us one contract back, rather than the
+                    // Future options exercised only give us one contract back, rather than the
                     // 100x seen in equities.
                     optionSymbolProperties.SetContractUnitOfTrade(1);
 

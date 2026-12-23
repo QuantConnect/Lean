@@ -16,7 +16,7 @@ from AlgorithmImports import *
 ### <summary>
 ### Demonstration of how to estimate constituents of QC500 index based on the company fundamentals
 ### The algorithm creates a default tradable and liquid universe containing 500 US equities
-### which are chosen at the first trading day of each month.
+### which are chosen on the first trading day of each month.
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="universes" />
@@ -25,7 +25,7 @@ from AlgorithmImports import *
 class ConstituentsQC500GeneratorAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.universe_settings.resolution = Resolution.DAILY
 
         self.set_start_date(2018, 1, 1)   # Set Start Date

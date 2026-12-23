@@ -150,7 +150,7 @@ namespace QuantConnect.Orders
         /// <returns>
         /// Whether the stop price was updated.
         /// This only happens when the distance between the current stop price and the current market price is greater than the trailing amount,
-        /// which will happen when the market price raises/falls for sell/buy orders respectively.
+        /// which will happen when the market price rises/falls for sell/buy orders respectively.
         /// </returns>
         public static bool TryUpdateStopPrice(decimal currentMarketPrice, decimal currentStopPrice, decimal trailingAmount,
             bool trailingAsPercentage, OrderDirection direction, out decimal updatedStopPrice)

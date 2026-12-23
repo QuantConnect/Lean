@@ -17,7 +17,7 @@
 namespace QuantConnect.Interfaces
 {
     /// <summary>
-    /// Parameters required to initialize a <see cref="IMessagingHandler"/> instance
+    /// Parameters required to initialize an <see cref="IMessagingHandler"/> instance
     /// </summary>
     public class MessagingHandlerInitializeParameters
     {

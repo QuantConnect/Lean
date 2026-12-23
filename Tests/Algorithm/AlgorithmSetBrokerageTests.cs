@@ -46,7 +46,7 @@ namespace QuantConnect.Tests.Algorithm
 
         /// <summary>
         /// Instantiate a new algorithm before each test.
-        /// Clear the <see cref="SymbolCache"/> so that no symbols and associated brokerage models are cached between test
+        /// Clear the <see cref="SymbolCache"/> so that no symbols and associated brokerage models are cached between tests
         /// </summary>
         [SetUp]
         public void Setup()

@@ -22,7 +22,7 @@ from AlgorithmImports import *
 class ScheduledEventsAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10,7)   #Set Start Date
         self.set_end_date(2013,10,11)    #Set End Date
@@ -31,7 +31,7 @@ class ScheduledEventsAlgorithm(QCAlgorithm):
         self.add_equity("SPY")
 
         # events are scheduled using date and time rules
-        # date rules specify on what dates and event will fire
+        # date rules specify on what dates an event will fire
         # time rules specify at what time on those dates the event will fire
 
         # schedule an event to fire at a specific date/time

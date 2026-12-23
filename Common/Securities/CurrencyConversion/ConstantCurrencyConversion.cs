@@ -90,7 +90,7 @@ namespace QuantConnect.Securities.CurrencyConversion
         }
 
         /// <summary>
-        /// Creates a new identity conversion, where the conversion rate is set to 1 and the source and destination currencies might the same
+        /// Creates a new identity conversion, where the conversion rate is set to 1 and the source and destination currencies might be the same
         /// </summary>
         /// <param name="sourceCurrency">The currency this conversion converts from</param>
         /// <param name="destinationCurrency">The currency this conversion converts to. If null, the destination and source currencies are the same</param>

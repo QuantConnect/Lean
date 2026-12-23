@@ -442,7 +442,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies filter selecting the contracts with open interest between the given range
+        /// Applies filter selecting the contracts with open interest within the given range
         /// </summary>
         /// <param name="min">The minimum open interest value</param>
         /// <param name="max">The maximum open interest value</param>
@@ -453,7 +453,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Applies filter selecting the contracts with open interest between the given range. Alias for <see cref="OpenInterest"/>
+        /// Applies filter selecting the contracts with open interest within the given range. Alias for <see cref="OpenInterest"/>
         /// </summary>
         /// <param name="min">The minimum open interest value</param>
         /// <param name="max">The maximum open interest value</param>
@@ -533,7 +533,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Sets a function used to filter the set of available contract filters. The input to the 'contractSelector'
+        /// Sets a function used to filter the set of available contracts. The input to the 'contractSelector'
         /// function will be the already filtered list if any other filters have already been applied.
         /// </summary>
         /// <param name="contractSelector">The option contract symbol objects to select</param>
@@ -546,7 +546,7 @@ namespace QuantConnect.Securities
         }
 
         /// <summary>
-        /// Sets a function used to filter the set of available contract filters. The input to the 'contractSelector'
+        /// Sets a function used to filter the set of available contracts. The input to the 'contractSelector'
         /// function will be the already filtered list if any other filters have already been applied.
         /// </summary>
         /// <param name="contractSelector">The option contract symbol objects to select</param>

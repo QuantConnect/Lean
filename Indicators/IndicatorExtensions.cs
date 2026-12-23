@@ -44,7 +44,7 @@ namespace QuantConnect.Indicators
         /// to first.DataConsolidated
         /// </summary>
         /// <param name="second">The indicator that receives data from the first</param>
-        /// <param name="first">The indicator that sends data via DataConsolidated even to the second</param>
+        /// <param name="first">The indicator that sends data via DataConsolidated event to the second</param>
         /// <param name="waitForFirstToReady">True to only send updates to the second if first.IsReady returns true, false to always send updates to second</param>
         /// <returns>The reference to the second indicator to allow for method chaining</returns>
         public static T Of<T>(this T second, IIndicator first, bool waitForFirstToReady = true)
@@ -63,12 +63,12 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Creates a new CompositeIndicator such that the result will be average of a first indicator weighted by a second one
+        /// Creates a new CompositeIndicator such that the result will be the average of a first indicator weighted by a second one
         /// </summary>
         /// <param name="value">Indicator that will be averaged</param>
         /// <param name="weight">Indicator that provides the average weights</param>
         /// <param name="period">Average period</param>
-        /// <returns>Indicator that results of the average of first by weights given by second</returns>
+        /// <returns>Indicator that results from the average of first by weights given by second</returns>
         public static CompositeIndicator WeightedBy(this IndicatorBase value, IndicatorBase weight, int period)
         {
             var x = new WindowIdentity(period);
@@ -243,8 +243,8 @@ namespace QuantConnect.Indicators
         /// value = left*constant
         /// </remarks>
         /// <param name="left">The left indicator</param>
-        /// <param name="constant">The constant value to multiple by</param>
-        /// <returns>The product of the left to the right indicators</returns>
+        /// <param name="constant">The constant value to multiply by</param>
+        /// <returns>The product of the left and the right indicators</returns>
         public static CompositeIndicator Times(this IndicatorBase left, decimal constant)
         {
             var constantIndicator = new ConstantIndicator<IndicatorDataPoint>(constant.ToString(CultureInfo.InvariantCulture), constant);
@@ -252,21 +252,21 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Creates a new CompositeIndicator such that the result will be the product of the left to the right
+        /// Creates a new CompositeIndicator such that the result will be the product of the left and the right
         /// </summary>
         /// <remarks>
         /// value = left*right
         /// </remarks>
         /// <param name="left">The left indicator</param>
         /// <param name="right">The right indicator</param>
-        /// <returns>The product of the left to the right indicators</returns>
+        /// <returns>The product of the left and the right indicators</returns>
         public static CompositeIndicator Times(this IndicatorBase left, IndicatorBase right)
         {
             return new(left, right, (l, r) => l.Current.Value * r.Current.Value);
         }
 
         /// <summary>
-        /// Creates a new CompositeIndicator such that the result will be the product of the left to the right
+        /// Creates a new CompositeIndicator such that the result will be the product of the left and the right
         /// </summary>
         /// <remarks>
         /// value = left*right
@@ -274,7 +274,7 @@ namespace QuantConnect.Indicators
         /// <param name="left">The left indicator</param>
         /// <param name="right">The right indicator</param>
         /// <param name="name">The name of this indicator</param>
-        /// <returns>The product of the left to the right indicators</returns>
+        /// <returns>The product of the left and the right indicators</returns>
         public static CompositeIndicator Times(this IndicatorBase left, IndicatorBase right, string name)
         {
             return new(name, left, right, (l, r) => l.Current.Value * r.Current.Value);
@@ -283,7 +283,7 @@ namespace QuantConnect.Indicators
         /// <summary>Creates a new ExponentialMovingAverage indicator with the specified period and smoothingFactor from the left indicator
         /// </summary>
         /// <param name="left">The ExponentialMovingAverage indicator will be created using the data from left</param>
-        /// <param name="period">The period of the ExponentialMovingAverage indicators</param>
+        /// <param name="period">The period of the ExponentialMovingAverage indicator</param>
         /// <param name="smoothingFactor">The percentage of data from the previous value to be carried into the next value</param>
         /// <param name="waitForFirstToReady">True to only send updates to the second if left.IsReady returns true, false to always send updates</param>
         /// <returns>A reference to the ExponentialMovingAverage indicator to allow for method chaining</returns>
@@ -328,14 +328,14 @@ namespace QuantConnect.Indicators
 
 
 
-        /// The methods overloads below are due to python.net not being able to correctly solve generic methods overload
+        /// The method overloads below are due to python.net not being able to correctly solve generic method overloads
 
         /// <summary>
         /// Configures the second indicator to receive automatic updates from the first by attaching an event handler
         /// to first.DataConsolidated
         /// </summary>
         /// <param name="second">The indicator that receives data from the first</param>
-        /// <param name="first">The indicator that sends data via DataConsolidated even to the second</param>
+        /// <param name="first">The indicator that sends data via DataConsolidated event to the second</param>
         /// <param name="waitForFirstToReady">True to only send updates to the second if first.IsReady returns true, false to always send updates to second</param>
         /// <returns>The reference to the second indicator to allow for method chaining</returns>
         public static IndicatorBase Of(PyObject second, PyObject first, bool waitForFirstToReady = true)
@@ -346,12 +346,12 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Creates a new CompositeIndicator such that the result will be average of a first indicator weighted by a second one
+        /// Creates a new CompositeIndicator such that the result will be the average of a first indicator weighted by a second one
         /// </summary>
         /// <param name="value">Indicator that will be averaged</param>
         /// <param name="weight">Indicator that provides the average weights</param>
         /// <param name="period">Average period</param>
-        /// <returns>Indicator that results of the average of first by weights given by second</returns>
+        /// <returns>Indicator that results from the average of first by weights given by second</returns>
         // ReSharper disable once UnusedMember.Global
         public static CompositeIndicator WeightedBy(PyObject value, PyObject weight, int period)
         {
@@ -364,7 +364,7 @@ namespace QuantConnect.Indicators
         /// Creates a new ExponentialMovingAverage indicator with the specified period and smoothingFactor from the left indicator
         /// </summary>
         /// <param name="left">The ExponentialMovingAverage indicator will be created using the data from left</param>
-        /// <param name="period">The period of the ExponentialMovingAverage indicators</param>
+        /// <param name="period">The period of the ExponentialMovingAverage indicator</param>
         /// <param name="smoothingFactor">The percentage of data from the previous value to be carried into the next value</param>
         /// <param name="waitForFirstToReady">True to only send updates to the second if left.IsReady returns true, false to always send updates</param>
         /// <returns>A reference to the ExponentialMovingAverage indicator to allow for method chaining</returns>
@@ -484,8 +484,8 @@ namespace QuantConnect.Indicators
         /// value = left*constant
         /// </remarks>
         /// <param name="left">The left indicator</param>
-        /// <param name="constant">The constant value to multiple by</param>
-        /// <returns>The product of the left to the right indicators</returns>
+        /// <param name="constant">The constant value to multiply by</param>
+        /// <returns>The product of the left and the right indicators</returns>
         public static CompositeIndicator Times(PyObject left, decimal constant)
         {
             var indicatorLeft = GetIndicatorAsManagedObject(left);
@@ -493,7 +493,7 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Creates a new CompositeIndicator such that the result will be the product of the left to the right
+        /// Creates a new CompositeIndicator such that the result will be the product of the left and the right
         /// </summary>
         /// <remarks>
         /// value = left*right
@@ -501,7 +501,7 @@ namespace QuantConnect.Indicators
         /// <param name="left">The left indicator</param>
         /// <param name="right">The right indicator</param>
         /// <param name="name">The name of this indicator</param>
-        /// <returns>The product of the left to the right indicators</returns>
+        /// <returns>The product of the left and the right indicators</returns>
         public static CompositeIndicator Times(PyObject left, PyObject right, string name = null)
         {
             var indicatorLeft = GetIndicatorAsManagedObject(left);

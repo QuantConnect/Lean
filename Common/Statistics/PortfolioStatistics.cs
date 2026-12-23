@@ -122,7 +122,7 @@ namespace QuantConnect.Statistics
         public decimal SortinoRatio { get; set; }
 
         /// <summary>
-        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationshio (beta) with the benchmark returns.
+        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationship (beta) with the benchmark returns.
         /// </summary>
         [JsonConverter(typeof(JsonRoundingConverter))]
         public decimal Alpha { get; set; }
@@ -132,6 +132,12 @@ namespace QuantConnect.Statistics
         /// </summary>
         [JsonConverter(typeof(JsonRoundingConverter))]
         public decimal Beta { get; set; }
+
+        /// <summary>
+        /// Pearson correlation between the algorithm and benchmark daily returns
+        /// </summary>
+        [JsonConverter(typeof(JsonRoundingConverter))]
+        public decimal BenchmarkCorrelation { get; set; }
 
         /// <summary>
         /// Annualized standard deviation
@@ -148,7 +154,7 @@ namespace QuantConnect.Statistics
         /// <summary>
         /// Information ratio - risk adjusted return
         /// </summary>
-        /// <remarks>(risk = tracking error volatility, a volatility measures that considers the volatility of both algo and benchmark)</remarks>
+        /// <remarks>(risk = tracking error volatility, a volatility measure that considers the volatility of both algo and benchmark)</remarks>
         [JsonConverter(typeof(JsonRoundingConverter))]
         public decimal InformationRatio { get; set; }
 
@@ -247,12 +253,12 @@ namespace QuantConnect.Statistics
 
                 if (tradeProfitLoss > 0)
                 {
-                    totalProfit += tradeProfitLoss / runningCapital;
+                    totalProfit += tradeProfitLoss.SafeDivision(runningCapital);
                     totalWins++;
                 }
                 else
                 {
-                    totalLoss += tradeProfitLoss / runningCapital;
+                    totalLoss += tradeProfitLoss.SafeDivision(runningCapital);
                     totalLosses++;
                 }
 
@@ -298,6 +304,16 @@ namespace QuantConnect.Statistics
 
             var benchmarkVariance = listBenchmark.Variance();
             Beta = benchmarkVariance.IsNaNOrZero() ? 0 : (decimal)(listPerformance.Covariance(listBenchmark) / benchmarkVariance);
+
+            var performanceVariance = listPerformance.Variance();
+            if (listPerformance.Count == listBenchmark.Count && !benchmarkVariance.IsNaNOrZero() && !performanceVariance.IsNaNOrZero())
+            {
+                var correlation = Correlation.Pearson(listPerformance, listBenchmark);
+                if (!correlation.IsNaNOrInfinity())
+                {
+                    BenchmarkCorrelation = Math.Clamp(correlation, -1d, 1d).SafeDecimalCast();
+                }
+            }
 
             Alpha = Beta == 0 ? 0 : Extensions.SafeDecimalCast((double)annualPerformance - ((double)riskFreeRate + (double)Beta * ((double)benchmarkAnnualPerformance - (double)riskFreeRate)));
 

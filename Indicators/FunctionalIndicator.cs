@@ -20,7 +20,7 @@ namespace QuantConnect.Indicators
 {
     /// <summary>
     /// The functional indicator is used to lift any function into an indicator. This can be very useful
-    /// when trying to combine output of several indicators, or for expression a mathematical equation
+    /// when trying to combine output of several indicators, or for expressing a mathematical equation
     /// </summary>
     /// <typeparam name="T">The input type for this indicator</typeparam>
     public class FunctionalIndicator<T> : IndicatorBase<T>

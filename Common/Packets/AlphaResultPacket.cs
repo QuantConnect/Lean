@@ -32,7 +32,7 @@ namespace QuantConnect.Packets
         public int UserId { get; set; }
 
         /// <summary>
-        /// The deployed alpha id. This is the id generated upon submssion to the alpha marketplace.
+        /// The deployed alpha id. This is the id generated upon submission to the alpha marketplace.
         /// If this is a user backtest or live algo then this will not be specified
         /// </summary>
         [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]

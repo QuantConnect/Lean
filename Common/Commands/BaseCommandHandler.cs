@@ -65,7 +65,7 @@ namespace QuantConnect.Commands
         }
 
         /// <summary>
-        /// Will consumer and execute any command in the queue
+        /// Will consume and execute any command in the queue
         /// </summary>
         public IEnumerable<CommandResultPacket> ProcessCommands()
         {

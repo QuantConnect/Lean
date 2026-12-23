@@ -160,7 +160,7 @@ namespace QuantConnect.Tests.Common.Data
 
             timeKeeper.SetUtcDateTime(wrapper.UtcScanTime);
 
-            // set a working bars
+            // set a working bar
             consolidator.WorkingData = new TradeBar { Time = time.AddMinutes(100), Period = Time.OneDay };
             wrapper.Scan();
 

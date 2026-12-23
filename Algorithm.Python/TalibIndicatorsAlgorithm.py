@@ -52,7 +52,7 @@ class CalibratedResistanceAtmosphericScrubbers(QCAlgorithm):
         
         closes = np.append(self.rolling_window['close'].values, close)[-self.window_size:]
         
-        # Update talib indicators time series with the latest close
+        # Update talib indicators' time series with the latest close
         row = pd.DataFrame({"close": close,
                             "DEMA" : talib.DEMA(closes, self.dema_period)[-1],
                             "EMA"  : talib.EMA(closes, self.sma_period)[-1],

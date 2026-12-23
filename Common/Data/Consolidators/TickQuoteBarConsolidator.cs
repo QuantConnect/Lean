@@ -57,7 +57,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Initializes a new instance of the <see cref="TickQuoteBarConsolidator"/> class
         /// </summary>
-        /// <param name="func">Func that defines the start time of a consolidated data</param>
+        /// <param name="func">Func that defines the start time of consolidated data</param>
         public TickQuoteBarConsolidator(Func<DateTime, CalendarInfo> func)
             : base(func)
         {
@@ -66,7 +66,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Initializes a new instance of the <see cref="TickQuoteBarConsolidator"/> class
         /// </summary>
-        /// <param name="pyfuncobj">Python function object that defines the start time of a consolidated data</param>
+        /// <param name="pyfuncobj">Python function object that defines the start time of consolidated data</param>
         public TickQuoteBarConsolidator(PyObject pyfuncobj)
             : base(pyfuncobj)
         {

@@ -18,7 +18,7 @@ from QuantConnect.Data.Custom.Intrinio import *
 class BasicTemplateIntrinioEconomicData(QCAlgorithm):
 
     def initialize(self):
-        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2010, 1, 1)  #Set Start Date
         self.set_end_date(2013, 12, 31)  #Set End Date

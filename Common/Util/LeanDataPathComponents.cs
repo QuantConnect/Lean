@@ -20,7 +20,7 @@ using QuantConnect.Securities.Option;
 namespace QuantConnect.Util
 {
     /// <summary>
-    /// Type representing the various pieces of information emebedded into a lean data file path
+    /// Type representing the various pieces of information embedded into a lean data file path
     /// </summary>
     public class LeanDataPathComponents
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Util
             const int LowResSecurityTypeOffset = 4;
             const int HighResSecurityTypeOffset = 5;
 
-            // defines other offsets relative to the beginning of the substring produce by the above offsets
+            // defines other offsets relative to the beginning of the substring produced by the above offsets
             const int MarketOffset = 1;
             const int ResolutionOffset = 2;
             const int TickerOffset = 3;

@@ -40,7 +40,7 @@ namespace QuantConnect.Indicators
         /// </remarks>
         /// <param name="left">The left indicator</param>
         /// <param name="right">The right indicator</param>
-        /// <returns>And indicator result representing the composition of the two indicators</returns>
+        /// <returns>An indicator result representing the composition of the two indicators</returns>
         public delegate IndicatorResult IndicatorComposer(IndicatorBase left, IndicatorBase right);
 
         /// <summary>function used to compose the individual indicators</summary>
@@ -166,14 +166,14 @@ namespace QuantConnect.Indicators
         /// </summary>
         private void ConfigureEventHandlers()
         {
-            // if either of these are constants then there's no reason
+            // if either of these is a constant then there's no reason
             bool leftIsConstant = Left.GetType().IsSubclassOfGeneric(typeof(ConstantIndicator<>));
             bool rightIsConstant = Right.GetType().IsSubclassOfGeneric(typeof(ConstantIndicator<>));
 
             // wire up the Updated events such that when we get a new piece of data from both left and right
             // we'll call update on this indicator. It's important to note that the CompositeIndicator only uses
             // the timestamp that gets passed into the Update function, its computation is solely a function
-            // of the left and right indicator via '_composer'
+            // of the left and right indicators via '_composer'
 
             IndicatorDataPoint newLeftData = null;
             IndicatorDataPoint newRightData = null;

@@ -30,14 +30,14 @@ namespace QuantConnect.Algorithm.CSharp
     public class InsightWeightingFrameworkAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
             // Set requested data resolution
             UniverseSettings.Resolution = Resolution.Minute;
 
-            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
             // Commented so regression algorithm is more sensitive
             //Settings.MinimumOrderMarginPortfolioPercentage = 0.005m;
 

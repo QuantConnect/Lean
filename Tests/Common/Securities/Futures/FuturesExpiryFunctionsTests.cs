@@ -387,7 +387,7 @@ namespace QuantConnect.Tests.Common.Securities.Futures
         // 25th is a tuesday
         [TestCase(QuantConnect.Securities.Futures.Energy.MicroCrudeOilWTI, "20221101", "20221019")]
         [TestCase(QuantConnect.Securities.Futures.Energy.CrudeOilWTI, "20221101", "20221020")]
-        // 25th is a friday but includes thanks giving
+        // 25th is a friday but includes thanksgiving
         [TestCase(QuantConnect.Securities.Futures.Energy.MicroCrudeOilWTI, "20221201", "20221118")]
         [TestCase(QuantConnect.Securities.Futures.Energy.CrudeOilWTI, "20221201", "20221121")]
         public void MicroCrudeOilExpiration(string symbol, string dateStr, string expectedDate)

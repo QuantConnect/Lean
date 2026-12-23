@@ -210,7 +210,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <summary>
         /// Send a logging message to the log list for storage.
         /// </summary>
-        /// <param name="message">Message we'd in the log.</param>
+        /// <param name="message">Message we'd like in the log.</param>
         public override void LogMessage(string message)
         {
             base.LogMessage(message);
@@ -219,7 +219,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Send a runtime error message back to the browser highlighted with in red
+        /// Send a runtime error message back to the browser highlighted in red
         /// </summary>
         /// <param name="message">Error message.</param>
         /// <param name="stacktrace">Stacktrace information string</param>
@@ -274,7 +274,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Save an algorithm message to the log store. Uses a different timestamped method of adding messaging to interweve debug and logging messages.
+        /// Save an algorithm message to the log store. Uses a different timestamped method of adding messaging to interweave debug and logging messages.
         /// </summary>
         /// <param name="message">String message to store</param>
         protected override void AddToLogStore(string message)

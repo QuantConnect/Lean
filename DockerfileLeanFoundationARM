@@ -221,7 +221,7 @@ RUN dwave install --all -y
 RUN conda install -y -c conda-forge ipopt==3.14.19 openmpi=5.0.8 \
     && conda clean -y --all
 
-# We install need to install separately else fails to find numpy
+# We need to install separately else fails to find numpy
 RUN pip install --no-cache-dir iisignature==0.24
 
 # Install spacy models

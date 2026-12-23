@@ -27,7 +27,7 @@ using QuantConnect.Orders;
 namespace QuantConnect.Algorithm.Framework.Execution
 {
     /// <summary>
-    /// Execution model that submits orders while the current market price is more favorable that the current volume weighted average price.
+    /// Execution model that submits orders while the current market price is more favorable than the current volume weighted average price.
     /// </summary>
     public class VolumeWeightedAveragePriceExecutionModel : ExecutionModel
     {
@@ -97,7 +97,7 @@ namespace QuantConnect.Algorithm.Framework.Execution
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

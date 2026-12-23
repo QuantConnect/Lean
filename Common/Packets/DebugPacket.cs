@@ -19,12 +19,12 @@ using Newtonsoft.Json;
 namespace QuantConnect.Packets
 {
     /// <summary>
-    /// Send a simple debug message from the users algorithm to the console.
+    /// Send a simple debug message from the user's algorithm to the console.
     /// </summary>
     public class DebugPacket : Packet
     {
         /// <summary>
-        /// String debug message to send to the users console
+        /// String debug message to send to the user's console
         /// </summary>
         public string Message { get; set; }
 

@@ -16,7 +16,7 @@
 namespace QuantConnect.Optimizer
 {
     /// <summary>
-    /// The different optimization status
+    /// The different optimization statuses
     /// </summary>
     public enum OptimizationStatus
     {

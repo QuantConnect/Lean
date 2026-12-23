@@ -51,7 +51,7 @@ namespace QuantConnect.Securities.Positions
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Position"/> class using the security's lot size
-        /// as it's unit quantity. If quantity is null, then the security's holdings quantity is used.
+        /// as its unit quantity. If quantity is null, then the security's holdings quantity is used.
         /// </summary>
         /// <param name="security">The security</param>
         /// <param name="quantity">The quantity, if null, the security's holdings quantity is used</param>

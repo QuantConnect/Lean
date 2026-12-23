@@ -65,7 +65,7 @@ namespace QuantConnect.Securities.Positions
         /// </summary>
         /// <param name="resolver">The resolver to be inserted</param>
         /// <param name="index">The zero based index indicating where to insert the resolver, zero inserts to the beginning
-        /// of the list making this resolver un first and <see cref="Count"/> inserts the resolver to the end of the list
+        /// of the list making this resolver run first and <see cref="Count"/> inserts the resolver to the end of the list
         /// making this resolver run last</param>
         public void Add(IPositionGroupResolver resolver, int index)
         {
@@ -131,7 +131,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Determines the position groups that would be evaluated for grouping of the specified
+        /// Determines the position groups that would be evaluated for grouping if the specified
         /// positions were passed into the <see cref="Resolve"/> method.
         /// </summary>
         /// <remarks>

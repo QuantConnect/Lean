@@ -21,7 +21,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting consolidation happening flushed due to scan calls
+    /// Regression algorithm asserting consolidation being flushed due to scan calls
     /// </summary>
     public class ConsolidateScanRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -30,7 +30,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly Queue<DateTime> _consolidation2Days = new();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

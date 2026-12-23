@@ -22,7 +22,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm to test if expired options contracts chains are making their
+    /// Regression algorithm to test if expired options contract chains are making their
     /// way into the timeslices being delivered to OnData()
     /// </summary>
     public class OptionsExpiredContractRegression : QCAlgorithm, IRegressionAlgorithmDefinition

@@ -55,7 +55,7 @@ namespace QuantConnect.Securities.Option
                 // International Journal of Economics and Management Engineering. 8:4.
                 // Available via: https://downloads.dxfeed.com/specifications/dxLibOptions/Numerical-Methods-versus-Bjerksund-and-Stensland-Approximations-for-American-Options-Pricing-.pdf
                 // Also refer to OptionPriceModelTests.MatchesIBGreeksBulk() test,
-                // we select the most accurate and computational efficient model
+                // we select the most accurate and computationally efficient model
                 OptionStyle.American => GetOptionPriceModel(OptionPricingModelType.BinomialCoxRossRubinstein),
                 OptionStyle.European => GetOptionPriceModel(OptionPricingModelType.BlackScholes),
                 _ => throw new ArgumentException("Invalid OptionStyle")

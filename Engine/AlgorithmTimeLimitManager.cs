@@ -149,7 +149,7 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Attempts to requests additional time to continue executing the current time step.
+        /// Attempts to request additional time to continue executing the current time step.
         /// At time of writing, this is intended to be used to provide training scheduled events
         /// additional time to allow complex training models time to execute while also preventing
         /// abuse by enforcing certain control parameters set via the job packet.

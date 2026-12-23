@@ -107,7 +107,7 @@ namespace QuantConnect.Brokerages
         /// <returns>True if the update requested quantity is valid, false otherwise</returns>
         public override bool CanUpdateOrder(Security security, Order order, UpdateOrderRequest request, out BrokerageMessageEvent message)
         {
-            // If the requested quantity is null is going to be ignored by the moment ApplyUpdateOrderRequest() method is call
+            // If the requested quantity is null it is going to be ignored by the moment ApplyUpdateOrderRequest() method is called
             if (request.Quantity == null)
             {
                 message = null;

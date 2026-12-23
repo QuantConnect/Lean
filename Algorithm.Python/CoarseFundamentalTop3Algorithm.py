@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Demonstration of using coarse and fine universe selection together to filter down a smaller universe of stocks.
+### Demonstration of using coarse and fine universe selection together to filter down to a smaller universe of stocks.
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="universes" />
@@ -23,7 +23,7 @@ from AlgorithmImports import *
 class CoarseFundamentalTop3Algorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2014,3,24)    #Set Start Date
         self.set_end_date(2014,4,7)      #Set End Date

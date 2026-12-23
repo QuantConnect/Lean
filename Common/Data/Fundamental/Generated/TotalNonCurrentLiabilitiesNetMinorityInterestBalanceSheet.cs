@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Total obligations, net minority interest, incurred as part of normal operations that is expected to be repaid beyond the following twelve months or one business cycle; excludes minority interest.
+    /// Total obligations, net minority interest, incurred as part of normal operations that are expected to be repaid beyond the following twelve months or one business cycle; excludes minority interest.
     /// </summary>
     public class TotalNonCurrentLiabilitiesNetMinorityInterestBalanceSheet : MultiPeriodField
     {

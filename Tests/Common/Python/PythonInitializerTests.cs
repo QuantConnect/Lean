@@ -58,7 +58,7 @@ namespace QuantConnect.Tests.Common.Python
                 using var locals = new PyDict();
                 locals.SetItem("sys", sys);
 
-                // Filter out any already paths that already exist on our current PythonPath
+                // Filter out any paths that already exist on our current PythonPath
                 using var pythonCurrentPath = PythonEngine.Eval("sys.path", locals: locals);
 
                 return pythonCurrentPath.As<List<string>>();

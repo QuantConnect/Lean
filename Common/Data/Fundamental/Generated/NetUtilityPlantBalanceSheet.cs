@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Net utility plant might include water production, electric utility plan, natural gas, fuel and other, common utility plant and accumulated depreciation. This item is usually only available for utility industry.
+    /// Net utility plant might include water production, electric utility plant, natural gas, fuel and other, common utility plant and accumulated depreciation. This item is usually only available for utility industry.
     /// </summary>
     public class NetUtilityPlantBalanceSheet : MultiPeriodField
     {

@@ -67,16 +67,16 @@ namespace QuantConnect.Interfaces
         TValue get(TKey key, TValue value);
 
         /// <summary>
-        /// Returns a view object that displays a list of dictionary's (key, value) tuple pairs.
+        /// Returns a view object that displays a list of the dictionary's (key, value) tuple pairs.
         /// </summary>
-        /// <returns>Returns a view object that displays a list of a given dictionary's (key, value) tuple pair.</returns>
+        /// <returns>Returns a view object that displays a list of a given dictionary's (key, value) tuple pairs.</returns>
         PyList items();
 
         /// <summary>
         /// Returns a view object that displays a list of all the keys in the dictionary
         /// </summary>
         /// <returns>Returns a view object that displays a list of all the keys.
-        /// When the dictionary is changed, the view object also reflect these changes.</returns>
+        /// When the dictionary is changed, the view object also reflects these changes.</returns>
         PyList keys();
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace QuantConnect.Interfaces
         /// </summary>
         /// <returns>Returns an arbitrary element (key, value) pair from the dictionary
         /// removes an arbitrary element(the same element which is returned) from the dictionary.
-        /// Note: Arbitrary elements and random elements are not same.The popitem() doesn't return a random element.</returns>
+        /// Note: Arbitrary elements and random elements are not the same.The popitem() doesn't return a random element.</returns>
         PyTuple popitem();
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace QuantConnect.Interfaces
         TValue pop(TKey key, TValue default_value);
 
         /// <summary>
-        /// Updates the dictionary with the elements from the another dictionary object or from an iterable of key/value pairs.
+        /// Updates the dictionary with the elements from another dictionary object or from an iterable of key/value pairs.
         /// The update() method adds element(s) to the dictionary if the key is not in the dictionary.If the key is in the dictionary, it updates the key with the new value.
         /// </summary>
         /// <param name="other">Takes either a dictionary or an iterable object of key/value pairs (generally tuples).</param>

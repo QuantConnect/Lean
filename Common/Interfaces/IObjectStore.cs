@@ -88,7 +88,7 @@ namespace QuantConnect.Interfaces
         string GetFilePath(string path);
 
         /// <summary>
-        /// Returns the file paths present in the object store. This is specially useful not to load the object store into memory
+        /// Returns the file paths present in the object store. This is especially useful not to load the object store into memory
         /// </summary>
         ICollection<string> Keys { get; }
 

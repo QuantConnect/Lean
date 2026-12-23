@@ -28,7 +28,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
     /// Exports signals of the desired positions to Numerai API.
     /// Accepts signals in percentage i.e numerai_ticker:"IBM US", signal:0.234
     /// </summary>
-    /// <remarks>It does not take into account flags as 
+    /// <remarks>It does not take into account flags such as 
     /// NUMERAI_COMPUTE_ID (https://github.com/numerai/numerapi/blob/master/numerapi/signalsapi.py#L164) and 
     /// TRIGGER_ID(https://github.com/numerai/numerapi/blob/master/numerapi/signalsapi.py#L164)</remarks>
     public class NumeraiSignalExport : BaseSignalExport
@@ -59,7 +59,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         private readonly string _fileName;
 
         /// <summary>
-        /// Algorithm being ran
+        /// Algorithm being run
         /// </summary>
         private IAlgorithm _algorithm;
 
@@ -110,7 +110,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// Verifies all the given holdings are accepted by Numerai, creates a message with those holdings in the expected
         /// Numerai API format and sends them to Numerai API
         /// </summary>
-        /// <param name="parameters">A list of portfolio holdings expected to be sent to Numerai API and the algorithm being ran</param>
+        /// <param name="parameters">A list of portfolio holdings expected to be sent to Numerai API and the algorithm being run</param>
         /// <returns>True if the positions were sent to Numerai API correctly and no errors were returned, false otherwise</returns>
         public override bool Send(SignalExportTargetParameters parameters)
         {
@@ -161,7 +161,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 
         /// <summary>
         /// Sends the given positions message to Numerai API. It first sends an authentication POST request then a
-        /// PUT request to put the positions in certain endpoint and finally sends a submission POST request 
+        /// PUT request to put the positions in a certain endpoint and finally sends a submission POST request 
         /// </summary>
         /// <param name="positions">A message with the desired positions in the expected Numerai API format</param>
         /// <returns>True if the positions were sent to Numerai API correctly and no errors were returned, false otherwise</returns>

@@ -22,7 +22,7 @@ using QuantConnect.Orders;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regression test algorithm reproduces issue reported in GB issue https://github.com/QuantConnect/Lean/issues/2655
+    /// This regression test algorithm reproduces issue reported in GH issue https://github.com/QuantConnect/Lean/issues/2655
     /// fixed in PR https://github.com/QuantConnect/Lean/pull/2659
     /// </summary>
     public class DailyResolutionSplitRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

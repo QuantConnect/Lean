@@ -85,7 +85,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                                 {
                                     // bad luck, thread race condition
                                     // it was disposed and removed after we got it
-                                    // so lets create it again and add it
+                                    // so let's create it again and add it
                                     stream = CacheAndCreateEntryStream(filename, entryName);
                                 }
                                 else
@@ -146,7 +146,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             // Only allow one thread at a time to modify our cache
             lock (_zipFileCache)
             {
-                // If its not in the cache, and can not be cached we need to create it
+                // If it's not in the cache, and can not be cached we need to create it
                 if (!_zipFileCache.TryGetValue(fileName, out var cachedZip) && !Cache(fileName, out cachedZip))
                 {
                     // Create the zip, if successful, cache it for later use
@@ -166,7 +166,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 {
                     if (cachedZip.Disposed)
                     {
-                        // if disposed and we have the lock means it's not in the dictionary anymore, let's assert it
+                        // if disposed and we have the lock it means it's not in the dictionary anymore, let's assert it
                         // but there is a window for another thread to add a **new/different** instance which is okay
                         // we will pick it up on the store call below
                         if (_zipFileCache.TryGetValue(fileName, out var existing) && ReferenceEquals(existing, cachedZip))
@@ -232,7 +232,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             try
             {
                 var clearCacheIfOlderThan = utcNow.AddSeconds(-_cacheSeconds);
-                // clean all items that are older than CacheSeconds than the current date
+                // clean all items that are more than CacheSeconds older than the current date
                 foreach (var zip in _zipFileCache)
                 {
                     if (zip.Value.Uncache(clearCacheIfOlderThan))
@@ -288,7 +288,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                     if (!_zipFileCache.TryAdd(filename, newItem))
                     {
-                        // some other thread could of added it already, lets dispose ours
+                        // some other thread could have added it already, let's dispose ours
                         newItem.Dispose();
                     }
                 }
@@ -328,7 +328,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
             if (entryCache is { Modified: true })
             {
-                // we want to read an entry in the zip that has be edited, we need to start over
+                // we want to read an entry in the zip that has been edited, we need to start over
                 // because of the zip library else it blows up, we need to call 'Save'
                 zipFile.Dispose();
                 _zipFileCache.Remove(fileName, out _);
@@ -410,7 +410,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                     if (!_zipFileCache.TryAdd(filename, cachedZip))
                     {
-                        // some other thread could of added it already, lets dispose ours
+                        // some other thread could have added it already, let's dispose ours
                         cachedZip.Dispose();
                         return _zipFileCache.TryGetValue(filename, out cachedZip);
                     }
@@ -532,7 +532,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             }
 
             /// <summary>
-            /// We refresh our cache time when used to avoid it being clean up
+            /// We refresh our cache time when used to avoid it being cleaned up
             /// </summary>
             public void Refresh()
             {
@@ -546,7 +546,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 if (Interlocked.CompareExchange(ref _disposed, 1, 0) == 1)
                 {
-                    // compare will return the original value, if it's already 1 means already being disposed off
+                    // compare will return the original value, if it's already 1 means already being disposed of
                     return;
                 }
 

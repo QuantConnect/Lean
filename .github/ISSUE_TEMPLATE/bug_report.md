@@ -28,7 +28,7 @@ assignees: ''
 - [ ] I have completely filled out this template
 - [ ] I have confirmed that this issue exists on the current `master` branch
 - [ ] I have confirmed that this is not a duplicate issue by searching [issues](https://github.com/QuantConnect/Lean/issues)
-<!--- Required for Bugs, feature request can delete the line below. -->
+<!--- Required for Bugs, feature requests can delete the line below. -->
 - [ ] I have provided detailed steps to reproduce the issue
 
 <!--- Template inspired by https://github.com/stevemao/github-issue-templates -->

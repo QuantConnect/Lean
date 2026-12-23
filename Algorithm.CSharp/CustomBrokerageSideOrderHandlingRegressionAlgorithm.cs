@@ -22,7 +22,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Algorithm demonstrating the usage of custom brokerage message handler and the new brokerage-side order handling/filtering.
-    /// This test is supposed to be ran by the CustomBrokerageMessageHandlerTests unit test fixture.
+    /// This test is supposed to be run by the CustomBrokerageMessageHandlerTests unit test fixture.
     ///
     /// All orders are sent from the brokerage, none of them will be placed by the algorithm.
     /// </summary>
@@ -73,7 +73,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             /// <summary>
-            /// Handles a new order placed manually in the brokerage side
+            /// Handles a new order placed manually on the brokerage side
             /// </summary>
             /// <param name="eventArgs">The new order event</param>
             /// <returns>Whether the order should be added to the transaction handler</returns>

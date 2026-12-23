@@ -39,8 +39,8 @@ namespace QuantConnect.Tests.Configuration
 
                 new CommandLineOption("debugging", CommandOptionType.SingleValue),
 
-                // if one uses true in following token, market hours will remain open all hours and all days.
-                // if one uses false will make lean operate only during regular market hours.
+                // if one uses true in the following token, market hours will remain open all hours and all days.
+                // if one uses false it will make lean operate only during regular market hours.
                 new CommandLineOption("force-exchange-always-open", CommandOptionType.NoValue),
 
                 // parameters to set in the algorithm (the below are just samples)

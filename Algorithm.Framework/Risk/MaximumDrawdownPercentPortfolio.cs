@@ -37,7 +37,7 @@ namespace QuantConnect.Algorithm.Framework.Risk
         /// <param name="maximumDrawdownPercent">The maximum percentage drawdown allowed for algorithm portfolio
         /// compared with starting value, defaults to 5% drawdown</param>
         /// <param name="isTrailing">If "false", the drawdown will be relative to the starting value of the portfolio.
-        /// If "true", the drawdown will be relative the last maximum portfolio value</param>
+        /// If "true", the drawdown will be relative to the last maximum portfolio value</param>
         public MaximumDrawdownPercentPortfolio(decimal maximumDrawdownPercent = 0.05m, bool isTrailing = false)
         {
             _maximumDrawdownPercent = -Math.Abs(maximumDrawdownPercent);
@@ -69,7 +69,7 @@ namespace QuantConnect.Algorithm.Framework.Risk
             var pnl = GetTotalDrawdownPercent(currentValue);
             if (pnl < _maximumDrawdownPercent && targets.Length != 0)
             {
-                // reset the trailing high value for restart investing on next rebalancing period
+                // reset the trailing high value to restart investing on next rebalancing period
                 _initialised = false;
                 foreach (var target in targets)
                 {

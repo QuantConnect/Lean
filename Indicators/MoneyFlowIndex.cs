@@ -44,7 +44,7 @@ namespace QuantConnect.Indicators
         public IndicatorBase<IndicatorDataPoint> NegativeMoneyFlow { get; }
 
         /// <summary>
-        /// The current and previous typical price is used to determine positive or negative money flow
+        /// The current and previous typical prices are used to determine positive or negative money flow
         /// </summary>
         public decimal PreviousTypicalPrice { get; private set; }
 

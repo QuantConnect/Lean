@@ -16,7 +16,7 @@ from AlgorithmImports import *
 from Selection.UniverseSelectionModel import UniverseSelectionModel
 
 class FutureUniverseSelectionModel(UniverseSelectionModel):
-    '''Provides an implementation of IUniverseSelectionMode that subscribes to future chains'''
+    '''Provides an implementation of IUniverseSelectionModel that subscribes to future chains'''
     def __init__(self,
                  refreshInterval,
                  futureChainSymbolSelector,

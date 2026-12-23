@@ -180,7 +180,7 @@ class Cape(PythonData):
             # 2014.06  1947.09  37.38   103.12   238.343    2014.37          2.6           1923.95     36.94        101.89     25.55
             data = line.split(',')
             # Dates must be in the format YYYY-MM-DD. If your data source does not have this format, you must use
-            # DateTime.parse_exact() and explicit declare the format your data source has.
+            # DateTime.parse_exact() and explicitly declare the format your data source has.
             index.time = datetime.strptime(data[0], "%Y-%m")
             index["Cape"] = float(data[10]) 
             index.value = data[10]

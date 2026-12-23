@@ -122,7 +122,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             var source = (new TradeBar()).GetSource(config, _initialDate, false);
             dataCacheProvider.Data = "20000101 00:00,1,1,1,1,1";
             var dataBars = reader.Read(source).First();
-            // even if the data changes it already cached
+            // even if the data changes it's already cached
             dataCacheProvider.Data = "20000101 00:00,2,2,2,2,2";
             var dataBars2 = reader.Read(source).First();
 

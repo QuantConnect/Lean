@@ -25,7 +25,7 @@ namespace QuantConnect.ToolBox
     public interface IStreamProvider : IDisposable
     {
         /// <summary>
-        /// Opens the specified source as read to be consumed stream
+        /// Opens the specified source as a ready to be consumed stream
         /// </summary>
         /// <param name="source">The source file to be opened</param>
         /// <returns>The stream representing the specified source</returns>
@@ -39,7 +39,7 @@ namespace QuantConnect.ToolBox
     }
 
     /// <summary>
-    /// Provides factor method for creating an <see cref="IStreamProvider"/> from a file name
+    /// Provides factory method for creating an <see cref="IStreamProvider"/> from a file name
     /// </summary>
     public static class StreamProvider
     {

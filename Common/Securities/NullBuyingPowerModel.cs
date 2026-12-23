@@ -16,7 +16,7 @@
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Provides a buying power model considers that there is sufficient buying power for all orders
+    /// Provides a buying power model that considers that there is sufficient buying power for all orders
     /// </summary>
     public class NullBuyingPowerModel : BuyingPowerModel
     {

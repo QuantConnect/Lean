@@ -134,7 +134,7 @@ namespace QuantConnect.Api
         public Resolution Resolution { get; set; }
 
         /// <summary>
-        /// Class to represent the data groups results return from the Api
+        /// Class to represent the data groups results returned from the Api
         /// </summary>
         [JsonProperty(PropertyName = "results")]
         public LiveResult Results { get; set; }

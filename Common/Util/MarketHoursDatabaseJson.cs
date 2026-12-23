@@ -751,7 +751,7 @@ namespace QuantConnect.Util
             }
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="EntryJson"/> class, which is left without a market nor tickers
+            /// Initializes a new instance of the <see cref="EntryJson"/> class, which is left without a market or tickers
             /// </summary>
             /// <param name="name">The name of the entry, which the calendars and the schedule it adds are named after</param>
             /// <param name="entry">The entry instance to copy</param>
@@ -1325,7 +1325,7 @@ namespace QuantConnect.Util
             }
 
             /// <summary>
-            /// Gets what happens this date for an entry in the given time zone
+            /// Gets what happens on this date for an entry in the given time zone
             /// </summary>
             public MarketHoursDateOverride GetDateOverride(DateTimeZone exchangeTimeZone)
             {

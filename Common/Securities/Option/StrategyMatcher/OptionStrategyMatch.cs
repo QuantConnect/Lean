@@ -19,7 +19,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 {
     /// <summary>
     /// Defines a complete result from running the matcher on a collection of positions.
-    /// The matching process will return one these matches for every potential combination
+    /// The matching process will return one of these matches for every potential combination
     /// of strategies conforming to the search settings and the positions provided.
     /// </summary>
     public class OptionStrategyMatch

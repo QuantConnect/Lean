@@ -24,7 +24,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Event provider who will emit <see cref="Split"/> events
+    /// Event provider that will emit <see cref="Split"/> events
     /// </summary>
     public class SplitEventProvider : ITradableDateEventProvider
     {

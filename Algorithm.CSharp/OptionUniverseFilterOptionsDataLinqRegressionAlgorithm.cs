@@ -46,14 +46,14 @@ namespace QuantConnect.Algorithm.CSharp
                 .Where(contractData =>
                 {
                     // The contracts received here will already be filtered by the strikes and expirations,
-                    // since those filters where applied before this one.
+                    // since those filters were applied before this one.
 
-                    // Can access the contract data here and do some filtering based on it is needed:
+                    // Can access the contract data here and do some filtering based on it if needed:
                     var greeks = contractData.Greeks;
                     var iv = contractData.ImpliedVolatility;
                     var openInterest = contractData.OpenInterest;
 
-                    // More complex math can be done here for filtering, but will be simple here for demonstration sake:
+                    // More complex math can be done here for filtering, but will be simple here for demonstration's sake:
                     return greeks.Delta > MinDelta && greeks.Delta < MaxDelta &&
                         greeks.Gamma > MinGamma && greeks.Gamma < MaxGamma &&
                         greeks.Vega > MinVega && greeks.Vega < MaxVega &&

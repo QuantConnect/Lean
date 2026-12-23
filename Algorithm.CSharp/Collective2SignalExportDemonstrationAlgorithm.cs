@@ -24,7 +24,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This algorithm sends a list of portfolio targets to Collective2 API every time the ema indicators crosses between themselves
+    /// This algorithm sends a list of portfolio targets to Collective2 API every time the ema indicators cross between themselves
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="using quantconnect" />
@@ -92,7 +92,7 @@ namespace QuantConnect.Algorithm.CSharp
             _fast = EMA("SPY", 10);
             _slow = EMA("SPY", 100);
 
-            // Initialize this flag, to check when the ema indicators crosses between themselves
+            // Initialize this flag, to check when the ema indicators cross between themselves
             _emaFastIsNotSet = true;
 
             // Disable automatic exports as we manually set them
@@ -109,8 +109,8 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Reduce the quantity of holdings for SPY or increase it, depending the case,
-        /// when the EMA's indicators crosses between themselves, then send a signal to
+        /// Reduce the quantity of holdings for SPY or increase it, depending on the case,
+        /// when the EMA indicators cross between themselves, then send a signal to
         /// Collective2 API
         /// </summary>
         /// <param name="slice"></param>
@@ -127,7 +127,7 @@ namespace QuantConnect.Algorithm.CSharp
                 _firstCall = false;
             }
 
-            // Set the value of flag _emaFastWasAbove, to know when the ema indicators crosses between themselves
+            // Set the value of flag _emaFastWasAbove, to know when the ema indicators cross between themselves
             if (_emaFastIsNotSet)
             {
                 if (_fast > _slow * 1.001m)
@@ -141,7 +141,7 @@ namespace QuantConnect.Algorithm.CSharp
                 _emaFastIsNotSet = false;
             }
 
-            // Check whether ema fast and ema slow crosses. If they do, set holdings to SPY
+            // Check whether ema fast and ema slow cross. If they do, set holdings to SPY
             // or reduce its holdings, change its value in _targets array and send signals
             // to the Collective2 API from _targets array
             if ((_fast > _slow * 1.001m) && (!_emaFastWasAbove))

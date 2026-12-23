@@ -23,7 +23,7 @@ from AlgorithmImports import *
 class DelistingEventsAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2007, 5, 15)  #Set Start Date
         self.set_end_date(2007, 5, 25)    #Set End Date
@@ -49,7 +49,7 @@ class DelistingEventsAlgorithm(QCAlgorithm):
 
             self.log("OnData(Slice): {0}: {1}: {2}".format(self.time, symbol, value.close))
 
-        # the slice can also contain delisting data: data.delistings in a dictionary string->Delisting
+        # the slice can also contain delisting data: data.delistings is a dictionary string->Delisting
 
         aaa = self.securities["AAA.1"]
         if aaa.is_delisted and aaa.is_tradable:

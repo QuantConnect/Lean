@@ -70,7 +70,7 @@ namespace QuantConnect.Algorithm.CSharp
                                           .FirstOrDefault();
                     if (_contractsAdded.Add(_optionContract))
                     {
-                        // use AddOptionContract() to subscribe the data for specified contract
+                        // use AddOptionContract() to subscribe to the data for specified contract
                         AddOptionContract(_optionContract, Resolution.Minute);
                     }
                 }

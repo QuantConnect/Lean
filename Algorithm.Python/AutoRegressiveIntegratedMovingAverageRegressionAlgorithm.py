@@ -20,7 +20,7 @@ from AlgorithmImports import *
 # </summary>
 class AutoRegressiveIntegratedMovingAverageRegressionAlgorithm(QCAlgorithm):
     def initialize(self) -> None:
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.set_start_date(2013, 1, 7)
         self.set_end_date(2013, 12, 11)
         self.settings.automatic_indicator_warm_up = True

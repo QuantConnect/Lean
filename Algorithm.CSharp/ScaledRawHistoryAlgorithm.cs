@@ -24,7 +24,7 @@ using QuantConnect.Util;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Algorithm asserting that the <see cref="DataNormalizationMode.ScaledRaw"/> data normalization mode is allowed history requests and
+    /// Algorithm asserting that the <see cref="DataNormalizationMode.ScaledRaw"/> data normalization mode is allowed for history requests and
     /// that prices are adjusted to the last factor before the history end date.
     /// </summary>
     public class ScaledRawHistoryAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

@@ -122,7 +122,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="time">The current time</param>
         /// <param name="currentValue">The current value</param>
-        /// <param name="volumeSinceLastUpdate">The volume since the last update called on this instance</param>
+        /// <param name="volumeSinceLastUpdate">The volume since the last update call on this instance</param>
         /// <returns>True if this bar <see cref="BaseRenkoBar.IsClosed"/></returns>
         public bool Update(DateTime time, decimal currentValue, decimal volumeSinceLastUpdate)
         {

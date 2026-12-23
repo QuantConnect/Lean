@@ -19,7 +19,7 @@ namespace QuantConnect.Util.RateLimit
 {
     /// <summary>
     /// Provides a refill strategy that has a constant, quantized refill rate.
-    /// For example, after 1 minute passes add 5 units. If 59 seconds has passed, it will add zero unit,
+    /// For example, after 1 minute passes add 5 units. If 59 seconds have passed, it will add zero units,
     /// but if 2 minutes have passed, then 10 units would be added.
     /// </summary>
     public class FixedIntervalRefillStrategy : IRefillStrategy

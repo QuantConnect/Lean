@@ -58,7 +58,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
 
             foreach (var enumerator in enumerators)
             {
-                // assert each data type generate data correctly
+                // assert each data type generates data correctly
                 Assert.IsTrue(enumerator.MoveNext());
                 Assert.IsNotNull(enumerator.Current);
 

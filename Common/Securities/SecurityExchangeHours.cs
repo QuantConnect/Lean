@@ -636,8 +636,8 @@ namespace QuantConnect.Securities
                 if (!marketHours.IsClosedAllDay)
                 {
                     // Get next day first segment. This is made because we need to check the segment returned
-                    // by GetMarketClose() ends at segment.End and not continues in the next segment. We get
-                    // the next day first segment for the case in which the next market close is the last segment
+                    // by GetMarketClose() ends at segment.End and does not continue in the next segment. We get
+                    // the next day's first segment for the case in which the next market close is the last segment
                     // of the current day
                     var nextSegment = GetNextOrPreviousSegment(time, isNextDay: true);
                     // an excluded extended hours segment can't make the current day's close a continuation
@@ -868,7 +868,7 @@ namespace QuantConnect.Securities
         private static IReadOnlyList<MarketHoursSegment> ApplyEarlyCloseAndLateOpen(IReadOnlyList<MarketHoursSegment> marketHoursSegments,
             bool hasEarlyClose, TimeSpan earlyCloseTime, bool hasLateOpen, TimeSpan lateOpenTime)
         {
-            // If the earlyCloseTime is between a segment, change the close time with it
+            // If the earlyCloseTime is within a segment, change the close time with it
             // and add it after the segments prior to the earlyCloseTime
             // Otherwise, just take the segments prior to the earlyCloseTime
             List<MarketHoursSegment> segmentsEarlyClose = null;
@@ -887,7 +887,7 @@ namespace QuantConnect.Securities
                     }
                     else if (earlyCloseTime <= segment.Start)
                     {
-                        // we will drop any remaining segment starting by this one, keeping the ones that ended before the early close
+                        // we will drop any remaining segment starting with this one, keeping the ones that ended before the early close
                         index = i;
                         break;
                     }
@@ -901,7 +901,7 @@ namespace QuantConnect.Securities
             }
 
             // It could be the case we have a late open after an early close (the market resumes after the early close), in that case, we should take
-            // the segments before the early close and the segments after the late opens and append them. Therefore, if that's not the case, this is,
+            // the segments before the early close and the segments after the late open and append them. Therefore, if that's not the case, that is,
             // if there was an early close but there is not a late open or it's before the early close, we need to update the variable marketHours with
             // the value of newMarketHours, so that it contains the segments before the early close
             if (segmentsEarlyClose != null && (!hasLateOpen || earlyCloseTime > lateOpenTime))
@@ -909,7 +909,7 @@ namespace QuantConnect.Securities
                 marketHoursSegments = segmentsEarlyClose;
             }
 
-            // If the lateOpenTime is between a segment, change the start time with it
+            // If the lateOpenTime is within a segment, change the start time with it
             // and add it before the segments after the lateOpenTime
             // Otherwise, just take the segments after the lateOpenTime
             List<MarketHoursSegment> segmentsLateOpen = null;
@@ -981,7 +981,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Gets the previous trading day
         /// </summary>
-        /// <param name="localDate">The date to start searching at in this exchange's time zones</param>
+        /// <param name="localDate">The date to start searching at in this exchange's time zone</param>
         /// <returns>The previous trading day</returns>
         public DateTime GetPreviousTradingDay(DateTime localDate)
         {

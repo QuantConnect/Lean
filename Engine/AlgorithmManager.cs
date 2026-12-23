@@ -228,7 +228,7 @@ namespace QuantConnect.Lean.Engine
                 realtime.ScanPastEvents(time);
                 performanceTrackingTool.Stop(PerformanceTarget.Schedule);
 
-                // will scan registered consolidators for which we've past the expected scan call.
+                // will scan registered consolidators for which we've passed the expected scan call.
                 // In live mode we want to round down to the second, so we don't scan too far into the future:
                 // The time slice might carry the data needed to complete a current consolidated bar but the
                 // time slice time might be slightly ahead (a few milliseconds or even ticks) because in live we
@@ -243,7 +243,7 @@ namespace QuantConnect.Lean.Engine
                 //Set the algorithm and real time handler's time
                 algorithm.SetDateTime(time);
 
-                // the time pulse are just to advance algorithm time, lets shortcut the loop here
+                // the time pulses are just to advance algorithm time, let's shortcut the loop here
                 if (timeSlice.IsTimePulse)
                 {
                     // a time pulse might have been emitted just to align the algorithm time with the end of
@@ -264,7 +264,7 @@ namespace QuantConnect.Lean.Engine
                     results.OnSecuritiesChanged(timeSlice.SecurityChanges);
                 }
 
-                //Update the securities properties: first before calling user code to avoid issues with data
+                //Update the securities' properties: first before calling user code to avoid issues with data
                 foreach (var update in timeSlice.SecuritiesUpdateData)
                 {
                     var security = update.Target;
@@ -288,7 +288,7 @@ namespace QuantConnect.Lean.Engine
                     nextSecurityModelScan = time.RoundDown(Time.OneHour) + Time.OneHour;
                 }
 
-                //Update the securities properties with any universe data
+                //Update the securities' properties with any universe data
                 if (timeSlice.UniverseData.Count > 0)
                 {
                     foreach (var dataCollection in timeSlice.UniverseData.Values)
@@ -557,7 +557,7 @@ namespace QuantConnect.Lean.Engine
                     {
                         if (delisting.Type == DelistingType.Warning)
                         {
-                            // Store our delistings warnings because they are still used by ProcessSplitSymbols above
+                            // Store our delisting warnings because they are still used by ProcessSplitSymbols above
                             pendingDelistings.Add(delisting);
                         }
                         else
@@ -596,7 +596,7 @@ namespace QuantConnect.Lean.Engine
                 }
 
                 performanceTrackingTool.Start(PerformanceTarget.Transactions);
-                //If its the historical/paper trading models, wait until market orders have been "filled"
+                //If it's the historical/paper trading models, wait until market orders have been "filled"
                 // Manually trigger the event handler to prevent thread switch.
                 transactions.ProcessSynchronousEvents();
                 performanceTrackingTool.Stop(PerformanceTarget.Transactions);
@@ -732,7 +732,7 @@ namespace QuantConnect.Lean.Engine
                     var now = DateTime.UtcNow;
                     if (now > nextWarmupStatusTime)
                     {
-                        // send some status to the user letting them know we're done history, but still warming up,
+                        // send some status to the user letting them know we're done with history, but still warming up,
                         // catching up to real time data
                         nextWarmupStatusTime = now.AddSeconds(2);
                         var newPercent = (int)(100 * (timeSlice.Time.Ticks - startTimeTicks) / (double)(warmupEndTicks - startTimeTicks));
@@ -755,7 +755,7 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Helper method used to process securities volatility history requirements
+        /// Helper method used to process securities' volatility history requirements
         /// </summary>
         /// <remarks>Implemented as static to facilitate testing</remarks>
         /// <param name="algorithm">The algorithm instance</param>
@@ -799,7 +799,7 @@ namespace QuantConnect.Lean.Engine
 
                     if (algorithm.IsWarmingUp)
                     {
-                        // skip past split during live warmup, the algorithms position already reflects them
+                        // skip past splits during live warmup, the algorithm's position already reflects them
                         Log.Trace($"AlgorithmManager.Run(): {algorithm.Time}: Skip Split during warmup: {split}");
                     }
                     else
@@ -865,7 +865,7 @@ namespace QuantConnect.Lean.Engine
 
                 if (algorithm.IsWarmingUp)
                 {
-                    // skip past dividends during warmup, the algorithms position already reflects them
+                    // skip past dividends during warmup, the algorithm's position already reflects them
                     Log.Trace($"AlgorithmManager.Run(): {algorithm.Time}: Skip Dividend during warmup: {dividend}");
                 }
                 else
@@ -915,13 +915,13 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Liquidate option contact holdings who's underlying security has split
+        /// Liquidate option contract holdings whose underlying security has split
         /// </summary>
         private void ProcessSplitSymbols(IAlgorithm algorithm, List<Split> splitWarnings, List<Delisting> pendingDelistings)
         {
             // NOTE: This method assumes option contracts have the same core trading hours as their underlying contract
             //       This is a small performance optimization to prevent scanning every contract on every time step,
-            //       instead we scan just the underlyings, thereby reducing the time footprint of this methods by a factor
+            //       instead we scan just the underlyings, thereby reducing the time footprint of this method by a factor
             //       of N, the number of derivative subscriptions
             for (int i = splitWarnings.Count - 1; i >= 0; i--)
             {
@@ -933,7 +933,7 @@ namespace QuantConnect.Lean.Engine
                 {
                     Log.Debug($"AlgorithmManager.ProcessSplitSymbols(): {_algorithm.Time} - Removing split warning for {security.Symbol}");
 
-                    // remove the warning from out list
+                    // remove the warning from our list
                     splitWarnings.RemoveAt(i);
                     // Since we are storing the split warnings for a loop
                     // we need to check if the security was removed.
@@ -968,7 +968,7 @@ namespace QuantConnect.Lean.Engine
                 if (algorithm.IsWarmingUp)
                 {
                     splitWarnings.RemoveAt(i);
-                    // skip past split during warmup, the algorithms position already reflects them
+                    // skip past splits during warmup, the algorithm's position already reflects them
                     Log.Trace($"AlgorithmManager.Run(): {algorithm.Time}: Skip Splits during warmup {split}");
                     continue;
                 }
@@ -1011,7 +1011,7 @@ namespace QuantConnect.Lean.Engine
                         + "Option splits are not currently supported.");
                 }
 
-                // remove the warning from out list
+                // remove the warning from our list
                 splitWarnings.RemoveAt(i);
             }
         }

@@ -34,7 +34,7 @@ namespace QuantConnect.Tests.Common
         [Test]
         public void ReturnsCorrectOffsetBeforeDST()
         {
-            // one tick before DST goes into affect
+            // one tick before DST goes into effect
             var utcDate = new DateTime(2015, 03, 08, 2, 0, 0).AddHours(5).AddTicks(-1);
             var offsetProvider = new TimeZoneOffsetProvider(TimeZones.NewYork, utcDate, utcDate.AddDays(1));
             var currentOffset = offsetProvider.GetOffsetTicks(utcDate);
@@ -44,7 +44,7 @@ namespace QuantConnect.Tests.Common
         [Test]
         public void ReturnsCorrectOffsetAfterDST()
         {
-            // the exact instant DST goes into affect
+            // the exact instant DST goes into effect
             var utcDate = new DateTime(2015, 03, 08, 2, 0, 0).AddHours(5);
             var offsetProvider = new TimeZoneOffsetProvider(TimeZones.NewYork, utcDate, utcDate.AddDays(1));
             var currentOffset = offsetProvider.GetOffsetTicks(utcDate);
@@ -54,7 +54,7 @@ namespace QuantConnect.Tests.Common
         [Test]
         public void ConvertFromUtcAfterDST()
         {
-            // the exact instant DST goes into affect
+            // the exact instant DST goes into effect
             var tzDate = new DateTime(2015, 03, 08, 2, 0, 0);
             var utcDate = tzDate.AddHours(5);
             var offsetProvider = new TimeZoneOffsetProvider(TimeZones.NewYork, utcDate, utcDate.AddDays(1));
@@ -67,7 +67,7 @@ namespace QuantConnect.Tests.Common
         [Test]
         public void ConvertToUtcAfterDST()
         {
-            // the exact instant DST goes into affect
+            // the exact instant DST goes into effect
             var tzDate = new DateTime(2015, 03, 08, 2, 0, 0);
             var utcDate = tzDate.AddHours(5);
             var offsetProvider = new TimeZoneOffsetProvider(TimeZones.NewYork, utcDate, utcDate.AddDays(1));

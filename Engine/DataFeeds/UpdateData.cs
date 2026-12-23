@@ -57,7 +57,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateData{T}"/> class
         /// </summary>
-        /// <param name="target">The end consumer/user of the dat</param>
+        /// <param name="target">The end consumer/user of the data</param>
         /// <param name="dataType">The type of data in the list</param>
         /// <param name="data">The update data</param>
         /// <param name="isInternalConfig">True if this update data corresponds to an internal subscription

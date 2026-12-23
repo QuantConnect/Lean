@@ -108,7 +108,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Helper method that will clear any cached factor files in a daily basis, this is useful for live trading
+        /// Helper method that will clear any cached factor files on a daily basis, this is useful for live trading
         /// </summary>
         protected virtual void StartExpirationTask()
         {
@@ -143,7 +143,7 @@ namespace QuantConnect.Data.Auxiliary
                     var mapFileResolver = _mapFileProvider.Get(key);
                     foreach (var keyValuePair in FactorFileZipHelper.ReadFactorFileZip(stream, mapFileResolver, market, key.SecurityType))
                     {
-                        // we merge with existing, this will allow to hold multiple markets
+                        // we merge with existing, this will allow holding multiple markets
                         _factorFiles[keyValuePair.Key] = keyValuePair.Value;
                     }
                     stream.DisposeSafely();

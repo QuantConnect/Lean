@@ -150,7 +150,7 @@ namespace QuantConnect.Tests.Common.Securities
             var currentSignedUsedMargin = model.GetInitialMarginRequirement(security, security.Holdings.Quantity);
             var totalPortfolioValue = algorithm.Portfolio.TotalPortfolioValue;
             var sign = Math.Sign(security.Holdings.Quantity) == 0 ? 1 : Math.Sign(security.Holdings.Quantity);
-            // we inverse the sign here so that new target is less than current, we expect a reduction
+            // we invert the sign here so that new target is less than current, we expect a reduction
             var newTarget = currentSignedUsedMargin / (totalPortfolioValue) + 0.00001m * sign * -1;
 
             Assert.IsTrue(0 > algorithm.Portfolio.MarginRemaining);
@@ -174,7 +174,7 @@ namespace QuantConnect.Tests.Common.Securities
             var currentSignedUsedMargin = model.GetInitialMarginRequirement(security, security.Holdings.Quantity);
             var totalPortfolioValue = algorithm.Portfolio.TotalPortfolioValue;
             var sign = Math.Sign(security.Holdings.Quantity) == 0 ? 1 : Math.Sign(security.Holdings.Quantity);
-            // we inverse the sign here so that new target is less than current, we expect a reduction
+            // we invert the sign here so that new target is less than current, we expect a reduction
             var newTarget = currentSignedUsedMargin / (totalPortfolioValue) + 0.00001m * sign * -1;
 
             var result = model.GetMaximumOrderQuantityForTargetBuyingPower(algorithm.Portfolio, security, newTarget, minimumOrderMarginPortfolioPercentage);

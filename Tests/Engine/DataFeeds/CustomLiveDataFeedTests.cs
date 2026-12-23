@@ -144,7 +144,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                                 catch (IOException)
                                 {
                                     Log.Error("IOException: will sleep 200ms and retry once more");
-                                    // lets sleep 200ms and retry once more, consumer could be reading the file
+                                    // let's sleep 200ms and retry once more, consumer could be reading the file
                                     // this exception happens in travis intermittently, GH issue 3273
                                     Thread.Sleep(200);
                                     File.WriteAllText(outputFileName, fileContent);

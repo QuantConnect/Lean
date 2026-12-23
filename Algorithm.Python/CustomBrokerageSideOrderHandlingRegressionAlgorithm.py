@@ -15,13 +15,13 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Algorithm demonstrating the usage of custom brokerage message handler and the new brokerage-side order handling/filtering.
-### This test is supposed to be ran by the CustomBrokerageMessageHandlerTests unit test fixture.
+### This test is supposed to be run by the CustomBrokerageMessageHandlerTests unit test fixture.
 ###
 ### All orders are sent from the brokerage, none of them will be placed by the algorithm.
 ### </summary>
 class CustomBrokerageSideOrderHandlingRegressionAlgorithm(QCAlgorithm):
     '''Algorithm demonstrating the usage of custom brokerage message handler and the new brokerage-side order handling/filtering.
-     This test is supposed to be ran by the CustomBrokerageMessageHandlerTests unit test fixture.
+     This test is supposed to be run by the CustomBrokerageMessageHandlerTests unit test fixture.
 
      All orders are sent from the brokerage, none of them will be placed by the algorithm.'''
 

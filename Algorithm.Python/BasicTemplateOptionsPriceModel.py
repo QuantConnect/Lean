@@ -54,7 +54,7 @@ class BasicTemplateOptionsPriceModel(QCAlgorithm):
 
 
     def on_data(self,slice):
-        '''OnData will test whether the option contracts has a non-zero Greeks.delta'''
+        '''OnData will test whether the option contracts have a non-zero Greeks.delta'''
 
         if self.is_warming_up or not slice.option_chains.contains_key(self.option_symbol):
             return

@@ -19,7 +19,7 @@ from AlgorithmImports import *
 ### Library classes are snippets of code/classes you can reuse between projects. They are
 ### added to projects on compile. This can be useful for reusing indicators, math functions,
 ### risk modules etc. Make sure you import the class in your algorithm. You need
-### to name the file the module you'll be importing (not main.cs).
+### to name the file after the module you'll be importing (not main.cs).
 ### importing.
 ### </summary>
 class BasicTemplateLibrary:

@@ -190,7 +190,7 @@ namespace QuantConnect.Tests.ToolBox.RandomDataGenerator
                     break;
 
                 case DataDensity.Sparse:
-                    // less frequent that once an increment
+                    // less frequent than once an increment
                     Assert.Greater(avgDelta, increment);
                     break;
 

@@ -58,7 +58,7 @@ class BracketOrderRegressionAlgorithm(QCAlgorithm):
 
         for child in [take_profit, stop_loss]:
             contingencies = child.contingency.links
-            # the entry already filled so they should of been triggered and be working
+            # the entry already filled so they should have been triggered and be working
             triggered = [c for c in contingencies if c.type == ContingencyType.ONE_TRIGGERS_OTHER and c.role == ContingencyRole.CHILD
                 and c.id == parent.id and c.triggered and c.triggered_time == self.utc_time]
             member = [c for c in contingencies if c.type == ContingencyType.ONE_CANCELS_OTHER and c.role is None]

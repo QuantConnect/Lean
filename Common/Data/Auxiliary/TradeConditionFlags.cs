@@ -190,7 +190,7 @@ namespace QuantConnect.Data.Auxiliary
         PriceVariation = 1L << 22,
 
         /// <summary>
-        /// To qualify as a NYSE AMEX Rule 155
+        /// To qualify as an NYSE AMEX Rule 155
         /// </summary>
         [Description("To qualify as a NYSE AMEX Rule 155")]
         Rule155 = 1L << 23,
@@ -228,7 +228,7 @@ namespace QuantConnect.Data.Auxiliary
         CapElection = 1L << 27,
 
         /// <summary>
-        /// A sale condition code that identifies a NYSE trade that has been automatically executed without the potential benefit of price improvement.
+        /// A sale condition code that identifies an NYSE trade that has been automatically executed without the potential benefit of price improvement.
         /// </summary>
         [Description("A sale condition code that identifies a NYSE trade that has been automatically executed without the potential benefit of price improvement.")]
         AutoExecution = 1L << 28,
@@ -242,13 +242,13 @@ namespace QuantConnect.Data.Auxiliary
         TradeThroughExempt = 1L << 29,
 
         /// <summary>
-        /// This flag is present in raw data, but AlgoSeek document does not describe it.
+        /// This flag is present in raw data, but the AlgoSeek document does not describe it.
         /// </summary>
         [Description("This flag is present in raw data, but AlgoSeek document does not describe it.")]
         UndocumentedFlag = 1L << 30,
 
         /// <summary>
-        /// Denotes the trade is an odd lot less than a 100 shares.
+        /// Denotes the trade is an odd lot less than 100 shares.
         /// </summary>
         [Description("Denotes the trade is an odd lot less than a 100 shares.")]
         OddLot = 1L << 31,

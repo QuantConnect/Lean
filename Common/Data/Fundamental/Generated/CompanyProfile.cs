@@ -29,7 +29,7 @@ namespace QuantConnect.Data.Fundamental
     public class CompanyProfile : FundamentalTimeDependentProperty
     {
         /// <summary>
-        /// The headquarter address as given in the latest report
+        /// The headquarters address as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2100
@@ -38,7 +38,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterAddressLine1 => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterAddressLine1);
 
         /// <summary>
-        /// The headquarter address as given in the latest report
+        /// The headquarters address as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2101
@@ -47,7 +47,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterAddressLine2 => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterAddressLine2);
 
         /// <summary>
-        /// The headquarter address as given in the latest report
+        /// The headquarters address as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2102
@@ -56,7 +56,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterAddressLine3 => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterAddressLine3);
 
         /// <summary>
-        /// The headquarter address as given in the latest report
+        /// The headquarters address as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2103
@@ -65,7 +65,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterAddressLine4 => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterAddressLine4);
 
         /// <summary>
-        /// The headquarter address as given in the latest report
+        /// The headquarters address as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2104
@@ -74,7 +74,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterAddressLine5 => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterAddressLine5);
 
         /// <summary>
-        /// The headquarter city as given in the latest report
+        /// The headquarters city as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2105
@@ -83,7 +83,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterCity => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterCity);
 
         /// <summary>
-        /// The headquarter state or province as given in the latest report
+        /// The headquarters state or province as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2106
@@ -92,7 +92,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterProvince => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterProvince);
 
         /// <summary>
-        /// The 3 character ISO code of the country of the company's headquarter, taken from its contact address.
+        /// The 3 character ISO code of the country of the company's headquarters, taken from its contact address.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2107
@@ -101,7 +101,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterCountry => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterCountry);
 
         /// <summary>
-        /// The headquarter postal code as given in the latest report
+        /// The headquarters postal code as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2108
@@ -110,7 +110,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterPostalCode => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterPostalCode);
 
         /// <summary>
-        /// The headquarter phone number as given in the latest report
+        /// The headquarters phone number as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2109
@@ -119,7 +119,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterPhone => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterPhone);
 
         /// <summary>
-        /// The headquarter fax number as given in the latest report
+        /// The headquarters fax number as given in the latest report
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2110
@@ -139,7 +139,7 @@ namespace QuantConnect.Data.Fundamental
         public string HeadquarterHomepage => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_HeadquarterHomepage);
 
         /// <summary>
-        /// The number of employees as indicated on the latest Annual Report, 10-K filing, Form 20-F or equivalent report indicating the employee count at the end of latest fiscal year.
+        /// The number of employees as indicated on the latest Annual Report, 10-K filing, Form 20-F or equivalent report indicating the employee count at the end of the latest fiscal year.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 2113
@@ -323,7 +323,7 @@ namespace QuantConnect.Data.Fundamental
         public long SharesOutstandingWithBalanceSheetEndingDate => FundamentalService.Get<long>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyProfile_SharesOutstandingWithBalanceSheetEndingDate);
 
         /// <summary>
-        /// The reason for the change in a company's total shares outstanding from the previous record. Examples could be share issuances or share buy-back. This field will only be populated when total shares outstanding is collected from a press release.
+        /// The reason for the change in a company's total shares outstanding from the previous record. Examples could be share issuances or share buy-backs. This field will only be populated when total shares outstanding is collected from a press release.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 40010

@@ -50,7 +50,7 @@ class BasicTemplateIndexDailyAlgorithm(QCAlgorithm):
         else:
             self.liquidate()
 
-        # Count how many slices we receive with SPX data in it to assert later
+        # Count how many slices we receive with SPX data in them to assert later
         if data.contains_key(self.spx):
             self.BarCounter = self.BarCounter + 1
 

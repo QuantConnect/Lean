@@ -39,7 +39,7 @@ namespace QuantConnect.Algorithm.CSharp
         private SimpleMovingAverage _dailySma;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -99,11 +99,11 @@ namespace QuantConnect.Algorithm.CSharp
             var allCustomData = History<CustomData>(TimeSpan.FromDays(365));
             AssertHistoryCount("History<CustomData>(TimeSpan.FromDays(365))", allCustomData, 250, IBM, SPY);
 
-            // get the last 14 bars worth of custom data for the specified symbols at the configured resolution (daily)
+            // get the last 14 bars' worth of custom data for the specified symbols at the configured resolution (daily)
             allCustomData = History<CustomData>(Securities.Keys, 14);
             AssertHistoryCount("History<CustomData>(Securities.Keys, 14)", allCustomData, 14, IBM, SPY);
 
-            // NOTE: Using different resolutions require that they are properly implemented in your data type. If your
+            // NOTE: Using different resolutions requires that they are properly implemented in your data type. If your
             // custom data source has different resolutions, it would need to be implemented in the GetSource and Reader
             // methods properly.
             //customDataHistory = History<CustomData>("IBM", TimeSpan.FromDays(7), Resolution.Minute);
@@ -163,7 +163,7 @@ namespace QuantConnect.Algorithm.CSharp
             allHistory = History(Securities.Keys, 100, Resolution.Minute);
             AssertHistoryCount("History(Securities.Keys, 100, Resolution.Minute)", allHistory, 100, SPY, IBM);
 
-            // request the last calendar years worth of history for the specified securities
+            // request the last calendar year's worth of history for the specified securities
             allHistory = History(Securities.Keys, TimeSpan.FromDays(365));
             // SPY daily data arrives at 4pm, while this custom data at midnight so we get 250 * 2 points
             AssertHistoryCount("History(Securities.Keys, TimeSpan.FromDays(365))", allHistory, 250 * 2, SPY, IBM);

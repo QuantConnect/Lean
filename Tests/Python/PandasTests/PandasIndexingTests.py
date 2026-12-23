@@ -60,8 +60,8 @@ class PandasDataFrameTests():
             return str(e)
 
     def test_contains_user_defined_columns_with_spaces(self, column_name):
-        # Adds a column, then try accessing it.
-        # If the columns has white spaces, it should not fail
+        # Add a column, then try accessing it.
+        # If the column has white spaces, it should not fail
         df = self.spydf.copy()
         df[column_name] = 1
         try:

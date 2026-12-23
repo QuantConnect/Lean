@@ -46,7 +46,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         public override void OnData(Slice slice)
         {
-            // Assert we are only getting data only hourly intervals
+            // Assert we are only getting data at hourly intervals
             if (slice.Time.Minute != 0)
             {
                 throw new ArgumentException($"Expected data only on hourly intervals; instead was {slice.Time}");

@@ -50,7 +50,7 @@ namespace QuantConnect.Algorithm.CSharp
             // ML code:
 
 
-            // let's keep this to assert in the end of the algorithm
+            // let's keep this to assert at the end of the algorithm
             _trainTimes.Enqueue(Time);
         }
 

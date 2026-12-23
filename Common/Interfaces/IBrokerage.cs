@@ -34,12 +34,12 @@ namespace QuantConnect.Interfaces
         event EventHandler<BrokerageOrderIdChangedEvent> OrderIdChanged;
 
         /// <summary>
-        /// Event that fires each time the status for a list of orders change
+        /// Event that fires each time the status for a list of orders changes
         /// </summary>
         event EventHandler<List<OrderEvent>> OrdersStatusChanged;
 
         /// <summary>
-        /// Event that fires each time an order is updated in the brokerage side
+        /// Event that fires each time an order is updated on the brokerage side
         /// </summary>
         /// <remarks>
         /// These are not status changes but mainly price changes, like the stop price of a trailing stop order

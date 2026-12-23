@@ -188,7 +188,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Parses the provided value as a an enumeration type <typeparamref name="T"/>
+        /// Parses the provided value as an enumeration type <typeparamref name="T"/>
         /// </summary>
         public static T Enum<T>(string input, bool ignoreCase = true)
             where T : struct, IConvertible
@@ -203,7 +203,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Parses the provided value as a an enumeration type <typeparamref name="T"/>
+        /// Parses the provided value as an enumeration type <typeparamref name="T"/>
         /// </summary>
         public static bool TryParse<T>(string input, out T value, bool ignoreCase = true)
             where T : struct, IConvertible

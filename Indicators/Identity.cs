@@ -16,7 +16,7 @@
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    ///     Represents an indicator that is a ready after ingesting a single sample and
+    ///     Represents an indicator that is ready after ingesting a single sample and
     ///     always returns the same value as it is given.
     /// </summary>
     public class Identity : Indicator, IIndicatorWarmUpPeriodProvider

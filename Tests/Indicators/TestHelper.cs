@@ -28,13 +28,13 @@ using QuantConnect.Indicators;
 namespace QuantConnect.Tests.Indicators
 {
     /// <summary>
-    /// Provides helper methods for testing indicatora
+    /// Provides helper methods for testing indicators
     /// </summary>
     public static class TestHelper
     {
         /// <summary>
         /// Gets a stream of IndicatorDataPoints that can be fed to an indicator. The data stream starts at {DateTime.Today, 1m} and
-        /// increasing at {1 second, 1m}
+        /// increases at {1 second, 1m}
         /// </summary>
         /// <param name="count">The number of data points to stream</param>
         /// <param name="valueProducer">Function to produce the value of the data, null to use the index</param>
@@ -68,7 +68,7 @@ namespace QuantConnect.Tests.Indicators
         /// <param name="indicator">The indicator under test</param>
         /// <param name="externalDataFilename"></param>
         /// <param name="targetColumn">The column with the correct answers</param>
-        /// <param name="customAssertion">Sets custom assertion logic, parameter is the indicator, expected value from the file</param>
+        /// <param name="customAssertion">Sets custom assertion logic, parameters are the indicator, expected value from the file</param>
         public static void TestIndicator(IndicatorBase<IndicatorDataPoint> indicator, string externalDataFilename, string targetColumn, Action<IndicatorBase<IndicatorDataPoint>, double> customAssertion)
         {
             foreach (var parts in GetCsvFileStream(externalDataFilename))
@@ -153,7 +153,7 @@ namespace QuantConnect.Tests.Indicators
         /// <param name="indicator">The indicator under test</param>
         /// <param name="externalDataFilename">The external CSV file name</param>
         /// <param name="targetColumn">The column with the correct answers</param>
-        /// <param name="customAssertion">Sets custom assertion logic, parameter is the indicator, expected value from the file</param>
+        /// <param name="customAssertion">Sets custom assertion logic, parameters are the indicator, expected value from the file</param>
         public static void TestIndicator(IndicatorBase<IBaseDataBar> indicator, string externalDataFilename, string targetColumn, Action<IndicatorBase<IBaseDataBar>, double> customAssertion)
         {
             // TODO : Collapse duplicate implementations -- type constraint shenanigans and after 4am
@@ -181,7 +181,7 @@ namespace QuantConnect.Tests.Indicators
         /// <param name="indicator">The indicator under test</param>
         /// <param name="externalDataFilename">The external CSV file name</param>
         /// <param name="targetColumn">The column with the correct answers</param>
-        /// <param name="customAssertion">Sets custom assertion logic, parameter is the indicator, expected value from the file</param>
+        /// <param name="customAssertion">Sets custom assertion logic, parameters are the indicator, expected value from the file</param>
         public static void TestIndicator(IndicatorBase<TradeBar> indicator, string externalDataFilename, string targetColumn, Action<IndicatorBase<TradeBar>, double> customAssertion)
         {
             foreach (var parts in GetCsvFileStream(externalDataFilename))

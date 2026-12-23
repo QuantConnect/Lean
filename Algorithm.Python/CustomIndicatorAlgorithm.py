@@ -15,7 +15,7 @@ from AlgorithmImports import *
 from collections import deque
 
 ### <summary>
-### Demonstrates how to create a custom indicator and register it for automatic updated
+### Demonstrates how to create a custom indicator and register it for automatic updates
 ### </summary>
 ### <meta name="tag" content="indicators" />
 ### <meta name="tag" content="indicator classes" />

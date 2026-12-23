@@ -25,7 +25,7 @@ using QuantConnect.Orders;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm that test if the fill prices are the correct quote side.
+    /// Regression algorithm that tests if the fill prices are on the correct quote side.
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="using quantconnect" />
@@ -38,7 +38,7 @@ namespace QuantConnect.Algorithm.CSharp
         private int _tradeCounter;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -52,7 +52,7 @@ namespace QuantConnect.Algorithm.CSharp
             _symbol = AddEquity("IBM", Resolution.Minute).Symbol;
             AddEquity("AAPL", Resolution.Daily);
 
-            // 2013-10-07 was Monday, that's why we ask 3 days history to get  data from previous Friday.
+            // 2013-10-07 was Monday, that's why we ask for 3 days of history to get  data from previous Friday.
             var history = History(new[] { _symbol }, TimeSpan.FromDays(3), Resolution.Minute).ToList();
             Log($"{Time} - history.Count: {history.Count}");
 
@@ -135,7 +135,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         public override void OnEndOfAlgorithm()
         {
-            // We expect at least 390 * 5 = 1950 minute bar
+            // We expect at least 390 * 5 = 1950 minute bars
             // + 5 daily bars, but those are pumped into OnData every minute 
             if (_tradeCounter <= 1955)
             {

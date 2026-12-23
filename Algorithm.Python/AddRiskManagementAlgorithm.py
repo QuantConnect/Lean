@@ -20,7 +20,7 @@ class AddRiskManagementAlgorithm(QCAlgorithm):
     '''Basic template framework algorithm uses framework components to define the algorithm.'''
 
     def initialize(self):
-        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.universe_settings.resolution = Resolution.MINUTE
 
         self.set_start_date(2013,10,7)   #Set Start Date

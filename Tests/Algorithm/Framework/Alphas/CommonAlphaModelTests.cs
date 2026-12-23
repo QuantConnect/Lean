@@ -254,12 +254,12 @@ namespace QuantConnect.Tests.Algorithm.Framework.Alphas
         protected virtual IEnumerable<Security> AddedSecurities => Algorithm.Securities.Values;
 
         /// <summary>
-        /// List of securities to be removed to the model
+        /// List of securities to be removed from the model
         /// </summary>
         protected virtual IEnumerable<Security> RemovedSecurities => Enumerable.Empty<Security>();
 
         /// <summary>
-        /// To be override for model types that implement <see cref="INamedModel"/>
+        /// To be overridden for model types that implement <see cref="INamedModel"/>
         /// </summary>
         protected abstract string GetExpectedModelName(IAlphaModel model);
 

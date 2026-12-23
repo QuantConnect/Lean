@@ -56,7 +56,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         /// <param name="previous">The previous tick time</param>
         /// <param name="resolution">The requested resolution of data</param>
         /// <param name="density">The requested data density</param>
-        /// <returns>A new <see cref="DateTime"/> that is after <paramref name="previous"/> according to the specified <paramref name="resolution"/>
+        /// <returns>A new <see cref="DateTime"/> that is after <paramref name="previous"/> according to the <paramref name="resolution"/>
         /// and <paramref name="density"/> specified</returns>
         DateTime NextTickTime(DateTime previous, Resolution resolution, DataDensity density);
     }

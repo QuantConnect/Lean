@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The net cash inflow (outflow) from financing activity for the period, which involve changes to the long-term liabilities and stockholders' equity.
+    /// The net cash inflow (outflow) from financing activity for the period, which involves changes to the long-term liabilities and stockholders' equity.
     /// </summary>
     public class FinancingCashFlowCashFlowStatement : MultiPeriodField
     {

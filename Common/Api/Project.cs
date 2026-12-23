@@ -30,7 +30,7 @@ namespace QuantConnect.Api
         public int? Uid { get; set; }
 
         /// <summary>
-        /// Indicate if the user have live control
+        /// Indicate if the user has live control
         /// </summary>
         [JsonProperty(PropertyName = "liveControl")]
         public bool LiveControl { get; set; }
@@ -164,31 +164,31 @@ namespace QuantConnect.Api
     public class Grid
     {
         /// <summary>
-        /// List of chart in the xs (Extra small) position
+        /// List of charts in the xs (Extra small) position
         /// </summary>
         [JsonProperty(PropertyName = "xs")]
         public List<GridChart> Xs { get; set; }
 
         /// <summary>
-        /// List of chart in the sm (Small) position
+        /// List of charts in the sm (Small) position
         /// </summary>
         [JsonProperty(PropertyName = "sm")]
         public List<GridChart> Sm { get; set; }
 
         /// <summary>
-        /// List of chart in the md (Medium) position
+        /// List of charts in the md (Medium) position
         /// </summary>
         [JsonProperty(PropertyName = "md")]
         public List<GridChart> Md { get; set; }
 
         /// <summary>
-        /// List of chart in the lg (Large) position
+        /// List of charts in the lg (Large) position
         /// </summary>
         [JsonProperty(PropertyName = "lg")]
         public List<GridChart> Lg { get; set; }
 
         /// <summary>
-        /// List of chart in the xl (Extra large) position
+        /// List of charts in the xl (Extra large) position
         /// </summary>
         [JsonProperty(PropertyName = "xl")]
         public List<GridChart> Xl { get; set; }
@@ -272,7 +272,7 @@ namespace QuantConnect.Api
         public Language Language { get; set; }
 
         /// <summary>
-        /// The projects owner id
+        /// The project's owner id
         /// </summary>
         [JsonProperty(PropertyName = "ownerId")]
         public int OwnerId { get; set; }
@@ -374,7 +374,7 @@ namespace QuantConnect.Api
         public bool CodeRunning { get; set; }
 
         /// <summary>
-        /// LEAN environment of the project running on
+        /// LEAN environment the project is running on
         /// </summary>
         [JsonProperty(PropertyName = "leanEnvironment")]
         public int LeanEnvironment { get; set; }

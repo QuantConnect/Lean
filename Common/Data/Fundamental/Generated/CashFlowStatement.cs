@@ -119,7 +119,7 @@ namespace QuantConnect.Data.Fundamental
         private CashFlowFromDiscontinuedOperationCashFlowStatement _cashFlowFromDiscontinuedOperation;
 
         /// <summary>
-        /// The net cash inflow (outflow) from financing activity for the period, which involve changes to the long-term liabilities and stockholders' equity.
+        /// The net cash inflow (outflow) from financing activity for the period, which involves changes to the long-term liabilities and stockholders' equity.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26012
@@ -189,7 +189,7 @@ namespace QuantConnect.Data.Fundamental
         private CashFromDiscontinuedInvestingActivitiesCashFlowStatement _cashFromDiscontinuedInvestingActivities;
 
         /// <summary>
-        /// The increase or decrease between periods of the account payables.
+        /// The increase or decrease between periods of the accounts payable.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26022
@@ -349,7 +349,7 @@ namespace QuantConnect.Data.Fundamental
         private ChangeInPrepaidAssetsCashFlowStatement _changeInPrepaidAssets;
 
         /// <summary>
-        /// The increase or decrease between periods of the receivables. Receivables are amounts due to be paid to the company from clients and other.
+        /// The increase or decrease between periods of the receivables. Receivables are amounts due to be paid to the company from clients and others.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26045
@@ -399,7 +399,7 @@ namespace QuantConnect.Data.Fundamental
         private ChangeInWorkingCapitalCashFlowStatement _changeInWorkingCapital;
 
         /// <summary>
-        /// The component of income tax expense for the period representing the net change in the entities deferred tax assets and liabilities pertaining to continuing operations.
+        /// The component of income tax expense for the period representing the net change in the entity's deferred tax assets and liabilities pertaining to continuing operations.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26056
@@ -679,7 +679,7 @@ namespace QuantConnect.Data.Fundamental
         private NetProceedsPaymentForLoanCashFlowStatement _netProceedsPaymentForLoan;
 
         /// <summary>
-        /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposits.
+        /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposit.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26104
@@ -719,7 +719,7 @@ namespace QuantConnect.Data.Fundamental
         private PurchaseOfPPECashFlowStatement _purchaseOfPPE;
 
         /// <summary>
-        /// All the purchases of business including business acquisitions, investment in subsidiary; investing in affiliated companies, and join venture.
+        /// All the purchases of business including business acquisitions, investment in subsidiary; investing in affiliated companies, and joint ventures.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26115
@@ -789,7 +789,7 @@ namespace QuantConnect.Data.Fundamental
         private SaleOfIntangiblesCashFlowStatement _saleOfIntangibles;
 
         /// <summary>
-        /// Proceeds received from selling all kind of investments, including both long term and short term.
+        /// Proceeds received from selling all kinds of investments, including both long term and short term.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26125
@@ -809,7 +809,7 @@ namespace QuantConnect.Data.Fundamental
         private SaleOfPPECashFlowStatement _saleOfPPE;
 
         /// <summary>
-        /// The increase or decrease between periods of the accounts receivables.
+        /// The increase or decrease between periods of the accounts receivable.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26137
@@ -931,7 +931,7 @@ namespace QuantConnect.Data.Fundamental
         private EarningsLossesFromEquityInvestmentsCashFlowStatement _earningsLossesFromEquityInvestments;
 
         /// <summary>
-        /// Reductions in the entity's income taxes that arise when compensation cost (from non-qualified share-based compensation) recognized on the entities tax return exceeds compensation cost from share-based compensation recognized in financial statements. This element reduces net cash provided by operating activities.
+        /// Reductions in the entity's income taxes that arise when compensation cost (from non-qualified share-based compensation) recognized on the entity's tax return exceeds compensation cost from share-based compensation recognized in financial statements. This element reduces net cash provided by operating activities.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26156
@@ -1021,7 +1021,7 @@ namespace QuantConnect.Data.Fundamental
         private NetOtherInvestingChangesCashFlowStatement _netOtherInvestingChanges;
 
         /// <summary>
-        /// Items which adjusted back from net income but without real cash outflow or inflow.
+        /// Items which are adjusted back from net income but without real cash outflow or inflow.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26166
@@ -1041,7 +1041,7 @@ namespace QuantConnect.Data.Fundamental
         private PensionAndEmployeeBenefitExpenseCashFlowStatement _pensionAndEmployeeBenefitExpense;
 
         /// <summary>
-        /// Pay for the amount of dividends declared or paid in the period to preferred shareholders or the amount for which the obligation to pay them dividends rose in the period.
+        /// Pay for the amount of dividends declared or paid in the period to preferred shareholders or the amount for which the obligation to pay them dividends arose in the period.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26168
@@ -1061,7 +1061,7 @@ namespace QuantConnect.Data.Fundamental
         private ProceedsPaymentFederalFundsSoldAndSecuritiesPurchasedUnderAgreementToResellCashFlowStatement _proceedsPaymentFederalFundsSoldAndSecuritiesPurchasedUnderAgreementToResell;
 
         /// <summary>
-        /// The sum of the periodic provision charged to earnings, based on an assessment of uncollectible from the counterparty on account of loan, lease or other credit losses, to reduce these accounts to the amount that approximates their net realizable value. This item is usually only available for bank industry.
+        /// The sum of the periodic provision charged to earnings, based on an assessment of uncollectibility from the counterparty on account of loan, lease or other credit losses, to reduce these accounts to the amount that approximates their net realizable value. This item is usually only available for bank industry.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26170
@@ -1191,7 +1191,7 @@ namespace QuantConnect.Data.Fundamental
         private FreeCashFlowCashFlowStatement _freeCashFlow;
 
         /// <summary>
-        /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposits.
+        /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposit.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26188
@@ -1401,7 +1401,7 @@ namespace QuantConnect.Data.Fundamental
         private OtherCashReceiptsfromOperatingActivitiesCashFlowStatement _otherCashReceiptsfromOperatingActivities;
 
         /// <summary>
-        /// Sum of total cash payment in the direct cash flow.
+        /// Sum of total cash payments in the direct cash flow.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26223
@@ -1421,7 +1421,7 @@ namespace QuantConnect.Data.Fundamental
         private PaymentstoSuppliersforGoodsandServicesCashFlowStatement _paymentstoSuppliersforGoodsandServices;
 
         /// <summary>
-        /// Cash paid in a form of salaries or other benefits to employees of the company, in the direct cash flow.
+        /// Cash paid in the form of salaries or other benefits to employees of the company, in the direct cash flow.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26226
@@ -1907,7 +1907,7 @@ namespace QuantConnect.Data.Fundamental
         private CashPaidforInsuranceActivitiesCashFlowStatement _cashPaidforInsuranceActivities;
 
         /// <summary>
-        /// Cash paid out for claims by a insurance company during the period in operating cash flow, using the direct method. This item is usually only available for insurance industry
+        /// Cash paid out for claims by an insurance company during the period in operating cash flow, using the direct method. This item is usually only available for insurance industry
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26291

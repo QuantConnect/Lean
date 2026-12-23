@@ -20,7 +20,7 @@ using System.Collections.Generic;
 namespace QuantConnect
 {
     /// <summary>
-    /// Markets Collection: Soon to be expanded to a collection of items specifying the market hour, timezones and country codes.
+    /// Markets Collection: Soon to be expanded to a collection of items specifying the market hours, timezones and country codes.
     /// </summary>
     public static class Market
     {

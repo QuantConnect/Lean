@@ -57,7 +57,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
         public int Count => _positions.Count;
 
         /// <summary>
-        /// Gets whether or not there's any positions in this collection.
+        /// Gets whether or not there are any positions in this collection.
         /// </summary>
         public bool IsEmpty => _positions.IsEmpty;
 
@@ -303,11 +303,11 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
                 positions = positions.Remove(symbol);
                 if (symbol.HasUnderlying)
                 {
-                    // keep call/put entries even if goes to zero
+                    // keep call/put entries even if they go to zero
                     var rightsValue = rights[position.Right].Remove(symbol);
                     rights = rights.SetItem(position.Right, rightsValue);
 
-                    // keep short/none/long entries even if goes to zero
+                    // keep short/none/long entries even if they go to zero
                     var sidesValue = sides[position.Side].Remove(symbol);
                     sides = sides.SetItem(position.Side, sidesValue);
 

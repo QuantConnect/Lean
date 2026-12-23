@@ -168,7 +168,7 @@ namespace QuantConnect.Tests.Algorithm
             var bitcoinSubscription = qcAlgorithm.SubscriptionManager.Subscriptions.FirstOrDefault(x => x.Type == typeof(Bitcoin));
             Assert.AreEqual(bitcoinSubscription.Type, typeof(Bitcoin));
 
-            // Add a unlinkedData subscription
+            // Add an unlinkedData subscription
             qcAlgorithm.AddData<UnlinkedData>("EURCAD");
             var unlinkedDataSubscription = qcAlgorithm.SubscriptionManager.Subscriptions.FirstOrDefault(x => x.Type == typeof(UnlinkedData));
             Assert.AreEqual(unlinkedDataSubscription.Type, typeof(UnlinkedData));
@@ -454,7 +454,7 @@ namespace QuantConnect.Tests.Algorithm
         {
             // Adds an option contract containing an underlying future contract.
             // We test to make sure that the security returned is a specific option
-            // contract and with the future as the underlying.
+            // contract with the future as the underlying.
             var algo = new QCAlgorithm();
             algo.SubscriptionManager.SetDataManager(new DataManagerStub(algo));
 

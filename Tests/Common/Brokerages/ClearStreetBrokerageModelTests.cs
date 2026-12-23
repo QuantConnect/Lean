@@ -17,6 +17,7 @@ using System;
 using NUnit.Framework;
 using QuantConnect.Orders;
 using QuantConnect.Brokerages;
+using QuantConnect.Orders.Fees;
 using QuantConnect.Securities;
 using QuantConnect.Tests.Brokerages;
 
@@ -152,6 +153,14 @@ namespace QuantConnect.Tests.Common.Brokerages
 
             Assert.That(model, Is.InstanceOf<ClearStreetBrokerageModel>());
             Assert.That(BrokerageModel.GetBrokerageName(model), Is.EqualTo(BrokerageName.ClearStreet));
+        }
+
+        [Test]
+        public void GetFeeModelReturnsClearStreetFeeModel()
+        {
+            var security = GetSecurityForType(SecurityType.Equity);
+
+            Assert.That(_brokerageModel.GetFeeModel(security), Is.InstanceOf<ClearStreetFeeModel>());
         }
 
         private static Security GetSecurityForType(SecurityType securityType)

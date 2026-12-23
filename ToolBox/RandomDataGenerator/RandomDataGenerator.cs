@@ -275,7 +275,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
                             var writer = new LeanDataWriter(item.Resolution, renamed.Key, Globals.DataFolder, item.TickType);
 
                             // send the flushed data into the writer. pulling the flushed list is very important,
-                            // lest we likely wouldn't get the last piece of data stuck in the consolidator
+                            // else we likely wouldn't get the last piece of data stuck in the consolidator
                             // Filter out the data we're going to write here because filtering them in the consolidator update phase
                             // makes it write all dates for some unknown reason
                             var consolidated = item.Flush().Where(data => data.Time > previousRenameDate && previousRenameDateDay != DataDay(data)).ToList();

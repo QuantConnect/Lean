@@ -128,7 +128,7 @@ namespace QuantConnect.Data.Fundamental
         public string PrimarySymbol => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyReference_PrimarySymbol);
 
         /// <summary>
-        /// The Id representing the stock exchange of the Primary Share of the company. See separate reference document for Exchange Mappings. The primary share of a company is defined as the first share that was traded publicly with and is still actively trading. If this share is no longer trading, the primary share will be the share with the highest volume.
+        /// The Id representing the stock exchange of the Primary Share of the company. See separate reference document for Exchange Mappings. The primary share of a company is defined as the first share that was traded publicly and is still actively trading. If this share is no longer trading, the primary share will be the share with the highest volume.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14
@@ -199,7 +199,7 @@ namespace QuantConnect.Data.Fundamental
         public string AdvisorLanguageCode => throw new NotSupportedException("AdvisorLanguageCode was retired by Morningstar in 2026; no replacement is available.");
 
         /// <summary>
-        /// Indicator to denote if the company is a limited partnership, which is a form of business structure comprised of a general partner and limited partners. 1 denotes it is a LP; otherwise 0.
+        /// Indicator to denote if the company is a limited partnership, which is a form of business structure comprised of a general partner and limited partners. 1 denotes it is an LP; otherwise 0.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 21
@@ -248,7 +248,7 @@ namespace QuantConnect.Data.Fundamental
         public string YearofEstablishment => FundamentalService.Get<string>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.CompanyReference_YearofEstablishment);
 
         /// <summary>
-        /// Indicator to denote if the company is a limited liability company. 1 denotes it is a LLC; otherwise 0.
+        /// Indicator to denote if the company is a limited liability company. 1 denotes it is an LLC; otherwise 0.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 26

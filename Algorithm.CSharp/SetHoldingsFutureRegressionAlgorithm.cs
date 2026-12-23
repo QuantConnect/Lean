@@ -98,7 +98,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 if (!_invertedPosition)
                 {
-                    // lets reverse our position now
+                    // let's reverse our position now
                     SetHoldings(_contractSymbol, -1);
                     _invertedPosition = true;
                 }

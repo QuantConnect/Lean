@@ -45,7 +45,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the AugenPriceSpike class using the specified period
         /// </summary>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         public AugenPriceSpike(int period = 3)
             : this($"APS({period})", period)
         {

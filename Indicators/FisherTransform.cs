@@ -22,7 +22,7 @@ namespace QuantConnect.Indicators
     /// <summary>
     /// The Fisher transform is a mathematical process which is used to convert any data set to a modified
     /// data set whose Probability Distribution Function is approximately Gaussian. Once the Fisher transform
-    /// is computed, the transformed data can then be analyzed in terms of it's deviation from the mean.
+    /// is computed, the transformed data can then be analyzed in terms of its deviation from the mean.
     ///
     /// The equation is y = .5 * ln [ 1 + x / 1 - x ] where
     /// x is the input
@@ -123,7 +123,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// The Fisher transform is a mathematical process which is used to convert any data set to a modified
         /// data set whose Probability Distribution Function is approximately Gaussian. Once the Fisher transform
-        /// is computed, the transformed data can then be analyzed in terms of it's deviation from the mean.
+        /// is computed, the transformed data can then be analyzed in terms of its deviation from the mean.
         ///
         /// The equation is y = .5 * ln [ 1 + x / 1 - x ] where
         /// x is the input

@@ -82,7 +82,7 @@ namespace QuantConnect.Algorithm.CSharp
                 Debug($"{SPY_Close_ObjectStore_Key} key does not exist in object store. Fetching history...");
 
                 // if our object store doesn't have our data, fetch the history to initialize
-                // we're pulling the last year's worth of SPY daily trade bars to fee into our indicators
+                // we're pulling the last year's worth of SPY daily trade bars to feed into our indicators
                 var history = History(SPY, TimeSpan.FromDays(365), Resolution.Daily);
 
                 foreach (var tradeBar in history)

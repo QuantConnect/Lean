@@ -22,7 +22,7 @@ from AlgorithmImports import *
 class MACDTrendAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2004, 1, 1)    #Set Start Date
         self.set_end_date(2015, 1, 1)      #Set End Date
@@ -57,7 +57,7 @@ class MACDTrendAlgorithm(QCAlgorithm):
             # longterm says buy as well
             self.set_holdings("SPY", 1.0)
 
-        # of our macd is less than our signal, then let's go short
+        # if our macd is less than our signal, then let's go short
         elif holdings >= 0 and signal_delta_percent < -tolerance:
             self.liquidate("SPY")
 

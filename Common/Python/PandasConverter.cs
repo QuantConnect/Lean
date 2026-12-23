@@ -25,7 +25,7 @@ using System.Linq;
 namespace QuantConnect.Python
 {
     /// <summary>
-    /// Collection of methods that converts lists of objects in pandas.DataFrame
+    /// Collection of methods that convert lists of objects into pandas.DataFrame
     /// </summary>
     public partial class PandasConverter
     {
@@ -47,12 +47,12 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Converts an enumerable of <see cref="Slice"/> in a pandas.DataFrame
+        /// Converts an enumerable of <see cref="Slice"/> into a pandas.DataFrame
         /// </summary>
         /// <param name="data">Enumerable of <see cref="Slice"/></param>
         /// <param name="flatten">Whether to flatten collections into rows and columns</param>
         /// <param name="dataType">Optional type of bars to add to the data frame
-        /// If true, the base data items time will be ignored and only the base data collection time will be used in the index</param>
+        /// If true, the base data items' time will be ignored and only the base data collection time will be used in the index</param>
         /// <returns><see cref="PyObject"/> containing a pandas.DataFrame</returns>
         public PyObject GetDataFrame(IEnumerable<Slice> data, bool flatten = false, Type dataType = null)
         {
@@ -61,7 +61,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Converts an enumerable of <see cref="IBaseData"/> in a pandas.DataFrame
+        /// Converts an enumerable of <see cref="IBaseData"/> into a pandas.DataFrame
         /// </summary>
         /// <param name="data">Enumerable of <see cref="Slice"/></param>
         /// <param name="symbolOnlyIndex">Whether to make the index only the symbol, without time or any other index levels</param>
@@ -84,7 +84,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Converts a dictionary with a list of <see cref="IndicatorDataPoint"/> in a pandas.DataFrame
+        /// Converts a dictionary with a list of <see cref="IndicatorDataPoint"/> into a pandas.DataFrame
         /// </summary>
         /// <param name="data">Dictionary with a list of <see cref="IndicatorDataPoint"/></param>
         /// <param name="extraData">Optional dynamic properties to include in the DataFrame.</param>
@@ -113,7 +113,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Converts a dictionary with a list of <see cref="IndicatorDataPoint"/> in a pandas.DataFrame
+        /// Converts a dictionary with a list of <see cref="IndicatorDataPoint"/> into a pandas.DataFrame
         /// </summary>
         /// <param name="data"><see cref="PyObject"/> that should be a dictionary (convertible to PyDict) of string to list of <see cref="IndicatorDataPoint"/></param>
         /// <returns><see cref="PyObject"/> containing a pandas.DataFrame</returns>
@@ -154,7 +154,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Returns a string that represent the current object
+        /// Returns a string that represents the current object
         /// </summary>
         /// <returns></returns>
         public override string ToString()
@@ -181,7 +181,7 @@ namespace QuantConnect.Python
         /// <param name="names">The optional names of the new index level (and the existing ones if they need to be changed)</param>
         /// <param name="sort">Whether to sort the resulting data frame</param>
         /// <param name="dropna">Whether to drop columns containing NA values only (Nan, None, etc)</param>
-        /// <returns>A new data frame result from concatenating the input</returns>
+        /// <returns>A new data frame resulting from concatenating the input</returns>
         public static PyObject ConcatDataFrames<T>(IEnumerable<PyObject> dataFrames, IEnumerable<T> keys, IEnumerable<string> names,
             bool sort = true, bool dropna = true)
         {
@@ -317,7 +317,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Converts a <see cref="PyDict"/> of string to pandas.Series in a pandas.DataFrame
+        /// Converts a <see cref="PyDict"/> of string to pandas.Series into a pandas.DataFrame
         /// </summary>
         /// <param name="pyDict"><see cref="PyDict"/> of string to pandas.Series</param>
         /// <returns><see cref="PyObject"/> containing a pandas.DataFrame</returns>

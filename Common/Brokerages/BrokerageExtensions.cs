@@ -196,7 +196,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// Validates whether a <see cref="OrderType.MarketOnOpen"/> order.
+        /// Validates a <see cref="OrderType.MarketOnOpen"/> order.
         /// </summary>
         /// <param name="security">The security associated with the order.</param>
         /// <param name="order">The order to validate.</param>

@@ -106,7 +106,7 @@ def wrap_keyerror_function(f):
 
 def wrap_bool_function(f):
     '''Wraps function f with wrapped_function, used for functions that reply true/false if key is found.
-    wrapped_function attempts with the original args, if its false, it converts the args / kwargs to use
+    wrapped_function attempts with the original args, if it's false, it converts the args / kwargs to use
     alternative index keys and then attempts with the mapped args.
     '''
     def wrapped_function(*args, **kwargs):
@@ -140,7 +140,7 @@ pd.core.indexes.base.Index.get_loc = wrap_keyerror_function(pd.core.indexes.base
 # There are cases like indexing with an array that need to be mapped earlier to stop KeyError from arising
 pd.core.frame.DataFrame.__getitem__ = wrap_keyerror_function(pd.core.frame.DataFrame.__getitem__)
 
-# For older version of pandas we may need to wrap extra functions
+# For older versions of pandas we may need to wrap extra functions
 if (int(pd.__version__.split('.')[0]) < 1):
     pd.core.indexes.base.Index.get_value = wrap_keyerror_function(pd.core.indexes.base.Index.get_value)
 

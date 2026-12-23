@@ -23,7 +23,7 @@ using QuantConnect.Data.Consolidators;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm show casing and asserting the behavior of creating a consolidator specifying the start time
+    /// Regression algorithm showcasing and asserting the behavior of creating a consolidator specifying the start time
     /// </summary>
     public class ConsolidatorStartTimeRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -38,7 +38,7 @@ namespace QuantConnect.Algorithm.CSharp
         private TradeBarConsolidator consolidator;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

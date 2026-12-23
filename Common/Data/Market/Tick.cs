@@ -220,7 +220,7 @@ namespace QuantConnect.Data.Market
         }
 
         /// <summary>
-        /// Constructor for a FOREX tick where there is no last sale price. The volume in FX is so high its rare to find FX trade data.
+        /// Constructor for a FOREX tick where there is no last sale price. The volume in FX is so high it's rare to find FX trade data.
         /// To fake this the tick contains bid-ask prices and the last price is the midpoint.
         /// </summary>
         /// <param name="time">Full date and time</param>
@@ -277,8 +277,8 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="time">Full date and time</param>
         /// <param name="symbol">Underlying equity security symbol</param>
-        /// <param name="saleCondition">The ticks sale condition</param>
-        /// <param name="exchange">The ticks exchange</param>
+        /// <param name="saleCondition">The tick's sale condition</param>
+        /// <param name="exchange">The tick's exchange</param>
         /// <param name="quantity">The quantity traded</param>
         /// <param name="price">The price of the trade</param>
         public Tick(DateTime time, Symbol symbol, string saleCondition, string exchange, decimal quantity, decimal price)
@@ -299,14 +299,14 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="time">Full date and time</param>
         /// <param name="symbol">Underlying equity security symbol</param>
-        /// <param name="saleCondition">The ticks sale condition</param>
-        /// <param name="exchange">The ticks exchange</param>
+        /// <param name="saleCondition">The tick's sale condition</param>
+        /// <param name="exchange">The tick's exchange</param>
         /// <param name="quantity">The quantity traded</param>
         /// <param name="price">The price of the trade</param>
         public Tick(DateTime time, Symbol symbol, string saleCondition, Exchange exchange, decimal quantity, decimal price)
             : this(time, symbol, saleCondition, string.Empty, quantity, price)
         {
-            // we were giving the exchange, set it directly
+            // we were given the exchange, set it directly
             _exchange = exchange;
         }
 
@@ -315,8 +315,8 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="time">Full date and time</param>
         /// <param name="symbol">Underlying equity security symbol</param>
-        /// <param name="saleCondition">The ticks sale condition</param>
-        /// <param name="exchange">The ticks exchange</param>
+        /// <param name="saleCondition">The tick's sale condition</param>
+        /// <param name="exchange">The tick's exchange</param>
         /// <param name="bidSize">The bid size</param>
         /// <param name="bidPrice">The bid price</param>
         /// <param name="askSize">The ask size</param>
@@ -356,8 +356,8 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="time">Full date and time</param>
         /// <param name="symbol">Underlying equity security symbol</param>
-        /// <param name="saleCondition">The ticks sale condition</param>
-        /// <param name="exchange">The ticks exchange</param>
+        /// <param name="saleCondition">The tick's sale condition</param>
+        /// <param name="exchange">The tick's exchange</param>
         /// <param name="bidSize">The bid size</param>
         /// <param name="bidPrice">The bid price</param>
         /// <param name="askSize">The ask size</param>
@@ -365,7 +365,7 @@ namespace QuantConnect.Data.Market
         public Tick(DateTime time, Symbol symbol, string saleCondition, Exchange exchange, decimal bidSize, decimal bidPrice, decimal askSize, decimal askPrice)
             : this(time, symbol, saleCondition, string.Empty, bidSize, bidPrice, askSize, askPrice)
         {
-            // we were giving the exchange, set it directly
+            // we were given the exchange, set it directly
             _exchange = exchange;
         }
 
@@ -410,7 +410,7 @@ namespace QuantConnect.Data.Market
         /// Parse a tick data line from quantconnect zip source files.
         /// </summary>
         /// <param name="reader">The source stream reader</param>
-        /// <param name="date">Base date for the tick (ticks date is stored as int milliseconds since midnight)</param>
+        /// <param name="date">Base date for the tick (the tick's date is stored as int milliseconds since midnight)</param>
         /// <param name="config">Subscription configuration object</param>
         public Tick(SubscriptionDataConfig config, StreamReader reader, DateTime date)
         {
@@ -550,7 +550,7 @@ namespace QuantConnect.Data.Market
         /// Parse a tick data line from quantconnect zip source files.
         /// </summary>
         /// <param name="line">CSV source line of the compressed source</param>
-        /// <param name="date">Base date for the tick (ticks date is stored as int milliseconds since midnight)</param>
+        /// <param name="date">Base date for the tick (the tick's date is stored as int milliseconds since midnight)</param>
         /// <param name="config">Subscription configuration object</param>
         public Tick(SubscriptionDataConfig config, string line, DateTime date)
         {
@@ -790,7 +790,7 @@ namespace QuantConnect.Data.Market
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool IsValid()
         {
-            // Indexes have zero volume in live trading, but is still a valid tick.
+            // Indexes have zero volume in live trading, but are still valid ticks.
             return (TickType == TickType.Trade && (LastPrice > 0.0m && (Quantity > 0 || Symbol.SecurityType == SecurityType.Index))) ||
                    (TickType == TickType.Quote && AskPrice > 0.0m && AskSize > 0) ||
                    (TickType == TickType.Quote && BidPrice > 0.0m && BidSize > 0) ||

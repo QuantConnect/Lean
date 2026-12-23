@@ -39,7 +39,7 @@ namespace QuantConnect.Brokerages
         /// Initializes a new instance of the <see cref="WebSocketCloseData"/> class
         /// </summary>
         /// <param name="code">The status code for the connection close</param>
-        /// <param name="reason">The reaspn for the connection close</param>
+        /// <param name="reason">The reason for the connection close</param>
         /// <param name="wasClean">True if the connection has been closed cleanly, false otherwise</param>
         public WebSocketCloseData(ushort code, string reason, bool wasClean)
         {

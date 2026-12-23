@@ -53,7 +53,7 @@ namespace QuantConnect.Tests.Algorithm
 
         /// <summary>
         /// Instantiate a new algorithm before each test.
-        /// Clear the <see cref="SymbolCache"/> so that no symbols and associated brokerage models are cached between test
+        /// Clear the <see cref="SymbolCache"/> so that no symbols and associated brokerage models are cached between tests
         /// </summary>
         [SetUp]
         public void Setup()
@@ -745,9 +745,9 @@ def set_brokerage_model(algorithm):
             Assert.IsInstanceOf<TestBrokerageModel.TestShortableProvider>(security.ShortableProvider);
             Assert.AreEqual(5000, security.Leverage);
 
-            // All models should've been set my the TestBrokerageModel, except the fill model,
+            // All models should've been set by the TestBrokerageModel, except the fill model,
             // which should have been set by the TestCustomSecurityInitializer, because user defined
-            // initializer should run after the brokerage model initializer
+            // initializers should run after the brokerage model initializer
             Assert.IsInstanceOf<TestCustomSecurityInitializer.TestFillModel>(security.FillModel);
         }
 

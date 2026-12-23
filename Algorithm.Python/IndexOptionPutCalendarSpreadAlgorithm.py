@@ -39,7 +39,7 @@ class IndexOptionPutCalendarSpreadAlgorithm(QCAlgorithm):
         if self.expiry < self.time + timedelta(2) and all([slice.contains_key(x.symbol) for x in self.tickets]):
             for holding in index_options_invested:
                 self.liquidate(holding.symbol)
-        # Return if there is any opening index option position
+        # Return if there is any open index option position
         elif index_options_invested:
             return
 

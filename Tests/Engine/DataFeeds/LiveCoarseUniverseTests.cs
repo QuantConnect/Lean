@@ -46,7 +46,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             var coarseTimes = new List<DateTime>
             {
                 // coarse files go from the 24th (Monday) to the 28th (Friday)
-                // they are emitted in the next day, excluding saturday
+                // they are emitted on the next day, excluding saturday
                 new DateTime(2014, 3, 25, 5, 0, 0, 0),
                 new DateTime(2014, 3, 26, 5, 0, 0, 0),
                 new DateTime(2014, 3, 27, 5, 0, 0, 0),
@@ -118,7 +118,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                     algorithm.SetDateTime(timeProvider.GetUtcNow());
                     if (coarseTimes.Contains(time))
                     {
-                        // lets wait for coarse to emit
+                        // let's wait for coarse to emit
                         if (!emitted.WaitOne(TimeSpan.FromMilliseconds(15000)))
                         {
                             throw new TimeoutException($"Timeout waiting for coarse to emit at {time}");

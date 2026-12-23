@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// This algorithm sends an array of current portfolio targets to Numerai API
-    /// every time the ema indicators crosses between themselves. 
+    /// every time the ema indicators cross between themselves. 
     /// See (https://docs.numer.ai/numerai-signals/signals-overview) for more information
     /// about accepted symbols, signals, etc.
     /// </summary>
@@ -43,7 +43,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             SetSecurityInitializer(new BrokerageModelSecurityInitializer(BrokerageModel, new FuncSecuritySeeder(GetLastKnownPrices)));
 
-            // Add the CRSP US Total Market Index constituents, which represents approximately 100% of the investable US Equity market
+            // Add the CRSP US Total Market Index constituents, which represent approximately 100% of the investable US Equity market
             _etfSymbol = AddEquity("VTI").Symbol;
             AddUniverse(Universe.ETF(_etfSymbol));
 
@@ -51,15 +51,15 @@ namespace QuantConnect.Algorithm.CSharp
             Schedule.On(DateRules.EveryDay(_etfSymbol), TimeRules.At(13, 0, TimeZones.Utc), SubmitSignals);
 
             // Add the Numerai signal export provider
-            // Numerai Public ID: This value is provided by Numerai Signals in their main webpage once you've logged in
-            // and created a API key. See (https://signals.numer.ai/account)
+            // Numerai Public ID: This value is provided by Numerai Signals on their main webpage once you've logged in
+            // and created an API key. See (https://signals.numer.ai/account)
             var numeraiPublicId = "";
 
-            // Numerai Secret ID: This value is provided by Numerai Signals in their main webpage once you've logged in
-            // and created a API key. See (https://signals.numer.ai/account)
+            // Numerai Secret ID: This value is provided by Numerai Signals on their main webpage once you've logged in
+            // and created an API key. See (https://signals.numer.ai/account)
             var numeraiSecretId = "";
 
-            // Numerai Model ID: This value is provided by Numerai Signals in their main webpage once you've logged in
+            // Numerai Model ID: This value is provided by Numerai Signals on their main webpage once you've logged in
             // and created a model. See (https://signals.numer.ai/models)
             var numeraiModelId = "";
 
@@ -88,7 +88,7 @@ namespace QuantConnect.Algorithm.CSharp
             // var history = History(symbols, 22, Resolution.Daily);
 
             // Create portfolio targets
-            //  Numerai requires that at least one of the signals have a unique weight
+            //  Numerai requires that at least one of the signals has a unique weight
             //  To ensure they are all unique, this demo gives a linear allocation to each symbol (ie. 1/55, 2/55, ..., 10/55)
             var denominator = symbols.Count * (symbols.Count + 1) / 2.0m; // sum of 1, 2, ..., symbols.Count
             var targets = symbols.Select((symbol, i) => new PortfolioTarget(symbol, (i + 1) / denominator)).ToList();

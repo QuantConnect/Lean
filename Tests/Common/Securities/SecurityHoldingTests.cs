@@ -39,13 +39,13 @@ namespace QuantConnect.Tests.Common.Securities
 
             security.SetMarketPrice(new Tick(DateTime.Now, security.Symbol, last, bid, ask));
 
-            // Long scenario: expected unrealized profit take the bid price
+            // Long scenario: expected unrealized profit takes the bid price
             var quantity = 100m;
             var expected = (bid - last) * quantity - orderFee;
             holding.SetHoldings(last, quantity);
             Assert.AreEqual(expected, holding.UnrealizedProfit);
 
-            // Short scenario: expected unrealized profit take the ask price
+            // Short scenario: expected unrealized profit takes the ask price
             quantity = -100m;
             expected = (ask - last) * quantity - orderFee;
             holding.SetHoldings(last, quantity);

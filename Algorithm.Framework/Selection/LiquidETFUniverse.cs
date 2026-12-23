@@ -100,25 +100,25 @@ namespace QuantConnect.Algorithm.Framework.Selection
         }
 
         /// <summary>
-        /// Represent a collection of ETF symbols that is grouped according to a given criteria
+        /// Represent a collection of ETF symbols that is grouped according to a given criterion
         /// </summary>
         public class Grouping : List<Symbol>
         {
             /// <summary>
-            /// List of Symbols that follow the components direction
+            /// List of Symbols that follow the components' direction
             /// </summary>
             public List<Symbol> Long { get; init; }
 
             /// <summary>
-            /// List of Symbols that follow the components inverse direction
+            /// List of Symbols that follow the components' inverse direction
             /// </summary>
             public List<Symbol> Inverse { get; init; }
 
             /// <summary>
             /// Creates a new instance of <see cref="Grouping"/>.
             /// </summary>
-            /// <param name="longTickers">List of tickers of ETFs that follows the components direction</param>
-            /// <param name="inverseTickers">List of tickers of ETFs that follows the components inverse direction</param>
+            /// <param name="longTickers">List of tickers of ETFs that follow the components' direction</param>
+            /// <param name="inverseTickers">List of tickers of ETFs that follow the components' inverse direction</param>
             public Grouping(IEnumerable<string> longTickers, IEnumerable<string> inverseTickers)
             {
                 Long = longTickers.Select(x => Symbol.Create(x, SecurityType.Equity, Market.USA)).ToList();

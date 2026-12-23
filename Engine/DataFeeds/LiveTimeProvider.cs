@@ -19,7 +19,7 @@ using System;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Live time provide which supports an initial warmup period using the given time provider <see cref="SubscriptionFrontierTimeProvider"/>, used by the <see cref="LiveSynchronizer"/>
+    /// Live time provider which supports an initial warmup period using the given time provider <see cref="SubscriptionFrontierTimeProvider"/>, used by the <see cref="LiveSynchronizer"/>
     /// </summary>
     public class LiveTimeProvider : ITimeProvider
     {

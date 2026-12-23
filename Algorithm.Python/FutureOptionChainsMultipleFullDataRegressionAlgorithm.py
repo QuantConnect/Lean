@@ -42,7 +42,7 @@ class FutureOptionChainsMultipleFullDataRegressionAlgorithm(QCAlgorithm):
     def get_contract(self, chains: OptionChains, underlying: Symbol) -> Symbol:
         df = chains.data_frame
 
-        # Index by the requested underlying, by getting all data with canonicals which underlying is the requested underlying symbol:
+        # Index by the requested underlying, by getting all data with canonicals whose underlying is the requested underlying symbol:
         canonicals = df.index.get_level_values('canonical')
         condition = [canonical for canonical in canonicals if canonical.underlying == underlying]
         contracts = df.loc[condition]

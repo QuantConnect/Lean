@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         /// <summary>
         /// Initializes a new instance of the <see cref="GeneratedInsightsCollection"/> class
         /// </summary>
-        /// <param name="dateTimeUtc">The utc date time the sinals were generated</param>
+        /// <param name="dateTimeUtc">The utc date time the signals were generated</param>
         /// <param name="insights">The generated insights</param>
         public GeneratedInsightsCollection(DateTime dateTimeUtc, Insight[] insights)
         {

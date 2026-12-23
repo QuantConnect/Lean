@@ -69,7 +69,7 @@ namespace QuantConnect.Algorithm.CSharp
                         throw new Exception("Unexpected margin used!");
                     }
 
-                    // we paid the ask and value using the assets price
+                    // we paid the ask and value using the asset's price
                     var priceLadderDifference = GetPriceSpreadDifference(lowStrikePut.Symbol, midStrikePut.Symbol, highStrikePut.Symbol);
                     if (initialMargin != (freeMarginPostTrade + expectedMarginUsage + _paidFees - priceLadderDifference))
                     {

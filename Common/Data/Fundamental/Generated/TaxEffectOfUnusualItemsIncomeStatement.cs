@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Tax effect of the usual items
+    /// Tax effect of the unusual items
     /// </summary>
     public class TaxEffectOfUnusualItemsIncomeStatement : MultiPeriodField
     {

@@ -207,7 +207,7 @@ namespace QuantConnect.Indicators
                 foreach (TrackedAsset asset in _trackedAssets)
                 {
                     // We got new period and therefore we need to update
-                    // the previous value in rolling window so we can use them for calculation
+                    // the previous values in rolling window so we can use them for calculation
                     UpdatePreviousValues(asset, asset.CurrentPeriodValue);
                     asset.CurrentPeriodValue = default;
                 }
@@ -288,7 +288,7 @@ namespace QuantConnect.Indicators
             }
 
             /// <summary>
-            /// Resets tracked assets to its initial state
+            /// Resets tracked assets to their initial state
             /// </summary>
             public void Reset()
             {

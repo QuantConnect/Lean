@@ -45,7 +45,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Initializes a new instance of the EaseOfMovement class using the specified period
         /// </summary>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         /// <param name="scale">The size of the number outputted by EMV</param>
         public EaseOfMovementValue(int period = 1, int scale = 10000)
             : this($"EMV({period}, {scale})", period, scale)
@@ -55,7 +55,7 @@ namespace QuantConnect.Indicators
         /// Creates a new EaseOfMovement indicator with the specified period
         /// </summary>
         /// <param name="name">The name of this indicator</param>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         /// <param name="scale">The size of the number outputted by EMV</param>
         public EaseOfMovementValue(string name, int period, int scale)
             : base(name)
@@ -77,17 +77,21 @@ namespace QuantConnect.Indicators
                 _previousLowMinimum = input.Low;
             }
 
+            var previousMidpoint = (_previousHighMaximum + _previousLowMinimum) / 2;
+
+            // Every bar becomes the preceding bar for the next one, including a flat or zero-volume bar that
+            // contributes 0 itself; otherwise the next bar measures its midpoint change against an older bar
+            _previousHighMaximum = input.High;
+            _previousLowMinimum = input.Low;
+
             if (input.Volume == 0 || input.High == input.Low)
             {
                 _sma.Update(input.EndTime, 0);
                 return _sma.Current.Value;
             }
 
-            var midValue = ((input.High + input.Low) / 2) - ((_previousHighMaximum + _previousLowMinimum) / 2);
+            var midValue = ((input.High + input.Low) / 2) - previousMidpoint;
             var midRatio = ((input.Volume / _scale) / (input.High - input.Low));
-
-            _previousHighMaximum = input.High;
-            _previousLowMinimum = input.Low;
 
             _sma.Update(input.EndTime, midValue / midRatio);
 

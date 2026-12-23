@@ -29,7 +29,7 @@ using QuantConnect.Data.Fundamental;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Provides methods for apply the results of universe selection to an algorithm
+    /// Provides methods for applying the results of universe selection to an algorithm
     /// </summary>
     public class UniverseSelection
     {
@@ -148,16 +148,16 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     var hasFundamentalData = universeData.Data.Count > 0 && universeData.Data[0] is Fundamental;
                     if (hasFundamentalData)
                     {
-                        // Remove selected symbols that does not have fine fundamental data
+                        // Remove selected symbols that do not have fine fundamental data
                         var anyDoesNotHaveFundamentalData = false;
 
-                        // only pre filter selected symbols if there actually is any fundamental data. This way we can support custom universe filtered by fine fundamental data
+                        // only pre filter selected symbols if there actually is any fundamental data. This way we can support custom universes filtered by fine fundamental data
                         // which do not use coarse data as underlying, in which case it could happen that we try to load fine fundamental data that is missing, but no problem,
                         // 'FineFundamentalSubscriptionEnumeratorFactory' won't emit it
                         var set = selectSymbolsResult.ToHashSet();
                         fineCollection.Data.AddRange(universeData.Data.OfType<Fundamental>().Where(fundamental =>
                         {
-                            // we remove to we distinct by symbol
+                            // we remove so we distinct by symbol
                             if (set.Remove(fundamental.Symbol))
                             {
                                 if (!fundamental.HasFundamentalData)
@@ -247,7 +247,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 // if we've selected this subscription again, keep it
                 if (universe.Selected.Contains(security.Symbol)) continue;
 
-                // don't remove if the universe wants to keep him in
+                // don't remove if the universe wants to keep it in
                 if (!universe.CanRemoveMember(dateTimeUtc, security)) continue;
 
                 if (!member.Security.IsDelisted && !_pendingRemovalsManager.IsPendingForRemoval(member))
@@ -277,7 +277,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 if (universe.Securities.ContainsKey(symbol))
                 {
-                    // if its already part of the universe no need to re add it
+                    // if it's already part of the universe no need to re add it
                     continue;
                 }
 
@@ -318,8 +318,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
             if (securityChanges != SecurityChanges.None && Log.DebuggingEnabled)
             {
-                // for performance lets not create the message string if debugging is not enabled
-                // this can be executed many times and its in the algorithm thread
+                // for performance let's not create the message string if debugging is not enabled
+                // this can be executed many times and it's in the algorithm thread
                 Log.Debug("UniverseSelection.ApplyUniverseSelection(): " + dateTimeUtc + ": " + securityChanges);
             }
 
@@ -350,7 +350,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     var symbol = securityBenchmark.Security.Symbol;
                     var isCustomData = false;
 
-                    // Check if the benchmark security is a custom data in order to make sure we get the correct
+                    // Check if the benchmark security is custom data in order to make sure we get the correct
                     // type
                     if (symbol.SecurityType == SecurityType.Base)
                     {
@@ -626,7 +626,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     continue;
                 }
 
-                if (security.Symbol == request.Configuration.Symbol // Just in case check its the same symbol, else AddData will throw.
+                if (security.Symbol == request.Configuration.Symbol // Just in case check it's the same symbol, else AddData will throw.
                     && !security.Subscriptions.Contains(request.Configuration))
                 {
                     // For now this is required for retro compatibility with usages of security.Subscriptions
@@ -640,8 +640,8 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     _dataManager.RemoveSubscription(toRemove);
                 }
 
-                // 'dataFeedAdded' will help us notify the user for security changes only once per non internal subscription
-                // for example two universes adding the sample configuration, we don't want two notifications
+                // 'dataFeedAdded' will help us notify the user of security changes only once per non internal subscription
+                // for example two universes adding the same configuration, we don't want two notifications
                 dataFeedAdded = _dataManager.AddSubscription(request);
 
                 // only update our security changes if we actually added data

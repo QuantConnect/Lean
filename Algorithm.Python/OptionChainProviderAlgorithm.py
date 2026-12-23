@@ -64,7 +64,7 @@ class OptionChainProviderAlgorithm(QCAlgorithm):
                                                      key = lambda x: x.id.strike_price - self.underlying_price)[0]
             if contract not in self.contracts_added:
                 self.contracts_added.add(contract)
-                # use AddOptionContract() to subscribe the data for specified contract
+                # use AddOptionContract() to subscribe to the data for specified contract
                 self.add_option_contract(contract, Resolution.MINUTE)
             return contract
         else:

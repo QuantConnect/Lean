@@ -21,7 +21,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm reproduces GH issue #8023, where fill forward resolution will no get updated in some cases on security removals
+    /// Regression algorithm reproduces GH issue #8023, where fill forward resolution will not get updated in some cases on security removals
     /// </summary>
     public class FillForwardResolutionAdjustedOnRemovalRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

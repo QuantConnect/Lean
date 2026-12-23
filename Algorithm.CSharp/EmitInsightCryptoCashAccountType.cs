@@ -22,7 +22,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This algorithm showcases an <see cref="AccountType.Cash"/> emitting insights
+    /// This algorithm showcases a <see cref="AccountType.Cash"/> emitting insights
     /// and manually trading.
     /// </summary>
     public class EmitInsightCryptoCashAccountType : QCAlgorithm, IRegressionAlgorithmDefinition
@@ -30,7 +30,7 @@ namespace QuantConnect.Algorithm.CSharp
         private Symbol _symbol;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

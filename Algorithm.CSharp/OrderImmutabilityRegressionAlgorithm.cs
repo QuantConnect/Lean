@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
         private Order _originalOrder;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -77,7 +77,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// <summary>
         /// All order events get pushed through this function
         /// This function will test that what we get from Transactions is indeed a clone
-        /// The only authentic way to change the order is to change through the order ticket!
+        /// The only authentic way to change the order is to change it through the order ticket!
         /// </summary>
         /// <param name="orderEvent">OrderEvent object that contains all the information about the event</param>
         public override void OnOrderEvent(OrderEvent orderEvent)

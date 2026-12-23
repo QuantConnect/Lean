@@ -37,7 +37,7 @@ class FutureOptionShortPutITMExpiryRegressionAlgorithm(QCAlgorithm):
                 datetime(2020, 6, 19)),
             Resolution.MINUTE).symbol
 
-        # Select a future option expiring ITM, and adds it to the algorithm.
+        # Select a future option expiring ITM, and add it to the algorithm.
         self.es_option = self.add_future_option_contract(
             list(
                 sorted(

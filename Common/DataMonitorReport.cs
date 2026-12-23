@@ -61,7 +61,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Fets the percentage of data requests that could not be satisfied
+        /// Gets the percentage of data requests that could not be satisfied
         /// </summary>
         [JsonProperty(PropertyName = "failed-data-requests-percentage")]
         public double FailedDataRequestsPercentage
@@ -79,7 +79,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Fets the percentage of universe data requests that could not be satisfied
+        /// Gets the percentage of universe data requests that could not be satisfied
         /// </summary>
         [JsonProperty(PropertyName = "failed-universe-data-requests-percentage")]
         public double FailedUniverseDataRequestsPercentage

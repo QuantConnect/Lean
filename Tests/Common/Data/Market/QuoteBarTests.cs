@@ -55,7 +55,7 @@ namespace QuantConnect.Tests.Common.Data.Market
         public void QuoteBarReader_CanParseMalformattedData_Successfully()
         {
             var config = new SubscriptionDataConfig(typeof(TradeBar), Symbols.SPY, Resolution.Second, TimeZones.NewYork, TimeZones.NewYork, false, false, false);
-            // Neither a quote or a trade
+            // Neither a quote nor a trade
             var line = "14340000,1.10907,1.109075,1.108985,1.1090214400000,1.109005,1.109005,1.10884,1.10887";
             var date = DateTime.MaxValue;
             var isLiveMode = false;
@@ -80,7 +80,7 @@ namespace QuantConnect.Tests.Common.Data.Market
         public void QuoteBarReader_CanParseQuoteBar_Successfully()
         {
             var config = new SubscriptionDataConfig(typeof(TradeBar), Symbols.SPY, Resolution.Second, TimeZones.NewYork, TimeZones.NewYork, false, false, false);
-            // Neither a quote or a trade
+            // Neither a quote nor a trade
             var line = "14340000,11090,11090,11089,11090,100,11090,11088,11088,11090,10000";
             var date = DateTime.MaxValue;
             var isLiveMode = false;

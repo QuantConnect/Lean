@@ -37,7 +37,7 @@ namespace QuantConnect.Securities
         /// <summary>
         /// Performs Filter method from Python instance returning true to accept, or false to fail/reject the data point.
         /// </summary>
-        /// <param name="data">BasData data object we're filtering</param>
+        /// <param name="data">BaseData data object we're filtering</param>
         /// <param name="vehicle">Security vehicle for filter</param>
         public bool Filter(Security vehicle, BaseData data)
         {

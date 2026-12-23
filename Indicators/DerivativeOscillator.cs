@@ -17,7 +17,7 @@ namespace QuantConnect.Indicators
 {
     /// <summary>
     /// Represents the Derivative Oscillator Indicator, utilizing
-    /// a moving average convergence-divergence (MACD) histogram to a double-smoothed relative strength index (RSI).
+    /// a moving average convergence-divergence (MACD) histogram of a double-smoothed relative strength index (RSI).
     /// </summary>
     public class DerivativeOscillator : Indicator, IIndicatorWarmUpPeriodProvider
     {

@@ -43,7 +43,7 @@ Second/Minute trade format and example data is as follows:
 * High - High price
 * Low - Low price
 * Close - Closing price
-* Volume - Total quantity trade 
+* Volume - Total quantity traded 
 
 Second/Minute quote format and example data is as follows:
 
@@ -100,7 +100,7 @@ Hour/Daily quote format and example data is as follows:
 * Last Ask Size - Size of best ask at close
 
 ### Tick File Format
-Ticks files are located in the data / crypto / market / tick folder. 
+Tick files are located in the data / crypto / market / tick folder. 
 
 The zip files have the filename format: `YYYYMMDD_tickType.zip`. The CSV file contained within has the filename format: `YYYYMMDD_symbol_resolution_tickType.csv`
 

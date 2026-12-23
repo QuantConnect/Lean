@@ -411,7 +411,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(new DateTime(2015, 6, 29, 9, 30, 0), nextMarketOpen);
         }
 
-        // The purpose of define explicitly the exchange market hours for futures,
+        // The purpose of defining explicitly the exchange market hours for futures,
         // which is pretty similar to exchange market hours for ES, was to consider
         // the case when the market opens at 00 hours on Sunday but the input date
         // was the Saturday. In that case when GetNextMarketOpen() processed the Sunday
@@ -873,7 +873,7 @@ namespace QuantConnect.Tests.Common.Securities
             var exchangeHours = new SecurityExchangeHours(TimeZones.NewYork, Enumerable.Empty<DateTime>(),
                 new Dictionary<DayOfWeek, LocalMarketHours>
                 {
-                    // fake market hours schedule with random durations, the most common of which is 5 hours and 2 hours, it will pick the larger
+                    // fake market hours schedule with random durations, the most common of which are 5 hours and 2 hours, it will pick the larger
                     {DayOfWeek.Sunday, new LocalMarketHours(DayOfWeek.Sunday, TimeSpan.FromHours(4), TimeSpan.FromHours(6))},           //2hr
                     {DayOfWeek.Monday, new LocalMarketHours(DayOfWeek.Monday, TimeSpan.FromHours(13), TimeSpan.FromHours(15))},         //2hr
                     {DayOfWeek.Tuesday, new LocalMarketHours(DayOfWeek.Tuesday, TimeSpan.FromHours(5), TimeSpan.FromHours(10))},        //5hr

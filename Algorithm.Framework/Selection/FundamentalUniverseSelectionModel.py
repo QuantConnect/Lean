@@ -71,7 +71,7 @@ class FundamentalUniverseSelectionModel:
 
     def filtered_select_coarse(self, algorithm: QCAlgorithm, fundamental: list[Fundamental]) -> list[Symbol]:
         '''Defines the coarse fundamental selection function.
-        If we're using fine fundamental selection than exclude symbols without fine data
+        If we're using fine fundamental selection then exclude symbols without fine data
         Args:
             algorithm: The algorithm instance
             coarse: The coarse fundamental data used to perform filtering

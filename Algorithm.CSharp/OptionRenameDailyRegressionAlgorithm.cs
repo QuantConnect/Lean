@@ -37,7 +37,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         public override void Initialize()
         {
-            // this test opens position in the first day of trading, lives through stock rename (NWSA->FOXA), dividends, and closes adjusted position on the third day
+            // this test opens position on the first day of trading, lives through stock rename (NWSA->FOXA), dividends, and closes adjusted position on the third day
             SetStartDate(2013, 06, 27);
             SetEndDate(2013, 07, 02);
             SetCash(1000000);

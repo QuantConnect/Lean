@@ -14,11 +14,11 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Custom data universe selection regression algorithm asserting it's behavior. See GH issue #6396
+### Custom data universe selection regression algorithm asserting its behavior. See GH issue #6396
 ### </summary>
 class NoUniverseSelectorRegressionAlgorithm(QCAlgorithm):
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.set_start_date(2014, 3, 24)
         self.set_end_date(2014, 3, 31)
 

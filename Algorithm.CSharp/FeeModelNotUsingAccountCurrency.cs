@@ -25,7 +25,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression test algorithm where custom a <see cref="FeeModel"/> does not use Account the Currency
+    /// Regression test algorithm where a custom <see cref="FeeModel"/> does not use the Account Currency
     /// </summary>
     public class FeeModelNotUsingAccountCurrency : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
         private decimal _orderFeesInAccountCurrency;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -56,7 +56,7 @@ namespace QuantConnect.Algorithm.CSharp
             _security = AddCrypto("BTCEUR");
 
             // This is required because in our custom model, NonAccountCurrencyCustomFeeModel,
-            // fees will be charged in ETH (not Base, nor Quote, not account currency).
+            // fees will be charged in ETH (not Base, nor Quote, nor account currency).
             // Setting the cash allows the system to add a data subscription to fetch required conversion rates.
             SetCash("ETH", 0, 0m);
             _security.FeeModel = new NonAccountCurrencyCustomFeeModel();

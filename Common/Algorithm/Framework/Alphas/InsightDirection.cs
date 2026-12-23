@@ -19,7 +19,7 @@ using Newtonsoft.Json.Converters;
 namespace QuantConnect.Algorithm.Framework.Alphas
 {
     /// <summary>
-    /// Specifies the predicted direction for a insight (price/volatility)
+    /// Specifies the predicted direction for an insight (price/volatility)
     /// </summary>
     [JsonConverter(typeof(StringEnumConverter), true)]
     public enum InsightDirection

@@ -367,7 +367,7 @@ namespace QuantConnect.Tests.Algorithm.Framework
         public void ComputeCloseHandlesOffsetHourOverMarketClosuresUsingTimeSpan()
         {
             var symbol = Symbols.SPY;
-            // Friday @ 3:59PM + 1 hours => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
+            // Friday @ 3:59PM + 1 hour => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
             var generatedTimeUtc = new DateTime(2018, 08, 03, 12 + 3, 59, 0).ConvertToUtc(TimeZones.NewYork);
             var expectedClosedTimeUtc = new DateTime(2018, 08, 06, 10, 29, 0).ConvertToUtc(TimeZones.NewYork);
             var exchangeHours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);
@@ -379,7 +379,7 @@ namespace QuantConnect.Tests.Algorithm.Framework
         public void ComputeCloseHandlesOffsetHourOverMarketClosuresUsingResolutionBarCount()
         {
             var symbol = Symbols.SPY;
-            // Friday @ 3:59PM + 1 hours => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
+            // Friday @ 3:59PM + 1 hour => Monday @ 10:29 (1 min on Friday, 59 min on Monday)
             var generatedTimeUtc = new DateTime(2018, 08, 03, 12 + 3, 59, 0).ConvertToUtc(TimeZones.NewYork);
             var expectedClosedTimeUtc = new DateTime(2018, 08, 06, 10, 29, 0).ConvertToUtc(TimeZones.NewYork);
             var exchangeHours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType);
@@ -461,6 +461,30 @@ namespace QuantConnect.Tests.Algorithm.Framework
                     generatedTime, generatedTime + Time.OneDay);
 
             });
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("Pepe")]
+        [TestCase(Insight.MaxTagLength)]
+        [TestCase(Insight.MaxTagLength + 1)]
+        public void LimitsTagAndSourceModelLength(object textOrLength)
+        {
+            var text = textOrLength is int length ? new string('a', length) : (string)textOrLength;
+            var expected = text?.Length > Insight.MaxTagLength ? text.Substring(0, Insight.MaxTagLength) : text;
+
+            var insight = new Insight(Symbols.SPY, Time.OneDay, InsightType.Price, InsightDirection.Up, 1.0, 0.5, text, 0.25, text);
+            Assert.AreEqual(expected, insight.Tag);
+            Assert.AreEqual(expected, insight.SourceModel);
+
+            var clone = insight.Clone();
+            Assert.AreEqual(expected, clone.Tag);
+            Assert.AreEqual(expected, clone.SourceModel);
+
+            insight = new Insight(Symbols.SPY, time => time.AddDays(1), InsightType.Price, InsightDirection.Up, text);
+            insight.SourceModel = text;
+            Assert.AreEqual(expected, insight.Tag);
+            Assert.AreEqual(expected, insight.SourceModel);
         }
 
         private static void AssertInsightValues(Insight insight, Symbol symbol, TimeSpan period, InsightType type, InsightDirection direction,

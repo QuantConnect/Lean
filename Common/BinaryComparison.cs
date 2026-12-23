@@ -22,7 +22,7 @@ namespace QuantConnect
     /// <summary>
     /// Enumeration class defining binary comparisons and providing access to expressions and functions
     /// capable of evaluating a particular comparison for any type. If a particular type does not implement
-    /// a binary comparison than an exception will be thrown.
+    /// a binary comparison then an exception will be thrown.
     /// </summary>
     public class BinaryComparison
     {
@@ -134,7 +134,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Provides thread-safe lookups of expressions and functions for binary comparisons by type.
-        /// MUCH faster than using a concurrency dictionary, for example, as it's expanded at runtime
+        /// MUCH faster than using a concurrent dictionary, for example, as it's expanded at runtime
         /// and hard-linked, no look-up is actually performed!
         /// </summary>
         private static class OfType<T>

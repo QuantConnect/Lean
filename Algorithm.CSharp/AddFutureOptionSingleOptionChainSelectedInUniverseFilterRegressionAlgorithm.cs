@@ -57,7 +57,7 @@ namespace QuantConnect.Algorithm.CSharp
 
                 var expiry = new HashSet<DateTime>(optionContracts.Select(x => x.Symbol.Underlying.ID.Date)).SingleOrDefault();
                 // Cast to List<Symbol> because OptionFilterContract overrides some LINQ operators like `Select` and `Where`
-                // and cause it to mutate the underlying Symbol collection when using those operators.
+                // and causes it to mutate the underlying Symbol collection when using those operators.
                 var symbol = new HashSet<Symbol>(((List<Symbol>)optionContracts).Select(x => x.Underlying)).SingleOrDefault();
 
                 if (expiry == null || symbol == null)

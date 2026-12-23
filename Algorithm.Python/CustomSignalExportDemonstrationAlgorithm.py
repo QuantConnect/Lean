@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### his algorithm sends a list of portfolio targets to custom endpoint
+### This algorithm sends a list of portfolio targets to custom endpoint
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="using quantconnect" />

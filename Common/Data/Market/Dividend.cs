@@ -86,7 +86,7 @@ namespace QuantConnect.Data.Market
         }
 
         /// <summary>
-        /// Computes the price factor ratio given the previous day's closing price and the p
+        /// Computes the distribution given the previous day's closing price and the price factor ratio
         /// </summary>
         /// <param name="close">Previous day's closing price</param>
         /// <param name="priceFactorRatio">Price factor ratio pf_i/pf_i+1</param>

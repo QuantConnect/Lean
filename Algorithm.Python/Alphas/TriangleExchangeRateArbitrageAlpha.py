@@ -77,7 +77,7 @@ class ForexTriangleArbitrageAlphaModel(AlphaModel):
 
         ## Calculate the triangle exchange rate
         ## Bid(Currency A -> Currency B) * Bid(Currency B -> Currency C) * Bid(Currency C -> Currency A)
-        ## If exchange rates are priced perfectly, then this yield 1. If it is different than 1, then an arbitrage opportunity exists
+        ## If exchange rates are priced perfectly, then this yields 1. If it is different than 1, then an arbitrage opportunity exists
         triangle_rate = bar_a.ask.close / bar_b.bid.close / bar_c.ask.close
 
         ## If the triangle rate is significantly different than 1, then emit insights

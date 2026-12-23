@@ -152,7 +152,7 @@ namespace QuantConnect.Securities.Equity
         }
 
         /// <summary>
-        /// Returns the securities symbol
+        /// Returns the security's symbol
         /// </summary>
         public static implicit operator Symbol(Equity security) => security.Symbol;
     }

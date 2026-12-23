@@ -73,7 +73,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(optionPut.Holdings.AbsoluteHoldingsValue, buyingPowerModel.GetInitialMarginRequirement(optionPut, optionPut.Holdings.Quantity));
             Assert.AreEqual(optionCall.Holdings.AbsoluteHoldingsValue, buyingPowerModel.GetInitialMarginRequirement(optionCall, optionCall.Holdings.Quantity));
 
-            // long option position have zero maintenance margin requirement
+            // long option positions have zero maintenance margin requirement
             Assert.AreEqual(0m, buyingPowerModel.GetMaintenanceMargin(optionPut));
             Assert.AreEqual(0m, buyingPowerModel.GetMaintenanceMargin(optionCall));
         }

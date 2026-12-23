@@ -18,7 +18,7 @@ from AlgorithmImports import *
 ### </summary>
 class UnregisterIndicatorRegressionAlgorithm(QCAlgorithm):
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.set_start_date(2013,10, 7)
         self.set_end_date(2013,10,11)
 
@@ -44,7 +44,7 @@ class UnregisterIndicatorRegressionAlgorithm(QCAlgorithm):
 
         if not self._trin2 is None and self._trin2.is_ready:
             if self._trin.is_ready:
-                raise ValueError("Indicator should of stop getting updates!")
+                raise ValueError("Indicator should have stopped getting updates!")
 
             if not self.portfolio.invested:
                 self.set_holdings(self._symbols[0], 0.5)

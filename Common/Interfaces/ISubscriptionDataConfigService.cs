@@ -69,7 +69,7 @@ namespace QuantConnect.Interfaces
         /// </summary>
         /// <param name="symbolSecurityType">The <see cref="SecurityType" /> used to determine the types</param>
         /// <param name="resolution">The resolution of the data requested</param>
-        /// <param name="isCanonical">Indicates whether the security is Canonical (future and options)</param>
+        /// <param name="isCanonical">Indicates whether the security is Canonical (futures and options)</param>
         /// <returns>Types that should be added to the <see cref="SubscriptionDataConfig" /></returns>
         List<Tuple<Type, TickType>> LookupSubscriptionConfigDataTypes(
             SecurityType symbolSecurityType,

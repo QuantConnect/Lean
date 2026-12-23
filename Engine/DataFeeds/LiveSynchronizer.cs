@@ -75,7 +75,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             };
 
             _realTimeScheduleEventService = new RealTimeScheduleEventService(new RealTimeProvider());
-            // this schedule event will be our time pulse
+            // this scheduled event will be our time pulse
             _realTimeScheduleEventService.NewEvent += (sender, args) => _newLiveDataEmitted.Set();
         }
 

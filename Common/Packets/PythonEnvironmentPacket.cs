@@ -33,7 +33,7 @@ namespace QuantConnect.Packets
         }
 
         /// <summary>
-        /// Virtual environment ID used to find PythonEvironments
+        /// Virtual environment ID used to find PythonEnvironments
         /// Ideally MD5, but environment names work as well.
         /// </summary>
         public string PythonVirtualEnvironment { get; set; }

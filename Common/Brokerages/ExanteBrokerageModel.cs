@@ -107,7 +107,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Exante global leverage rule
         /// </summary>
-        /// <param name="security">The security's whose leverage we seek</param>
+        /// <param name="security">The security whose leverage we seek</param>
         /// <returns>The leverage for the specified security</returns>
         public override decimal GetLeverage(Security security)
         {

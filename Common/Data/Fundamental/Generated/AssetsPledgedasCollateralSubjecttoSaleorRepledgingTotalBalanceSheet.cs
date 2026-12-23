@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Total value collateral assets pledged to the bank that can be sold or used as collateral for other loans.
+    /// Total value of collateral assets pledged to the bank that can be sold or used as collateral for other loans.
     /// </summary>
     public class AssetsPledgedasCollateralSubjecttoSaleorRepledgingTotalBalanceSheet : MultiPeriodField
     {

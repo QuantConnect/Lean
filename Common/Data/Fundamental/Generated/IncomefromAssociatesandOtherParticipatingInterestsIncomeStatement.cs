@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Total income from the associates and joint venture via investment, accounted for in the Non-Operating section.
+    /// Total income from the associates and joint ventures via investment, accounted for in the Non-Operating section.
     /// </summary>
     public class IncomefromAssociatesandOtherParticipatingInterestsIncomeStatement : MultiPeriodField
     {

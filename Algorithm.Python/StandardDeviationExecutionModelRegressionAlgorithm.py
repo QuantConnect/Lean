@@ -30,7 +30,7 @@ class StandardDeviationExecutionModelRegressionAlgorithm(QCAlgorithm):
     only when the price is 2 standard deviations from the 60min mean (default model settings).'''
 
     def initialize(self):
-        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         # Set requested data resolution
         self.universe_settings.resolution = Resolution.MINUTE

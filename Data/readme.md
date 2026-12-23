@@ -32,12 +32,12 @@ LEAN has a few core data types represented in all the asset classes we support. 
 
  - [QuoteBar](https://github.com/QuantConnect/Lean/blob/master/Common/Data/Market/QuoteBar.cs#L273) - QuoteBar represents top of book quote data consolidated over a period of time (bid and ask bar).
 
- - [Tick](https://github.com/QuantConnect/Lean/blob/master/Common/Data/Market/Tick.cs#L216) - Tick data represents an individual record of trades ("trade ticks") or quote updates ("quote tick") for an asset. Tick data is instantaneous - it does not have a period.
+ - [Tick](https://github.com/QuantConnect/Lean/blob/master/Common/Data/Market/Tick.cs#L216) - Tick data represents an individual record of trades ("trade ticks") or quote updates ("quote ticks") for an asset. Tick data is instantaneous - it does not have a period.
 
 
 ### Data Readers
 
-All data is parsed from disk via `Reader()` methods. The Reader takes a single line of the file and converts it the appropriate type. i.e. `TradeBar.Reader()` method is a factory which returns TradeBar objects. When implementing custom data, Readers are used 
+All data is parsed from disk via `Reader()` methods. The Reader takes a single line of the file and converts it to the appropriate type. i.e. `TradeBar.Reader()` method is a factory which returns TradeBar objects. When implementing custom data, Readers are used 
 
 
 ### Other Data Formats ###

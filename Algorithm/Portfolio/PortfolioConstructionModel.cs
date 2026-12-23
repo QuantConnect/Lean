@@ -49,7 +49,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         protected IAlgorithm Algorithm { get; private set; }
 
         /// <summary>
-        /// This is required due to a limitation in PythonNet to resolved overridden methods.
+        /// This is required due to a limitation in PythonNet to resolve overridden methods.
         /// When Python calls a C# method that calls a method that's overridden in python it won't
         /// run the python implementation unless the call is performed through python too.
         /// </summary>
@@ -143,7 +143,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -152,7 +152,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
             Algorithm ??= algorithm;
 
             _securityChanges = changes != SecurityChanges.None;
-            // Get removed symbol and invalidate them in the insight collection
+            // Get removed symbols and invalidate them in the insight collection
             var removedSymbols = changes.RemovedSecurities.Select(x => x.Symbol);
             algorithm?.Insights.Expire(removedSymbols);
         }
@@ -167,7 +167,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
             bool IsValidInsight(Insight insight) => PythonWrapper?.ShouldCreateTargetForInsight(insight)
                 ?? ShouldCreateTargetForInsight(insight);
 
-            // Get insight that haven't expired of each symbol that is still in the universe
+            // Get insights that haven't expired of each symbol that is still in the universe
             var activeInsights = Algorithm.Insights.GetActiveInsights(Algorithm.UtcTime).Where(IsValidInsight);
 
             // Get the last generated active insight for each symbol
@@ -238,8 +238,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Determines if the portfolio should be rebalanced base on the provided rebalancing func,
-        /// if any security change have been taken place or if an insight has expired or a new insight arrived
+        /// Determines if the portfolio should be rebalanced based on the provided rebalancing func,
+        /// if any security change has taken place or if an insight has expired or a new insight arrived
         /// If the rebalancing function has not been provided will return true.
         /// </summary>
         /// <param name="insights">The insights to create portfolio targets from</param>
@@ -289,7 +289,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Refresh the next rebalance time and clears the security changes flag
+        /// Refreshes the next rebalance time and clears the security changes flag
         /// </summary>
         protected void RefreshRebalance(DateTime algorithmUtc)
         {

@@ -27,12 +27,12 @@ namespace QuantConnect.Brokerages
     public class RBIBrokerageModel : DefaultBrokerageModel
     {
         /// <summary>
-        /// Array's RBI supports security types
+        /// Array of RBI supported security types
         /// </summary>
         private readonly HashSet<SecurityType> _supportSecurityTypes = new (new [] { SecurityType.Equity });
 
         /// <summary>
-        /// Array's RBI supports order types
+        /// Array of RBI supported order types
         /// </summary>
         private readonly HashSet<OrderType> _supportOrderTypes = new(new [] { OrderType.Market, OrderType.Limit, OrderType.StopMarket, OrderType.StopLimit });
 

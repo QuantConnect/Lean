@@ -56,7 +56,7 @@ class ObjectStoreExampleAlgorithm(QCAlgorithm):
             self.debug(f'{self.spy_close_object_store_key} key does not exist in object store. Fetching history...')
 
             # if our object store doesn't have our data, fetch the history to initialize
-            # we're pulling the last year's worth of SPY daily trade bars to fee into our indicators
+            # we're pulling the last year's worth of SPY daily trade bars to feed into our indicators
             history = self.history(self.SPY, timedelta(365), Resolution.DAILY).close.unstack(0).squeeze()
 
             for time, close in history.items():

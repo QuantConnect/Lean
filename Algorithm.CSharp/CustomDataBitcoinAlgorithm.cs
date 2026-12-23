@@ -30,11 +30,11 @@ namespace QuantConnect.Algorithm.CSharp
     public class CustomDataBitcoinAlgorithm : QCAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
-            //Weather data we have is within these days:
+            //Bitcoin data we have is within these days:
             SetStartDate(2011, 9, 13);
             SetEndDate(DateTime.Now.Date.AddDays(-1));
 
@@ -46,16 +46,16 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Event Handler for Bitcoin Data Events: These weather objects are created from our
-        /// "Weather" type below and fired into this event handler.
+        /// Event Handler for Bitcoin Data Events: These Bitcoin objects are created from our
+        /// "Bitcoin" type below and fired into this event handler.
         /// </summary>
-        /// <param name="data">One(1) Weather Object, streamed into our algorithm synchronised in time with our other data streams</param>
+        /// <param name="data">One(1) Bitcoin Object, streamed into our algorithm synchronised in time with our other data streams</param>
         public void OnData(Bitcoin data)
         {
-            //If we don't have any weather "SHARES" -- invest"
+            //If we don't have any bitcoin "SHARES" -- invest"
             if (!Portfolio.Invested)
             {
-                //Weather used as a tradable asset, like stocks, futures etc.
+                //Bitcoin used as a tradable asset, like stocks, futures etc.
                 if (data.Close != 0)
                 {
                     // It's only OK to use SetHoldings with crypto when using custom data. When trading with built-in crypto data, 

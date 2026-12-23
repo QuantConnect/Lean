@@ -25,7 +25,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Provides an implementations of <see cref="ISubscriptionDataSourceReader"/> that uses the
+    /// Provides an implementation of <see cref="ISubscriptionDataSourceReader"/> that uses the
     /// <see cref="BaseData.Reader(SubscriptionDataConfig,string,DateTime,bool)"/>
     /// method to read lines of text from a <see cref="SubscriptionDataSource"/>
     /// </summary>
@@ -223,7 +223,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
         /// <summary>
         /// Will clear the data cache.
-        /// Used for testing different time zones for the same data set and allow a clean fresh start for each backtest
+        /// Used for testing different time zones for the same data set and to allow a clean fresh start for each backtest
         /// </summary>
         public static void ClearCache()
         {

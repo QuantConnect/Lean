@@ -21,7 +21,7 @@ namespace QuantConnect.Orders
     public class Leg
     {
         /// <summary>
-        /// The legs symbol
+        /// The leg's symbol
         /// </summary>
         public Symbol Symbol { get; set; }
 

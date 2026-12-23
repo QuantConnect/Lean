@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Indicates the percentage of a company's operating cash flow is free to be invested in its business after capital expenditures.
+    /// Indicates the percentage of a company's operating cash flow that is free to be invested in its business after capital expenditures.
     /// </summary>
     public class FCFtoCFO : MultiPeriodField
     {

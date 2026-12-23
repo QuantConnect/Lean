@@ -238,7 +238,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
 
             Step(1.08m);
             Assert.AreEqual(OrderStatus.Filled, tickets[0].Status);
-            // the original prices would of filled, not the updated ones
+            // the original prices would have filled, not the updated ones
             Step(1.13m);
             Step(1.04m);
             Assert.IsTrue(tickets.Skip(1).All(x => x.Status == OrderStatus.UpdateSubmitted && !x.Contingency.IsWaitingForTrigger));

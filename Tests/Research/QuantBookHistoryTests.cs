@@ -125,7 +125,7 @@ namespace QuantConnect.Tests.Research
                 // Get the last 5 candles
                 var periodHistory = securityTestHistory.test_period_overload(5);
 
-                // Note there is no data for BTCUSD at 2014
+                // Note there is no data for BTCUSD in 2014
 
                 //symbol                 EURUSD         SPY
                 //time

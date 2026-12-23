@@ -29,7 +29,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// the first candle's open
     /// The meaning of "near" is specified with SetCandleSettings;
     /// The returned value is positive (+1) when bullish or negative (-1) when bearish;
-    /// The user should consider that 3-line strike is significant when it appears in a trend in the same direction of
+    /// The user should consider that 3-line strike is significant when it appears in a trend in the same direction as
     /// the first three candles, while this function does not consider it
     /// </remarks>
     public class ThreeLineStrike : CandlestickPattern

@@ -174,7 +174,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// QCAlgorithm Base Class Constructor - Initialize the underlying QCAlgorithm components.
-        /// QCAlgorithm manages the transactions, portfolio, charting and security subscriptions for the users algorithms.
+        /// QCAlgorithm manages the transactions, portfolio, charting and security subscriptions for the user's algorithms.
         /// </summary>
         public QCAlgorithm()
         {
@@ -295,7 +295,7 @@ namespace QuantConnect.Algorithm
         public ReadOnlyExtendedDictionary<Symbol, Security> ActiveSecurities => UniverseManager.ActiveSecurities;
 
         /// <summary>
-        /// Portfolio object provieds easy access to the underlying security-holding properties; summed together in a way to make them useful.
+        /// Portfolio object provides easy access to the underlying security-holding properties; summed together in a way to make them useful.
         /// This saves the user time by providing common portfolio requests in a single
         /// </summary>
         [DocumentationAttribute(SecuritiesAndPortfolio)]
@@ -318,7 +318,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Generic Data Manager - Required for compiling all data feeds in order, and passing them into algorithm event methods.
-        /// The subscription manager contains a list of the data feed's we're subscribed to and properties of each data feed.
+        /// The subscription manager contains a list of the data feeds we're subscribed to and properties of each data feed.
         /// </summary>
         [DocumentationAttribute(HandlingData)]
         public SubscriptionManager SubscriptionManager
@@ -328,8 +328,8 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// SignalExport - Allows sending export signals to different 3rd party API's. For example, it allows to send signals
-        /// to Collective2, CrunchDAO and Numerai API's
+        /// SignalExport - Allows sending export signals to different 3rd party APIs. For example, it allows sending signals
+        /// to Collective2, CrunchDAO and Numerai APIs
         /// </summary>
         [DocumentationAttribute(SecuritiesAndPortfolio)]
         public SignalExportManager SignalExport
@@ -365,7 +365,7 @@ namespace QuantConnect.Algorithm
                 }
                 catch (ArgumentOutOfRangeException)
                 {
-                    // The brokerage model might be a custom one which has not a corresponding BrokerageName
+                    // The brokerage model might be a custom one which has no corresponding BrokerageName
                     BrokerageName = BrokerageName.Default;
                 }
             }
@@ -584,7 +584,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Event fired algorithm's name is changed
+        /// Event fired when the algorithm's name is changed
         /// </summary>
         [DocumentationAttribute(HandlingData)]
         public event AlgorithmEvent<string> NameUpdated;
@@ -785,7 +785,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         /// <seealso cref="SetStartDate(DateTime)"/>
         /// <seealso cref="SetEndDate(DateTime)"/>
@@ -800,7 +800,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Called by setup handlers after Initialize and allows the algorithm a chance to organize
-        /// the data gather in the Initialize method
+        /// the data gathered in the Initialize method
         /// </summary>
         [DocumentationAttribute(AlgorithmFramework)]
         [DocumentationAttribute(HandlingData)]
@@ -847,7 +847,7 @@ namespace QuantConnect.Algorithm
             // Check benchmark timezone against algorithm timezone to warn for misaligned statistics
             if (Benchmark is SecurityBenchmark securityBenchmark)
             {
-                // Only warn on algorithms subscribed to daily resolution as its statistics will suffer the most
+                // Only warn on algorithms subscribed to daily resolution as their statistics will suffer the most
                 var subscription = SubscriptionManager.Subscriptions.OrderByDescending(x => x.Resolution).FirstOrDefault();
                 var benchmarkTimeZone = MarketHoursDatabase.GetDataTimeZone(securityBenchmark.Security.Symbol.ID.Market,
                     securityBenchmark.Security.Symbol, securityBenchmark.Security.Type);
@@ -1050,7 +1050,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Adds a security initializer, used to initialize/configure securities after creation.
-        /// The initializer will appended to the default initializer and others that might have been
+        /// The initializer will be appended to the default initializer and others that might have been
         /// added using this method, and will be applied to all universes and manually added securities.
         /// </summary>
         /// <param name="securityInitializer">The security initializer</param>
@@ -1170,7 +1170,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Event handler to be called when there's been a delistings event
+        /// Event handler to be called when there's been a delisting event
         /// </summary>
         /// <param name="delistings">The current time slice delistings</param>
         [DocumentationAttribute(HandlingData)]
@@ -1188,7 +1188,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="changes">Security additions/removals for this time step</param>
         [DocumentationAttribute(AddingData)]
@@ -1235,7 +1235,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <remarks>
         /// This method is left for backwards compatibility and is invoked via <see cref="OnEndOfDay(Symbol)"/>, if that method is
-        /// override then this method will not be called without a called to base.OnEndOfDay(string)
+        /// overridden then this method will not be called without a call to base.OnEndOfDay(string)
         /// </remarks>
         /// <param name="symbol">Asset symbol for this end of day event. Forex and equities have different closing hours.</param>
         [DocumentationAttribute(HandlingData)]
@@ -1621,7 +1621,7 @@ namespace QuantConnect.Algorithm
                     return;
                 }
 
-                // We'll only notify the tad update after the algorithm has been initialized
+                // We'll only notify the tag update after the algorithm has been initialized
                 if (Tags.Add(tag.Truncate(MaxNameAndTagsLength)) && _locked)
                 {
                     TagsUpdated?.Invoke(this, Tags);
@@ -2073,7 +2073,7 @@ namespace QuantConnect.Algorithm
             var isFilteredSubscription = !isCanonical;
             List<SubscriptionDataConfig> configs;
             // we pass dataNormalizationMode to SubscriptionManager.SubscriptionDataConfigService.Add conditionally,
-            // so the default value for its argument is used when the it is null here.
+            // so the default value for its argument is used when it is null here.
             if (dataNormalizationMode.HasValue)
             {
                 configs = SubscriptionManager.SubscriptionDataConfigService.Add(symbol,
@@ -2118,7 +2118,7 @@ namespace QuantConnect.Algorithm
                     }
                     else
                     {
-                        // add the expected configurations of the canonical symbol right away, will allow it to warmup and indicators register to them
+                        // add the expected configurations of the canonical symbol right away, will allow it to warmup and indicators to register to them
                         var dataTypes = SubscriptionManager.LookupSubscriptionConfigDataTypes(SecurityType.Future,
                             GetResolution(symbol, resolution, null), isCanonical: false);
                         var continuousUniverseSettings = new UniverseSettings(settings)
@@ -2240,7 +2240,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="underlying">The underlying equity ticker</param>
         /// <param name="resolution">The <see cref="Resolution"/> of market data, Tick, Second, Minute, Hour, or Daily. Default is <see cref="Resolution.Minute"/></param>
-        /// <param name="market">The equity's market, <seealso cref="Market"/>. Default is value null and looked up using BrokerageModel.DefaultMarkets in <see cref="AddSecurity{T}"/></param>
+        /// <param name="market">The equity's market, <seealso cref="Market"/>. Default value is null and looked up using BrokerageModel.DefaultMarkets in <see cref="AddSecurity{T}"/></param>
         /// <param name="fillForward">If true, returns the last available data even if none in that timeslice. Default is <value>true</value></param>
         /// <param name="leverage">The requested leverage for this equity. Default is set by <see cref="SecurityInitializer"/></param>
         /// <returns>The new <see cref="Option"/> security</returns>
@@ -2262,7 +2262,7 @@ namespace QuantConnect.Algorithm
         /// <param name="resolution">The <see cref="Resolution"/> of market data, Tick, Second, Minute, Hour, or Daily. Default is <see cref="Resolution.Minute"/></param>
         /// <param name="market">The option's market, <seealso cref="Market"/>. Default value is null, but will be resolved using <see cref="IBrokerageModel.DefaultMarkets"/> in <see cref="AddSecurity{T}"/></param>
         /// <param name="fillForward">If true, data will be provided to the algorithm every Second, Minute, Hour, or Day, while the asset is open and depending on the Resolution this option was configured to use.</param>
-        /// <param name="leverage">The requested leverage for the </param>
+        /// <param name="leverage">The requested leverage for the option </param>
         /// <returns>The new option security instance</returns>
         /// <exception cref="KeyNotFoundException"></exception>
         [DocumentationAttribute(AddingData)]
@@ -2281,7 +2281,7 @@ namespace QuantConnect.Algorithm
         /// <param name="resolution">The <see cref="Resolution"/> of market data, Tick, Second, Minute, Hour, or Daily. Default is <see cref="Resolution.Minute"/></param>
         /// <param name="market">The option's market, <seealso cref="Market"/>. Default value is null, but will be resolved using <see cref="IBrokerageModel.DefaultMarkets"/> in <see cref="AddSecurity{T}"/></param>
         /// <param name="fillForward">If true, data will be provided to the algorithm every Second, Minute, Hour, or Day, while the asset is open and depending on the Resolution this option was configured to use.</param>
-        /// <param name="leverage">The requested leverage for the </param>
+        /// <param name="leverage">The requested leverage for the option </param>
         /// <returns>The new option security instance</returns>
         /// <exception cref="KeyNotFoundException"></exception>
         [DocumentationAttribute(AddingData)]
@@ -2321,7 +2321,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="ticker">The future ticker</param>
         /// <param name="resolution">The <see cref="Resolution"/> of market data, Tick, Second, Minute, Hour, or Daily. Default is <see cref="Resolution.Minute"/></param>
-        /// <param name="market">The futures market, <seealso cref="Market"/>. Default is value null and looked up using <see cref="IBrokerageModel.DefaultMarkets"> in <see cref="AddSecurity{T}"/></param>
+        /// <param name="market">The futures market, <seealso cref="Market"/>. Default value is null and looked up using <see cref="IBrokerageModel.DefaultMarkets"> in <see cref="AddSecurity{T}"/></param>
         /// <param name="fillForward">If true, returns the last available data even if none in that timeslice. Default is <value>true</value></param>
         /// <param name="leverage">The requested leverage for this future. Default is set by <see cref="SecurityInitializer"/></param>
         /// <param name="extendedMarketHours">Use extended market hours data</param>
@@ -3047,7 +3047,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// Send a int error message to the Console.
+        /// Send an int error message to the Console.
         /// </summary>
         /// <param name="message">Message to display in errors grid</param>
         /// <seealso cref="Debug(int)"/>
@@ -3189,7 +3189,7 @@ namespace QuantConnect.Algorithm
         /// <summary>
         /// Set the runtime error
         /// </summary>
-        /// <param name="exception">Represents error that occur during execution</param>
+        /// <param name="exception">Represents errors that occur during execution</param>
         [DocumentationAttribute(HandlingData)]
         [DocumentationAttribute(LiveTrading)]
         public void SetRunTimeError(Exception exception)
@@ -3341,7 +3341,7 @@ namespace QuantConnect.Algorithm
         /// <param name="symbol">Symbol to check if shortable</param>
         /// <param name="shortQuantity">Order's quantity to check if it is currently shortable, taking into account current holdings and open orders</param>
         /// <param name="updateOrderId">Optionally the id of the order being updated. When updating an order
-        /// we want to ignore it's submitted short quantity and use the new provided quantity to determine if we
+        /// we want to ignore its submitted short quantity and use the newly provided quantity to determine if we
         /// can perform the update</param>
         /// <returns>True if the symbol can be shorted by the requested quantity</returns>
         [DocumentationAttribute(TradingAndOrders)]
@@ -3355,7 +3355,7 @@ namespace QuantConnect.Algorithm
             }
 
             var openOrderQuantity = Transactions.GetOpenOrdersRemainingQuantity(
-                // if 'updateOrderId' was given, ignore that orders quantity
+                // if 'updateOrderId' was given, ignore that order's quantity
                 order => order.Symbol == symbol && (!updateOrderId.HasValue || order.OrderId != updateOrderId.Value));
 
             var portfolioQuantity = security.Holdings.Quantity;
@@ -3581,7 +3581,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbols">
         /// The symbols for which the option chain is asked for.
-        /// It can be either the canonical options or the underlying symbols.
+        /// They can be either the canonical options or the underlying symbols.
         /// </param>
         /// <param name="flatten">
         /// Whether to flatten the resulting data frame. Used from Python when accessing <see cref="OptionChain.DataFrame"/>.
@@ -3648,7 +3648,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbols">
         /// The symbols for which the futures chains are asked for.
-        /// It can be either the canonical future, a contract or an option symbol.
+        /// They can be either the canonical future, a contract or an option symbol.
         /// </param>
         /// <param name="flatten">
         /// Whether to flatten the resulting data frame. Used from Python when accessing <see cref="FuturesChains.DataFrame"/>.
@@ -3666,7 +3666,7 @@ namespace QuantConnect.Algorithm
         /// </summary>
         /// <param name="symbols">
         /// The symbols for which the futures chains are asked for.
-        /// It can be either the canonical future, a contract or an option symbol.
+        /// They can be either the canonical future, a contract or an option symbol.
         /// </param>
         /// <param name="flatten">
         /// Whether to flatten the resulting data frame. Used from Python when accessing <see cref="FuturesChains.DataFrame"/>.

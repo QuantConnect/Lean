@@ -75,7 +75,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             var strategy = OptionStrategies.BearPutSpread(_optionSymbol, shortContract.Strike, longContract.Strike, shortContract.Expiry);
 
-            // Before option strategies orders were place as combo orders, only a quantity up to 18 could be used in this case,
+            // Before option strategies orders were placed as combo orders, only a quantity up to 18 could be used in this case,
             // even though the remaining margin was enough to support a larger quantity. See GH issue #5693.
             // We want to assert that with combo orders, large quantities can be used on option strategies
             Order(strategy, 19);

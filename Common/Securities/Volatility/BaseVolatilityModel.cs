@@ -59,7 +59,7 @@ namespace QuantConnect.Securities.Volatility
         }
 
         /// <summary>
-        /// Returns history requirements for the volatility model expressed in the form of history request
+        /// Returns history requirements for the volatility model expressed in the form of history requests
         /// </summary>
         /// <param name="security">The security of the request</param>
         /// <param name="utcTime">The date/time of the request</param>
@@ -105,7 +105,7 @@ namespace QuantConnect.Securities.Volatility
 
             var periodSpan = historyResolution.ToTimeSpan();
 
-            // hour resolution does no have extended market hours data
+            // hour resolution does not have extended market hours data
             var extendedMarketHours = periodSpan != Time.OneHour && configurations.IsExtendedMarketHours();
             var localStartTime = Time.GetStartTimeForTradeBars(
                 security.Exchange.Hours,

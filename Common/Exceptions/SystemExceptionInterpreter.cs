@@ -19,7 +19,7 @@ using System.Text.RegularExpressions;
 namespace QuantConnect.Exceptions
 {
     /// <summary>
-    /// Base handler that will try get an exception file and line
+    /// Base handler that will try to get an exception file and line
     /// </summary>
     public class SystemExceptionInterpreter : IExceptionInterpreter
     {
@@ -31,7 +31,7 @@ namespace QuantConnect.Exceptions
         public virtual int Order => int.MaxValue;
 
         /// <summary>
-        /// Determines if this interpreter should be applied to the specified exception. f
+        /// Determines if this interpreter should be applied to the specified exception.
         /// </summary>
         /// <param name="exception">The exception to check</param>
         /// <returns>True if the exception can be interpreted, false otherwise</returns>

@@ -45,7 +45,7 @@ namespace QuantConnect.Commands
         public string Market { get; set; }
 
         /// <summary>
-        /// Gets or sets the order type to be submted
+        /// Gets or sets the order type to be submitted
         /// </summary>
         public OrderType OrderType { get; set; }
 

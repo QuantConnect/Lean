@@ -92,7 +92,7 @@ namespace QuantConnect.ToolBox
             // check the other consolidators to see if they also need to emit
             foreach (var consolidator in _consolidators.Values)
             {
-                // back up the time a single instance, this allows data at exact same
+                // back up the time a single instant, this allows data at exact same
                 // time to still come through
                 consolidator.Scan(args.EndTime.AddTicks(-1));
             }

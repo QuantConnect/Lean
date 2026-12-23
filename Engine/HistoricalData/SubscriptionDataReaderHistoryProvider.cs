@@ -104,7 +104,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
         {
             var config = request.ToSubscriptionDataConfig();
 
-            // this security is internal only we do not need to worry about a few of it's properties
+            // this security is internal only we do not need to worry about a few of its properties
             // TODO: we don't need fee/fill/BPM/etc either. Even better we should refactor & remove the need for the security
             var security = new Security(
                 request.ExchangeHours,
@@ -214,7 +214,7 @@ namespace QuantConnect.Lean.Engine.HistoricalData
             }
             public bool Filter(BaseData data)
             {
-                // filter out all aux data, unless if we are asking for aux data
+                // filter out all aux data, unless we are asking for aux data
                 if (data.DataType == MarketDataType.Auxiliary && data.GetType() != RequestedType) return false;
                 // filter out future data
                 if (data.EndTime > EndTimeLocal) return false;

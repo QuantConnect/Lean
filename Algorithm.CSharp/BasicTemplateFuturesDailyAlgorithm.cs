@@ -81,8 +81,8 @@ namespace QuantConnect.Algorithm.CSharp
                     ).FirstOrDefault();
 
                     // if found, trade it.
-                    // Also check if exchange is open for regular or extended hours. Since daily data comes at 8PM, this allows us prevent the
-                    // algorithm from trading on friday when there is not after-market.
+                    // Also check if exchange is open for regular or extended hours. Since daily data comes at 8PM, this allows us to prevent the
+                    // algorithm from trading on friday when there is no after-market.
                     if (contract != null)
                     {
                         MarketOrder(contract.Symbol, 1);

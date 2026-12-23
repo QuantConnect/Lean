@@ -59,7 +59,7 @@ class RsiAlphaModel(AlphaModel):
 
     def on_securities_changed(self, algorithm, changes):
         '''Cleans out old security data and initializes the RSI for any newly added securities.
-        Event fired each time the we add/remove securities from the data feed
+        Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

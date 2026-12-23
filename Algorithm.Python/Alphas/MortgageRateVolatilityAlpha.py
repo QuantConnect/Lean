@@ -54,7 +54,7 @@ class MortgageRateVolatilityAlpha(QCAlgorithmFramework):
 class MortgageRateVolatilityAlphaModel(AlphaModel):
     
     def __init__(self, algorithm, indicator_period = 15, insight_magnitude = 0.005, deviations = 2):
-        ## Add Quandl data for a Well's Fargo 30-year Fixed Rate mortgage
+        ## Add Quandl data for a Wells Fargo 30-year Fixed Rate mortgage
         self.mortgage_rate = algorithm.add_data(QuandlMortgagePriceColumns, 'WFC/PR_GOV_30YFIXEDVA_APR').symbol
         self.indicator_period = indicator_period
         self.insight_duration = TimeSpan.from_days(indicator_period)

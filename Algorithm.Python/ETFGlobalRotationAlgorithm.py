@@ -38,12 +38,12 @@ class ETFGlobalRotationAlgorithm(QCAlgorithm):
         # these are the growth symbols we'll rotate through
         growth_symbols =["MDY", # US S&P mid cap 400
                         "IEV", # i_shares S&P europe 350
-                        "EEM", # i_shared MSCI emerging markets
+                        "EEM", # i_shares MSCI emerging markets
                         "ILF", # i_shares S&P latin america
-                        "EPP" ] # i_shared MSCI Pacific ex-Japan
+                        "EPP" ] # i_shares MSCI Pacific ex-Japan
 
         # these are the safety symbols we go to when things are looking bad for growth
-        safety_symbols = ["EDV", "SHY"] # "EDV" Vangaurd TSY 25yr, "SHY" Barclays Low Duration TSY
+        safety_symbols = ["EDV", "SHY"] # "EDV" Vanguard TSY 25yr, "SHY" Barclays Low Duration TSY
         # we'll hold some computed data in these guys
         self.symbol_data = []
         for symbol in list(set(growth_symbols) | set(safety_symbols)):

@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 class VolumeWeightedAveragePriceExecutionModel(ExecutionModel):
-    '''Execution model that submits orders while the current market price is more favorable that the current volume weighted average price.'''
+    '''Execution model that submits orders while the current market price is more favorable than the current volume weighted average price.'''
 
     def __init__(self, asynchronous=True):
         '''Initializes a new instance of the VolumeWeightedAveragePriceExecutionModel class'''
@@ -61,7 +61,7 @@ class VolumeWeightedAveragePriceExecutionModel(ExecutionModel):
 
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed
+        '''Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

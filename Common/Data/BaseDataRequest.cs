@@ -71,7 +71,7 @@ namespace QuantConnect.Data
         /// Initializes the base data request
         /// </summary>
         /// <param name="startTimeUtc">The start time for this request,</param>
-        /// <param name="endTimeUtc">The start time for this request</param>
+        /// <param name="endTimeUtc">The end time for this request</param>
         /// <param name="exchangeHours">The exchange hours for this request</param>
         /// <param name="tickType">The tick type of this request</param>
         /// <param name="isCustomData">True if this subscription is for custom data</param>

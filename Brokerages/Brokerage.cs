@@ -56,12 +56,12 @@ namespace QuantConnect.Brokerages
         public event EventHandler<BrokerageOrderIdChangedEvent> OrderIdChanged;
 
         /// <summary>
-        /// Event that fires each time the status for a list of orders change
+        /// Event that fires each time the status for a list of orders changes
         /// </summary>
         public event EventHandler<List<OrderEvent>> OrdersStatusChanged;
 
         /// <summary>
-        /// Event that fires each time an order is updated in the brokerage side
+        /// Event that fires each time an order is updated on the brokerage side
         /// </summary>
         /// <remarks>
         /// These are not status changes but mainly price changes, like the stop price of a trailing stop order
@@ -437,7 +437,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Helper method that will try to get the live holdings from the provided brokerage data collection else will default to the algorithm state
         /// </summary>
-        /// <remarks>Holdings will removed from the provided collection on the first call, since this method is expected to be called only
+        /// <remarks>Holdings will be removed from the provided collection on the first call, since this method is expected to be called only
         /// once on initialize, after which the algorithm should use Lean accounting</remarks>
         protected virtual List<Holding> GetAccountHoldings(Dictionary<string, string> brokerageData, IEnumerable<Security> securities)
         {
@@ -471,7 +471,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Helper method that will try to get the live cash balance from the provided brokerage data collection else will default to the algorithm state
         /// </summary>
-        /// <remarks>Cash balance will removed from the provided collection on the first call, since this method is expected to be called only
+        /// <remarks>Cash balance will be removed from the provided collection on the first call, since this method is expected to be called only
         /// once on initialize, after which the algorithm should use Lean accounting</remarks>
         protected virtual List<CashAmount> GetCashBalance(Dictionary<string, string> brokerageData, CashBook cashBook)
         {
@@ -656,7 +656,7 @@ namespace QuantConnect.Brokerages
                 {
                     var cash = kvp.Value;
 
-                    //update the cash if the entry if found in the balances
+                    //update the cash if the entry is found in the balances
                     var balanceCash = balances.Find(balance => balance.Currency == cash.Symbol);
                     if (balanceCash != default(CashAmount))
                     {
@@ -664,7 +664,7 @@ namespace QuantConnect.Brokerages
                         var delta = cash.Amount - balanceCash.Amount;
                         if (cash.ConversionRate == 0 || Math.Abs(algorithm.Portfolio.CashBook.ConvertToAccountCurrency(delta, cash.Symbol)) > totalPortfolioValueThreshold)
                         {
-                            // log the delta between
+                            // log the delta
                             Log.Trace($"Brokerage.PerformCashSync(): {balanceCash.Currency} Delta: {delta:0.00}", true);
                         }
                         algorithm.Portfolio.CashBook[cash.Symbol].SetAmount(balanceCash.Amount);
@@ -713,7 +713,7 @@ namespace QuantConnect.Brokerages
         #region CrossZeroOrder implementation
 
         /// <summary>
-        /// A dictionary to store the relationship between brokerage crossing orders and Lean orer id.
+        /// A dictionary to store the relationship between brokerage crossing orders and Lean order id.
         /// </summary>
         private readonly ConcurrentDictionary<int, CrossZeroSecondOrderRequest> _leanOrderByBrokerageCrossingOrders = new();
 
@@ -795,7 +795,7 @@ namespace QuantConnect.Brokerages
                 // first we need an order to close out the current position
                 var (firstOrderQuantity, secondOrderQuantity) = GetQuantityOnCrossPosition(holdingQuantity, order.Quantity);
 
-                // Note: original quantity - already sell
+                // Note: original quantity - already sold
                 var firstOrderPartRequest = new CrossZeroFirstOrderRequest(order, order.Type, firstOrderQuantity, holdingQuantity,
                     GetOrderPosition(order.Direction, holdingQuantity));
 

@@ -41,7 +41,7 @@ namespace QuantConnect.Algorithm.CSharp
         private const decimal CrossThreshold = 0.001m;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // This is just to limit the amount of orders done in this regression test, since data in the repo is limited.
-            // Also limit it to 3 orders so that the continuous contract rolls happens with an open position.
+            // Also limit it to 3 orders so that the continuous contract roll happens with an open position.
             if (Time < new DateTime(2013, 11, 12) && Transactions.OrdersCount < 3)
             {
                 // Workaround so the C# and Python versions take the exact same trades on the limited

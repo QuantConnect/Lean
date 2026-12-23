@@ -186,7 +186,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// TradeStation support Update Order
+        /// TradeStation supports Update Order
         /// </summary>
         /// <param name="security">Security</param>
         /// <param name="order">Order that should be updated</param>

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Represents fees and commissions earned from provide other services. This item is usually only available for bank industry.
+    /// Represents fees and commissions earned from providing other services. This item is usually only available for bank industry.
     /// </summary>
     public class OtherCustomerServicesIncomeStatement : MultiPeriodField
     {

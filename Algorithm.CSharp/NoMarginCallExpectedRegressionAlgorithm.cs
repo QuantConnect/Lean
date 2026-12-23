@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.CSharp
     /// <summary>
     /// Margin model regression algorithm testing <see cref="PatternDayTradingMarginModel"/> and
     /// margin calls NOT being triggered when the market is about to close, GH issue 4064.
-    /// Brother too <see cref="MarginCallClosedMarketRegressionAlgorithm"/>
+    /// Brother to <see cref="MarginCallClosedMarketRegressionAlgorithm"/>
     /// </summary>
     public class NoMarginCallExpectedRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -34,7 +34,7 @@ namespace QuantConnect.Algorithm.CSharp
         private decimal _openMarketLeverage;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

@@ -70,7 +70,7 @@ namespace QuantConnect.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Initializes a new default instance of the <see cref="BaseDataCollection"/> c;ass
+        /// Initializes a new default instance of the <see cref="BaseDataCollection"/> class
         /// </summary>
         public BaseDataCollection()
             : this(DateTime.MinValue, Symbol.Empty)
@@ -116,7 +116,7 @@ namespace QuantConnect.Data.UniverseSelection
         {
             if (data != null && data.Count == 1 && data[0] is BaseDataCollection collection && collection.Data != null && collection.Data.Count > 0)
             {
-                // we were given a base data collection, let's be nice and fetch it's data if it has any
+                // we were given a base data collection, let's be nice and fetch its data if it has any
                 Data = collection.Data;
             }
             else
@@ -182,7 +182,7 @@ namespace QuantConnect.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Adds a new data points to this collection
+        /// Adds new data points to this collection
         /// </summary>
         /// <param name="newDataPoints">The new data points to add</param>
         public virtual void AddRange(IEnumerable<BaseData> newDataPoints)

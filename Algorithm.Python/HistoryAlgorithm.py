@@ -95,7 +95,7 @@ class HistoryAlgorithm(QCAlgorithm):
         all_custom_data = self.history(CustomDataEquity, self.securities.keys(), 14)
         self.assert_history_count("History(CustomDataEquity, self.securities.keys(), 14)", all_custom_data, 14 * 2)
 
-        # NOTE: Using different resolutions require that they are properly implemented in your data type. If your
+        # NOTE: Using different resolutions requires that they are properly implemented in your data type. If your
         #  custom data source has different resolutions, it would need to be implemented in the GetSource and
         #  Reader methods properly.
         #custom_data_history = self.history(CustomDataEquity, "IBM", timedelta(7), Resolution.MINUTE)

@@ -19,11 +19,11 @@ from numpy.linalg import inv
 
 ### <summary>
 ### Provides an implementation of Black-Litterman portfolio optimization. The model adjusts equilibrium market
-### returns by incorporating views from multiple alpha models and therefore to get the optimal risky portfolio
+### returns by incorporating views from multiple alpha models and therefore gets the optimal risky portfolio
 ### reflecting those views. If insights of all alpha models have None magnitude or there are linearly dependent
 ### vectors in link matrix of views, the expected return would be the implied excess equilibrium return.
 ### The interval of weights in optimization method can be changed based on the long-short algorithm.
-### The default model uses the 0.0025 as weight-on-views scalar parameter tau and
+### The default model uses 0.0025 as weight-on-views scalar parameter tau and
 ### MaximumSharpeRatioPortfolioOptimizer that accepts a 63-row matrix of 1-day returns.
 ### </summary>
 class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstructionModel):
@@ -88,7 +88,7 @@ class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstruction
         if p is not None:
             returns = dict()
             # Updates the BlackLittermanSymbolData with insights
-            # Create a dictionary keyed by the symbols in the insights with an pandas.Series as value to create a data frame
+            # Create a dictionary keyed by the symbols in the insights with a pandas.Series as value to create a data frame
             for insight in last_active_insights:
                 symbol = insight.symbol
                 symbol_data = self.symbol_data_by_symbol.get(symbol, self.BlackLittermanSymbolData(symbol, self.lookback, self.period))
@@ -122,7 +122,7 @@ class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstruction
         return targets
 
     def get_target_insights(self):
-        # Get insight that haven't expired of each symbol that is still in the universe
+        # Get insights that haven't expired of each symbol that is still in the universe
         active_insights = filter(self.should_create_target_for_insight,
             self.algorithm.insights.get_active_insights(self.algorithm.utc_time))
 
@@ -134,12 +134,12 @@ class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstruction
         return last_active_insights
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed
+        '''Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''
 
-        # Get removed symbol and invalidate them in the insight collection
+        # Get removed symbols and invalidate them in the insight collection
         super().on_securities_changed(algorithm, changes)
 
         for security in changes.removed_securities:
@@ -223,7 +223,7 @@ class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstruction
     def get_views(self, insights):
         '''Generate views from multiple alpha models
         Args
-            insights: Array of insight that represent the investors' views
+            insights: Array of insights that represent the investors' views
         Returns
             P: A matrix that identifies the assets involved in the views (size: K x N)
             Q: A view vector (size: K x 1)'''
@@ -254,7 +254,7 @@ class BlackLittermanOptimizationPortfolioConstructionModel(PortfolioConstruction
                 for insight in group:
                     value = insight.direction * np.abs(insight.magnitude)
                     P[model][insight.symbol] = value / q
-                # Add zero for other symbols that are listed but active insight
+                # Add zero for other symbols that are listed but have no active insight
                 for symbol in symbols:
                     if symbol not in P[model]:
                         P[model][symbol] = 0

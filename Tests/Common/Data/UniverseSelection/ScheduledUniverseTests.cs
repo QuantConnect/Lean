@@ -122,7 +122,7 @@ namespace QuantConnect.Tests.Common.Data.UniverseSelection
         public void TriggerTimesNone()
         {
             // Test to see what happens when we expect no trigger times.
-            // To do this we will create an everyday at 12pm rule, but ask for triggers times
+            // To do this we will create an everyday at 12pm rule, but ask for trigger times
             // on a single day from 3pm-4pm, meaning we should get none.
             var timezone = TimeZones.NewYork;
             var start = new DateTime(2000, 1, 5, 15, 0, 0);
@@ -139,7 +139,7 @@ namespace QuantConnect.Tests.Common.Data.UniverseSelection
             var triggerTimesUtc = universe.GetTriggerTimes(start.ConvertToUtc(timezone), end.ConvertToUtc(timezone),
                 MarketHoursDatabase.AlwaysOpen);
 
-            // Assert that its empty
+            // Assert that it's empty
             Assert.IsTrue(!triggerTimesUtc.Any());
         }
     }

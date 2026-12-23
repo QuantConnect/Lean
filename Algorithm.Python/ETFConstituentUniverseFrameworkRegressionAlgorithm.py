@@ -95,7 +95,7 @@ class ETFConstituentExecutionModel(ExecutionModel):
             algorithm.liquidate(change.symbol)
 
     ### <summary>
-    ### Creates orders for constituents that attempts to add
+    ### Creates orders for constituents that attempt to add
     ### the weighting of the constituent in our portfolio. The
     ### resulting algorithm portfolio weight might not be equal
     ### to the leverage of the ETF (1x, 2x, 3x, etc.)

@@ -14,13 +14,13 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Demonstration algorithm of indicators history window usage
+### Demonstration algorithm of indicators' history window usage
 ### </summary>
 class IndicatorHistoryAlgorithm(QCAlgorithm):
-    '''Demonstration algorithm of indicators history window usage.'''
+    '''Demonstration algorithm of indicators' history window usage.'''
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.set_start_date(2013, 1, 1)
         self.set_end_date(2014, 12, 31)
         self.set_cash(25000)
@@ -42,7 +42,7 @@ class IndicatorHistoryAlgorithm(QCAlgorithm):
         self.log(f"Oldest BB value: {self.bollinger_bands[self.bollinger_bands.window.count - 1].end_time} - "
                  f"{self.bollinger_bands[self.bollinger_bands.window.count - 1].value}")
 
-        # Let's log the BB values for the last 20 days, for demonstration purposes on how it can be enumerated
+        # Let's log the BB values for the last 20 days, for demonstration purposes on how they can be enumerated
         for data_point in self.bollinger_bands:
             self.log(f"BB @{data_point.end_time}: {data_point.value}")
 

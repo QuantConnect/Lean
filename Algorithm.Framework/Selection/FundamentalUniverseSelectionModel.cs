@@ -184,7 +184,7 @@ namespace QuantConnect.Algorithm.Framework.Selection
             var universeSettings = _universeSettings ?? algorithm.UniverseSettings;
             return new CoarseFundamentalUniverse(universeSettings, coarse =>
             {
-                // if we're using fine fundamental selection than exclude symbols without fine data
+                // if we're using fine fundamental selection then exclude symbols without fine data
                 if (_filterFineData)
                 {
                     coarse = coarse.Where(c => c.HasFundamentalData);

@@ -24,7 +24,7 @@ from QuantConnect.Data.Custom.Tiingo import TiingoPrice
 class TiingoPriceAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         self.set_start_date(2017, 1, 1)
         self.set_end_date(2017, 12, 31)
         self.set_cash(100000)

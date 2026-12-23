@@ -132,7 +132,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                         }
                     }
 
-                    // we FF if next is here but in the future or next has not come yet and we've wait enough time
+                    // we FF if next is here but in the future or next has not come yet and we've waited enough time
                     return true;
                 }
             }

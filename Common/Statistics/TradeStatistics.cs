@@ -93,7 +93,7 @@ namespace QuantConnect.Statistics
         public decimal AverageProfit { get; set; }
 
         /// <summary>
-        /// The average loss for all winning trades (as symbol currency)
+        /// The average loss for all losing trades (as symbol currency)
         /// </summary>
         [JsonConverter(typeof(JsonRoundingConverter))]
         public decimal AverageLoss { get; set; }

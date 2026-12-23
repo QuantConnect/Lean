@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The sum of all payables owed and expected to be paid within one year or one operating cycle, including accounts payables, taxes payable, dividends payable and all other current payables.
+    /// The sum of all payables owed and expected to be paid within one year or one operating cycle, including accounts payable, taxes payable, dividends payable and all other current payables.
     /// </summary>
     public class PayablesBalanceSheet : MultiPeriodField
     {

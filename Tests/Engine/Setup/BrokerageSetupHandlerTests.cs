@@ -17,7 +17,9 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
 using Moq;
 using NUnit.Framework;
 using QuantConnect.Algorithm;
@@ -435,7 +437,7 @@ namespace QuantConnect.Tests.Engine.Setup
             Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(_dataManager.UniverseSelection, algorithm, brokerage.Object, job, resultHandler.Object,
                 transactionHandler.Object, realTimeHandler.Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
 
-            // let's assert be detect the covered call option strategy for existing position correctly
+            // let's assert we detect the covered call option strategy for existing position correctly
             if (algorithm.Portfolio.Positions.Groups.Where(group => group.BuyingPowerModel is OptionStrategyPositionGroupBuyingPowerModel)
                 .Count(group => ((OptionStrategyPositionGroupBuyingPowerModel)@group.BuyingPowerModel).ToString() == OptionStrategyDefinitions.CoveredCall.Name
                     && (Math.Abs(group.Quantity) == 1)) != 1)
@@ -737,6 +739,160 @@ namespace QuantConnect.Tests.Engine.Setup
 
             var last = security.GetLastData();
             Assert.IsTrue((DateTime.UtcNow.ConvertFromUtc(security.Exchange.TimeZone) - last.Time) < TimeSpan.FromSeconds(1));
+        }
+
+        [TestCase(true, "0.0001", 0.0001)]
+        [TestCase(true, "-0.0005", -0.0005)]
+        [TestCase(false, "0.0001", 0.0001)]
+        [TestCase(false, "-0.0005", -0.0005)]
+        public void SetupDoesNotSeedCryptoFutureHoldingFromMarginInterestRate(bool hasMarketData, string rateCsv, decimal expectedRate)
+        {
+            var symbol = Symbol.Create("ADAUSDT", SecurityType.CryptoFuture, Market.Binance);
+            var todayUtc = DateTime.UtcNow.Date;
+            var yesterdayUtc = todayUtc.AddDays(-1);
+
+            var marginInterestConfig = new SubscriptionDataConfig(
+                typeof(MarginInterestRate),
+                symbol,
+                Resolution.Daily,
+                TimeZones.Utc,
+                TimeZones.Utc,
+                false,
+                false,
+                false,
+                tickType: TickType.Quote);
+            using var stream = new StreamReader(new MemoryStream(Encoding.UTF8.GetBytes($"{todayUtc:yyyyMMdd} 00:00:00,{rateCsv}")));
+            var marginInterestRate = (MarginInterestRate)new MarginInterestRate().Reader(marginInterestConfig, stream, todayUtc, isLiveMode: true);
+            Assert.AreEqual(expectedRate, marginInterestRate.InterestRate);
+            Assert.AreEqual(expectedRate, marginInterestRate.Value);
+
+            var slices = new List<Slice>();
+            if (hasMarketData)
+            {
+                slices.Add(new Slice(
+                    yesterdayUtc,
+                    new BaseData[]
+                    {
+                        new TradeBar(yesterdayUtc, symbol, 0.30m, 0.32m, 0.29m, 0.31m, 1000m, Time.OneDay),
+                        new QuoteBar(yesterdayUtc, symbol, new Bar(0.30m, 0.32m, 0.29m, 0.309m), 10m, new Bar(0.30m, 0.32m, 0.29m, 0.311m), 10m, Time.OneDay)
+                    },
+                    yesterdayUtc));
+            }
+            slices.Add(new Slice(todayUtc, new BaseData[] { marginInterestRate }, todayUtc));
+
+            var algorithm = new TestAlgorithm();
+            algorithm.SetBrokerageModel(BrokerageName.BinanceFutures, AccountType.Margin);
+            algorithm.AddCryptoFuture("ADAUSDT", Resolution.Daily);
+            algorithm.SetHistoryProvider(new CustomSlicesHistoryProvider(symbol, slices));
+
+            var job = GetJob();
+            var resultHandler = new Mock<IResultHandler>();
+            var transactionHandler = new Mock<ITransactionHandler>();
+            var realTimeHandler = new Mock<IRealTimeHandler>();
+            var brokerage = new Mock<IBrokerage>();
+
+            brokerage.Setup(x => x.IsConnected).Returns(true);
+            brokerage.Setup(x => x.AccountBaseCurrency).Returns(Currencies.USD);
+            brokerage.Setup(x => x.GetCashBalance()).Returns(new List<CashAmount>());
+            brokerage.Setup(x => x.GetAccountHoldings()).Returns(new List<Holding>
+            {
+                new Holding { Symbol = symbol, Quantity = 1000, AveragePrice = 0.30m }
+            });
+            brokerage.Setup(x => x.GetOpenOrders()).Returns(new List<Order>());
+
+            using var setupHandler = new BrokerageSetupHandler();
+
+            IBrokerageFactory factory;
+            setupHandler.CreateBrokerage(job, algorithm, out factory);
+            factory.Dispose();
+
+            Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(algorithm.DataManager.UniverseSelection, algorithm, brokerage.Object, job, resultHandler.Object,
+                transactionHandler.Object, realTimeHandler.Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
+
+            Assert.IsTrue(algorithm.Portfolio.Securities.TryGetValue(symbol, out var security));
+            if (hasMarketData)
+            {
+                Assert.AreEqual(0.31m, security.Price);
+                Assert.IsTrue(security.HasData);
+            }
+            else
+            {
+                Assert.AreEqual(0m, security.Price);
+                Assert.IsFalse(security.HasData);
+            }
+        }
+
+        [TestCase(true, false, false, 0)]
+        [TestCase(false, false, false, 0)]
+        [TestCase(true, true, false, 3)]
+        [TestCase(false, true, false, 3)]
+        [TestCase(true, true, true, 4)]
+        [TestCase(false, true, true, 4)]
+        public void SetupDoesNotSeedOptionHoldingFromOpenInterest(bool useOpenInterestSubclass, bool includeTrade, bool includeQuote, decimal expectedPrice)
+        {
+            var symbol = Symbol.CreateOption("AAPL", Market.USA, OptionStyle.American, OptionRight.Call, 250m, new DateTime(2050, 1, 21));
+            var yesterdayUtc = DateTime.UtcNow.Date.AddDays(-1);
+
+            Tick openInterest = useOpenInterestSubclass
+                ? new OpenInterest(yesterdayUtc, symbol, 12345m)
+                : new Tick(yesterdayUtc, symbol, 12345m);
+            Assert.AreEqual(TickType.OpenInterest, openInterest.TickType);
+
+            var data = new List<BaseData> { openInterest };
+            if (includeTrade)
+            {
+                data.Add(new TradeBar(yesterdayUtc, symbol, 3m, 3m, 3m, 3m, 10m));
+            }
+            if (includeQuote)
+            {
+                data.Add(new QuoteBar(yesterdayUtc, symbol, new Bar(3.5m, 3.5m, 3.5m, 3.5m), 10m, new Bar(4.5m, 4.5m, 4.5m, 4.5m), 10m));
+            }
+
+            var slices = new List<Slice>
+            {
+                new Slice(yesterdayUtc, data, yesterdayUtc)
+            };
+
+            var algorithm = new TestAlgorithm();
+            algorithm.AddOptionContract(symbol, Resolution.Minute);
+            algorithm.SetHistoryProvider(new CustomSlicesHistoryProvider(symbol, slices));
+
+            var job = GetJob();
+            var resultHandler = new Mock<IResultHandler>();
+            var transactionHandler = new Mock<ITransactionHandler>();
+            var realTimeHandler = new Mock<IRealTimeHandler>();
+            var brokerage = new Mock<IBrokerage>();
+
+            brokerage.Setup(x => x.IsConnected).Returns(true);
+            brokerage.Setup(x => x.AccountBaseCurrency).Returns(Currencies.USD);
+            brokerage.Setup(x => x.GetCashBalance()).Returns(new List<CashAmount>());
+            brokerage.Setup(x => x.GetAccountHoldings()).Returns(new List<Holding>
+            {
+                new Holding { Symbol = symbol, Quantity = 1, AveragePrice = 2m, MarketPrice = 0m }
+            });
+            brokerage.Setup(x => x.GetOpenOrders()).Returns(new List<Order>());
+
+            using var setupHandler = new BrokerageSetupHandler();
+
+            IBrokerageFactory factory;
+            setupHandler.CreateBrokerage(job, algorithm, out factory);
+            factory.Dispose();
+
+            Assert.IsTrue(setupHandler.Setup(new SetupHandlerParameters(algorithm.DataManager.UniverseSelection, algorithm, brokerage.Object, job, resultHandler.Object,
+                transactionHandler.Object, realTimeHandler.Object, TestGlobals.DataCacheProvider, TestGlobals.MapFileProvider)));
+
+            Assert.IsTrue(algorithm.Portfolio.Securities.TryGetValue(symbol, out var security));
+            Assert.AreEqual(expectedPrice, security.Price);
+            if (expectedPrice == 0)
+            {
+                Assert.IsNull(security.GetLastData());
+                Assert.IsFalse(security.HasData);
+            }
+            else
+            {
+                Assert.IsNotNull(security.GetLastData());
+                Assert.IsTrue(security.HasData);
+            }
         }
 
         [Test]
@@ -1149,6 +1305,31 @@ namespace QuantConnect.Tests.Engine.Setup
                 var request = requestsList[0];
                 return new List<Slice>{ new Slice(DateTime.UtcNow,
                     new List<BaseData> {new QuoteBar(DateTime.MinValue, request.Symbol, new Bar(1, 2, 3, 4), 5, new Bar(1, 2, 3, 4), 5) }, DateTime.UtcNow)};
+            }
+        }
+
+        private class CustomSlicesHistoryProvider : HistoryProviderBase
+        {
+            private readonly Symbol _symbol;
+            private readonly List<Slice> _slices;
+
+            public override int DataPointCount { get; }
+
+            public CustomSlicesHistoryProvider(Symbol symbol, List<Slice> slices)
+            {
+                _symbol = symbol;
+                _slices = slices;
+            }
+
+            public override void Initialize(HistoryProviderInitializeParameters parameters)
+            {
+            }
+
+            public override IEnumerable<Slice> GetHistory(IEnumerable<Data.HistoryRequest> requests, DateTimeZone sliceTimeZone)
+            {
+                return requests.Any(request => request.Symbol == _symbol)
+                    ? _slices
+                    : Enumerable.Empty<Slice>();
             }
         }
     }

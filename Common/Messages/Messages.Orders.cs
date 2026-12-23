@@ -499,7 +499,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a message for the given TrailingAmount and PriceCurrency values taking into account if the trailing is as percentage
+            /// Returns a message for the given TrailingAmount and PriceCurrency values taking into account if the trailing is a percentage
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string TrailingAmount(decimal trailingAmount, bool trailingAsPercentage, string priceCurrency)

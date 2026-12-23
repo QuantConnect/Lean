@@ -83,7 +83,7 @@ namespace QuantConnect.Data
         /// Channel name
         /// </summary>
         /// <param name="tickType">Type of tick data</param>
-        /// <returns>Returns Socket channel name corresponding <paramref name="tickType"/></returns>
+        /// <returns>Returns Socket channel name corresponding to <paramref name="tickType"/></returns>
         protected override string ChannelNameFromTickType(TickType tickType)
         {
             return _getChannelName?.Invoke(tickType);

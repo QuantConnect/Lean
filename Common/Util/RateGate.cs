@@ -117,7 +117,7 @@ namespace QuantConnect.Util
         {
             try
             {
-                // While there are exit times that are passed due still in the queue,
+                // While there are exit times that are past due still in the queue,
                 // exit the semaphore and dequeue the exit time.
                 var exitTime = 0;
                 var exitTimeValid = false;
@@ -140,7 +140,7 @@ namespace QuantConnect.Util
                     if (exitTimeValid)
                     {
                         // we are already holding the next item from the queue, do not peek again
-                        // although this exit time may have already pass by this stmt.
+                        // although this exit time may have already passed by this stmt.
                         var timeUntilNextCheck = Math.Min(TimeUnitMilliseconds, Math.Max(0, exitTime - tickCount));
                         _exitTimer.Change(timeUntilNextCheck, Timeout.Infinite);
                     }

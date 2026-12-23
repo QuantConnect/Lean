@@ -43,7 +43,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// Initializes a new instance of the <see cref="CreateStreamReaderErrorEventArgs"/> class
         /// </summary>
         /// <param name="date">The date of the source</param>
-        /// <param name="source">The source that cause the error</param>
+        /// <param name="source">The source that caused the error</param>
         public CreateStreamReaderErrorEventArgs(DateTime date, SubscriptionDataSource source)
         {
             Date = date;

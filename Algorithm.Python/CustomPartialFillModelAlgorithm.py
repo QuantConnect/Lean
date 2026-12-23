@@ -44,7 +44,7 @@ class CustomPartialFillModelAlgorithm(QCAlgorithm):
 
 
 class CustomPartialFillModel(FillModel):
-    '''Implements a custom fill model that inherit from FillModel. Override the MarketFill method to simulate partially fill orders'''
+    '''Implements a custom fill model that inherits from FillModel. Override the MarketFill method to simulate partially filled orders'''
 
     def __init__(self, algorithm):
         self.algorithm = algorithm

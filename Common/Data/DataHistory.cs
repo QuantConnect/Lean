@@ -43,7 +43,7 @@ namespace QuantConnect.Data
         public int Count => _count.Value;
 
         /// <summary>
-        /// This data pandas data frame
+        /// This data's pandas data frame
         /// </summary>
         public PyObject DataFrame => _dataframe.Value;
 

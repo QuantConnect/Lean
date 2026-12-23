@@ -51,8 +51,8 @@ namespace QuantConnect.Indicators
         /// </summary>
         /// <param name="name">The name of this indicator.</param>
         /// <param name="period">The period given to calculate the Fast %K</param>
-        /// <param name="kPeriod">The K period given to calculated the Slow %K</param>
-        /// <param name="dPeriod">The D period given to calculated the Slow %D</param>
+        /// <param name="kPeriod">The K period given to calculate the Slow %K</param>
+        /// <param name="dPeriod">The D period given to calculate the Slow %D</param>
         public Stochastic(string name, int period, int kPeriod, int dPeriod)
             : base(name)
         {
@@ -86,8 +86,8 @@ namespace QuantConnect.Indicators
         /// Creates a new <see cref="Stochastic"/> indicator from the specified inputs.
         /// </summary>
         /// <param name="period">The period given to calculate the Fast %K</param>
-        /// <param name="kPeriod">The K period given to calculated the Slow %K</param>
-        /// <param name="dPeriod">The D period given to calculated the Slow %D</param>
+        /// <param name="kPeriod">The K period given to calculate the Slow %K</param>
+        /// <param name="dPeriod">The D period given to calculate the Slow %D</param>
         public Stochastic(int period, int kPeriod, int dPeriod)
             : this($"STO({period},{kPeriod},{dPeriod})", period, kPeriod, dPeriod)
         {

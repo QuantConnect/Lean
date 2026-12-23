@@ -130,13 +130,13 @@ namespace QuantConnect.Indicators
         public int WarmUpPeriod { get; private set; }
 
         /// <summary>
-        /// Creates a new MarkProfile indicator with the specified period
+        /// Creates a new MarketProfile indicator with the specified period
         /// </summary>
         /// <param name="name">The name of this indicator</param>
         /// <param name="period">The period of this indicator</param>
         /// <param name="valueAreaVolumePercentage">The percentage of volume contained in the value area</param>
         /// <param name="priceRangeRoundOff">How many digits you want to round and the precision.
-        /// i.e 0.01 round to two digits exactly. 0.05 by default.</param>
+        /// i.e 0.01 rounds to two digits exactly. 0.05 by default.</param>
         protected MarketProfile(string name, int period, decimal valueAreaVolumePercentage = 0.70m, decimal priceRangeRoundOff = 0.05m)
             : base(name)
         {
@@ -188,14 +188,14 @@ namespace QuantConnect.Indicators
         /// Get the Volume value that's going to be used
         /// </summary>
         /// <param name="input">Data</param>
-        /// <returns>The Volume value it's going to be used</returns>
+        /// <returns>The Volume value that's going to be used</returns>
         protected abstract decimal GetVolume(TradeBar input);
 
         /// <summary>
         /// Add the new input value to the Close array and Volume dictionary.
         /// </summary>
         /// <param name="input">The input value to this indicator on this time step</param>
-        /// <param name="VolumeQuantity">Volume quantity of the data point, it dependes of DefineVolume method.</param>
+        /// <param name="VolumeQuantity">Volume quantity of the data point, it depends on DefineVolume method.</param>
         private void Add(TradeBar input, decimal VolumeQuantity) 
         {
             // Check if the RollingWindow _oldDataPoints has been filled to its capacity

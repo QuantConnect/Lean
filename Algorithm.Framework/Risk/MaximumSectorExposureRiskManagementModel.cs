@@ -87,7 +87,7 @@ namespace QuantConnect.Algorithm.Framework.Risk
                 }
 
                 // If the ratio between the sector absolute holdings value and the maximum sector exposure value
-                // exceeds the unity, it means we need to reduce each security of that sector by that ratio
+                // exceeds unity, it means we need to reduce each security of that sector by that ratio
                 // Otherwise, it means that the sector exposure is below the maximum and there is nothing to do.
                 var ratio = sectorAbsoluteHoldingsValue / maximumSectorExposureValue;
                 if (ratio > 1)
@@ -113,7 +113,7 @@ namespace QuantConnect.Algorithm.Framework.Risk
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

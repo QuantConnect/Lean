@@ -24,7 +24,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
     /// <summary>
     /// Provides an implementation of a portfolio optimizer that maximizes the portfolio Sharpe Ratio.
     /// The interval of weights in optimization method can be changed based on the long-short algorithm.
-    /// The default model uses flat risk free rate and weight for an individual security range from -1 to 1.
+    /// The default model uses flat risk free rate and weight for an individual security ranging from -1 to 1.
     /// </summary>
     public class MaximumSharpeRatioPortfolioOptimizer : IPortfolioOptimizer
     {

@@ -23,7 +23,7 @@ from AlgorithmImports import *
 class DividendAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.set_start_date(1998,1,1)  #Set Start Date
         self.set_end_date(2006,1,21)    #Set End Date
         self.set_cash(100000)           #Set Strategy Cash

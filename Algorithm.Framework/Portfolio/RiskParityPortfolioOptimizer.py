@@ -15,8 +15,8 @@ from AlgorithmImports import *
 from scipy.optimize import *
 
 ### <summary>
-### Provides an implementation of a risk parity portfolio optimizer that calculate the optimal weights 
-### with the weight range from 0 to 1 and equalize the risk carried by each asset
+### Provides an implementation of a risk parity portfolio optimizer that calculates the optimal weights 
+### with the weight range from 0 to 1 and equalizes the risk carried by each asset
 ### </summary>
 class RiskParityPortfolioOptimizer:
     

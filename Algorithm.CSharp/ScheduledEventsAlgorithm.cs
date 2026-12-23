@@ -27,7 +27,7 @@ namespace QuantConnect.Algorithm.CSharp
     public class ScheduledEventsAlgorithm : QCAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -38,7 +38,7 @@ namespace QuantConnect.Algorithm.CSharp
             AddSecurity(SecurityType.Equity, "SPY", Resolution.Minute);
 
             // events are scheduled using date and time rules
-            // date rules specify on what dates and event will fire
+            // date rules specify on what dates an event will fire
             // time rules specify at what time on those dates the event will fire
 
             // schedule an event to fire at a specific date/time

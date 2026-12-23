@@ -50,7 +50,7 @@ namespace QuantConnect
             }
 
             writer.WriteStartObject();
-            // we sort the series in ascending count so that they are chart nicely, has value for stacked area series so they're continuous 
+            // we sort the series in ascending count so that they are charted nicely, has value for stacked area series so they're continuous 
             foreach (var kvp in series.OrderBy(x => x.Value.Index)
                 .ThenBy(x => x.Value.Values.Count)
                 .ThenBy(x => x.Value.Values.Select(x => (x as ChartPoint)?.Y ?? 0).Sum()))

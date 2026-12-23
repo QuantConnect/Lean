@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// A contra account sets aside as an allowance for bad loans (e.g. customer defaults).
+    /// A contra account set aside as an allowance for bad loans (e.g. customer defaults).
     /// </summary>
     public class AllowanceForLoansAndLeaseLossesBalanceSheet : MultiPeriodField
     {

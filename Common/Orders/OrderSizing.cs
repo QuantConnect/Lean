@@ -85,14 +85,14 @@ namespace QuantConnect.Orders
         /// <param name="algorithm">The algorithm instance</param>
         /// <param name="target">The portfolio target</param>
         /// <param name="security">The target security</param>
-        /// <param name="accountForFees">True for taking into account the fee's in the order quantity.
+        /// <param name="accountForFees">True for taking into account the fees in the order quantity.
         /// False, otherwise.</param>
         /// <returns>The signed remaining quantity to be ordered</returns>
         public static decimal GetUnorderedQuantity(IAlgorithm algorithm, IPortfolioTarget target, Security security, bool accountForFees = false)
         {
             var quantity = target.Quantity - algorithm.Transactions.GetProjectedHoldings(security).ProjectedQuantity;
 
-            // Adjust the order quantity taking into account the fee's
+            // Adjust the order quantity taking into account the fees
             if (accountForFees && security.Symbol.SecurityType == SecurityType.Crypto && quantity > 0)
             {
                 var orderFee = Extensions.GetMarketOrderFees(security, quantity, algorithm.UtcTime);
@@ -107,7 +107,7 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
-        /// Adjusts the provided order quantity to respect the securities lot size.
+        /// Adjusts the provided order quantity to respect the security's lot size.
         /// If the quantity is missing 1M part of the lot size it will be rounded up
         /// since we suppose it's due to floating point error, this is required to avoid diff
         /// between Py and C#
@@ -119,7 +119,7 @@ namespace QuantConnect.Orders
         {
             var absQuantity = Math.Abs(quantity);
             // if the amount we are missing for +1 lot size is 1M part of a lot size
-            // we suppose its due to floating point error and round up
+            // we suppose it's due to floating point error and round up
             // Note: this is required to avoid a diff between Py and C# equivalent
             var remainder = absQuantity % security.SymbolProperties.LotSize;
             var missingForLotSize = security.SymbolProperties.LotSize - remainder;

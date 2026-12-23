@@ -104,7 +104,7 @@ namespace QuantConnect.Tests.Algorithm
             Assert.AreEqual(110, requests[1].LimitPrice);
             Assert.AreEqual(90, requests[2].StopPrice);
             Assert.IsTrue(requests.All(x => x.Tag == "bracket" && x.OrderProperties.TimeInForce is DayTimeInForce));
-            // each order gets it's own properties instance
+            // each order gets its own properties instance
             Assert.AreEqual(3, requests.Select(x => x.OrderProperties).Distinct().Count());
 
             AssertBracket(requests, ContingencyType.OneCancelsOther);
@@ -238,7 +238,7 @@ namespace QuantConnect.Tests.Algorithm
             CollectionAssert.AreEqual(new[] { OrderType.ComboMarket, OrderType.ComboMarket, OrderType.ComboLimit, OrderType.ComboLimit }, requests.Select(x => x.OrderType));
             CollectionAssert.AreEqual(new[] { 2m, -2m, -2m, 2m }, requests.Select(x => x.Quantity));
 
-            // each combo has it's own group manager, shared by its legs
+            // each combo has its own group manager, shared by its legs
             Assert.AreSame(requests[0].GroupOrderManager, requests[1].GroupOrderManager);
             Assert.AreSame(requests[2].GroupOrderManager, requests[3].GroupOrderManager);
             Assert.AreNotEqual(requests[0].GroupOrderManager.Id, requests[2].GroupOrderManager.Id);

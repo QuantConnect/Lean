@@ -171,7 +171,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Get the maximum market order quantity to obtain a delta in the buying power used by a security.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
@@ -430,7 +430,7 @@ namespace QuantConnect.Securities
                 {
                     OrderDirection dir;
                     return symbolDirectionPairs.TryGetValue(x.Symbol, out dir) &&
-                           // same direction of our order
+                           // same direction as our order
                            dir == x.Direction &&
                            // don't count our current order
                            x.Id != order.Id &&

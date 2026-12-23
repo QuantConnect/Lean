@@ -27,7 +27,7 @@ using System.Linq;
 namespace QuantConnect.Lean.Engine.DataFeeds
 {
     /// <summary>
-    /// Instance base class that will provide methods for creating new <see cref="TimeSlice"/>
+    /// Instance based class that will provide methods for creating new <see cref="TimeSlice"/>
     /// </summary>
     public class TimeSliceFactory
     {
@@ -65,7 +65,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         public TimeSlice CreateTimePulse(DateTime utcDateTime)
         {
             // setting all data collections to null, this time slice shouldn't be used
-            // for its data, we want to see fireworks it someone tries
+            // for its data, we want to see fireworks if someone tries
             return new TimeSlice(utcDateTime,
                 0,
                 null,
@@ -312,7 +312,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
 
                         }
 
-                        // this is the data used set market prices
+                        // this is the data used to set market prices
                         // do not add it if it is a Suspicious tick
                         if (tick != null && tick.Suspicious) continue;
 

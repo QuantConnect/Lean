@@ -56,7 +56,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// </summary>
         /// <param name="configuration">The subscription's configuration</param>
         /// <param name="rawData">The base data</param>
-        /// <param name="normalizedData">The normalized calculated based on raw data</param>
+        /// <param name="normalizedData">The normalized data calculated based on raw data</param>
         /// <param name="normalizationMode">Specifies how data is normalized</param>
         /// <param name="emitTimeUtc">The emit time for the data</param>
         public PrecalculatedSubscriptionData(SubscriptionDataConfig configuration, BaseData rawData, BaseData normalizedData, DataNormalizationMode normalizationMode, DateTime emitTimeUtc)

@@ -23,9 +23,9 @@ namespace QuantConnect.Tests.Research.RegressionTemplates
     public class BasicTemplateResearchCSharp : IRegressionResearchDefinition
     {
         /// <summary>
-        /// Expected output from the reading the raw notebook file
+        /// Expected output from reading the raw notebook file
         /// </summary>
-        /// <remarks>Requires to be implemented last in the file <see cref="ResearchRegressionTests.UpdateResearchRegressionOutputInSourceFile"/>
+        /// <remarks>Must be implemented last in the file <see cref="ResearchRegressionTests.UpdateResearchRegressionOutputInSourceFile"/>
         /// get should start from next line</remarks>
         public string ExpectedOutput =>
             "{ \"cells\": [  {   \"cell_type\": \"markdown\",   \"id\": \"a4652bd4\",   \"metadata\": {    \"papermill\": {     \"duration\": 0.005036,     \"end_t" +

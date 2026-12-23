@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Payments that will be assigned as expenses with one accounting period, but that are paid in advance and temporarily set up as current assets on the balance sheet.
+    /// Payments that will be assigned as expenses within one accounting period, but that are paid in advance and temporarily set up as current assets on the balance sheet.
     /// </summary>
     public class CurrentDeferredAssetsBalanceSheet : MultiPeriodField
     {

@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Demonstration of how to define a universe as a combination of use the coarse fundamental data and fine fundamental data
+### Demonstration of how to define a universe as a combination of the coarse fundamental data and fine fundamental data
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="universes" />
@@ -30,8 +30,8 @@ class CoarseFineFundamentalRegressionAlgorithm(QCAlgorithm):
         self.universe_settings.resolution = Resolution.DAILY
 
         # this add universe method accepts two parameters:
-        # - coarse selection function: accepts an List[CoarseFundamental] and returns an List[Symbol]
-        # - fine selection function: accepts an List[FineFundamental] and returns an List[Symbol]
+        # - coarse selection function: accepts a List[CoarseFundamental] and returns a List[Symbol]
+        # - fine selection function: accepts a List[FineFundamental] and returns a List[Symbol]
         self.add_universe(self.coarse_selection_function, self.fine_selection_function)
 
         self.changes = None

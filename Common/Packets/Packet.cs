@@ -137,7 +137,7 @@ namespace QuantConnect.Packets
         RuntimeError,
 
         /// <summary>
-        /// Error is an internal handled error packet inside users algorithm
+        /// Error is an internal handled error packet inside user's algorithm
         /// </summary>
         HandledError,
 
@@ -257,7 +257,7 @@ namespace QuantConnect.Packets
         LanguageModelFeedback,
 
         /// <summary>
-        /// The language models response
+        /// The language model's response
         /// </summary>
         LanguageModelResponse,
 

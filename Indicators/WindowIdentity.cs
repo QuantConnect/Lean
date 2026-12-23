@@ -16,7 +16,7 @@
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Represents an indicator that is a ready after ingesting enough samples (# samples > period) 
+    /// Represents an indicator that is ready after ingesting enough samples (# samples > period) 
     /// and always returns the same value as it is given.
     /// </summary>
     public class WindowIdentity : WindowIndicator<IndicatorDataPoint>

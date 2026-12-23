@@ -20,12 +20,12 @@ using QuantConnect.Algorithm.Framework.Risk;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Show cases how to use the <see cref="TrailingStopRiskManagementModel"/>
+    /// Showcases how to use the <see cref="TrailingStopRiskManagementModel"/>
     /// </summary>
     public class TrailingStopRiskFrameworkRegressionAlgorithm : BaseFrameworkRegressionAlgorithm
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

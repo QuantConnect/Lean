@@ -66,7 +66,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// Gets the brokerages model percentage factor used to determine the required unused buying power for the account.
+        /// Gets the brokerage model percentage factor used to determine the required unused buying power for the account.
         /// From 1 to 0. Example: 0 means no unused buying power is required. 0.5 means 50% of the buying power should be left unused.
         /// </summary>
         public virtual decimal RequiredFreeBuyingPowerPercent => 0m;
@@ -167,7 +167,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Gets the brokerage's leverage for the specified security
         /// </summary>
-        /// <param name="security">The security's whose leverage we seek</param>
+        /// <param name="security">The security whose leverage we seek</param>
         /// <returns>The leverage for the specified security</returns>
         public virtual decimal GetLeverage(Security security)
         {

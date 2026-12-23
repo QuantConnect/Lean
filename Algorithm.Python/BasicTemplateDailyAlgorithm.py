@@ -22,7 +22,7 @@ class BasicTemplateDailyAlgorithm(QCAlgorithm):
     '''Basic template algorithm simply initializes the date range and cash'''
 
     def initialize(self):
-        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10,8)   #Set Start Date
         self.set_end_date(2013,10,17)    #Set End Date

@@ -86,7 +86,7 @@ namespace QuantConnect.Algorithm.CSharp
                 throw new RegressionTestException("OnMarginCall was not invoked");
             }
 
-            // margin call orders should have liquidated part of the position and get us within the maintenance margin
+            // margin call orders should have liquidated part of the position and gotten us within the maintenance margin
             if (Portfolio.MarginRemaining < 0)
             {
                 throw new RegressionTestException("MarginRemaining should be positive");

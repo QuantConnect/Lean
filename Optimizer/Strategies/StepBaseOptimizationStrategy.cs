@@ -32,7 +32,7 @@ namespace QuantConnect.Optimizer.Strategies
         private int _i;
 
         /// <summary>
-        /// Indicates was strategy initialized or no
+        /// Indicates whether strategy was initialized or not
         /// </summary>
         protected bool Initialized { get; set; }
 
@@ -52,7 +52,7 @@ namespace QuantConnect.Optimizer.Strategies
         protected IEnumerable<Constraint> Constraints { get; set; }
 
         /// <summary>
-        /// Keep the best found solution - lean computed job result and corresponding  parameter set 
+        /// Keep the best found solution - lean compute job result and corresponding  parameter set 
         /// </summary>
         public OptimizationResult Solution { get; protected set; }
 
@@ -103,7 +103,7 @@ namespace QuantConnect.Optimizer.Strategies
         }
 
         /// <summary>
-        /// Checks whether new lean compute job better than previous and run new iteration if necessary.
+        /// Checks whether new lean compute job is better than previous and runs new iteration if necessary.
         /// </summary>
         /// <param name="result">Lean compute job result and corresponding parameter set</param>
         public abstract void PushNewResults(OptimizationResult result);
@@ -125,7 +125,7 @@ namespace QuantConnect.Optimizer.Strategies
         }
 
         /// <summary>
-        /// Calculates number od data points for step based optimization parameter based on min/max and step values
+        /// Calculates number of data points for step based optimization parameter based on min/max and step values
         /// </summary>
         private int Estimate(OptimizationParameter parameter)
         {

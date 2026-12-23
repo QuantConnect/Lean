@@ -62,7 +62,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Creates a new <see cref="IPositionGroup"/> with each position's quantity equaling it's unit quantity
+        /// Creates a new <see cref="IPositionGroup"/> with each position's quantity equaling its unit quantity
         /// </summary>
         /// <param name="template">The group template</param>
         /// <returns>A position group with the same position ratios as the template but with the specified group quantity</returns>
@@ -82,7 +82,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Checks whether the provided groups are in opposite sides, that is, each of their positions are in opposite sides.
+        /// Checks whether the provided groups are on opposite sides, that is, all of their positions are on opposite sides.
         /// </summary>
         /// <param name="group">The group to check</param>
         /// <param name="other">The group to check against</param>
@@ -96,7 +96,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Checks whether the provided groups are closing/reducing each other, that is, each of their positions are in opposite sides.
+        /// Checks whether the provided groups are closing/reducing each other, that is, all of their positions are on opposite sides.
         /// </summary>
         /// <param name="finalGroup">The final position group that would result from a trade</param>
         /// <param name="initialGroup">The initial position group before a trade</param>
@@ -122,7 +122,7 @@ namespace QuantConnect.Securities.Positions
                 return true;
             }
 
-            // Each of the positions have opposite quantity signs
+            // Each of the positions has opposite quantity signs
             if (finalGroup.IsInvertedOf(initialGroup))
             {
                 return true;

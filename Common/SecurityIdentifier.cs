@@ -64,7 +64,7 @@ namespace QuantConnect
         public static readonly DateTime DefaultDate = DateTime.FromOADate(0);
 
         /// <summary>
-        /// Gets the set of invalids symbol characters
+        /// Gets the set of invalid symbol characters
         /// </summary>
         public static readonly HashSet<char> InvalidSymbolCharacters = new HashSet<char>(InvalidCharacters);
 
@@ -222,7 +222,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Gets the option strike price. This only applies if SecurityType is Option, 
-        /// IndexOption or FutureOption and will thrown anexception if accessed otherwise.
+        /// IndexOption or FutureOption and will throw an exception if accessed otherwise.
         /// </summary>
         public decimal StrikePrice
         {
@@ -238,7 +238,7 @@ namespace QuantConnect
                     throw new InvalidOperationException(Messages.SecurityIdentifier.StrikePriceNotSupportedBySecurityType);
                 }
 
-                // performance: lets calculate strike price once
+                // performance: let's calculate strike price once
                 var scale = ExtractFromProperties(StrikeScaleOffset, StrikeScaleWidth);
                 var unscaled = ExtractFromProperties(StrikeOffset, StrikeWidth);
                 var pow = Math.Pow(10, (int)scale - StrikeDefaultScale);
@@ -629,7 +629,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Generates a new <see cref="SecurityIdentifier"/> for a INDEX security
+        /// Generates a new <see cref="SecurityIdentifier"/> for an INDEX security
         /// </summary>
         /// <param name="symbol">The Index contract symbol</param>
         /// <param name="market">The security's market</param>
@@ -683,7 +683,7 @@ namespace QuantConnect
 
             var result = new SecurityIdentifier(symbol, otherData, underlying ?? Empty);
 
-            // we already have these so lets set them. Massive performance improvement!
+            // we already have these so let's set them. Massive performance improvement!
             switch (securityType)
             {
                 case SecurityType.Base:

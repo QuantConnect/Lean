@@ -80,12 +80,12 @@ namespace QuantConnect.Tests.Algorithm
         [TestCase(Resolution.Second, true)]
         public void MisalignedBenchmarkAndAlgorithmTimeZones(Resolution resolution, bool useUniverseSubscription = false)
         {
-            // Verify that if we have algorithm:
+            // Verify that if we have an algorithm:
             // - subscribed to a daily resolution via universe or directly
             // - a benchmark with timezone that is not algorithm time zone
-            // that we post an warning via log that statistics will be affected
+            // that we post a warning via log that statistics will be affected
 
-            // Setup a empty algorithm for the test
+            // Setup an empty algorithm for the test
             var algorithm = new QCAlgorithm();
             var dataManager = new DataManagerStub(algorithm, new MockDataFeed(), liveMode: true);
             algorithm.SubscriptionManager.SetDataManager(dataManager);
@@ -280,7 +280,7 @@ def set_benchmark(algorithm):
 
                 UniverseSettings.DataNormalizationMode = DataNormalizationMode.Raw;
                 // If the benchmark is initialized using this security initializer, the security seeder would source data
-                // for using the data normalization mode from the UniverseSettings, which is set to Raw
+                // using the data normalization mode from the UniverseSettings, which is set to Raw
                 SetSecurityInitializer(new BrokerageModelSecurityInitializer(BrokerageModel, new FuncSecuritySeeder(GetLastKnownPrices)));
 
                 SetBenchmark("SPY");

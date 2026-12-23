@@ -64,7 +64,7 @@ namespace QuantConnect.Tests.Python
 
             using (Py.GIL())
             {
-                //Filter function that returns a OptionFilterUniverse
+                //Filter function that returns an OptionFilterUniverse
                 var module = PyModule.FromString(Guid.NewGuid().ToString(),
                     "def filter(universe):\n" +
                     "   universe = universe.WeeklysOnly().Expiration(0, 5)\n" +
@@ -99,10 +99,10 @@ namespace QuantConnect.Tests.Python
             var underlying = new Tick { Value = 10m, Time = new DateTime(2016, 12, 29) };
             var symbols = new[]
             {
-                // within the 0-10 days expiration window
+                // within the 0-10 day expiration window
                 Symbol.CreateOption("SPY", Market.USA, OptionStyle.American, OptionRight.Call, 10, new DateTime(2017, 01, 04)),
                 Symbol.CreateOption("SPY", Market.USA, OptionStyle.American, OptionRight.Put, 10, new DateTime(2017, 01, 06)),
-                // beyond the 0-10 days expiration window
+                // beyond the 0-10 day expiration window
                 Symbol.CreateOption("SPY", Market.USA, OptionStyle.American, OptionRight.Call, 10, new DateTime(2017, 01, 20)),
             };
 

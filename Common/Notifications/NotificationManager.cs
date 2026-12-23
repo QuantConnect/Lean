@@ -61,7 +61,7 @@ namespace QuantConnect.Notifications
         /// <param name="subject">Subject of the email</param>
         /// <param name="message">Message body, up to 10kb</param>
         /// <param name="data">Data attachment (optional)</param>
-        /// <param name="address">Email address to send to, if null will default to users email</param>
+        /// <param name="address">Email address to send to, if null will default to user's email</param>
         /// <param name="headers">Optional email headers to use</param>
         public bool Email(string address, string subject, string message, string data, PyObject headers)
         {
@@ -74,7 +74,7 @@ namespace QuantConnect.Notifications
         /// <param name="subject">Subject of the email</param>
         /// <param name="message">Message body, up to 10kb</param>
         /// <param name="data">Data attachment (optional)</param>
-        /// <param name="address">Email address to send to, if null will default to users email</param>
+        /// <param name="address">Email address to send to, if null will default to user's email</param>
         /// <param name="headers">Optional email headers to use</param>
         public bool Email(string address, string subject, string message, string data = "", Dictionary<string, string> headers = null)
         {
@@ -165,7 +165,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Send a file to the FTP specified server using password authentication over insecure FTP.
+        /// Send a file to the specified FTP server using password authentication over insecure FTP.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -179,7 +179,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Send a file to the FTP specified server using password authentication over insecure FTP.
+        /// Send a file to the specified FTP server using password authentication over insecure FTP.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -193,7 +193,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Send a file to the FTP specified server using password authentication over SFTP.
+        /// Send a file to the specified FTP server using password authentication over SFTP.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -207,7 +207,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Send a file to the FTP specified server using password authentication over SFTP.
+        /// Send a file to the specified FTP server using password authentication over SFTP.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -221,7 +221,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Send a file to the FTP specified server using password authentication over SFTP using SSH keys.
+        /// Send a file to the specified FTP server using password authentication over SFTP using SSH keys.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>
@@ -246,7 +246,7 @@ namespace QuantConnect.Notifications
         }
 
         /// <summary>
-        /// Send a file to the FTP specified server using password authentication over SFTP using SSH keys.
+        /// Send a file to the specified FTP server using password authentication over SFTP using SSH keys.
         /// </summary>
         /// <param name="hostname">FTP server hostname</param>
         /// <param name="username">The FTP server username</param>

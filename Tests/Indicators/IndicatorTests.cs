@@ -47,7 +47,7 @@ namespace QuantConnect.Tests.Indicators
         public void UpdatesProperly()
         {
             // we want to make sure the initialized value is the default value
-            // for a datapoint, and also verify the our indicator updates as we
+            // for a datapoint, and also verify that our indicator updates as we
             // expect it to, in this case, it should return identity
             var target = new TestIndicator();
 

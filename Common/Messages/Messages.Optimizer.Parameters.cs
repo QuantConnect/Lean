@@ -44,7 +44,7 @@ namespace QuantConnect
         public static class OptimizationStepParameter
         {
             /// <summary>
-            /// String message saying the step should be great or equal than minStep
+            /// String message saying the step should be greater than or equal to minStep
             /// </summary>
             public static string StepLessThanMinStep = $"step should be great or equal than minStep";
 
@@ -58,7 +58,7 @@ namespace QuantConnect
             }
 
             /// <summary>
-            /// Returns a string message saying the step should be positive value
+            /// Returns a string message saying the step should be a positive value
             /// </summary>
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             public static string NonPositiveStepValue(string stepVarName, decimal value)

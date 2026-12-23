@@ -41,7 +41,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// <param name="data">Slice object keyed by symbol containing the stock data</param>
         public override void OnData(Slice slice)
         {
-            throw new RegressionTestException("Algorithm should of stopped!");
+            throw new RegressionTestException("Algorithm should have stopped!");
         }
 
         /// <summary>

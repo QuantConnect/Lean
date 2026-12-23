@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The difference between the sale price or salvage price and the book value of an asset that was sold or retired during the reporting PeriodAsByte.
+    /// The difference between the sale price or salvage price and the book value of an asset that was sold or retired during the reporting period.
     /// </summary>
     public class ProfitOnDisposalsCashFlowStatement : MultiPeriodField
     {

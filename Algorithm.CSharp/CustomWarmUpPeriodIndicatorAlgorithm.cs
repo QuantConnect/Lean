@@ -23,8 +23,8 @@ using QuantConnect.Data;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression test to check custom indicators warms up properly
-    /// when one of them define WarmUpPeriod parameter and the other doesn't
+    /// Regression test to check custom indicators warm up properly
+    /// when one of them defines WarmUpPeriod parameter and the other doesn't
     /// </summary>
     public class CustomWarmUpPeriodIndicatorAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -108,7 +108,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             if (Time.Second == 0)
             {
-                // Compute the difference between the indicators values
+                // Compute the difference between the indicators' values
                 var diff = Math.Abs(_customNotWarmUp.Current.Value - _customWarmUp.Current.Value);
                 diff += Math.Abs(_customNotInherit.Current.Value - _customNotWarmUp.Current.Value);
                 diff += Math.Abs(_customNotInherit.Current.Value - _customWarmUp.Current.Value);

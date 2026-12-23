@@ -75,12 +75,12 @@ namespace QuantConnect.Data
         /// <summary>
         ///     Add Market Data Required (Overloaded method for backwards compatibility).
         /// </summary>
-        /// <param name="symbol">Symbol of the asset we're like</param>
+        /// <param name="symbol">Symbol of the asset we'd like</param>
         /// <param name="resolution">Resolution of Asset Required</param>
         /// <param name="timeZone">The time zone the subscription's data is time stamped in</param>
         /// <param name="exchangeTimeZone">
         ///     Specifies the time zone of the exchange for the security this subscription is for. This
-        ///     is this output time zone, that is, the time zone that will be used on BaseData instances
+        ///     is the output time zone, that is, the time zone that will be used on BaseData instances
         /// </param>
         /// <param name="isCustomData">True if this is custom user supplied data, false for normal QC data</param>
         /// <param name="fillForward">when there is no data pass the last tradebar forward</param>
@@ -115,12 +115,12 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="dataType">Set the type of the data we're subscribing to.</param>
         /// <param name="tickType">Tick type for the subscription.</param>
-        /// <param name="symbol">Symbol of the asset we're like</param>
+        /// <param name="symbol">Symbol of the asset we'd like</param>
         /// <param name="resolution">Resolution of Asset Required</param>
         /// <param name="dataTimeZone">The time zone the subscription's data is time stamped in</param>
         /// <param name="exchangeTimeZone">
         ///     Specifies the time zone of the exchange for the security this subscription is for. This
-        ///     is this output time zone, that is, the time zone that will be used on BaseData instances
+        ///     is the output time zone, that is, the time zone that will be used on BaseData instances
         /// </param>
         /// <param name="isCustomData">True if this is custom user supplied data, false for normal QC data</param>
         /// <param name="fillForward">when there is no data pass the last tradebar forward</param>
@@ -351,7 +351,7 @@ namespace QuantConnect.Data
                 {
                     foreach (var consolidator in _consolidatorsToAdd)
                     {
-                        // At this point we already calculate the warm up start time, so we can reset the UtcScanTime property
+                        // At this point we already calculated the warm up start time, so we can reset the UtcScanTime property
                         // To ensure correct scan times
                         consolidator.AdvanceScanTime();
                         _consolidatorsSortedByScanTime.Enqueue(consolidator, consolidator.Priority);
@@ -420,7 +420,7 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="symbolSecurityType">The <see cref="SecurityType" /> used to determine the types</param>
         /// <param name="resolution">The resolution of the data requested</param>
-        /// <param name="isCanonical">Indicates whether the security is Canonical (future and options)</param>
+        /// <param name="isCanonical">Indicates whether the security is Canonical (futures and options)</param>
         /// <returns>Types that should be added to the <see cref="SubscriptionDataConfig" /></returns>
         public List<Tuple<Type, TickType>> LookupSubscriptionConfigDataTypes(
             SecurityType symbolSecurityType,
@@ -473,8 +473,8 @@ namespace QuantConnect.Data
         }
 
         /// <summary>
-        /// Returns true if the provided data is the default data type associated with it's <see cref="SecurityType"/>.
-        /// This is useful to determine if a data point should be used/cached in an environment where consumers will not provider a data type and we want to preserve
+        /// Returns true if the provided data is the default data type associated with its <see cref="SecurityType"/>.
+        /// This is useful to determine if a data point should be used/cached in an environment where consumers will not provide a data type and we want to preserve
         /// determinism and backwards compatibility when there are multiple data types available per <see cref="SecurityType"/> or new ones added.
         /// </summary>
         /// <remarks>Temporary until we have a dictionary for the default data type per security type see GH issue 4196.

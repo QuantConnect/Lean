@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Occurs if a company has had a net loss from operations on a previous year that can be carried forward to reduce net income for tax purposes.
+    /// Occurs if a company has had a net loss from operations in a previous year that can be carried forward to reduce net income for tax purposes.
     /// </summary>
     public class NetIncomeFromTaxLossCarryforwardIncomeStatement : MultiPeriodField
     {

@@ -148,7 +148,7 @@ namespace QuantConnect.Data.Shortable
         }
 
         /// <summary>
-        /// For live deployments we don't want to have stale short quantity so we refresh them every day
+        /// For live deployments we don't want to have stale short quantities so we refresh them every day
         /// </summary>
         private void ClearCache()
         {

@@ -21,7 +21,7 @@ class CapmAlphaRankingFrameworkAlgorithm(QCAlgorithm):
     '''CapmAlphaRankingFrameworkAlgorithm: example of custom scheduled universe selection model'''
 
     def initialize(self):
-        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         # Set requested data resolution
         self.universe_settings.resolution = Resolution.MINUTE
@@ -38,7 +38,7 @@ class CapmAlphaRankingFrameworkAlgorithm(QCAlgorithm):
         self.set_risk_management(MaximumDrawdownPercentPerSecurity(0.01))
 
 class CapmAlphaRankingUniverseSelectionModel(UniverseSelectionModel):
-    '''This universe selection model picks stocks with the highest alpha: interception of the linear regression against a benchmark.'''
+    '''This universe selection model picks stocks with the highest alpha: intercept of the linear regression against a benchmark.'''
 
     period = 21
     benchmark = "SPY"
@@ -54,7 +54,7 @@ class CapmAlphaRankingUniverseSelectionModel(UniverseSelectionModel):
         # Adds the benchmark to the user defined universe
         benchmark = algorithm.add_equity(self.benchmark, Resolution.DAILY)
 
-        # Defines a schedule universe that fires after market open when the month starts
+        # Defines a scheduled universe that fires after market open when the month starts
         return [ ScheduledUniverse(
             benchmark.exchange.time_zone,
             algorithm.date_rules.month_start(self.benchmark),

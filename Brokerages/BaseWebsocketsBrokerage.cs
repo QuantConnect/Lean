@@ -22,7 +22,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
-using System.Threading;
+using System.Threading.Tasks;
 
 namespace QuantConnect.Brokerages
 {
@@ -32,7 +32,7 @@ namespace QuantConnect.Brokerages
     /// </summary>
     public abstract class BaseWebsocketsBrokerage : Brokerage
     {
-        private const int ConnectionTimeout = 30000;
+        internal int ConnectionTimeout { get; set; } = 30000;
 
         private IRestClient _restClient;
         private HttpClient _httpClient;
@@ -218,17 +218,23 @@ namespace QuantConnect.Brokerages
         /// </summary>
         protected void ConnectSync()
         {
-            var resetEvent = new ManualResetEvent(false);
-            EventHandler triggerEvent = (o, args) => resetEvent.Set();
+            var connectedEvent = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            EventHandler triggerEvent = (o, args) => connectedEvent.TrySetResult(true);
             WebSocket.Open += triggerEvent;
 
-            WebSocket.Connect();
-
-            if (!resetEvent.WaitOne(ConnectionTimeout))
+            try
             {
-                throw new TimeoutException("Websockets connection timeout.");
+                WebSocket.Connect();
+
+                if (!connectedEvent.Task.Wait(ConnectionTimeout))
+                {
+                    throw new TimeoutException("Websockets connection timeout.");
+                }
             }
-            WebSocket.Open -= triggerEvent;
+            finally
+            {
+                WebSocket.Open -= triggerEvent;
+            }
         }
     }
 }

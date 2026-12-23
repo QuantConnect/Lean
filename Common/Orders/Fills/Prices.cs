@@ -79,7 +79,7 @@ namespace QuantConnect.Orders.Fills
         }
 
         /// <summary>
-        /// Create a instance of the Prices class with specific values for all prices
+        /// Create an instance of the Prices class with specific values for all prices
         /// </summary>
         /// <param name="time">The start time for these prices (when the bar opened)</param>
         /// <param name="endTime">The end time for these prices</param>

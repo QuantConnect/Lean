@@ -133,7 +133,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                         {
                             if (packet == null)
                             {
-                                // for performance, lets be selfish about creating a new instance
+                                // for performance, let's be selfish about creating a new instance
                                 packet = new DataFeedPacket(
                                     subscription.Security,
                                     subscription.Configuration,

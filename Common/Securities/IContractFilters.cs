@@ -56,7 +56,7 @@ namespace QuantConnect.Securities
         TSelf ZeroDte();
 
         /// <summary>
-        /// Selects the standard contracts, excluding weeklys
+        /// Selects the standard contracts, excluding weeklies
         /// </summary>
         TSelf StandardsOnly();
 

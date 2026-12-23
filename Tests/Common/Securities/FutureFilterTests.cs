@@ -460,7 +460,7 @@ def get_length(universe):
             };
             var data = symbols.Select(x => new FutureUniverse() { Symbol = x });
 
-            // Since this is a unidentifiable symbol for our expiry functions it will return true and be passed through
+            // Since this is an unidentifiable symbol for our expiry functions it will return true and be passed through
             var filtered = filter.Filter(new FutureFilterUniverse(data.ToList(), time)).Select(x => x.Symbol).ToList();
             Assert.AreEqual(1, filtered.Count);
             Assert.AreEqual(symbols[0], filtered[0]);

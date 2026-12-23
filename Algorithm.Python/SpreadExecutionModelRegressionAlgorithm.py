@@ -19,7 +19,7 @@ from Execution.SpreadExecutionModel import SpreadExecutionModel
 ### <summary>
 ### Regression algorithm for the SpreadExecutionModel.
 ### This algorithm shows how the execution model works to
-### submit orders only when the price is on desirably tight spread.
+### submit orders only when the price is on a desirably tight spread.
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="using quantconnect" />
@@ -27,7 +27,7 @@ from Execution.SpreadExecutionModel import SpreadExecutionModel
 class SpreadExecutionModelRegressionAlgorithm(QCAlgorithm):
     '''Regression algorithm for the SpreadExecutionModel.
     This algorithm shows how the execution model works to
-    submit orders only when the price is on desirably tight spread.'''
+    submit orders only when the price is on a desirably tight spread.'''
 
     def initialize(self):
         self.set_start_date(2013,10,7)

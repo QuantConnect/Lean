@@ -50,7 +50,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
 
         /// <summary>
         /// This is the worker thread loop.
-        /// It will first try to take a work item from the new work queue else will check his own queue.
+        /// It will first try to take a work item from the new work queue else will check its own queue.
         /// </summary>
         public void WorkerThread(ConcurrentQueue<WorkItem> newWork, AutoResetEvent newWorkEvent)
         {
@@ -75,11 +75,11 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
                                 // this shouldn't happen but just in case
                                 Logging.Log.Error(exception);
                             }
-                            // we execute this once only and clear it's reference
+                            // we execute this once only and clear its reference
                             _singleCallWork = null;
                         }
 
-                        // no work to do, lets sleep and try again
+                        // no work to do, let's sleep and try again
                         WaitHandle.WaitAny(waitHandles, Math.Min(1 + (waitedPreviousLoop * 10), 250));
                         waitedPreviousLoop++;
                         continue;
@@ -167,7 +167,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
                     // this will only really make a difference if there are many work items
                     if (25 > count)
                     {
-                        // if we looped around let's sort the queue leave the jobs with less points at the start
+                        // if we looped around let's sort the queue leave the jobs with fewer points at the start
                         _workQueue.Sort(WorkItem.Compare);
                     }
                 }
@@ -178,7 +178,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.WorkScheduling
                 }
             } while (initial != _pointer);
 
-            // no work item is ready, pointer still will keep it's same value
+            // no work item is ready, pointer still will keep its same value
             return null;
         }
     }

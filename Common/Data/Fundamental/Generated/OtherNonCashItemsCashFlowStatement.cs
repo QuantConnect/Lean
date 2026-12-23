@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Items which adjusted back from net income but without real cash outflow or inflow.
+    /// Items which are adjusted back from net income but without real cash outflow or inflow.
     /// </summary>
     public class OtherNonCashItemsCashFlowStatement : MultiPeriodField
     {

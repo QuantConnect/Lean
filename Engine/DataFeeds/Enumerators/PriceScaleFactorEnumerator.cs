@@ -59,7 +59,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         /// <param name="config">The <see cref="SubscriptionDataConfig"/> to enumerate for.
         /// Will determine the <see cref="DataNormalizationMode"/> to use.</param>
         /// <param name="factorFileProvider">The <see cref="IFactorFileProvider"/> instance to use</param>
-        /// <param name="liveMode">True, is this is a live mode data stream</param>
+        /// <param name="liveMode">True, if this is a live mode data stream</param>
         /// <param name="endDate">The enumerator end date</param>
         /// <remarks>
         /// For <see cref="DataNormalizationMode.ScaledRaw"/> normalization mode,
@@ -115,7 +115,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     _nextTradableDate = priceScaleFrontier.Date.AddDays(1);
                     if (_liveMode)
                     {
-                        // in live trading we add a offset to make sure new factor files are available
+                        // in live trading we add an offset to make sure new factor files are available
                         _nextTradableDate = _nextTradableDate.Add(Time.LiveAuxiliaryDataOffset);
                     }
                 }

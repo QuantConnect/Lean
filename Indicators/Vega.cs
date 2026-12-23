@@ -21,9 +21,9 @@ using QuantConnect.Data;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Option Vega indicator that calculate the Vega of an option
+    /// Option Vega indicator that calculates the Vega of an option
     /// </summary>
-    /// <remarks>sensitivity of option price on IV changes</remarks>
+    /// <remarks>sensitivity of option price to IV changes</remarks>
     public class Vega : OptionGreeksIndicatorBase
     {
         /// <summary>

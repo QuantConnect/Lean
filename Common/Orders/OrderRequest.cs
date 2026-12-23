@@ -23,6 +23,11 @@ namespace QuantConnect.Orders
     public abstract class OrderRequest
     {
         /// <summary>
+        /// Maximum length of an order tag, longer ones are truncated
+        /// </summary>
+        public const int MaxTagLength = 200;
+
+        /// <summary>
         /// Gets the type of this order request
         /// </summary>
         public abstract OrderRequestType OrderRequestType
@@ -81,7 +86,7 @@ namespace QuantConnect.Orders
         {
             Time = time;
             OrderId = orderId;
-            Tag = tag;
+            Tag = tag?.Truncate(MaxTagLength);
             Response = OrderResponse.Unprocessed;
             Status = OrderRequestStatus.Unprocessed;
         }

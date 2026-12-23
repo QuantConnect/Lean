@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
         private bool _ended;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -60,7 +60,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             if (_ended)
             {
-                throw new RegressionTestException($"Algorithm should of ended!");
+                throw new RegressionTestException($"Algorithm should have ended!");
             }
             if (slice.Keys.Count > 2)
             {

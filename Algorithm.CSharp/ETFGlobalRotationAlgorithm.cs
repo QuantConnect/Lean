@@ -40,9 +40,9 @@ namespace QuantConnect.Algorithm.CSharp
         {
             "MDY", // US S&P mid cap 400
             "IEV", // iShares S&P europe 350
-            "EEM", // iShared MSCI emerging markets
+            "EEM", // iShares MSCI emerging markets
             "ILF", // iShares S&P latin america
-            "EPP"  // iShared MSCI Pacific ex-Japan
+            "EPP"  // iShares MSCI Pacific ex-Japan
         };
 
         // these are the safety symbols we go to when things are looking bad for growth
@@ -56,7 +56,7 @@ namespace QuantConnect.Algorithm.CSharp
         List<SymbolData> _symbolData = new List<SymbolData>();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

@@ -19,6 +19,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using Python.Runtime;
+using QuantConnect.Orders;
 using QuantConnect.Packets;
 using QuantConnect.Report;
 using Newtonsoft.Json;
@@ -52,6 +53,25 @@ namespace QuantConnect.Tests.Report
         }
 
         [Test]
+        public void GeneratesReportWithIndexHoldings()
+        {
+            var backtest = GetBacktestResult();
+            var time = ResultsUtil.EquityPoints(backtest).Keys.First();
+            var order = new MarketOrder(Symbols.SPX, 1m, time, 3700m)
+            {
+                Id = 1,
+                Status = OrderStatus.Filled,
+                LastFillTime = time
+            };
+            backtest.Orders = new Dictionary<int, Order> { { order.Id, order } };
+
+            var report = new QuantConnect.Report.Report("Report", "Report", "v1.0.0", backtest, null);
+            report.Compile(out var html, out _);
+            var exposure = Convert.ToBase64String(File.ReadAllBytes("exposure.png"));
+            Assert.That(html, Does.Contain($"data:image/png;base64,{exposure}"));
+        }
+
+        [Test]
         public void ReportChartsColorMapWorksForEverySecurityType()
         {
             using (Py.GIL())
@@ -68,7 +88,7 @@ namespace QuantConnect.Tests.Report
 
                 foreach (var security in Enum.GetValues(typeof(SecurityType)))
                 {
-                    if (security.ToString() != "Base" && security.ToString() != "Index")
+                    if (security.ToString() != "Base")
                     {
                         Assert.IsTrue(chartSecurities.Contains(security.ToString()), $"{security} SecurityType is not present in ReportCharts.py color_map dictionary");
                     }

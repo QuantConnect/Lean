@@ -25,12 +25,12 @@ using QuantConnect.Data.Auxiliary;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Event provider who will emit <see cref="Delisting"/> events
+    /// Event provider that will emit <see cref="Delisting"/> events
     /// </summary>
     public class DelistingEventProvider : ITradableDateEventProvider
     {
         // we'll use these flags to denote we've already fired off the DelistingType.Warning
-        // and a DelistedType.Delisted Delisting object, the _delistingType object is save here
+        // and a DelistedType.Delisted Delisting object, the _delistingType object is saved here
         // since we need to wait for the next trading day before emitting
         private bool _delisted;
         private bool _delistedWarning;

@@ -325,7 +325,7 @@ namespace QuantConnect.Securities
 
         /// <summary>
         /// Get the maximum market order quantity to obtain a delta in the buying power used by a security.
-        /// The deltas sign defines the position side to apply it to, positive long, negative short.
+        /// The delta's sign defines the position side to apply it to, positive long, negative short.
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the delta buying power</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
@@ -360,12 +360,12 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <param name="parameters">An object containing the portfolio, the security and the target signed buying power percentage</param>
         /// <returns>Returns the maximum allowed market order quantity and if zero, also the reason</returns>
-        /// <remarks>This implementation ensures that our resulting holdings is less than the target, but it does not necessarily
+        /// <remarks>This implementation ensures that our resulting holdings are less than the target, but it does not necessarily
         /// maximize the holdings to meet the target. To do that we need a minimizing algorithm that reduces the difference between
         /// the target final margin value and the target holdings margin.</remarks>
         public virtual GetMaximumOrderQuantityResult GetMaximumOrderQuantityForTargetBuyingPower(GetMaximumOrderQuantityForTargetBuyingPowerParameters parameters)
         {
-            // this is expensive so lets fetch it once
+            // this is expensive so let's fetch it once
             var totalPortfolioValue = parameters.Portfolio.TotalPortfolioValue;
 
             // adjust target buying power to comply with required Free Buying Power Percent
@@ -392,7 +392,7 @@ namespace QuantConnect.Securities
                 return new GetMaximumOrderQuantityResult(0, parameters.Security.Symbol.GetZeroPriceMessage());
             }
 
-            // Check that the change of margin is above our models minimum percentage change
+            // Check that the change of margin is above our model's minimum percentage change
             var absDifferenceOfMargin = Math.Abs(signedTargetFinalMarginValue - signedCurrentUsedMargin);
             if (!BuyingPowerModelExtensions.AboveMinimumOrderMarginPortfolioPercentage(parameters.Portfolio,
                 parameters.MinimumOrderMarginPortfolioPercentage, absDifferenceOfMargin))
@@ -517,7 +517,7 @@ namespace QuantConnect.Securities
                 finalMargin = this.GetInitialMarginRequirement(security,
                     orderSize + security.Holdings.Quantity);
 
-                // Safety check, does not occur in any of our testing, but to be sure we don't enter a endless loop
+                // Safety check, does not occur in any of our testing, but to be sure we don't enter an endless loop
                 // have this guy check that the difference between the two is not growing.
                 var newDifference = finalMargin - targetMargin;
                 if (Math.Abs(newDifference) > Math.Abs(marginDifference) && Math.Sign(newDifference) == Math.Sign(marginDifference))
