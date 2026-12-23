@@ -15,6 +15,8 @@
 
 using System;
 using System.Collections.Generic;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using QuantConnect.Statistics;
 
@@ -25,6 +27,43 @@ namespace QuantConnect.Tests.Common.Statistics
     {
         private const decimal TradeFee = 2;
         private readonly DateTime _startTime = new DateTime(2015, 08, 06, 15, 30, 0);
+
+        [TestCase("0.000025", "-0.000015", "0.00001", "0.000005")]
+        [TestCase("12345678.91", "-23456789.12", "-11111110.21", "-5555555.105")]
+        [TestCase("30", "-10.00001", "19.99999", "9.999995")]
+        public void AccountCurrencyAmountsSurviveJsonRoundTrip(string profit, string loss, string expectedTotal, string expectedAverage)
+        {
+            var statistics = new TradeStatistics(new[]
+            {
+                new Trade { EntryTime = _startTime, ExitTime = _startTime.AddMinutes(1), ProfitLoss = profit.ToDecimal(), TotalFees = 0.00000001m, IsWin = true },
+                new Trade { EntryTime = _startTime.AddMinutes(1), ExitTime = _startTime.AddMinutes(2), ProfitLoss = loss.ToDecimal(), MAE = loss.ToDecimal() }
+            });
+
+            var json = JsonConvert.SerializeObject(statistics);
+            // amounts are serialized as strings
+            Assert.AreEqual(expectedTotal, (string)JObject.Parse(json)[nameof(TradeStatistics.TotalProfitLoss)]);
+            Assert.AreEqual(JTokenType.String, JObject.Parse(json)[nameof(TradeStatistics.TotalProfitLoss)].Type);
+
+            var restored = JsonConvert.DeserializeObject<TradeStatistics>(json);
+            Assert.AreEqual(expectedTotal.ToDecimal(), restored.TotalProfitLoss);
+            Assert.AreEqual(expectedAverage.ToDecimal(), restored.AverageProfitLoss);
+            Assert.AreEqual(profit.ToDecimal(), restored.TotalProfit);
+            Assert.AreEqual(loss.ToDecimal(), restored.TotalLoss);
+            Assert.AreEqual(loss.ToDecimal(), restored.LargestMAE);
+            Assert.AreEqual(loss.ToDecimal(), restored.MaximumClosedTradeDrawdown);
+            Assert.AreEqual(0.00000001m, restored.TotalFees);
+            // ratios keep 4 decimal places
+            Assert.AreEqual(Math.Round(statistics.ProfitLossRatio, 4), restored.ProfitLossRatio);
+        }
+
+        [Test]
+        public void AveragesAreSmartRoundedInJson()
+        {
+            var json = JsonConvert.SerializeObject(new TradeStatistics { AverageProfit = 37m / 3, AverageLoss = -37m / 3 });
+
+            Assert.AreEqual("12.33333", (string)JObject.Parse(json)[nameof(TradeStatistics.AverageProfit)]);
+            Assert.AreEqual("-12.33333", (string)JObject.Parse(json)[nameof(TradeStatistics.AverageLoss)]);
+        }
 
         [Test]
         public void NoTrades()

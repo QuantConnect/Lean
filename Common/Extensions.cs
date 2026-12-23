@@ -1477,7 +1477,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Provides global smart rounding, numbers larger than 1000 will round to 4 decimal places,
+        /// Provides global smart rounding, numbers with an absolute value larger than 1000 will round to 4 decimal places,
         /// while numbers smaller will round to 7 significant digits
         /// </summary>
         public static decimal? SmartRounding(this decimal? input)
@@ -1490,7 +1490,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Provides global smart rounding, numbers larger than 1000 will round to 4 decimal places,
+        /// Provides global smart rounding, numbers with an absolute value larger than 1000 will round to 4 decimal places,
         /// while numbers smaller will round to 7 significant digits
         /// </summary>
         public static decimal SmartRounding(this decimal input)
@@ -1498,7 +1498,7 @@ namespace QuantConnect
             input = Normalize(input);
 
             // any larger numbers we still want some decimal places
-            if (input > 1000)
+            if (Math.Abs(input) > 1000)
             {
                 return Math.Round(input, 4);
             }
