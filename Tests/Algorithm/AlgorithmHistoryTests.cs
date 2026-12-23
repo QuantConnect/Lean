@@ -1317,6 +1317,22 @@ def getOpenInterestHistory(algorithm, symbol, start, end, resolution):
             Assert.Throws<ArgumentOutOfRangeException>(historyCall);
         }
 
+        [Test]
+        public void TotalReturnHistoryScalesDividendsAcrossSplit()
+        {
+            var start = new DateTime(2014, 5, 5);
+            var end = new DateTime(2014, 8, 9);
+            var algorithm = GetAlgorithm(end);
+            var symbol = algorithm.AddEquity("AAPL", Resolution.Daily).Symbol;
+            var lastBar = algorithm.History<TradeBar>(symbol, start, end, Resolution.Daily,
+                dataNormalizationMode: DataNormalizationMode.TotalReturn).Last();
+
+            // AAPL paid $3.29 before its 7:1 split and $0.47 afterwards, then split 4:1 in 2020.
+            var expectedClose = 94.74m / 4m + 3.29m / 28m + 0.47m / 4m;
+            Assert.AreEqual(new DateTime(2014, 8, 8), lastBar.Time.Date);
+            Assert.That(lastBar.Close, Is.EqualTo(expectedClose).Within(0.000001m));
+        }
+
         [TestCase(DataNormalizationMode.Raw, Language.CSharp)]
         [TestCase(DataNormalizationMode.Adjusted, Language.CSharp)]
         [TestCase(DataNormalizationMode.SplitAdjusted, Language.CSharp)]
