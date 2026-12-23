@@ -240,12 +240,11 @@ public class TomDemarkSequential : WindowIndicator<IBaseDataBar>
             {
                 var isPerfect = IsSellSetupPerfect(window);
                 _currentPhase = TomDemarkSequentialPhase.SellCountdown;
-                //  Check if the close of bar 9 or current bar is greater than the high two bars earlier
-                if (current.Close > bar2Ago.High)
-                {
-                    CountdownPhaseStepCount = 1;
-                }
-                SupportPrice = window.Skip(window.Count - MaxSetupCount).Take(MaxSetupCount).Min(b => b.Low);
+                // Start a fresh countdown: bar 9 counts as countdown bar 1 if its close is
+                // greater than or equal to the high two bars earlier
+                CountdownPhaseStepCount = current.Close >= bar2Ago.High ? 1 : 0;
+                // The window is ordered from the most recent bar, so the 9 setup bars are window[0..8]
+                SupportPrice = window.Take(MaxSetupCount).Min(b => b.Low);
 
                 return
                     (decimal)(isPerfect
@@ -274,12 +273,11 @@ public class TomDemarkSequential : WindowIndicator<IBaseDataBar>
             {
                 var isPerfect = IsBuySetupPerfect(window);
                 _currentPhase = TomDemarkSequentialPhase.BuyCountdown;
-                ResistancePrice = window.Skip(window.Count - MaxSetupCount).Take(MaxSetupCount).Max(b => b.High);
-                // check the close of bar 9 is less than the low two bars earlier.
-                if (current.Close < bar2Ago.Low)
-                {
-                    CountdownPhaseStepCount = 1;
-                }
+                // The window is ordered from the most recent bar, so the 9 setup bars are window[0..8]
+                ResistancePrice = window.Take(MaxSetupCount).Max(b => b.High);
+                // Start a fresh countdown: bar 9 counts as countdown bar 1 if its close is
+                // less than or equal to the low two bars earlier
+                CountdownPhaseStepCount = current.Close <= bar2Ago.Low ? 1 : 0;
 
                 return 
                     (decimal)(isPerfect ? TomDemarkSequentialPhase.BuySetupPerfect : TomDemarkSequentialPhase.BuySetup);
