@@ -117,7 +117,7 @@ namespace QuantConnect.Lean.Launcher
             {
                 var algorithmStatus = algorithmManager?.State ?? AlgorithmStatus.DeployError;
 
-                Exit(algorithmStatus != AlgorithmStatus.Completed ? 1 : 0);
+                Exit(algorithmStatus is AlgorithmStatus.Completed or AlgorithmStatus.Stopped ? 0 : 1);
             }
         }
 
