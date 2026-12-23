@@ -53,49 +53,49 @@ namespace QuantConnect.Statistics
         /// <summary>
         /// The total profit/loss for all trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal TotalProfitLoss { get; set; }
 
         /// <summary>
         /// The total profit for all winning trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal TotalProfit { get; set; }
 
         /// <summary>
         /// The total loss for all losing trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal TotalLoss { get; set; }
 
         /// <summary>
         /// The largest profit in a single trade (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal LargestProfit { get; set; }
 
         /// <summary>
         /// The largest loss in a single trade (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal LargestLoss { get; set; }
 
         /// <summary>
         /// The average profit/loss (a.k.a. Expectancy or Average Trade) for all trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal AverageProfitLoss { get; set; }
 
         /// <summary>
         /// The average profit for all winning trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal AverageProfit { get; set; }
 
         /// <summary>
         /// The average loss for all losing trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal AverageLoss { get; set; }
 
         /// <summary>
@@ -170,52 +170,52 @@ namespace QuantConnect.Statistics
         /// <summary>
         /// The average Maximum Adverse Excursion for all trades
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal AverageMAE { get; set; }
 
         /// <summary>
         /// The average Maximum Favorable Excursion for all trades
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal AverageMFE { get; set; }
 
         /// <summary>
         /// The largest Maximum Adverse Excursion in a single trade (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal LargestMAE { get; set; }
 
         /// <summary>
         /// The largest Maximum Favorable Excursion in a single trade (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal LargestMFE { get; set; }
 
         /// <summary>
         /// The maximum closed-trade drawdown for all trades (as symbol currency)
         /// </summary>
         /// <remarks>The calculation only takes into account the profit/loss of each trade</remarks>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal MaximumClosedTradeDrawdown { get; set; }
 
         /// <summary>
         /// The maximum intra-trade drawdown for all trades (as symbol currency)
         /// </summary>
         /// <remarks>The calculation takes into account MAE and MFE of each trade</remarks>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal MaximumIntraTradeDrawdown { get; set; }
 
         /// <summary>
         /// The standard deviation of the profits/losses for all trades (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal ProfitLossStandardDeviation { get; set; }
 
         /// <summary>
         /// The downside deviation of the profits/losses for all trades (as symbol currency)
         /// </summary>
         /// <remarks>This metric only considers deviations of losing trades</remarks>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal ProfitLossDownsideDeviation { get; set; }
 
         /// <summary>
@@ -249,13 +249,13 @@ namespace QuantConnect.Statistics
         /// <summary>
         /// The maximum amount of profit given back by a single trade before exit (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal MaximumEndTradeDrawdown { get; set; }
 
         /// <summary>
         /// The average amount of profit given back by all trades before exit (as symbol currency)
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal AverageEndTradeDrawdown { get; set; }
 
         /// <summary>
@@ -266,7 +266,7 @@ namespace QuantConnect.Statistics
         /// <summary>
         /// The sum of fees for all trades
         /// </summary>
-        [JsonConverter(typeof(JsonRoundingConverter))]
+        [JsonConverter(typeof(JsonSmartRoundingConverter))]
         public decimal TotalFees { get; set; }
 
         /// <summary>
@@ -279,6 +279,7 @@ namespace QuantConnect.Statistics
             var maxConsecutiveLosers = 0;
             var maxTotalProfitLoss = 0m;
             var maxTotalProfitLossWithMfe = 0m;
+            var totalMfe = 0m;
             var sumForVariance = 0m;
             var sumForDownsideVariance = 0m;
             var lastPeakTime = DateTime.MinValue;
@@ -385,7 +386,8 @@ namespace QuantConnect.Statistics
                 }
 
                 var prevAverageProfitLoss = AverageProfitLoss;
-                AverageProfitLoss += (trade.ProfitLoss - AverageProfitLoss) / TotalNumberOfTrades;
+                // dividing the total, instead of updating the average, leaves no division residue when the trades break even
+                AverageProfitLoss = TotalProfitLoss / TotalNumberOfTrades;
 
                 sumForVariance += (trade.ProfitLoss - prevAverageProfitLoss) * (trade.ProfitLoss - AverageProfitLoss);
                 var variance = TotalNumberOfTrades > 1 ? sumForVariance / (TotalNumberOfTrades - 1) : 0;
@@ -394,7 +396,8 @@ namespace QuantConnect.Statistics
                 AverageTradeDuration += TimeSpan.FromSeconds((trade.Duration.TotalSeconds - AverageTradeDuration.TotalSeconds) / TotalNumberOfTrades);
                 allTradeDurationsTicks.Add(trade.Duration.Ticks);
                 AverageMAE += (trade.MAE - AverageMAE) / TotalNumberOfTrades;
-                AverageMFE += (trade.MFE - AverageMFE) / TotalNumberOfTrades;
+                totalMfe += trade.MFE;
+                AverageMFE = totalMfe / TotalNumberOfTrades;
 
                 if (trade.MAE < LargestMAE)
                     LargestMAE = trade.MAE;

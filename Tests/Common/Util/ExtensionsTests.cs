@@ -1312,6 +1312,18 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
             Assert.AreEqual(expectedOutput, output.ToStringInvariant());
         }
 
+        [TestCase("0.000025", "0.000025")]
+        [TestCase("12.3333333333", "12.33333")]
+        [TestCase("999.99999", "1000")]
+        [TestCase("1000.123456", "1000.1235")]
+        [TestCase("12345678.91", "12345678.91")]
+        public void SmartRoundingIsSymmetric(string input, string expectedOutput)
+        {
+            var value = input.ToDecimal();
+            Assert.AreEqual(expectedOutput, value.SmartRounding().ToStringInvariant());
+            Assert.AreEqual("-" + expectedOutput, (-value).SmartRounding().ToStringInvariant());
+        }
+
         [TestCase(0.072842, "0.072842")]
         [TestCase(7.5819999, "7.58")]
         [TestCase(54.1119999, "54.1")]
