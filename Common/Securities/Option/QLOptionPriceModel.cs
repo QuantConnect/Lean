@@ -37,6 +37,11 @@ namespace QuantConnect.Securities.Option
         private static readonly IQLRiskFreeRateEstimator _defaultRiskFreeRateEstimator = new FedRateQLRiskFreeRateEstimator();
         private static readonly IQLDividendYieldEstimator _defaultDividendYieldEstimator = new ConstantQLDividendYieldEstimator();
 
+        // Use a holiday-free calendar for the 0-settlement-day term structures so QuantLib
+        // keeps their reference date anchored on contract.Time.Date rather than rolling US
+        // bond-market holidays (e.g., Columbus Day, Veterans Day) forward when options trade.
+        private static readonly NullCalendar _calendar = new();
+
         private readonly IQLUnderlyingVolatilityEstimator _underlyingVolEstimator;
         private readonly IQLDividendYieldEstimator _dividendYieldEstimator;
         private readonly IQLRiskFreeRateEstimator _riskFreeRateEstimator;
@@ -155,18 +160,14 @@ namespace QuantConnect.Securities.Option
                     return OptionPriceModelResult.None;
                 }
 
-                // Use a holiday-free calendar for the 0-settlement-day term structures so QuantLib
-                // keeps their reference date anchored on contract.Time.Date rather than rolling US
-                // bond-market holidays (e.g., Columbus Day, Veterans Day) forward when options trade.
-                var calendar = new NullCalendar();
                 var settlementDate = AddDays(contract.Time.Date, Option.DefaultSettlementDays, securityExchangeHours);
                 var underlyingQuoteValue = new SimpleQuote(spot);
 
                 var dividendYieldValue = new SimpleQuote(_dividendYieldEstimator.Estimate(security, slice, contract));
-                var dividendYield = new Handle<YieldTermStructure>(new FlatForward(0, calendar, dividendYieldValue, dayCounter));
+                var dividendYield = new Handle<YieldTermStructure>(new FlatForward(0, _calendar, dividendYieldValue, dayCounter));
 
                 var riskFreeRateValue = new SimpleQuote((double)_riskFreeRateEstimator.Estimate(security, slice, contract));
-                var riskFreeRate = new Handle<YieldTermStructure>(new FlatForward(0, calendar, riskFreeRateValue, dayCounter));
+                var riskFreeRate = new Handle<YieldTermStructure>(new FlatForward(0, _calendar, riskFreeRateValue, dayCounter));
 
                 // Get discount factor by dividend and risk free rate using the maturity
                 var dividendDiscount = dividendYield.link.discount(maturity);
@@ -185,7 +186,7 @@ namespace QuantConnect.Securities.Option
                 }
 
                 var underlyingVolValue = new SimpleQuote(underlyingVolEstimate);
-                var underlyingVol = new Handle<BlackVolTermStructure>(new BlackConstantVol(0, calendar, new Handle<Quote>(underlyingVolValue), dayCounter));
+                var underlyingVol = new Handle<BlackVolTermStructure>(new BlackConstantVol(0, _calendar, new Handle<Quote>(underlyingVolValue), dayCounter));
 
                 // preparing stochastic process and payoff functions
                 var stochasticProcess = new BlackScholesMertonProcess(new Handle<Quote>(underlyingQuoteValue), dividendYield, riskFreeRate, underlyingVol);
