@@ -5949,6 +5949,25 @@
           ]
         }
       },
+      "future-nymex-bz-bank-holidays": {
+        "days": {
+          "closed": [
+            "20160328", "20160502", "20160829", "20161227",
+            "20170417", "20170501", "20170828", "20171226",
+            "20180402", "20180507", "20180827", "20181226",
+            "20190422", "20190506", "20190826", "20191226",
+            "20200413", "20200508", "20200831", "20201228",
+            "20210405", "20210503", "20210830", "20211227", "20211228",
+            "20220103", "20220418", "20220502", "20220602", "20220603", "20220829", "20220919", "20221227",
+            "20230410", "20230501", "20230508", "20230828", "20231226",
+            "20240401", "20240506", "20240826", "20241226",
+            "20250421", "20250505", "20250825", "20251226",
+            "20260406", "20260504", "20260831", "20261228",
+            "20270329", "20270503", "20270830", "20271227", "20271228",
+            "20280103", "20280414", "20280417", "20280501", "20280529", "20280828", "20281225", "20281226"
+          ]
+        }
+      },
       "future-comex-gc-bank-holidays": {
         "days": {
           "closed": [
@@ -7503,7 +7522,7 @@
           "tickers": [
             "1s", "22", "a0d", "a0f", "a1l", "a1m", "a1r", "a32", "a3g", "a7e", "a7i", "a7q", "a8j", "a8k", "a8o",
             "a91", "a9n", "aa6", "aa8", "abs", "abt", "ac0", "ad0", "adb", "ae5", "aga", "ajl", "ajs", "akl", "akz",
-            "aps", "ar0", "are", "avz", "ayv", "ayx", "az1", "b0", "b7h", "bk", "boo", "br7", "bz", "cl", "crb", "csx",
+            "aps", "ar0", "are", "avz", "ayv", "ayx", "az1", "b0", "b7h", "bk", "boo", "br7", "cl", "crb", "csx",
             "cu", "d1n", "dcb", "e6", "en", "epn", "evc", "ewg", "ewn", "exr", "fo", "frc", "fss", "gcu", "hh", "ho",
             "hp", "htt", "rb", "ng", "mcl", "s5o", "m1b", "r5o", "maf", "mef", "m35"
           ],
@@ -7520,6 +7539,15 @@
           "exchangeTimeZone": "America/New_York",
           "calendars": ["future-nymex", "future-nymex-csw"],
           "bankHolidays": ["cme-group-bank-holidays", "future-nymex-csw-bank-holidays"],
+          "schedule": "cme-globex-new-york"
+        },
+        {
+          "market": "nymex",
+          "tickers": ["bz"],
+          "dataTimeZone": "UTC",
+          "exchangeTimeZone": "America/New_York",
+          "calendars": ["future-nymex", "future-nymex-cl"],
+          "bankHolidays": ["cme-group-bank-holidays", "future-nymex-cl-bank-holidays", "future-nymex-bz-bank-holidays"],
           "schedule": "cme-globex-new-york"
         },
         {
