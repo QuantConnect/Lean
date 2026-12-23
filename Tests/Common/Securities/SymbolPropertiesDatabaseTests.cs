@@ -512,6 +512,22 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual((decimal)expectedMinimumPriceFluctuation, results.MinimumPriceVariation);
         }
 
+        // MIR is priced in US dollars per 100 INR: 1,000,000 INR per contract and a tick of US$1 per contract
+        [TestCase(QuantConnect.Securities.Futures.Currencies.MicroINRUSD, 10000, 0.0001, 100)]
+        [TestCase(QuantConnect.Securities.Futures.Currencies.MicroEUR, 12500, 0.0001, 1)]
+        public void ReadsMicroCurrencyFuturesEntries(string ticker, int expectedMultiplier, double expectedMinimumPriceVariation, int expectedPriceMagnifier)
+        {
+            var future = Symbol.CreateFuture(ticker, Market.CME, SecurityIdentifier.DefaultDate);
+
+            var db = SymbolPropertiesDatabase.FromDataFolder();
+            var results = db.GetSymbolProperties(Market.CME, future, SecurityType.Future, "USD");
+
+            Assert.AreEqual((decimal)expectedMultiplier, results.ContractMultiplier);
+            Assert.AreEqual((decimal)expectedMinimumPriceVariation, results.MinimumPriceVariation);
+            Assert.AreEqual(1m, results.LotSize);
+            Assert.AreEqual((decimal)expectedPriceMagnifier, results.PriceMagnifier);
+        }
+
         [TestCase("index")]
         [TestCase("indexoption")]
         [TestCase("bond")]
