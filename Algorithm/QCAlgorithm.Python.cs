@@ -1436,6 +1436,14 @@ namespace QuantConnect.Algorithm
         [DocumentationAttribute(HandlingData)]
         public void SetAvailableDataTypes(PyObject availableDataTypes)
         {
+            using (Py.GIL())
+            {
+                if (availableDataTypes.IsNone())
+                {
+                    return;
+                }
+            }
+
             SetAvailableDataTypes(availableDataTypes.ConvertToDictionary<SecurityType, List<TickType>>());
         }
 

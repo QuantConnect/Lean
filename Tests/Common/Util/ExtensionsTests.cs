@@ -1730,6 +1730,19 @@ actualDictionary.update({'IBM': dt(2019,10,5)})
         }
 
         [Test]
+        public void ManagedDictionaryPyObjectConvertToDictionary_Success()
+        {
+            var expected = new Dictionary<string, DateTime> { { "SPY", new DateTime(2019, 10, 3) } };
+            using (Py.GIL())
+            {
+                using var pyObject = expected.ToPython();
+
+                Assert.AreSame(expected, pyObject.ConvertToDictionary<string, DateTime>());
+                Assert.Throws<ArgumentException>(() => pyObject.ConvertToDictionary<string, int>());
+            }
+        }
+
+        [Test]
         public void PyObjectDictionaryConvertToDictionary_FailNotDictionary()
         {
             using (Py.GIL())
