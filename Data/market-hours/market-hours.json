@@ -4767,6 +4767,46 @@
           }
         ]
       },
+      "index-usa-skew": {
+        "overrideLevel": 1,
+        "timeZone": "America/Chicago",
+        "hours": [
+          {
+            "close": "19:00:00",
+            "dates": [
+              "19991126",
+              "20000703", "20001124",
+              "20010703", "20011123", "20011224",
+              "20020705", "20021129", "20021224",
+              "20030703", "20031128", "20031224", "20031226",
+              "20041126",
+              "20051125",
+              "20060703", "20061124",
+              "20070703", "20071123", "20071224",
+              "20080703", "20081128", "20081224",
+              "20091127", "20091224",
+              "20101126",
+              "20111125",
+              "20120703", "20121123", "20121224",
+              "20130703", "20131129", "20131224",
+              "20140703", "20141128", "20141224",
+              "20151127", "20151224",
+              "20161125",
+              "20170703", "20171124", "20171224",
+              "20180703", "20181123", "20181224",
+              "20190703", "20191129", "20191224",
+              "20201127", "20201224",
+              "20211126",
+              "20221125",
+              "20230703", "20231124",
+              "20240703", "20241129", "20241224",
+              "20250703", "20251128", "20251224",
+              "20261127", "20261224",
+              "20271126"
+            ]
+          }
+        ]
+      },
       "future-cme-met": {
         "overrideLevel": 1,
         "timeZone": "America/Chicago",
@@ -6490,6 +6530,11 @@
           ]
         }
       ],
+      "weekdays-0830-1900": [
+        {
+          "monday-friday": [ { "start": "08:30:00", "end": "19:00:00", "state": "market" } ]
+        }
+      ],
       "weekdays-0830-1520": [
         {
           "monday-friday": [ { "start": "08:30:00", "end": "15:20:00", "state": "market" } ]
@@ -7912,7 +7957,7 @@
           "market": "usa",
           "tickers": [
             "rut", "bxr", "cex", "djr", "djx", "xeo", "xsp", "dux", "dvs", "dxl", "evz", "gvz", "midg", "midv", "mrut",
-            "oex", "ovx", "put", "rua", "rui", "set", "sgx", "skew", "svx", "vpd", "vpn", "vxo", "vxslv", "vxtlt",
+            "oex", "ovx", "put", "rua", "rui", "set", "sgx", "svx", "vpd", "vxo", "vxslv", "vxtlt",
             "rls", "vaf", "vro", "djinet", "dtx", "sp600"
           ],
           "dataTimeZone": "America/New_York",
@@ -7948,6 +7993,14 @@
           "exchangeTimeZone": "America/Chicago",
           "calendars": ["index-usa", "index-usa-vvix"],
           "schedule": "weekdays-0830-1515"
+        },
+        {
+          "market": "usa",
+          "tickers": ["cxu", "skew", "spri", "vpn"],
+          "dataTimeZone": "America/New_York",
+          "exchangeTimeZone": "America/Chicago",
+          "calendars": ["index-usa", "index-usa-skew"],
+          "schedule": "weekdays-0830-1900"
         },
         {
           "market": "usa",
