@@ -3175,7 +3175,7 @@ namespace QuantConnect
         /// </summary>
         /// <typeparam name="TKey">Target type of the resulting dictionary key</typeparam>
         /// <typeparam name="TValue">Target type of the resulting dictionary value</typeparam>
-        /// <param name="pyObject">PyObject to be converted</param>
+        /// <param name="pyObject">Python dictionary, or wrapped managed dictionary, to be converted</param>
         /// <returns>Dictionary of TValue keyed by TKey</returns>
         public static Dictionary<TKey, TValue> ConvertToDictionary<TKey, TValue>(this PyObject pyObject)
         {
@@ -3184,6 +3184,11 @@ namespace QuantConnect
             {
                 var inputType = pyObject.GetPythonType().ToString();
                 var targetType = nameof(PyDict);
+
+                if (!PyDict.IsDictType(pyObject) && pyObject.TryConvert(out Dictionary<TKey, TValue> dictionary) && dictionary != null)
+                {
+                    return dictionary;
+                }
 
                 try
                 {

@@ -1430,6 +1430,24 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
+        /// Set the available data feeds in the <see cref="SecurityManager"/>
+        /// </summary>
+        /// <param name="availableDataTypes">Python dictionary of the different <see cref="TickType"/> each <see cref="SecurityType"/> supports</param>
+        [DocumentationAttribute(HandlingData)]
+        public void SetAvailableDataTypes(PyObject availableDataTypes)
+        {
+            using (Py.GIL())
+            {
+                if (availableDataTypes.IsNone())
+                {
+                    return;
+                }
+            }
+
+            SetAvailableDataTypes(availableDataTypes.ConvertToDictionary<SecurityType, List<TickType>>());
+        }
+
+        /// <summary>
         /// Sets the brokerage to emulate in backtesting or paper trading.
         /// This can be used to set a custom brokerage model.
         /// </summary>
