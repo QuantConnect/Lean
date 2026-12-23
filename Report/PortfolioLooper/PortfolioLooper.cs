@@ -19,6 +19,7 @@ using QuantConnect.Brokerages.Backtesting;
 using QuantConnect.Data;
 using QuantConnect.Data.Market;
 using QuantConnect.Interfaces;
+using QuantConnect.Lean.Engine;
 using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Lean.Engine.Results;
 using QuantConnect.Lean.Engine.Setup;
@@ -71,8 +72,7 @@ namespace QuantConnect.Report
             AlgorithmConfiguration algorithmConfiguration = null)
         {
             // Initialize the providers that the HistoryProvider requires
-            var factorFileProvider = Composer.Instance.GetExportedValueByTypeName<IFactorFileProvider>("LocalDiskFactorFileProvider");
-            var mapFileProvider = Composer.Instance.GetExportedValueByTypeName<IMapFileProvider>("LocalDiskMapFileProvider");
+            var (mapFileProvider, factorFileProvider, _) = LeanEngineAlgorithmHandlers.InitializeAuxiliaryDataProviders();
             _cacheProvider = new ZipDataCacheProvider(new DefaultDataProvider(), false);
             var historyProvider = new SubscriptionDataReaderHistoryProvider();
 
