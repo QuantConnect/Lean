@@ -15,6 +15,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -63,6 +64,20 @@ namespace QuantConnect.Tests.Common.Statistics
 
             Assert.AreEqual("12.33333", (string)JObject.Parse(json)[nameof(TradeStatistics.AverageProfit)]);
             Assert.AreEqual("-12.33333", (string)JObject.Parse(json)[nameof(TradeStatistics.AverageLoss)]);
+        }
+
+        [TestCase("5", "1", "1", "-7")]
+        [TestCase("1", "1", "-7", "5")]
+        [TestCase("0.00005", "0.00001", "0.00001", "-0.00007")]
+        public void BreakevenTradesAverageZeroInJson(params string[] profits)
+        {
+            // each trade exits at its best price, so it gives back no profit
+            var statistics = new TradeStatistics(profits.Select(profit => new Trade { ProfitLoss = profit.ToDecimal(), MFE = profit.ToDecimal() }));
+
+            var json = JObject.Parse(JsonConvert.SerializeObject(statistics));
+            Assert.AreEqual("0", (string)json[nameof(TradeStatistics.TotalProfitLoss)]);
+            Assert.AreEqual("0", (string)json[nameof(TradeStatistics.AverageProfitLoss)]);
+            Assert.AreEqual("0", (string)json[nameof(TradeStatistics.AverageEndTradeDrawdown)]);
         }
 
         [Test]

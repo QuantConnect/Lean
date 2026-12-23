@@ -279,6 +279,7 @@ namespace QuantConnect.Statistics
             var maxConsecutiveLosers = 0;
             var maxTotalProfitLoss = 0m;
             var maxTotalProfitLossWithMfe = 0m;
+            var totalMfe = 0m;
             var sumForVariance = 0m;
             var sumForDownsideVariance = 0m;
             var lastPeakTime = DateTime.MinValue;
@@ -385,7 +386,8 @@ namespace QuantConnect.Statistics
                 }
 
                 var prevAverageProfitLoss = AverageProfitLoss;
-                AverageProfitLoss += (trade.ProfitLoss - AverageProfitLoss) / TotalNumberOfTrades;
+                // dividing the total, instead of updating the average, leaves no division residue when the trades break even
+                AverageProfitLoss = TotalProfitLoss / TotalNumberOfTrades;
 
                 sumForVariance += (trade.ProfitLoss - prevAverageProfitLoss) * (trade.ProfitLoss - AverageProfitLoss);
                 var variance = TotalNumberOfTrades > 1 ? sumForVariance / (TotalNumberOfTrades - 1) : 0;
@@ -394,7 +396,8 @@ namespace QuantConnect.Statistics
                 AverageTradeDuration += TimeSpan.FromSeconds((trade.Duration.TotalSeconds - AverageTradeDuration.TotalSeconds) / TotalNumberOfTrades);
                 allTradeDurationsTicks.Add(trade.Duration.Ticks);
                 AverageMAE += (trade.MAE - AverageMAE) / TotalNumberOfTrades;
-                AverageMFE += (trade.MFE - AverageMFE) / TotalNumberOfTrades;
+                totalMfe += trade.MFE;
+                AverageMFE = totalMfe / TotalNumberOfTrades;
 
                 if (trade.MAE < LargestMAE)
                     LargestMAE = trade.MAE;
