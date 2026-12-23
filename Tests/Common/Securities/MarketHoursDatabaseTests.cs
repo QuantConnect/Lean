@@ -295,6 +295,25 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.IsTrue(exchangeHours.IsDateOpen(day, true), $"{ticker} {date}");
         }
 
+        // On the National Day of Mourning of 2025-01-09 CME Group kept the metals on their normal hours
+        [TestCase("GC")]
+        [TestCase("SI")]
+        [TestCase("HG")]
+        [TestCase("MGC")]
+        [TestCase("SIL")]
+        [TestCase("AUP")]
+        public void ComexMetalsTradeTheirNormalSessionOnTheDayOfMourning(string ticker)
+        {
+            var exchangeHours = GetFutureExchangeHours(ticker, Market.COMEX);
+            var day = new DateTime(2025, 1, 9);
+
+            Assert.IsFalse(exchangeHours.Holidays.Contains(day));
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(12), false), "12:00");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(16).AddMinutes(30), true), "16:30");
+            Assert.IsFalse(exchangeHours.IsOpen(day.AddHours(17).AddMinutes(30), true), "17:30");
+            Assert.IsTrue(exchangeHours.IsOpen(day.AddHours(18).AddMinutes(30), true), "18:30");
+        }
+
         // From 2009 to 2023 the metals closed early on US holidays, at the close of MGC, and reopened at 18:00 New York time
         [TestCase("GC", Market.COMEX, "2023-01-16", 14, 30)]
         [TestCase("GC", Market.COMEX, "2020-05-25", 13, 0)]
