@@ -18,8 +18,12 @@ using NUnit.Framework;
 using QuantConnect.Orders;
 using QuantConnect.Report;
 using QuantConnect.Brokerages;
+using QuantConnect.Configuration;
+using QuantConnect.Data.Auxiliary;
+using QuantConnect.Interfaces;
 using QuantConnect.Lean.Engine.Results;
 using QuantConnect.Packets;
+using QuantConnect.Util;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -406,6 +410,34 @@ namespace QuantConnect.Tests.Report
             Assert.IsNotEmpty(html);
         }
 
+        [Test]
+        public void UsesConfiguredAuxiliaryDataProviders()
+        {
+            Config.Set("map-file-provider", nameof(TestMapFileProvider));
+            Config.Set("factor-file-provider", nameof(TestFactorFileProvider));
+            Composer.Instance.Reset();
+            var mapFileProvider = new TestMapFileProvider();
+            var factorFileProvider = new TestFactorFileProvider();
+            Composer.Instance.AddPart<IMapFileProvider>(mapFileProvider);
+            Composer.Instance.AddPart<IFactorFileProvider>(factorFileProvider);
+            try
+            {
+                var time = new DateTime(2019, 1, 3, 5, 0, 5);
+                var series = new Series<DateTime, double>(new SortedList<DateTime, double> { { time, 100000 } });
+
+                PortfolioLooper.FromOrders(series, new List<Order> { CreateFilledOrder(1, Symbols.SPY, 1, time) }).ToList();
+
+                Assert.IsNotNull(mapFileProvider.DataProvider);
+                Assert.IsNotNull(factorFileProvider.DataProvider);
+                Assert.AreSame(mapFileProvider, factorFileProvider.MapFileProvider);
+            }
+            finally
+            {
+                Config.Reset();
+                Composer.Instance.Reset();
+            }
+        }
+
         private static List<PointInTimePortfolio> ReplayOptionExercise(Symbol contract, decimal quantity, decimal premium, DateTime entryTime,
             decimal exerciseQuantity, decimal exercisePrice, DateTime exerciseTime)
         {
@@ -439,6 +471,25 @@ namespace QuantConnect.Tests.Report
             order.GetType().GetProperty("Price").SetValue(order, 100m);
             order.GetType().GetProperty("Status").SetValue(order, OrderStatus.Filled);
             return order;
+        }
+
+        private class TestMapFileProvider : IMapFileProvider
+        {
+            public IDataProvider DataProvider { get; private set; }
+            public void Initialize(IDataProvider dataProvider) => DataProvider = dataProvider;
+            public MapFileResolver Get(AuxiliaryDataKey auxiliaryDataKey) => MapFileResolver.Empty;
+        }
+
+        private class TestFactorFileProvider : IFactorFileProvider
+        {
+            public IMapFileProvider MapFileProvider { get; private set; }
+            public IDataProvider DataProvider { get; private set; }
+            public void Initialize(IMapFileProvider mapFileProvider, IDataProvider dataProvider)
+            {
+                MapFileProvider = mapFileProvider;
+                DataProvider = dataProvider;
+            }
+            public IFactorProvider Get(Symbol symbol) => symbol.GetEmptyFactorFile();
         }
     }
 }
