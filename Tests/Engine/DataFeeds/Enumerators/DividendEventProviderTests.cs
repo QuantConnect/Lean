@@ -80,6 +80,41 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             Assert.AreEqual(expectedDistribution, dividend.Distribution);
         }
 
+        [TestCase(DataNormalizationMode.TotalReturn, 0.2, false)]
+        [TestCase(DataNormalizationMode.TotalReturn, 0.2, true)]
+        [TestCase(DataNormalizationMode.Raw, 2, false)]
+        [TestCase(DataNormalizationMode.SplitAdjusted, 2, false)]
+        [TestCase(DataNormalizationMode.Adjusted, 2, false)]
+        public void AccumulatesDividendsAcrossSplit(DataNormalizationMode mode, decimal expectedFirstDividend, bool splitOnExDate)
+        {
+            var start = new DateTime(2014, 6, 2);
+            var config = new SubscriptionDataConfig(typeof(TradeBar), Symbols.AAPL, Resolution.Daily, TimeZones.NewYork, TimeZones.NewYork,
+                false, false, false, dataNormalizationMode: mode);
+            var factorFileProvider = new TestFactorFileProvider
+            {
+                FactorFile = new CorporateFactorProvider("AAPL", new[]
+                {
+                    new CorporateFactorRow(start, 0.98m * 0.95m, 0.1m, 100m),
+                    new CorporateFactorRow(start.AddDays(1), 0.95m, splitOnExDate ? 1m : 0.1m, 98m),
+                    new CorporateFactorRow(start.AddDays(2), 0.95m, 1m, 10m),
+                    new CorporateFactorRow(start.AddDays(3), 1m, 1m)
+                })
+            };
+            var provider = new DividendEventProvider();
+            provider.Initialize(config, factorFileProvider, TestGlobals.MapFileProvider, start);
+
+            Dividend[] GetDividends(int day) => provider
+                .GetEvents(new NewTradableDateEventArgs(start.AddDays(day), null, Symbols.AAPL, null))
+                .Cast<Dividend>().ToArray();
+
+            Assert.IsEmpty(GetDividends(0));
+            Assert.AreEqual(2m, GetDividends(1).Single().Distribution);
+            Assert.AreEqual(expectedFirstDividend, config.SumOfDividends);
+            Assert.IsEmpty(GetDividends(2));
+            Assert.AreEqual(0.5m, GetDividends(3).Single().Distribution);
+            Assert.AreEqual(expectedFirstDividend + 0.5m, config.SumOfDividends);
+        }
+
         [Test]
         public void ThrowsWhenEmptyReferencePrice()
         {
