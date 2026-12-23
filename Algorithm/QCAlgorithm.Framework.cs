@@ -80,7 +80,7 @@ namespace QuantConnect.Algorithm
 
         /// <summary>
         /// Called by setup handlers after <see cref="Initialize"/> and allows the algorithm a chance to organize
-        /// the data gather in the <see cref="Initialize"/> method
+        /// the data gathered in the <see cref="Initialize"/> method
         /// </summary>
         [DocumentationAttribute(AlgorithmFramework)]
         public void FrameworkPostInitialize()
@@ -112,9 +112,9 @@ namespace QuantConnect.Algorithm
                 {
                     var universeSymbol = ukvp.Key;
                     // have to remove in the next loop after the universe is marked as disposed, when 'Dispose()' is called it will trigger universe selection
-                    // and deselect all symbols, sending the removed security changes, which are picked up by the AlgorithmManager and tags securities
+                    // and deselect all symbols, sending the removed security changes, which are picked up by the AlgorithmManager, which tags securities
                     // as non tradable as long as they are not active in any universe (uses UniverseManager.ActiveSecurities)
-                    // but they will remain tradable if a position is still being hold since they won't be remove from the UniverseManager
+                    // but they will remain tradable if a position is still being held since they won't be removed from the UniverseManager
                     // but this last part will not happen if we remove the universe from the UniverseManager right away, since it won't be part of 'UniverseManager'.
                     // And we have to remove the universe even if it's present at 'universes' because that one is another New universe that should get added!
                     // 'UniverseManager' will skip duplicate entries getting added.
@@ -166,7 +166,7 @@ namespace QuantConnect.Algorithm
         }
 
         /// <summary>
-        /// They different framework models will process the new provided <see cref="Insight"/>.
+        /// The different framework models will process the newly provided <see cref="Insight"/>.
         /// The <see cref="IPortfolioConstructionModel"/> will create targets,
         /// the <see cref="IRiskManagementModel"/> will adjust the targets
         /// and the <see cref="IExecutionModel"/> will execute the <see cref="IPortfolioTarget"/>

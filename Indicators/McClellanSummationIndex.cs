@@ -19,7 +19,7 @@ namespace QuantConnect.Indicators
 {
     /// <summary>
     /// The McClellan Summation Index (MSI) is a market breadth indicator that is based on the rolling average of difference 
-    /// between the number of advancing and declining issues on a stock exchange. It is generally considered as is 
+    /// between the number of advancing and declining issues on a stock exchange. It is generally considered as 
     /// a long-term version of the <see cref="McClellanOscillator"/>
     /// </summary>
     public class McClellanSummationIndex : TradeBarIndicator, IIndicatorWarmUpPeriodProvider

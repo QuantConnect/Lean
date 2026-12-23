@@ -19,7 +19,7 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Securities.Option
 {
     /// <summary>
-    /// Class implements default underlying constant volatility estimator (<see cref="IQLUnderlyingVolatilityEstimator"/>.), that projects the underlying own volatility 
+    /// Class implements default underlying constant volatility estimator (<see cref="IQLUnderlyingVolatilityEstimator"/>.), that projects the underlying's own volatility 
     /// model into corresponding option pricing model.
     /// </summary>
     public class ConstantQLUnderlyingVolatilityEstimator : IQLUnderlyingVolatilityEstimator

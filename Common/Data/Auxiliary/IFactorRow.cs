@@ -29,7 +29,7 @@ namespace QuantConnect.Data.Auxiliary
         DateTime Date { get; }
 
         /// <summary>
-        /// Writes factor file row into it's file format
+        /// Writes factor file row into its file format
         /// </summary>
         string GetFileFormat(string source = null);
     }

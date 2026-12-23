@@ -47,7 +47,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         /// <summary>
         ///     Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All
-        ///     algorithms must initialized.
+        ///     algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

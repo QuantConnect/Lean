@@ -29,7 +29,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// - third candle: white real body that moves well within the first candle's real body
     /// The meaning of "short" and "long" is specified with SetCandleSettings
     /// The meaning of "moves well within" is specified with penetration and "moves" should mean the real body should
-    /// not be short ("short" is specified with SetCandleSettings) - Greg Morris wants it to be long, someone else want
+    /// not be short ("short" is specified with SetCandleSettings) - Greg Morris wants it to be long, someone else wants
     /// it to be relatively long
     /// The returned value is positive(+1): morning star is always bullish;
     /// The user should consider that a morning star is significant when it appears in a downtrend,

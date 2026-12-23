@@ -82,7 +82,7 @@ class ContingentClaimsAnalysisDefaultPredictionAlpha(QCAlgorithm):
         sorted_by_dollar_volume = sorted([x for x in coarse if x.has_fundamental_data],
             key=lambda x: x.dollar_volume, reverse=True)
 
-        ## Return smallest 750 -- idea is that smaller companies are most likely to go bankrupt than blue-chip companies
+        ## Return smallest 750 -- idea is that smaller companies are more likely to go bankrupt than blue-chip companies
         ## Filter for assets with fundamental data
         return [x.symbol for x in sorted_by_dollar_volume[:750]]
 

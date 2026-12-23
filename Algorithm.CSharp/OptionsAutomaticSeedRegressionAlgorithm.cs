@@ -45,7 +45,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             var equity = AddEquity("GOOG");
 
-            // This security should haven been seeded right away
+            // This security should have been seeded right away
             if (!equity.HasData || equity.Price == 0)
             {
                 throw new RegressionTestException("Equity security was not seeded");
@@ -62,7 +62,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 var anotherEquity = AddEquity("SPY", Resolution.Daily);
 
-                // This security should haven been seeded right away
+                // This security should have been seeded right away
                 if (!anotherEquity.HasData || anotherEquity.Price == 0)
                 {
                     throw new RegressionTestException("Equity security was not seeded");

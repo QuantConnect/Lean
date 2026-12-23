@@ -36,7 +36,7 @@ class IndexOptionCallCalendarSpreadAlgorithm(QCAlgorithm):
         # Liquidate if the shorter term option is about to expire
         if self.expiry < self.time + timedelta(2) and all([slice.contains_key(x.symbol) for x in self.legs]):
             self.liquidate()
-        # Return if there is any opening position
+        # Return if there is any open position
         elif [leg for leg in self.legs if self.portfolio[leg.symbol].invested]:
             return
 

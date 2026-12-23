@@ -122,7 +122,7 @@ namespace QuantConnect.Algorithm.CSharp
                     marginUsed = Portfolio.TotalMarginUsed - marginUsed;
                     var btcUsdtHoldings = _btcUsdt.Holdings;
 
-                    // USDT futures value is based on it's price
+                    // USDT futures value is based on its price
                     var holdingsValueUsdt = _btcUsdt.Price * _btcUsdt.SymbolProperties.ContractMultiplier * 0.01m;
 
                     if (Math.Abs(btcUsdtHoldings.TotalSaleVolume - holdingsValueUsdt) > 1)
@@ -167,7 +167,7 @@ namespace QuantConnect.Algorithm.CSharp
 
                 var btcUsdtHoldings = _btcUsdt.Holdings;
 
-                // USDT futures value is based on it's price
+                // USDT futures value is based on its price
                 var holdingsValueUsdt = _btcUsdt.Price * _btcUsdt.SymbolProperties.ContractMultiplier * 0.02m;
 
                 if (Math.Abs(btcUsdtHoldings.AbsoluteHoldingsCost - holdingsValueUsdt) > 1)
@@ -181,7 +181,7 @@ namespace QuantConnect.Algorithm.CSharp
                 {
                     throw new RegressionTestException($"Unexpected TotalUnrealizedProfit {Portfolio.TotalUnrealizedProfit}");
                 }
-                // we barely did any difference on the previous trade
+                // we barely made any difference on the previous trade
                 if ((5 - Math.Abs(Portfolio.TotalProfit)) < 0)
                 {
                     throw new RegressionTestException($"Unexpected TotalProfit {Portfolio.TotalProfit}");

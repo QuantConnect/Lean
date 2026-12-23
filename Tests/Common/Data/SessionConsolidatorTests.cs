@@ -42,7 +42,7 @@ namespace QuantConnect.Tests.Common.Data
             consolidator.Update(tradeBar3);
 
             var eventTime = new DateTime(2025, 8, 26, 0, 0, 0);
-            // This should fire the scan, because is the end of the day
+            // This should fire the scan, because it is the end of the day
             consolidator.ValidateAndScan(eventTime);
 
             Assert.IsNotNull(consolidator.Consolidated);
@@ -151,7 +151,7 @@ namespace QuantConnect.Tests.Common.Data
             Assert.AreEqual(symbol, consolidator.WorkingData.Symbol);
 
             var eventTime = new DateTime(2025, 8, 26, 0, 0, 0);
-            // This should fire the scan, because is the end of the day
+            // This should fire the scan, because it is the end of the day
             consolidator.ValidateAndScan(eventTime);
             Assert.AreEqual(symbol, consolidator.Consolidated.Symbol);
         }
@@ -273,7 +273,7 @@ namespace QuantConnect.Tests.Common.Data
 
 
             var eventTime = new DateTime(2025, 8, 26, 0, 0, 0);
-            // This should fire the scan, because is the end of the day
+            // This should fire the scan, because it is the end of the day
             consolidator.ValidateAndScan(eventTime);
 
             Assert.IsNotNull(consolidator.Consolidated);

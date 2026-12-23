@@ -155,8 +155,8 @@ namespace QuantConnect.Lean.Engine.RealTime
                 _scheduledEventsSortedByTime = ScheduledEvents
                     // we order by next event time
                     .OrderBy(x => x.Key.NextEventUtcTime)
-                    // then by unique id so that for scheduled events in the same time
-                    // respect their creation order, so its deterministic
+                    // then by unique id so that scheduled events at the same time
+                    // respect their creation order, so it's deterministic
                     .ThenBy(x => x.Value)
                     .Select(x => x.Key).ToList();
             }
@@ -174,7 +174,7 @@ namespace QuantConnect.Lean.Engine.RealTime
             var nextEventUtcTime = scheduledEvent.NextEventUtcTime;
 
             if (scheduledEvents.Count > 1
-                // if our NextEventUtcTime is after the next event we sort our selves
+                // if our NextEventUtcTime is after the next event we sort ourselves
                 && nextEventUtcTime > scheduledEvents[1].NextEventUtcTime)
             {
                 // remove ourselves and re insert at the correct position, the rest of the items are sorted!

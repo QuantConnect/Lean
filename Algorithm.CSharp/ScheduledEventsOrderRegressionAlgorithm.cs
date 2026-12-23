@@ -23,7 +23,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm which reproduces GH issue 4131, we assert order events are executed in order
-    /// event outside market ours
+    /// even outside market hours
     /// </summary>
     public class ScheduledEventsOrderRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
         private DateTime _lastTime = DateTime.MinValue;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

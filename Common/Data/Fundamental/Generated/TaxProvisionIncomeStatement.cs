@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Include any taxes on income, net of any investment tax credits for the current accounting PeriodAsByte.
+    /// Include any taxes on income, net of any investment tax credits for the current accounting period.
     /// </summary>
     public class TaxProvisionIncomeStatement : MultiPeriodField
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_IncomeStatement_TaxProvision_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_IncomeStatement_TaxProvision", period);
 
         /// <summary>
         /// Creates a new empty instance

@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Regression test illustrating how history from custom data sources can be requested. The <see cref="QCAlgorithm.history"/> method used in this
-### example also allows to specify other parameters than just the resolution, such as the data normalization mode, the data mapping mode, etc.
+### example also allows specifying other parameters than just the resolution, such as the data normalization mode, the data mapping mode, etc.
 ### </summary>
 class HistoryWithCustomDataSourceRegressionAlgorithm(QCAlgorithm):
     def initialize(self):
@@ -34,7 +34,7 @@ class HistoryWithCustomDataSourceRegressionAlgorithm(QCAlgorithm):
         if aapl_history.size == 0 or spy_history.size == 0:
             raise AssertionError("At least one of the history results is empty")
 
-        # Check that both results contain the same data, since CustomData fetches APPL data regardless of the symbol
+        # Check that both results contain the same data, since CustomData fetches AAPL data regardless of the symbol
         if not aapl_history.equals(spy_history):
             raise AssertionError("Histories are not equal")
 

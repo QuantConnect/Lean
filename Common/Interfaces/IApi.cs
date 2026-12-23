@@ -154,7 +154,7 @@ namespace QuantConnect.Interfaces
         /// Read a compile packet job result.
         /// </summary>
         /// <param name="projectId">Project id we sent for compile</param>
-        /// <param name="compileId">Compile id return from the creation request</param>
+        /// <param name="compileId">Compile id returned from the creation request</param>
         /// <returns>Compile object result</returns>
         Compile ReadCompile(int projectId, string compileId);
 
@@ -208,7 +208,7 @@ namespace QuantConnect.Interfaces
         /// Get a list of backtest summaries for a specific project id
         /// </summary>
         /// <param name="projectId">Project id to search</param>
-        /// <param name="includeStatistics">True for include statistics in the response, false otherwise</param>
+        /// <param name="includeStatistics">True to include statistics in the response, false otherwise</param>
         /// <returns>BacktestList container for list of backtests</returns>
         BacktestSummaryList ListBacktests(int projectId, bool includeStatistics = true);
 
@@ -507,7 +507,7 @@ namespace QuantConnect.Interfaces
         RestResponse SendNotification(Notification notification, int projectId);
 
         /// <summary>
-        /// Get the algorithm current status, active or cancelled from the user
+        /// Get the algorithm's current status, active or cancelled from the user
         /// </summary>
         /// <param name="algorithmId"></param>
         /// <returns></returns>

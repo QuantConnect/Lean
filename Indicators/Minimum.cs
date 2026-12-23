@@ -61,7 +61,7 @@ namespace QuantConnect.Indicators
         {
             if (Samples == 1 || input.Value <= Current.Value)
             {
-                // our first sample or if we're bigger than our previous indicator value
+                // our first sample or if we're smaller than our previous indicator value
                 // reset the periods since minimum (it's this period) and return the value
                 PeriodsSinceMinimum = 0;
                 return input.Value;
@@ -71,7 +71,7 @@ namespace QuantConnect.Indicators
             {
                 // at this point we need to find a new minimum
                 // the window enumerates from most recent to oldest
-                // so let's scour the window for the max and it's index
+                // so let's scour the window for the min and its index
 
                 // this could be done more efficiently if we were to intelligently keep track of the 'next'
                 // minimum, so when one falls off, we have the other... but then we would also need the 'next, next'

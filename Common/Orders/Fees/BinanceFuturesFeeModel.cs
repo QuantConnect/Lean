@@ -52,7 +52,7 @@ namespace QuantConnect.Orders.Fees
         private decimal _takerBusdFee;
 
         /// <summary>
-        /// Creates Binance Futures fee model setting fees values
+        /// Creates Binance Futures fee model setting fee values
         /// </summary>
         /// <param name="mUsdtFee">Maker fee value for USDT pair contracts</param>
         /// <param name="tUsdtFee">Taker fee value for USDT pair contracts</param>

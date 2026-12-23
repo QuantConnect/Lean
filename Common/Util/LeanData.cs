@@ -53,7 +53,7 @@ namespace QuantConnect.Util
 
         /// <summary>
         /// Converts the specified base data instance into a lean data file csv line.
-        /// This method takes into account the fake that base data instances typically
+        /// This method takes into account the fact that base data instances typically
         /// are time stamped in the exchange time zone, but need to be written to disk
         /// in the data time zone.
         /// </summary>
@@ -531,7 +531,7 @@ namespace QuantConnect.Util
         /// </summary>
         public static string GenerateZipFilePath(string dataDirectory, Symbol symbol, DateTime date, Resolution resolution, TickType tickType)
         {
-            // we could call 'GenerateRelativeZipFilePath' but we don't to avoid an extra string & path combine we are doing to drop right away
+            // we could call 'GenerateRelativeZipFilePath' but we don't to avoid an extra string & path combine we are going to drop right away
             return Path.Combine(dataDirectory, GenerateRelativeZipFileDirectory(symbol, resolution), GenerateZipFileName(symbol, date, resolution, tickType));
         }
 
@@ -569,7 +569,7 @@ namespace QuantConnect.Util
                     return !isHourOrDaily ? Path.Combine(directory, symbol.ID.Symbol.ToLowerInvariant()) : directory;
 
                 case SecurityType.Option:
-                    // options uses the underlying symbol for pathing.
+                    // options use the underlying symbol for pathing.
                     return !isHourOrDaily ? Path.Combine(directory, symbol.Underlying.Value.ToLowerInvariant()) : directory;
 
                 case SecurityType.FutureOption:
@@ -664,7 +664,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Generate's the zip entry name to hold the specified data.
+        /// Generates the zip entry name to hold the specified data.
         /// </summary>
         public static string GenerateZipEntryName(Symbol symbol, DateTime date, Resolution resolution, TickType tickType)
         {
@@ -817,7 +817,7 @@ namespace QuantConnect.Util
                 case SecurityType.Option:
                     if (isHourOrDaily)
                     {
-                        // see TryParsePath: he knows tick type position is 3
+                        // see TryParsePath: it knows tick type position is 3
                         var optionPath = symbol.Underlying.Value.ToLowerInvariant();
                         return $"{optionPath}_{date.Year}_{tickTypeString}_{symbol.ID.OptionStyle.OptionStyleToLower()}.zip";
                     }
@@ -828,7 +828,7 @@ namespace QuantConnect.Util
                 case SecurityType.FutureOption:
                     if (isHourOrDaily)
                     {
-                        // see TryParsePath: he knows tick type position is 3
+                        // see TryParsePath: it knows tick type position is 3
                         var optionTickerBasedPath = symbol.ID.Symbol.ToLowerInvariant();
                         return $"{optionTickerBasedPath}_{date.Year}_{tickTypeString}_{symbol.ID.OptionStyle.OptionStyleToLower()}.zip";
                     }
@@ -1116,7 +1116,7 @@ namespace QuantConnect.Util
                     if (resolution >= Resolution.Hour && symbol.SecurityType.IsOption())
                     {
                         // daily and hourly have the year too, example: aapl_2014_openinterest_american.zip
-                        // see GenerateZipFileName he's creating these paths
+                        // see GenerateZipFileName it's creating these paths
                         tickTypePosition = 2;
                     }
                     tickType = (TickType)Enum.Parse(typeof(TickType), fileName.Split('_')[tickTypePosition], true);
@@ -1432,7 +1432,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Helper method to calculate the start time of a consolidator bar given a period, and anchor start time and the current data time
+        /// Helper method to calculate the start time of a consolidator bar given a period, and an anchor start time and the current data time
         /// </summary>
         public static DateTime GetConsolidatorStartTime(TimeSpan period, TimeSpan startTime, DateTime time)
         {
@@ -1450,7 +1450,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Helper method to return the start time and period of a bar the given point time should be part of
+        /// Helper method to return the start time and period of a bar the given point in time should be part of
         /// </summary>
         /// <param name="exchangeTimeZoneDate">The point in time we want to get the bar information about</param>
         /// <param name="exchange">The associated security exchange</param>
@@ -1462,7 +1462,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Helper method to return the start time and period of a bar the given point time should be part of
+        /// Helper method to return the start time and period of a bar the given point in time should be part of
         /// </summary>
         /// <param name="exchangeTimeZoneDate">The point in time we want to get the bar information about</param>
         /// <param name="exchangeHours">The associated exchange hours</param>
@@ -1589,7 +1589,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Helper method that if appropriate, will set the Time and EndTime of the given data point to it's daily strict times
+        /// Helper method that if appropriate, will set the Time and EndTime of the given data point to its daily strict times
         /// </summary>
         /// <param name="baseData">The target data point</param>
         /// <param name="exchange">The associated exchange hours</param>

@@ -26,13 +26,13 @@ namespace QuantConnect.Securities
         public decimal HoldingsQuantity { get; set; }
 
         /// <summary>
-        /// The currently open orders quantity for the security
+        /// The currently open orders' quantity for the security
         /// </summary>
         public decimal OpenOrdersQuantity { get; set; }
 
         /// <summary>
         /// Gets the projected holdings for the specified security, which is the sum of the current holdings
-        /// plus the sum of the open orders quantity.
+        /// plus the sum of the open orders' quantity.
         /// </summary>
         public decimal ProjectedQuantity => HoldingsQuantity + OpenOrdersQuantity;
 
@@ -40,7 +40,7 @@ namespace QuantConnect.Securities
         /// Initializes a new instance of the <see cref="ProjectedHoldings"/> class.
         /// </summary>
         /// <param name="holdingsQuantity">The current holdings quantity</param>
-        /// <param name="openOrdersQuantity">The currently open orders quantity for the security</param>
+        /// <param name="openOrdersQuantity">The currently open orders' quantity for the security</param>
         public ProjectedHoldings(decimal holdingsQuantity, decimal openOrdersQuantity)
         {
             HoldingsQuantity = holdingsQuantity;

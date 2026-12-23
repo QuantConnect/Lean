@@ -51,7 +51,7 @@ namespace QuantConnect.Util
         /// </summary>
         /// <param name="stream">The data stream</param>
         /// <param name="delimiter">The data delimiter character to use, default is ','</param>
-        /// <param name="pastEndLine">True if end line was past, useful for consumers to know a line ended</param>
+        /// <param name="pastEndLine">True if end line was passed, useful for consumers to know a line ended</param>
         /// <returns>The decimal read from the stream</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static decimal GetDecimal(this StreamReader stream, out bool pastEndLine, char delimiter = DefaultDelimiter)

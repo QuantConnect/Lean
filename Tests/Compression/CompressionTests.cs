@@ -61,7 +61,7 @@ namespace QuantConnect.Tests.Compression
         public void ZipBytes()
         {
             const string fileContents = "this is the contents of a file!";
-            var fileBytes = Encoding.ASCII.GetBytes(fileContents); // using asci because UnzipData uses 1byte=1char
+            var fileBytes = Encoding.ASCII.GetBytes(fileContents); // using ascii because UnzipData uses 1byte=1char
             var zippedBytes = QuantConnect.Compression.ZipBytes(fileBytes, "entry");
             File.WriteAllBytes("entry.zip", zippedBytes);
 

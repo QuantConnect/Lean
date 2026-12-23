@@ -42,9 +42,10 @@ namespace QuantConnect.Tests.Common.Util
             {
                 var original = originalListing[kvp.Key];
                 Assert.AreEqual(original.DataTimeZone, kvp.Value.DataTimeZone);
-                CollectionAssert.AreEqual(original.ExchangeHours.Holidays, kvp.Value.ExchangeHours.Holidays);
-                CollectionAssert.AreEqual(original.ExchangeHours.EarlyCloses, kvp.Value.ExchangeHours.EarlyCloses);
-                CollectionAssert.AreEqual(original.ExchangeHours.LateOpens, kvp.Value.ExchangeHours.LateOpens);
+                // the dates are written sorted, which is not always the order they are in the calendars of the entry
+                CollectionAssert.AreEquivalent(original.ExchangeHours.Holidays, kvp.Value.ExchangeHours.Holidays);
+                CollectionAssert.AreEquivalent(original.ExchangeHours.EarlyCloses, kvp.Value.ExchangeHours.EarlyCloses);
+                CollectionAssert.AreEquivalent(original.ExchangeHours.LateOpens, kvp.Value.ExchangeHours.LateOpens);
 
                 foreach (var value in Enum.GetValues(typeof(DayOfWeek)))
                 {
@@ -71,7 +72,7 @@ namespace QuantConnect.Tests.Common.Util
 
             foreach (var date in commonDateTimes.Keys)
             {
-                // All early open or late close dates in the common entry should have been added to the specific entry.
+                // All early close or late open dates in the common entry should have been added to the specific entry.
                 // e.g. Index-usa-[*] early closes and late opens should have been added to Index-usa-VIX
                 Assert.IsTrue(specificDateTimes.ContainsKey(date));
 
@@ -138,8 +139,8 @@ namespace QuantConnect.Tests.Common.Util
             Assert.AreEqual(expectedMarketHours, exchangeHours.GetMarketHours(date).ToString());
         }
 
-        // no early close or late open of its own on the market-wide holiday
-        [TestCase(SecurityType.Future, Market.COMEX, "GC", "2020-01-20")]
+        // no early close or late open of its own on the market-wide holiday: gold doesn't trade on Good Friday
+        [TestCase(SecurityType.Future, Market.COMEX, "GC", "2020-04-10")]
         // its own holiday is not overridden by the market-wide early close
         [TestCase(SecurityType.Cfd, Market.Oanda, "HK33HKD", "2018-12-31")]
         public void KeepsHolidaysTheEntryDoesNotTradeOn(SecurityType securityType, string market, string ticker, DateTime date)

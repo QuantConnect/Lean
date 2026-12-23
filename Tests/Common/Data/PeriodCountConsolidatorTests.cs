@@ -137,7 +137,7 @@ namespace QuantConnect.Tests.Common.Data
             var random = new Random();
             var time = new DateTime(2015, 04, 13);
 
-            // The bars time is accurate, covering the hour perfectly
+            // The bar's time is accurate, covering the hour perfectly
             // But the emit time is slightly offset (the timeslice that contains the bar)
             // So add a random ms offset to the scan time
             consolidator.Update(new TradeBar { Time = time, Period = Time.OneHour });
@@ -183,7 +183,7 @@ namespace QuantConnect.Tests.Common.Data
             // Update this consolidator with minute tradebars but one less than 60, which would trigger emit
             PushBarsThrough(59, Time.OneMinute, consolidator, ref time);
 
-            // No bars should be emitted, lets assert the current time and count
+            // No bars should be emitted, let's assert the current time and count
             Assert.IsTrue(time == new DateTime(2015, 04, 13, 0, 59, 0));
             Assert.AreEqual(0, consolidatedBarsCount);
 
@@ -204,7 +204,7 @@ namespace QuantConnect.Tests.Common.Data
         {
             // This test is to ensure that no bars get swallowed by the consolidator
             // even if it doesn't get the data on regular intervals.
-            // We will use Consolidators Scan method to emit bars
+            // We will use Consolidator's Scan method to emit bars
             var period = TimeSpan.FromHours(1);
             using var consolidator = new TradeBarConsolidator(period);
             TradeBar latestConsolidated = null;
@@ -218,10 +218,10 @@ namespace QuantConnect.Tests.Common.Data
 
             var time = new DateTime(2015, 04, 13);
 
-            // Push through one bar at 12:00AM to create the consolidators working bar
+            // Push through one bar at 12:00AM to create the consolidator's working bar
             PushBarsThrough(1, Time.OneMinute, consolidator, ref time);
 
-            // There should be no emit, lets assert the current time and count
+            // There should be no emit, let's assert the current time and count
             Assert.IsTrue(time == new DateTime(2015, 04, 13, 0, 1, 0));
             Assert.AreEqual(0, consolidatedBarsCount);
 

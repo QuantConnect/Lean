@@ -30,7 +30,7 @@ namespace QuantConnect
     internal class SymbolCapacity
     {
         /// <summary>
-        /// The period for which a symbol trade influentiates capacity estimate
+        /// The period for which a symbol trade influences capacity estimate
         /// </summary>
         public static TimeSpan CapacityEffectPeriod = TimeSpan.FromDays(30);
 
@@ -189,7 +189,7 @@ namespace QuantConnect
         /// <summary>
         /// Updates the market capacity of the Symbol. Called on each time step of the algorithm
         /// </summary>
-        /// <returns>False if we're currently within the timeout period, True if the Symbol has went past the timeout</returns>
+        /// <returns>False if we're currently within the timeout period, True if the Symbol has gone past the timeout</returns>
         public bool UpdateMarketCapacity()
         {
             var bar = GetBar();
@@ -272,7 +272,7 @@ namespace QuantConnect
             {
                 return null;
             }
-            // internal subscriptions, like mapped continuous future contract won't be sent through the slice
+            // internal subscriptions, like mapped continuous future contracts won't be sent through the slice
             // but will be available in the security cache, if not present will return null
             var result = Security.Cache.GetData<TradeBar>();
             if (result != null

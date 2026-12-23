@@ -53,5 +53,11 @@ namespace QuantConnect.Tests.Common.Util
             Assert.AreEqual(chartPoint.y, result.Low);
             Assert.AreEqual(chartPoint.y, result.Close);
         }
+
+        [Test]
+        public void DeserializeNullReturnsNull()
+        {
+            Assert.IsNull(JsonConvert.DeserializeObject<Candlestick>("null"));
+        }
     }
 }

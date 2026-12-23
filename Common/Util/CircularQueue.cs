@@ -76,7 +76,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Event invocator for the <see cref="CircleCompleted"/> evet
+        /// Event invocator for the <see cref="CircleCompleted"/> event
         /// </summary>
         protected virtual void OnCircleCompleted()
         {

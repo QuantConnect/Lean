@@ -227,7 +227,7 @@ namespace QuantConnect.Lean.Engine.Storage
         }
 
         /// <summary>
-        /// Returns the file paths present in the object store. This is specially useful not to load the object store into memory
+        /// Returns the file paths present in the object store. This is especially useful not to load the object store into memory
         /// </summary>
         public ICollection<string> Keys
         {
@@ -262,6 +262,11 @@ namespace QuantConnect.Lean.Engine.Storage
             if (!Controls.StorageAccess.Read)
             {
                 throw new InvalidOperationException($"LocalObjectStore.ContainsKey(): {NoReadPermissionsError}");
+            }
+
+            if (HasParentComponent(path))
+            {
+                return false;
             }
 
             path = NormalizePath(path);
@@ -450,6 +455,11 @@ namespace QuantConnect.Lean.Engine.Storage
                 throw new InvalidOperationException($"LocalObjectStore.Delete(): {NoDeletePermissionsError}");
             }
 
+            if (HasParentComponent(path))
+            {
+                return false;
+            }
+
             path = NormalizePath(path);
 
             var wasInCache = _storage.TryRemove(path, out var _);
@@ -464,7 +474,7 @@ namespace QuantConnect.Lean.Engine.Storage
                 }
                 catch
                 {
-                    // This try sentence is to prevent a race condition with the Delete within the PersisData() method
+                    // This try statement is to prevent a race condition with the Delete within the PersisData() method
                 }
             }
 
@@ -536,7 +546,7 @@ namespace QuantConnect.Lean.Engine.Storage
         }
 
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
-        /// <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        /// <returns>An <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<KeyValuePair<string, byte[]>> GetEnumerator()
         {
@@ -596,50 +606,49 @@ namespace QuantConnect.Lean.Engine.Storage
         /// <returns>True if persistence was successful, otherwise false</returns>
         protected virtual bool PersistData()
         {
-            try
+            var success = true;
+            foreach (var kvp in _storage)
             {
-                // Write our store data to disk
-                // Skip the key associated with null values. They are not linked to a file yet or not loaded
-                // Also skip fails which are not flagged as dirty
-                foreach (var kvp in _storage)
+                if (kvp.Value.Data == null || !kvp.Value.IsDirty)
                 {
-                    if (kvp.Value.Data != null && kvp.Value.IsDirty)
+                    continue;
+                }
+
+                try
+                {
+                    var filePath = PathForKey(kvp.Key);
+                    // directory might not exist for custom prefix
+                    var parentDirectory = Path.GetDirectoryName(filePath);
+                    if (!FileHandler.DirectoryExists(parentDirectory))
                     {
-                        var filePath = PathForKey(kvp.Key);
-                        // directory might not exist for custom prefix
-                        var parentDirectory = Path.GetDirectoryName(filePath);
-                        if (!FileHandler.DirectoryExists(parentDirectory))
+                        FileHandler.CreateDirectory(parentDirectory);
+                    }
+                    FileHandler.WriteAllBytes(filePath, kvp.Value.Data);
+
+                    // clear the dirty flag
+                    kvp.Value.SetClean();
+
+                    // This kvp could have been deleted by the Delete() method
+                    if (!_storage.Contains(kvp))
+                    {
+                        try
                         {
-                            FileHandler.CreateDirectory(parentDirectory);
+                            FileHandler.Delete(filePath);
                         }
-                        FileHandler.WriteAllBytes(filePath, kvp.Value.Data);
-
-                        // clear the dirty flag
-                        kvp.Value.SetClean();
-
-                        // This kvp could have been deleted by the Delete() method
-                        if (!_storage.Contains(kvp))
+                        catch
                         {
-                            try
-                            {
-                                FileHandler.Delete(filePath);
-                            }
-                            catch
-                            {
-                                // This try sentence is to prevent a race condition with the Delete() method
-                            }
+                            // This try statement is to prevent a race condition with the Delete() method
                         }
                     }
                 }
-
-                return true;
+                catch (Exception err)
+                {
+                    success = false;
+                    Log.Error(err, $"LocalObjectStore.PersistData(): Failed to persist key '{kvp.Key}'.");
+                    OnErrorRaised(err);
+                }
             }
-            catch (Exception err)
-            {
-                Log.Error(err, "LocalObjectStore.PersistData()");
-                OnErrorRaised(err);
-                return false;
-            }
+            return success;
         }
 
         /// <summary>
@@ -665,6 +674,14 @@ namespace QuantConnect.Lean.Engine.Storage
                 return path;
             }
             return path.TrimStart('.').TrimStart('/', '\\').Replace('\\', '/');
+        }
+
+        /// <summary>
+        /// Whether the key has a '..' component, with either separator: such keys aren't supported, wherever they resolve
+        /// </summary>
+        private static bool HasParentComponent(string path)
+        {
+            return path.Split('/', '\\').Contains("..");
         }
 
         private bool TryCreateObjectStoreEntry(string filePath, string path, out ObjectStoreEntry objectStoreEntry)

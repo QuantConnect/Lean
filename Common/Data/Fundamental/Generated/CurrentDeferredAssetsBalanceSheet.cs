@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Payments that will be assigned as expenses with one accounting period, but that are paid in advance and temporarily set up as current assets on the balance sheet.
+    /// Payments that will be assigned as expenses within one accounting period, but that are paid in advance and temporarily set up as current assets on the balance sheet.
     /// </summary>
     public class CurrentDeferredAssetsBalanceSheet : MultiPeriodField
     {
@@ -118,7 +118,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_CurrentDeferredAssets_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_CurrentDeferredAssets", period);
 
         /// <summary>
         /// Creates a new empty instance

@@ -44,7 +44,7 @@ namespace QuantConnect.Algorithm.CSharp
             foreach (var addedSecurity in changes.AddedSecurities.Where(added => !added.Symbol.IsCanonical()))
             {
                 // With no future chain filters specified, it should return no contracts in security changes event.
-                // The canonical continuous future will get mapped and emit symbol changed events, while it's current mapped security is an internal feed
+                // The canonical continuous future will get mapped and emit symbol changed events, while its current mapped security is an internal feed
                 throw new RegressionTestException($"We expect no non canonical security to be added: {addedSecurity.Symbol}");
             }
         }
@@ -62,7 +62,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// <summary>
         /// Data Points count of all timeslices of algorithm
         /// </summary>
-        public long DataPoints => 70736;
+        public long DataPoints => 70827;
 
         /// <summary>
         /// Data Points count of the algorithm history

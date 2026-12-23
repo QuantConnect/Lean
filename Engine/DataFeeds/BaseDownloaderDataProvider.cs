@@ -38,10 +38,10 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <returns>A <see cref="Stream"/> of the data requested</returns>
         protected Stream DownloadOnce(string key, Action<string> download)
         {
-            // If we don't already have this file or its out of date, download it
+            // If we don't already have this file or it's out of date, download it
             if (NeedToDownload(key))
             {
-                // only the first thread will download the rest will wait for him to finish
+                // only the first thread will download the rest will wait for it to finish
                 _singleDownloadSynchronizer.Execute(key, singleExecution: true, () => download(key));
                 // single download finished, let's get the stream!
                 return GetStream(key);

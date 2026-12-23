@@ -61,6 +61,8 @@ namespace QuantConnect.Tests.Common
         [TestCase("{ \"x\": 890370000, \"y\": 1.0}", 1, null)]
         [TestCase("{ \"x\": 890370000, \"y\": null}", null, null)]
         [TestCase("{ \"x\": 890370000, \"y\": null, \"tooltip\": \"a Test\"}", null, "a Test")]
+        [TestCase("{ \"x\": 890370000, \"tooltip\": \"a Test\"}", null, "a Test")]
+        [TestCase("{ \"x\": 890370000 }", null, null)]
         public void Deserialize(string serialized, decimal? expected, string toolTip)
         {
             var deserialized = JsonConvert.DeserializeObject<ScatterChartPoint>(serialized);
@@ -70,6 +72,43 @@ namespace QuantConnect.Tests.Common
             Assert.AreEqual(890370000, deserialized.X);
             Assert.AreEqual(expected, deserialized.Y);
             Assert.AreEqual(toolTip, deserialized.Tooltip);
+        }
+
+        [Test]
+        public void JsonRoundTripWithNullValueHandlingIgnore()
+        {
+            var series = new Series("SeriesName", SeriesType.Scatter);
+            var nullPoint = new ScatterChartPoint(1695992500, null, "fill");
+            var validPoint = new ScatterChartPoint(1695992600, 123.45m, "filled");
+            series.AddPoint(nullPoint);
+            series.AddPoint(validPoint);
+
+            var serialized = JsonConvert.SerializeObject(series, new JsonSerializerSettings
+            {
+                NullValueHandling = NullValueHandling.Ignore
+            });
+            StringAssert.Contains("{\"tooltip\":\"fill\",\"x\":1695992500}", serialized);
+
+            var deserialized = JsonConvert.DeserializeObject<Series>(serialized);
+            Assert.AreEqual(2, deserialized.Values.Count);
+
+            var first = (ScatterChartPoint)deserialized.Values[0];
+            Assert.AreEqual(nullPoint.X, first.X);
+            Assert.AreEqual(nullPoint.Time, first.Time);
+            Assert.IsNull(first.Y);
+            Assert.AreEqual("fill", first.Tooltip);
+
+            var second = (ScatterChartPoint)deserialized.Values[1];
+            Assert.AreEqual(validPoint.X, second.X);
+            Assert.AreEqual(validPoint.Time, second.Time);
+            Assert.AreEqual(123.45m, second.Y);
+            Assert.AreEqual("filled", second.Tooltip);
+        }
+
+        [Test]
+        public void DeserializeNullReturnsNull()
+        {
+            Assert.IsNull(JsonConvert.DeserializeObject<ScatterChartPoint>("null"));
         }
     }
 }

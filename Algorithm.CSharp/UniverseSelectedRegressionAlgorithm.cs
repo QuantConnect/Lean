@@ -61,7 +61,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             if (_universe.Selected.Contains(QuantConnect.Symbol.Create("TSLA", SecurityType.Equity, Market.USA)))
             {
-                throw new RegressionTestException($"TSLA shouldn't of been selected");
+                throw new RegressionTestException($"TSLA shouldn't have been selected");
             }
 
             if (Time.Date < new DateTime(2014, 03, 28))

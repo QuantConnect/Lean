@@ -28,7 +28,7 @@ namespace QuantConnect.ToolBox
         string Market { get; }
 
         /// <summary>
-        /// Get exchange info coma-separated data
+        /// Get exchange info comma-separated data
         /// </summary>
         /// <returns>Enumerable of exchange info for this market</returns>
         IEnumerable<string> Get();

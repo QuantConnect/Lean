@@ -23,17 +23,17 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Vanilla Black Scholes Model
         /// </summary>
-        /// <remarks>Preferred on calculating greeks for European options, and IV for all options</remarks>
+        /// <remarks>Preferred for calculating greeks for European options, and IV for all options</remarks>
         BlackScholes,
         /// <summary>
         /// The Cox-Ross-Rubinstein binomial tree model (CRR model)
         /// </summary>
-        /// <remarks>Preferred on calculating greeks for American options</remarks>
+        /// <remarks>Preferred for calculating greeks for American options</remarks>
         BinomialCoxRossRubinstein,
         /// <summary>
         /// The forward binomial tree model, or Cox-Ross-Rubinstein with drift model
         /// </summary>
-        /// <remarks>Preferred on replicating IB IV for American options</remarks>
+        /// <remarks>Preferred for replicating IB IV for American options</remarks>
         ForwardTree
     }
 }

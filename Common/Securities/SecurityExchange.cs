@@ -122,21 +122,14 @@ namespace QuantConnect.Securities
         /// Sets the regular market hours for the specified days If no days are specified then
         /// all days will be updated.
         /// </summary>
-        /// <param name="marketHoursSegments">Specifies each segment of the market hours, such as premarket/market/postmark</param>
+        /// <param name="marketHoursSegments">Specifies each segment of the market hours, such as premarket/market/postmarket</param>
         /// <param name="days">The days of the week to set these times for</param>
         public void SetMarketHours(IEnumerable<MarketHoursSegment> marketHoursSegments, params DayOfWeek[] days)
         {
             if (days.IsNullOrEmpty()) days = Enum.GetValues(typeof(DayOfWeek)).OfType<DayOfWeek>().ToArray();
 
-            var marketHours = Hours.MarketHours.ToDictionary();
-            marketHoursSegments = marketHoursSegments as IList<MarketHoursSegment> ?? marketHoursSegments.ToList();
-            foreach (var day in days)
-            {
-                marketHours[day] = new LocalMarketHours(day, marketHoursSegments);
-            }
-
-            // create a new exchange hours instance for the new hours
-            Hours = new SecurityExchangeHours(Hours.TimeZone, Hours.Holidays, marketHours, Hours.EarlyCloses, Hours.LateOpens);
+            // create a new exchange hours instance for the new hours, which keeps the rest of what the current one defines
+            Hours = Hours.WithMarketHours(marketHoursSegments, days);
         }
     }
 }

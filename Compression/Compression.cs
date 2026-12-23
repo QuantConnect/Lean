@@ -238,7 +238,7 @@ namespace QuantConnect
         /// </summary>
         /// <param name="zipData">Byte data array of zip compressed information</param>
         /// <param name="encoding">Specifies the encoding used to read the bytes. If not specified, defaults to ASCII</param>
-        /// <returns>Uncompressed dictionary string-sting of files in the zip</returns>
+        /// <returns>Uncompressed dictionary string-string of files in the zip</returns>
         public static Dictionary<string, string> UnzipData(byte[] zipData, Encoding encoding = null)
         {
             using var stream = new MemoryStream(zipData);
@@ -250,7 +250,7 @@ namespace QuantConnect
         /// </summary>
         /// <param name="stream">Stream data of zip compressed information</param>
         /// <param name="encoding">Specifies the encoding used to read the bytes. If not specified, defaults to ASCII</param>
-        /// <returns>Uncompressed dictionary string-sting of files in the zip</returns>
+        /// <returns>Uncompressed dictionary string-string of files in the zip</returns>
         public static async Task<Dictionary<string, string>> UnzipDataAsync(Stream stream, Encoding encoding = null)
         {
             // Initialize:
@@ -671,7 +671,7 @@ namespace QuantConnect
         /// <summary>
         /// Streams the unzipped file as key value pairs of file name to file contents.
         /// NOTE: When the returned enumerable finishes enumerating, the zip stream will be
-        /// closed rendering all key value pair Value properties unaccessible. Ideally this
+        /// closed rendering all key value pair Value properties inaccessible. Ideally this
         /// would be enumerated depth first.
         /// </summary>
         /// <remarks>
@@ -907,7 +907,7 @@ namespace QuantConnect
             }
             catch
             {
-                // lets catch the exception just to log some information about the zip file
+                // let's catch the exception just to log some information about the zip file
                 Log.Error($"Compression.UnzipToFolder(): Failure: outFolder: {outFolder} - zip bytes: {dataStream.Length} - files: {string.Join(",", files)}");
                 throw;
             }
@@ -915,7 +915,7 @@ namespace QuantConnect
         } // End UnZip
 
         /// <summary>
-        /// Extracts all file from a zip archive and copies them to a destination folder.
+        /// Extracts all files from a zip archive and copies them to a destination folder.
         /// </summary>
         /// <param name="source">The source zip file.</param>
         /// <param name="destination">The destination folder to extract the file to.</param>
@@ -949,7 +949,7 @@ namespace QuantConnect
         /// </summary>
         /// <param name="stream">The input tar stream</param>
         /// <param name="isTarGz">True if the input stream is a .tar.gz or .tgz</param>
-        /// <returns>An enumerable containing each tar entry and it's contents</returns>
+        /// <returns>An enumerable containing each tar entry and its contents</returns>
         public static IEnumerable<KeyValuePair<string, byte[]>> UnTar(Stream stream, bool isTarGz)
         {
             using (var tar = new TarInputStream(isTarGz ? (Stream)new GZipInputStream(stream) : stream))

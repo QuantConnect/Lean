@@ -34,7 +34,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <summary>
         /// Initializes a new instance of the <see cref="CollectionSubscriptionDataSourceReader"/> class
         /// </summary>
-        /// <param name="dataCacheProvider">Used to cache data for requested from the IDataProvider</param>
+        /// <param name="dataCacheProvider">Used to cache data requested from the IDataProvider</param>
         /// <param name="config">The subscription's configuration</param>
         /// <param name="date">The date this factory was produced to read data for</param>
         /// <param name="isLiveMode">True if we're in live mode, false for backtesting</param>

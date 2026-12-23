@@ -23,7 +23,7 @@ using Python.Runtime;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// This is generic rolling window.
+    /// This is a generic rolling window.
     /// </summary>
     public class RollingWindow : RollingWindow<object>
     {
@@ -58,7 +58,7 @@ namespace QuantConnect.Indicators
         private int _size;
 
         /// <summary>
-        ///     Initializes a new instance of the RollwingWindow class with the specified window size.
+        ///     Initializes a new instance of the RollingWindow class with the specified window size.
         /// </summary>
         /// <param name="size">The number of items to hold in the window</param>
         public RollingWindow(int size)
@@ -268,7 +268,7 @@ namespace QuantConnect.Indicators
         ///     Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>
-        ///     A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.
+        ///     An <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.
         /// </returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<T> GetEnumerator()

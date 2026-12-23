@@ -36,7 +36,7 @@ class VIXDualThrustAlpha(QCAlgorithm):
         self.set_brokerage_model(BrokerageName.INTERACTIVE_BROKERS_BROKERAGE, AccountType.MARGIN)
 
         # Universe Selection
-        self.universe_settings.resolution = Resolution.MINUTE   # it's minute by default, but lets leave this param here
+        self.universe_settings.resolution = Resolution.MINUTE   # it's minute by default, but let's leave this param here
         symbols = [Symbol.create("SPY", SecurityType.EQUITY, Market.USA)]
         self.set_universe_selection(ManualUniverseSelectionModel(symbols))
 
@@ -77,10 +77,10 @@ class DualThrustAlphaModel(AlphaModel):
             range_period: Amount of last bars to calculate the range
             resolution: The resolution of data sent into the EMA indicators
             bars_to_consolidate: If we want alpha to work on trade bars whose length is different
-                from the standard resolution - 1m 1h etc. - we need to pass this parameters along
+                from the standard resolution - 1m 1h etc. - we need to pass these parameters along
                 with proper data resolution'''
 
-        # coefficient that used to determine upper and lower borders of a breakout channel
+        # coefficient that is used to determine upper and lower borders of a breakout channel
         self.k1 = k1
         self.k2 = k2
 
@@ -109,14 +109,14 @@ class DualThrustAlphaModel(AlphaModel):
 
             # buying condition
             # - (1) price is above upper line
-            # - (2) and we are not long. this is a first time we crossed the line lately
+            # - (2) and we are not long. this is the first time we crossed the line lately
             if price > symbol_data.upper_line and not holding.is_long:
                 insight_close_time_utc = algorithm.utc_time + self.period
                 insights.append(Insight.price(symbol, insight_close_time_utc, InsightDirection.UP))
 
             # selling condition
-            # - (1) price is lower that lower line
-            # - (2) and we are not short. this is a first time we crossed the line lately
+            # - (1) price is lower than lower line
+            # - (2) and we are not short. this is the first time we crossed the line lately
             if price < symbol_data.lower_line and not holding.is_short:
                 insight_close_time_utc = algorithm.utc_time + self.period
                 insights.append(Insight.price(symbol, insight_close_time_utc, InsightDirection.DOWN))

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Liabilities related to an asset classified as held for sale excluding the portion due the next 12 months or operating cycle.
+    /// Liabilities related to an asset classified as held for sale excluding the portion due in the next 12 months or operating cycle.
     /// </summary>
     public class LiabilitiesHeldforSaleNonCurrentBalanceSheet : MultiPeriodField
     {
@@ -88,7 +88,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_LiabilitiesHeldforSaleNonCurrent_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_LiabilitiesHeldforSaleNonCurrent", period);
 
         /// <summary>
         /// Creates a new empty instance

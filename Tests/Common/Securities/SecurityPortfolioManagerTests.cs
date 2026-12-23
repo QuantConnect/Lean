@@ -119,7 +119,7 @@ namespace QuantConnect.Tests.Common.Securities
 
             Assert.AreEqual(fills.Count + 1, equity.Count);
 
-            // we're going to process fills and very our equity after each fill
+            // we're going to process fills and verify our equity after each fill
             var subscriptions = new SubscriptionManager(TimeKeeper);
             subscriptions.SetDataManager(new DataManagerStub(TimeKeeper));
             var securities = new SecurityManager(TimeKeeper);
@@ -192,7 +192,7 @@ namespace QuantConnect.Tests.Common.Securities
 
             Assert.AreEqual(fills.Count + 1, equity.Count);
 
-            // we're going to process fills and very our equity after each fill
+            // we're going to process fills and verify our equity after each fill
             var subscriptions = new SubscriptionManager(TimeKeeper);
             var dataManager = new DataManagerStub(TimeKeeper);
             subscriptions.SetDataManager(dataManager);
@@ -348,7 +348,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(quantity, portfolio.TotalMarginUsed);
             Assert.AreEqual(quantity, portfolio.TotalPortfolioValue);
 
-            // we shouldn't be able to place a trader
+            // we shouldn't be able to place a trade
             var newOrder = new MarketOrder(Symbols.AAPL, 1, time.AddSeconds(1)) { Price = buyPrice };
             var hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, newOrder).IsSufficient;
             Assert.IsFalse(hasSufficientBuyingPower);
@@ -364,7 +364,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(quantity * 2, portfolio.TotalMarginUsed);
             Assert.AreEqual(quantity * 2, portfolio.TotalPortfolioValue);
 
-            // we shouldn't be able to place a trader
+            // we shouldn't be able to place a trade
             var anotherOrder = new MarketOrder(Symbols.AAPL, 1, time.AddSeconds(1)) { Price = highPrice };
             hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, anotherOrder).IsSufficient;
             Assert.IsFalse(hasSufficientBuyingPower);
@@ -492,7 +492,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(quantity / leverage, portfolio.TotalMarginUsed);
             Assert.AreEqual(quantity / leverage, portfolio.TotalPortfolioValue);
 
-            // we shouldn't be able to place a trader
+            // we shouldn't be able to place a trade
             var newOrder = new MarketOrder(Symbols.AAPL, 1, time.AddSeconds(1)) { Price = buyPrice };
             var hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, newOrder).IsSufficient;
             Assert.IsFalse(hasSufficientBuyingPower);
@@ -510,7 +510,7 @@ namespace QuantConnect.Tests.Common.Securities
             // duplication increases our TPV by 'quantity'
             Assert.AreEqual(quantity * 1.5, portfolio.TotalPortfolioValue);
 
-            // we should be able to place a trader
+            // we should be able to place a trade
             var anotherOrder = new MarketOrder(Symbols.AAPL, 1, time.AddSeconds(1)) { Price = highPrice };
             hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, anotherOrder).IsSufficient;
             Assert.IsTrue(hasSufficientBuyingPower);
@@ -1223,7 +1223,7 @@ namespace QuantConnect.Tests.Common.Securities
             security.SetMarketPrice(new TradeBar(time, Symbols.AAPL, highPrice, highPrice, highPrice, highPrice, 1));
             portfolio.InvalidateTotalPortfolioValue();
 
-            // we still shouldn be able to place cover to zero
+            // we still should be able to place cover to zero
             newOrder = new MarketOrder(Symbols.AAPL, quantity, time.AddSeconds(1)) { Price = highPrice };
             hasSufficientBuyingPower = security.BuyingPowerModel.HasSufficientBuyingPowerForOrder(portfolio, security, newOrder).IsSufficient;
             Assert.IsTrue(hasSufficientBuyingPower);
@@ -2748,7 +2748,7 @@ namespace QuantConnect.Tests.Common.Securities
             algorithm.SetCash(Currencies.EUR, 1000, 1.08m);
             algorithm.SetCash("AUD", 1000, 0.7m);
 
-            // expected only 2 additions, USD is the account currency so it its supposed to already be there
+            // expected only 2 additions, USD is the account currency so it is supposed to already be there
             Assert.AreEqual(2, additions);
             Assert.AreEqual(3, algorithm.Portfolio.UnsettledCashBook.Count);
 

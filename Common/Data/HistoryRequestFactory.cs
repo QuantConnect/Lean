@@ -126,7 +126,7 @@ namespace QuantConnect.Data
         /// <param name="dataType">The data type to request</param>
         /// <param name="extendedMarketHours">
         /// True to include extended market hours data, false otherwise.
-        /// If not passed, the config will be used to determined whether to include extended market hours.
+        /// If not passed, the config will be used to determine whether to include extended market hours.
         /// </param>
         /// <returns>The start time that would provide the specified number of bars ending at the algorithm's current time</returns>
         public DateTime GetStartTimeAlgoTz(
@@ -153,7 +153,7 @@ namespace QuantConnect.Data
         /// <param name="dataType">The data type to request</param>
         /// <param name="extendedMarketHours">
         /// True to include extended market hours data, false otherwise.
-        /// If not passed, the config will be used to determined whether to include extended market hours.
+        /// If not passed, the config will be used to determine whether to include extended market hours.
         /// </param>
         /// <returns>The start time that would provide the specified number of bars ending at the algorithm's current time</returns>
         public DateTime GetStartTimeAlgoTz(
@@ -167,7 +167,7 @@ namespace QuantConnect.Data
             bool? extendedMarketHours = null)
         {
             var isExtendedMarketHours = false;
-            // hour and daily resolution does no have extended market hours data. Same for chain universes
+            // hour and daily resolutions do not have extended market hours data. Same for chain universes
             if (resolution < Resolution.Hour && LeanData.SupportsExtendedMarketHours(dataType))
             {
                 if (extendedMarketHours.HasValue)

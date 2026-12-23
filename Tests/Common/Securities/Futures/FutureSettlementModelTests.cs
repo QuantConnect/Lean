@@ -298,7 +298,7 @@ namespace QuantConnect.Tests.Common.Securities.Futures
             Assert.AreEqual(0, _futureHoldings.UnsettledProfit);
             Assert.AreEqual(startTpv + expectedQuoteCash * 1.20m, _portfolio.TotalPortfolioValue);
 
-            // close half of the position at a different conversion rate: the EUR cash holds the closed half trade profit plus the open half settled profit
+            // close half of the position at a different conversion rate: the EUR cash holds the closed half's trade profit plus the open half's settled profit
             quoteCash.ConversionRate = 1.15m;
             _future.PortfolioModel.ProcessFill(_portfolio, _future, new OrderEvent(1, _future.Symbol, _timeKeeper.LocalTime, OrderStatus.Filled, Extensions.GetOrderDirection(-quantity / 2), 1360, -quantity / 2, OrderFee.Zero));
             _portfolio.InvalidateTotalPortfolioValue();

@@ -301,7 +301,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             Assert.AreEqual(0, fill.FillPrice);
             Assert.AreEqual(OrderStatus.None, fill.Status);
 
-            // |---> Lastly, ensure that quote data used to fill
+            // |---> Lastly, ensure that quote data are used to fill
             security.SetMarketPrice(new QuoteBar(Noon, Symbols.SPY,
                     new Bar(105m, 105m, 105m, 105m), 100, // Bid bar
                     new Bar(105m, 105m, 105m, 105m), 100) // Ask bar
@@ -376,7 +376,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             Assert.AreEqual(0, fill.FillPrice);
             Assert.AreEqual(OrderStatus.None, fill.Status);
 
-            // |---> Lastly, ensure that quote data used to fill
+            // |---> Lastly, ensure that quote data are used to fill
             security.SetMarketPrice(new QuoteBar(Noon, Symbols.SPY,
                     new Bar(100m, 100m, 100m, 100m), 100, // Bid bar
                     new Bar(100m, 100m, 100m, 100m), 100) // Ask bar
@@ -542,7 +542,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
 
             Assert.AreEqual(0, fill.FillQuantity);
 
-            // It will not fill in the next morning because needs to wait for day to close
+            // It will not fill the next morning because it needs to wait for day to close
             const decimal expected = 1m;
             time = equity.Exchange.Hours.GetNextMarketOpen(time, false);
             TimeKeeper.SetUtcDateTime(time.ConvertToUtc(TimeZones.NewYork));
@@ -637,7 +637,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             fill = model.MarketOnOpenFill(equity, order);
             Assert.AreEqual(0, fill.FillQuantity);
 
-            // The trade is received after the market is open, but it is not have a official open flag
+            // The trade is received after the market is open, but it does not have an official open flag
             equity.Update(new List<Tick>
             {
                 new Tick(time, Symbols.SPY, "", "P", 100, expected),
@@ -649,7 +649,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             Assert.AreEqual("No trade with the OfficialOpen or OpeningPrints flag within the 1-minute timeout.", fill.Message);
 
             // One quote and some trades with different conditions are received after the market is open,
-            // but there is trade prior to that with different price
+            // but there is a trade prior to that with different price
             equity.Update(new List<Tick>
             {
                 new Tick(time.AddMinutes(-1), Symbols.SPY,  "80000001", "P", 100, 0.9m),   // Not Open
@@ -776,7 +776,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
 
             fill = model.MarketOnOpenFill(equity, order);
 
-            // Special case when the order exactly when the market opens.
+            // Special case when the order is placed exactly when the market opens.
             // Should only fill on the next day
             if (nextDay)
             {
@@ -1017,7 +1017,7 @@ namespace QuantConnect.Tests.Common.Orders.Fills
                 new Tick(time, Symbols.SPY,  "80000001", "P", 100, expected),
             }, typeof(Tick));
 
-            // If the subscriptions doesn't include extended hours, fills with the last tick
+            // If the subscription doesn't include extended hours, fills with the last tick
             if (!extendedHours)
             {
                 fill = model.MarketOnCloseFill(equity, order);

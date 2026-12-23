@@ -26,23 +26,23 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm testing portfolio construction model control over rebalancing,
-    /// specifying a date rules, see GH 4075.
+    /// specifying date rules, see GH 4075.
     /// </summary>
     public class PortfolioRebalanceOnDateRulesRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
             UniverseSettings.Resolution = Resolution.Daily;
 
-            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+            // Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
             // Commented so regression algorithm is more sensitive
             //Settings.MinimumOrderMarginPortfolioPercentage = 0.005m;
 
             // let's use 0 minimum order margin percentage so we can assert trades are only submitted immediately after rebalance on Wednesday
-            // if not, due to TPV variations happening every day we might no cross the minimum on wednesday but yes another day of the week
+            // if not, due to TPV variations happening every day we might not cross the minimum on wednesday but yes another day of the week
             Settings.MinimumOrderMarginPortfolioPercentage = 0m;
 
             SetStartDate(2015, 1, 1);

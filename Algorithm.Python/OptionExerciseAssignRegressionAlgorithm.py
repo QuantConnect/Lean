@@ -47,7 +47,7 @@ class OptionExerciseAssignRegressionAlgorithm(QCAlgorithm):
                                x.strike < chain.underlying.price and
                                x.right == OptionRight.CALL, chain)
             
-            # sorted the contracts by their strikes, find the second strike under market price 
+            # sort the contracts by their strikes, find the second strike under market price 
             sorted_contracts = sorted(contracts, key = lambda x: x.strike, reverse = True)[:2]
 
             if sorted_contracts:

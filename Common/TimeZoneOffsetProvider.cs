@@ -23,7 +23,7 @@ using NodaTime.TimeZones;
 namespace QuantConnect
 {
     /// <summary>
-    /// Represents the discontinuties in a single time zone and provides offsets to UTC.
+    /// Represents the discontinuities in a single time zone and provides offsets to UTC.
     /// This type assumes that times will be asked in a forward marching manner.
     /// This type is not thread safe.
     /// </summary>
@@ -37,7 +37,7 @@ namespace QuantConnect
         private readonly Queue<long> _discontinuities;
 
         /// <summary>
-        /// Gets the time zone this instances provides offsets for
+        /// Gets the time zone this instance provides offsets for
         /// </summary>
         public DateTimeZone TimeZone
         {

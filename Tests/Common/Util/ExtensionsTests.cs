@@ -864,11 +864,11 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
 
         [Test]
         // We assert the behavior of noda time convert to utc around daylight saving start and end
-        // Even though start and end un exchange TZ are 1.01:00:00 long (1 day & 1 hour) in utc it's always 1 day
+        // Even though start and end in exchange TZ are 1.01:00:00 long (1 day & 1 hour) in utc it's always 1 day
         public void ConvertToUtcAndDayLightSavings()
         {
             {
-                // day light savings starts
+                // daylight savings starts
                 var start = new DateTime(2011, 3, 12, 19, 0, 0);
                 var end = new DateTime(2011, 3, 13, 20, 0, 0);
 
@@ -877,7 +877,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
                 Assert.AreEqual(Time.OneDay, utcEnd - utcStart);
             }
             {
-                // day light savings ends
+                // daylight savings ends
                 var start = new DateTime(2011, 11, 5, 20, 0, 0);
                 var end = new DateTime(2011, 11, 6, 19, 0, 0);
 
@@ -1347,7 +1347,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         {
             const string expected = "python3.6";
 
-            // Different characters cases
+            // Different character cases
             var input = "[ python3.6 ]";
             var actual = input.GetStringBetweenChars('[', ']');
             Assert.AreEqual(expected, actual);
@@ -1404,7 +1404,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         [Test]
         public void PyObjectTryConvertATR()
         {
-            // Wrap a AverageTrueRange around a PyObject and convert it back
+            // Wrap an AverageTrueRange around a PyObject and convert it back
             var value = ConvertToPyObject(new AverageTrueRange(14, MovingAverageType.Simple));
 
             IndicatorBase<IBaseDataBar> indicatorBaseDataBar;
@@ -1417,7 +1417,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         [Test]
         public void PyObjectTryConvertAD()
         {
-            // Wrap a AccumulationDistribution around a PyObject and convert it back
+            // Wrap an AccumulationDistribution around a PyObject and convert it back
             var value = ConvertToPyObject(new AccumulationDistribution("AD"));
 
             IndicatorBase<TradeBar> indicatorBaseTradeBar;
@@ -1430,7 +1430,7 @@ def check(symbol: Symbol, order: Order, config: SubscriptionDataConfig):
         [Test]
         public void PyObjectTryConvertCustomCSharpData()
         {
-            // Wrap a custom C# data around a PyObject and convert it back
+            // Wrap custom C# data around a PyObject and convert it back
             var value = ConvertToPyObject(new CustomData());
 
             BaseData baseData;
@@ -1481,7 +1481,7 @@ class Test(PythonData):
         [Test]
         public void PyObjectTryConvertFailCSharp()
         {
-            // Try to convert a AccumulationDistribution as a QuoteBar
+            // Try to convert an AccumulationDistribution as a QuoteBar
             var value = ConvertToPyObject(new AccumulationDistribution("AD"));
 
             QuoteBar quoteBar;
@@ -1495,7 +1495,7 @@ class Test(PythonData):
         {
             using (Py.GIL())
             {
-                // Try to convert a python object as a IndicatorBase<TradeBar>
+                // Try to convert a python object as an IndicatorBase<TradeBar>
                 using var locals = new PyDict();
                 PythonEngine.Exec("class A:\n    pass", null, locals);
                 var value = locals.GetItem("A").Invoke();
@@ -1726,6 +1726,19 @@ actualDictionary.update({'IBM': dt(2019,10,5)})
                     var actual = actualDictionary[kvp.Key];
                     Assert.AreEqual(kvp.Value, actual);
                 }
+            }
+        }
+
+        [Test]
+        public void ManagedDictionaryPyObjectConvertToDictionary_Success()
+        {
+            var expected = new Dictionary<string, DateTime> { { "SPY", new DateTime(2019, 10, 3) } };
+            using (Py.GIL())
+            {
+                using var pyObject = expected.ToPython();
+
+                Assert.AreSame(expected, pyObject.ConvertToDictionary<string, DateTime>());
+                Assert.Throws<ArgumentException>(() => pyObject.ConvertToDictionary<string, int>());
             }
         }
 

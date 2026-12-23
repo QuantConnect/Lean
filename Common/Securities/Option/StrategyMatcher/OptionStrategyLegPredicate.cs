@@ -24,7 +24,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 {
     /// <summary>
     /// Defines a condition under which a particular <see cref="OptionPosition"/> can be combined with
-    /// a preceding list of leg (also of type <see cref="OptionPosition"/>) to achieve a particular
+    /// a preceding list of legs (also of type <see cref="OptionPosition"/>) to achieve a particular
     /// option strategy.
     /// </summary>
     public class OptionStrategyLegPredicate
@@ -74,7 +74,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
             {
                 // attempt to access option SecurityIdentifier values, such as strike, on the underlying
                 // this simply means we don't match and can safely ignore this exception. now, this does
-                // somewhat indicate a potential design flaw, but I content that this is better than having
+                // somewhat indicate a potential design flaw, but I contend that this is better than having
                 // to manage the underlying position separately throughout the entire matching process.
                 return false;
             }
@@ -161,7 +161,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
             catch
             {
                 // we can still handle arbitrary predicates, they just require a full search of the positions
-                // as we're unable to leverage any of the pre-build indexes via Slice methods.
+                // as we're unable to leverage any of the pre-built indexes via Slice methods.
                 return new OptionStrategyLegPredicate(null, null, expression.Compile(), expression);
             }
         }

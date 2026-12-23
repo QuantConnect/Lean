@@ -365,8 +365,8 @@ namespace QuantConnect.Tests.Common
             var sampler = new SeriesSampler(TimeSpan.FromDays(1));
             var sampled = sampler.Sample(series, _reference, _reference.AddDays(1));
 
-            // sampler will only produce one value at the time
-            // it was also respect the latest value
+            // sampler will only produce one value at a time
+            // it will also respect the latest value
 
             Assert.AreEqual(2, sampled.Values.Count);
             foreach (var pair in series.Values.Skip(1).Cast<ChartPoint>().Zip(sampled.Values.Cast<ChartPoint>(), Tuple.Create))
@@ -904,7 +904,7 @@ namespace QuantConnect.Tests.Common
         public void SamplesCandlestickSeriesWithHigherUnevenSamplingResolutionAndStopAfterLastPoint()
         {
             // Original series is sampled at 1 day intervals
-            // Sampled series is sampled at 10 hours intervals
+            // Sampled series is sampled at 10 hour intervals
             //      Original series: |-------------------|-------------------|
             //      Sampled series:  |--------|--------|--------|--------|--------
 
@@ -958,7 +958,7 @@ namespace QuantConnect.Tests.Common
         public void SamplesCandlestickSeriesWithHigherUnevenSamplingResolutionAndStopBeforeLastPoint()
         {
             // Original series is sampled at 1 day intervals
-            // Sampled series is sampled at 10 hours intervals
+            // Sampled series is sampled at 10 hour intervals
             //      Original series: |-------------------|-------------------|
             //      Sampled series:  |--------|--------|--------|--------|
 

@@ -98,7 +98,7 @@ namespace QuantConnect
         public static readonly DateTimeZone Moscow = DateTimeZoneProviders.Tzdb["Europe/Moscow"];
 
         /// <summary>
-        /// Gets the time zone for Madrid, Span. This is a daylight savings time zone.
+        /// Gets the time zone for Madrid, Spain. This is a daylight savings time zone.
         /// </summary>
         public static readonly DateTimeZone Madrid = DateTimeZoneProviders.Tzdb["Europe/Madrid"];
 

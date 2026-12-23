@@ -36,7 +36,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         private readonly List<IDataProvider> _dataProviders;
 
         /// <summary>
-        /// Creates a new instance and initialize data providers used
+        /// Creates a new instance and initializes data providers used
         /// </summary>
         public CompositeDataProvider()
         {

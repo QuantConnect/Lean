@@ -15,7 +15,7 @@ Below we cover how to get setup with our two options listed above.
 
 ## Research with Lean CLI (Recommended)
 
-Our research docker image has been integrated with Lean CLI to streamline the process and allow user to use their cloud and local projects in the research environment. Please refer to Lean CLI documentation [here](https://www.quantconnect.com/docs/v2/lean-cli/getting-started/lean-cli) on how to get started.
+Our research docker image has been integrated with Lean CLI to streamline the process and allow users to use their cloud and local projects in the research environment. Please refer to Lean CLI documentation [here](https://www.quantconnect.com/docs/v2/lean-cli/getting-started/lean-cli) on how to get started.
 
 Lean CLI research specific documentation is found [here](https://www.quantconnect.com/docs/v2/lean-cli/tutorials/research).
 
@@ -64,14 +64,14 @@ Note: All Lean namespaces you want to use in your notebook need to be directly a
 <br>
 
 ## Python Notebook
-With Python we have a setup script that will automatically load QuantBooks libraries into the Python kernel so there is no need to import them. In our docker image the script should run automatically, but locally you will need to call `%run "start.py"` in the first cell.
+With Python we have a setup script that will automatically load QuantBook's libraries into the Python kernel so there is no need to import them. In our docker image the script should run automatically, but locally you will need to call `%run "start.py"` in the first cell.
 
-You notebook is ready to use; take a look at our reference notebook `KitchenSinkQuantBookTemplate.ipynb` for an example of how to use our `QuantBook` interface!
+Your notebook is ready to use; take a look at our reference notebook `KitchenSinkQuantBookTemplate.ipynb` for an example of how to use our `QuantBook` interface!
 
 <br>
 
 ## Using the Web Api from Notebook
-Both of our setup scripts for Python & C# include a instantiated `Api` object under the variable name `api`. Before you can use this api object to interact with the cloud you must edit your config in the **root** of your Notebook directory. Once this has been done once, it does not need to be done again.
+Both of our setup scripts for Python & C# include an instantiated `Api` object under the variable name `api`. Before you can use this api object to interact with the cloud you must edit your config in the **root** of your Notebook directory. Once this has been done once, it does not need to be done again.
 
 In `config.json` add the following entries with your respective values
 ```
@@ -93,7 +93,7 @@ When you are done with the research environment be sure to stop the container wi
 ## Build a new image
 For most users this will not be necessary, simply use `docker pull quantconnect/research` to get the latest image.
 
-`docker build -t quantconnect/research - < DockerfileJupyter` will build a new docker image using the latest version of lean. To build from particular tag of lean a build arg can be provided, for example `--build-arg LEAN_TAG=8631`.
+`docker build -t quantconnect/research - < DockerfileJupyter` will build a new docker image using the latest version of lean. To build from a particular tag of lean a build arg can be provided, for example `--build-arg LEAN_TAG=8631`.
 
 <br>
 

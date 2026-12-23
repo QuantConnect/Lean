@@ -47,6 +47,8 @@ namespace QuantConnect.Tests.API
             "/example_data_2.zip"
         };
 
+        protected override bool RequiresTestProject => false;
+
         [OneTimeSetUp]
         public void SetUpObjectStoreFiles()
         {

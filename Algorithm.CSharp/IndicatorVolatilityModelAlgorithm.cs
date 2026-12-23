@@ -71,7 +71,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 _splitsAndDividendsCount++;
 
-                // On a split or dividend event, we need to reset and warm the indicator up as Lean does to BaseVolatilityModel's
+                // On a split or dividend event, we need to reset and warm the indicator up as Lean does to BaseVolatilityModels
                 // to avoid big jumps in volatility due to price discontinuities
                 _indicator.Reset();
                 var equity = Securities[_aapl];
@@ -90,7 +90,7 @@ namespace QuantConnect.Algorithm.CSharp
             _volatilityChecked = true;
 
             // This is expected only in this case, 0.05 is not a magical number of any kind.
-            // Just making sure we don't get big jumps on volatility
+            // Just making sure we don't get big jumps in volatility
             var volatility = Securities[_aapl].VolatilityModel.Volatility;
             if (volatility <= 0 || volatility > 0.05m)
             {

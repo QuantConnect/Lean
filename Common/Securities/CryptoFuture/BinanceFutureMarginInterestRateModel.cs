@@ -71,7 +71,7 @@ namespace QuantConnect.Securities.CryptoFuture
                 // - we pay when 'funding' positive:
                 //      long position & positive rate
                 //      short position & negative rate
-                // - we ear when 'funding' negative:
+                // - we earn when 'funding' negative:
                 //      long position & negative rate
                 //      short position & positive rate
                 positionValue.Cash.AddAmount(funding);

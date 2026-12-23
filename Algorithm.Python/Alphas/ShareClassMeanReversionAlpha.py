@@ -100,7 +100,7 @@ class ShareClassMeanReversionAlphaModel(AlphaModel):
         ## Update indicator and Rolling Window for each data slice passed into Update() method
         self.update_indicators(data)
 
-        ## Check to see if the portfolio is invested. If no, then perform value comparisons and emit insights accordingly
+        ## Check to see if the portfolio is invested. If not, then perform value comparisons and emit insights accordingly
         if not self.invested:
             if self.position_value >= self.sma.current.value:
                 insights.append(Insight(self.long_symbol, self.prediction_interval, InsightType.PRICE, InsightDirection.DOWN, self.insight_magnitude, None))

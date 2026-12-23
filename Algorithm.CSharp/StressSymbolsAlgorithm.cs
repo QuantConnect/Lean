@@ -34,7 +34,7 @@ namespace QuantConnect.Algorithm.CSharp
         public const int DailySymbolsToRun = 1000;
 
         /// <summary>
-        /// Add Hundreds of Stock and Forex Symbol
+        /// Add Hundreds of Stock and Forex Symbols
         /// </summary>
         public override void Initialize()
         {

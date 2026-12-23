@@ -92,7 +92,7 @@ namespace QuantConnect
         public decimal? Y => y;
 
         /// <summary>
-        /// Default constructor. Using in SeriesSampler.
+        /// Default constructor. Used in SeriesSampler.
         /// </summary>
         public ChartPoint() { }
 
@@ -111,7 +111,7 @@ namespace QuantConnect
         /// <summary>
         /// Constructor that takes both x, y value pairs
         /// </summary>
-        /// <param name="time">This point time</param>
+        /// <param name="time">This point's time</param>
         /// <param name="value">Y value</param>
         public ChartPoint(DateTime time, decimal? value)
             : this()

@@ -117,12 +117,12 @@ namespace QuantConnect.Python
                     using var locals = new PyDict();
                     locals.SetItem("sys", sys);
 
-                    // Filter out any already paths that already exist on our current PythonPath
+                    // Filter out any paths that already exist on our current PythonPath
                     using var pythonCurrentPath = PythonEngine.Eval("sys.path", locals: locals);
                     var currentPath = pythonCurrentPath.As<List<string>>();
                     _pendingPathAdditions = _pendingPathAdditions.Where(x => !currentPath.Contains(x.Replace('\\', '/'))).ToList();
 
-                    // Algorithm location most always be before any other path added through this method
+                    // Algorithm location must always be before any other path added through this method
                     var insertionIndex = 0;
                     if (!_algorithmLocation.IsNullOrEmpty())
                     {
@@ -184,7 +184,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// "Activate" a virtual Python environment by prepending its library storage to Pythons
+        /// "Activate" a virtual Python environment by prepending its library storage to Python's
         /// path. This allows the libraries in this venv to be selected prior to our base install.
         /// Requires PYTHONNET_PYDLL to be set to base install.
         /// </summary>
@@ -275,6 +275,13 @@ namespace QuantConnect.Python
                 // fix the prefixes to point to our venv
                 sys.prefix = PathToVirtualEnv;
                 sys.exec_prefix = PathToVirtualEnv;
+
+                // libraries like joblib and multiprocessing start their worker processes with this interpreter, so they run in our venv too
+                var interpreter = Path.GetFullPath(Path.Combine(PathToVirtualEnv, OS.IsWindows ? "Scripts/python.exe" : "bin/python"));
+                if (File.Exists(interpreter))
+                {
+                    sys.executable = interpreter;
+                }
 
                 using dynamic site = Py.Import("site");
                 // This has to be overwritten because site module may already have been loaded by the interpreter (but not run yet)

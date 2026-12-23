@@ -244,7 +244,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
         /// abide by all the previous legs. This parameter defines how many potential matches to evaluate at
         /// each leg. For the first leg, we'll evaluate counts[0] matches. For the second leg we'll evaluate
         /// counts[1] matches and so on. By decreasing this parameter we can evaluate more total, complete
-        /// solutions for the entire portfolio rather than evaluation every single permutation of matches for
+        /// solutions for the entire portfolio rather than evaluating every single permutation of matches for
         /// a particular strategy definition, which grows in absurd exponential fashion as the portfolio grows.
         /// </summary>
         public OptionStrategyMatcherOptions WithMaximumCountPerLeg(IReadOnlyList<int> counts)
@@ -297,7 +297,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
         /// <summary>
         /// Specifies the order in which positions are evaluated. Positions evaluated sooner are more likely to
         /// find matches than ones evaluated later. A good implementation for this is its stand-alone margin required,
-        /// which would encourage the algorithm to match higher margin positions before matching lower margin positiosn.
+        /// which would encourage the algorithm to match higher margin positions before matching lower margin positions.
         /// </summary>
         public OptionStrategyMatcherOptions WithPositionEnumerator(IOptionPositionCollectionEnumerator enumerator)
         {

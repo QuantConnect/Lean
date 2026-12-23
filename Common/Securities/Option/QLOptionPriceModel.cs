@@ -62,7 +62,7 @@ namespace QuantConnect.Securities.Option
         /// <summary>
         /// Method constructs QuantLib option price model with necessary estimators of underlying volatility, risk free rate, and underlying dividend yield
         /// </summary>
-        /// <param name="pricingEngineFunc">Function modeled stochastic process, and returns new pricing engine to run calculations for that option</param>
+        /// <param name="pricingEngineFunc">Function takes modeled stochastic process, and returns new pricing engine to run calculations for that option</param>
         /// <param name="underlyingVolEstimator">The underlying volatility estimator</param>
         /// <param name="riskFreeRateEstimator">The risk free rate estimator</param>
         /// <param name="dividendYieldEstimator">The underlying dividend yield estimator</param>
@@ -129,7 +129,7 @@ namespace QuantConnect.Securities.Option
                 var securityExchangeHours = security.Exchange.Hours;
                 var maturityDate = AddDays(contract.Expiry.Date, Option.DefaultSettlementDays, securityExchangeHours);
 
-                // Get time until maturity (in year)
+                // Get time until maturity (in years)
                 var maturity = dayCounter.yearFraction(contract.Time.Date, maturityDate);
                 if (maturity < 0)
                 {
@@ -288,7 +288,7 @@ namespace QuantConnect.Securities.Option
                 }
 
                 // producing output with lazy calculations of greeks
-                return new OptionPriceModelResult(npv,  // EvaluateOption ensure it is not NaN or Infinity
+                return new OptionPriceModelResult(npv,  // EvaluateOption ensures it is not NaN or Infinity
                             () => impliedVol.IsNaNOrInfinity() ? 0m : impliedVol.SafeDecimalCast(),
                             () => new ModeledGreeks(() => tryGetGreekOrReevaluate(() => option.delta(), (black) => black.delta(spot)),
                                             () => tryGetGreekOrReevaluate(() => option.gamma(), (black) => black.gamma(spot)),

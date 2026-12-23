@@ -38,7 +38,7 @@ namespace QuantConnect.Tests.Indicators
         }
 
         /// <summary>
-        /// The final value of this indicator after being warmed up with VolumeRenkoBar's, is zero
+        /// The final value of this indicator after being warmed up with VolumeRenkoBars, is zero
         /// since sometimes it receives two consecutive bars with the same open and close values.
         /// Therefore we skip this test.
         /// </summary>

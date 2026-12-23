@@ -41,7 +41,7 @@ namespace QuantConnect.Commands
 
         /// <summary>
         /// Gets or sets the new stop price, specify null to not update the stop price.
-        /// This will onky be used if the order has a stop price (StopLimit/StopMarket orders)
+        /// This will only be used if the order has a stop price (StopLimit/StopMarket orders)
         /// </summary>
         public decimal? StopPrice { get; set; }
 

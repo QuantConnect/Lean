@@ -15,20 +15,20 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Regression algorithm testing portfolio construction model control over rebalancing,
-### specifying a date rules, see GH 4075.
+### specifying date rules, see GH 4075.
 ### </summary>
 class PortfolioRebalanceOnDateRulesRegressionAlgorithm(QCAlgorithm):
     def initialize(self):
-        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.universe_settings.resolution = Resolution.DAILY
 
-        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
         # Commented so regression algorithm is more sensitive
         #self.settings.minimum_order_margin_portfolio_percentage = 0.005
 
         # let's use 0 minimum order margin percentage so we can assert trades are only submitted immediately after rebalance on Wednesday
-        # if not, due to TPV variations happening every day we might no cross the minimum on wednesday but yes another day of the week
+        # if not, due to TPV variations happening every day we might not cross the minimum on wednesday but yes another day of the week
         self.settings.minimum_order_margin_portfolio_percentage = 0
 
         self.set_start_date(2015,1,1)

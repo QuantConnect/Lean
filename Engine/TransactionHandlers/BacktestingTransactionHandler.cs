@@ -71,7 +71,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
         {
             if (SynchronousProcessing)
             {
-                // we process pending order requests our selves
+                // we process pending order requests ourselves
                 ProcessPendingRequests();
             }
 
@@ -110,7 +110,7 @@ namespace QuantConnect.Lean.Engine.TransactionHandlers
                 return;
             }
 
-            // we submit the order request our selves
+            // we submit the order request ourselves
             ProcessPendingRequests();
 
             if (!ticket.OrderSet.WaitOne(0))

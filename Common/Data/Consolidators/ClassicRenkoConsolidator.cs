@@ -152,7 +152,7 @@ namespace QuantConnect.Data.Consolidators
         /// </summary>
         /// <param name="data">The new data for the bar</param>
         /// <param name="currentValue">The new value for the bar</param>
-        /// <param name="volume">The new volume to the bar</param>
+        /// <param name="volume">The new volume for the bar</param>
         protected override void CreateNewBar(IBaseData data, decimal currentValue, decimal volume)
         {
             var open = _lastCloseValue ?? currentValue;

@@ -14,11 +14,11 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Regression algorithm asserting that universe symbols selection can be done by returning the symbol IDs in the selection function
+### Regression algorithm asserting that universe symbol selection can be done by returning the symbol IDs in the selection function
 ### </summary>
 class SelectUniverseSymbolsFromIDRegressionAlgorithm(QCAlgorithm):
     '''
-    Regression algorithm asserting that universe symbols selection can be done by returning the symbol IDs in the selection function
+    Regression algorithm asserting that universe symbol selection can be done by returning the symbol IDs in the selection function
     '''
 
     def initialize(self):

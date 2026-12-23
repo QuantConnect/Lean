@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposits.
+    /// The net change on interest-bearing deposits in other financial institutions for relatively short periods of time including, for example, certificates of deposit.
     /// </summary>
     public class DecreaseInInterestBearingDepositsInBankCashFlowStatement : MultiPeriodField
     {
@@ -100,7 +100,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_CashFlowStatement_DecreaseInInterestBearingDepositsInBank_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_CashFlowStatement_DecreaseInInterestBearingDepositsInBank", period);
 
         /// <summary>
         /// Creates a new empty instance

@@ -43,7 +43,7 @@ namespace QuantConnect.Research
         public PyObject GetAllData() => DataFrame;
 
         /// <summary>
-        /// Gets all expity dates in the future history
+        /// Gets all expiry dates in the future history
         /// </summary>
         /// <returns></returns>
         public PyObject GetExpiryDates()

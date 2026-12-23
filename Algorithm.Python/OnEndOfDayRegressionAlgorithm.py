@@ -18,7 +18,7 @@ from AlgorithmImports import *
 class OnEndOfDayRegressionAlgorithm(QCAlgorithm):
     '''Test algorithm verifying OnEndOfDay callbacks are called as expected. See GH issue 2865.'''
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10, 7)
         self.set_end_date(2013,10,11)

@@ -326,7 +326,7 @@ namespace QuantConnect.Api
         /// Read a compile packet job result.
         /// </summary>
         /// <param name="projectId">Project id we sent for compile</param>
-        /// <param name="compileId">Compile id return from the creation request</param>
+        /// <param name="compileId">Compile id returned from the creation request</param>
         /// <returns><see cref="Compile"/></returns>
 
         public Compile ReadCompile(int projectId, string compileId)
@@ -394,7 +394,7 @@ namespace QuantConnect.Api
                 // place an empty place holder so we can return any errors back to the user and not just null
                 result.Backtest = new Backtest { BacktestId = backtestId };
             }
-            // Go fetch the charts if the backtest is completed and success
+            // Go fetch the charts if the backtest is completed and successful
             else if (getCharts && result.Backtest.Completed)
             {
                 // For storing our collected charts
@@ -522,8 +522,8 @@ namespace QuantConnect.Api
         /// <summary>
         /// List all the backtest summaries for a project
         /// </summary>
-        /// <param name="projectId">Project id we'd like to get a list of backtest for</param>
-        /// <param name="includeStatistics">True for include statistics in the response, false otherwise</param>
+        /// <param name="projectId">Project id we'd like to get a list of backtests for</param>
+        /// <param name="includeStatistics">True to include statistics in the response, false otherwise</param>
         /// <returns><see cref="BacktestList"/></returns>
 
         public BacktestSummaryList ListBacktests(int projectId, bool includeStatistics = true)
@@ -608,10 +608,10 @@ namespace QuantConnect.Api
         ///                         "id": "Binance", "binance-api-secret": "123ABC", "binance-api-key": "ABC123"}. It is worth saying,
         ///                         that this dictionary must always contain an entry whose key is "id" and its value is the name of the brokerage
         ///                         (see <see cref="Brokerages.BrokerageName"/>)</param>
-        /// <param name="versionId">The version of the Lean used to run the algorithm.
+        /// <param name="versionId">The version of Lean used to run the algorithm.
         ///                         -1 is master, however, sometimes this can create problems with live deployments.
-        ///                         If you experience problems using, try specifying the version of Lean you would like to use.</param>
-        /// <param name="dataProviders">Dictionary with data providers credentials. Each data provider requires certain credentials
+        ///                         If you experience problems using it, try specifying the version of Lean you would like to use.</param>
+        /// <param name="dataProviders">Dictionary with data providers' credentials. Each data provider requires certain credentials
         ///                         in order to retrieve data from their API. Each key in this dictionary describes a data provider name
         ///                         and its corresponding value is another dictionary with the required key-value pairs of credential
         ///                         names and values. For example: "dataProviders: { "InteractiveBrokersBrokerage" : { "id": 12345, "environment" : "paper",
@@ -647,10 +647,10 @@ namespace QuantConnect.Api
         ///                         "id": "Binance", "binance-api-secret": "123ABC", "binance-api-key": "ABC123"}. It is worth saying,
         ///                         that this dictionary must always contain an entry whose key is "id" and its value is the name of the brokerage
         ///                         (see <see cref="Brokerages.BrokerageName"/>)</param>
-        /// <param name="versionId">The version of the Lean used to run the algorithm.
+        /// <param name="versionId">The version of Lean used to run the algorithm.
         ///                         -1 is master, however, sometimes this can create problems with live deployments.
-        ///                         If you experience problems using, try specifying the version of Lean you would like to use.</param>
-        /// <param name="dataProviders">Python Dictionary with data providers credentials. Each data provider requires certain credentials
+        ///                         If you experience problems using it, try specifying the version of Lean you would like to use.</param>
+        /// <param name="dataProviders">Python Dictionary with data providers' credentials. Each data provider requires certain credentials
         ///                         in order to retrieve data from their API. Each key in this dictionary describes a data provider name
         ///                         and its corresponding value is another dictionary with the required key-value pairs of credential
         ///                         names and values. For example: "dataProviders: { "InteractiveBrokersBrokerage" : { "id": 12345, "environment" : "paper",
@@ -948,7 +948,7 @@ namespace QuantConnect.Api
             // Prepare filePath for request
             filePath = FormatPathForDataRequest(filePath);
 
-            // Verify the filePath for this request is at least three directory deep
+            // Verify the filePath for this request is at least three directories deep
             // (requirement of endpoint)
             if (filePath.Count(x => x == '/') < 3)
             {
@@ -1010,7 +1010,7 @@ namespace QuantConnect.Api
                 return false;
             }
 
-            // Make sure the directory exist before writing
+            // Make sure the directory exists before writing
             var directory = Path.GetDirectoryName(filePath);
             if (!Directory.Exists(directory))
             {
@@ -1107,7 +1107,7 @@ namespace QuantConnect.Api
         /// <param name="userName">Username for basic authentication</param>
         /// <param name="password">Password for basic authentication</param>
         /// <returns>A stream from which the data can be read</returns>
-        /// <remarks>Stream.Close() most be called to avoid running out of resources</remarks>
+        /// <remarks>Stream.Close() must be called to avoid running out of resources</remarks>
         public virtual byte[] DownloadBytes(string address, IEnumerable<KeyValuePair<string, string>> headers, string userName, string password)
         {
             var client = BorrowClient();
@@ -1602,7 +1602,7 @@ namespace QuantConnect.Api
         }
 
         /// <summary>
-        /// Borrows and HTTP client from the pool
+        /// Borrows an HTTP client from the pool
         /// </summary>
         private Lazy<HttpClient> BorrowClient()
         {

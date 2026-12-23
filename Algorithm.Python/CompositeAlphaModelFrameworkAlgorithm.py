@@ -18,10 +18,10 @@ from Alphas.EmaCrossAlphaModel import EmaCrossAlphaModel
 from Portfolio.EqualWeightingPortfolioConstructionModel import EqualWeightingPortfolioConstructionModel
 
 ### <summary>
-### Show cases how to use the CompositeAlphaModel to define.
+### Showcases how to use the CompositeAlphaModel.
 ### </summary>
 class CompositeAlphaModelFrameworkAlgorithm(QCAlgorithm):
-    '''Show cases how to use the CompositeAlphaModel to define.'''
+    '''Showcases how to use the CompositeAlphaModel.'''
 
     def initialize(self):
         self.set_start_date(2013,10,7)   #Set Start Date

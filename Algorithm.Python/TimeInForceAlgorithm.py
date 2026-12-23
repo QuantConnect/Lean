@@ -21,7 +21,7 @@ from AlgorithmImports import *
 ### <meta name="tag" content="trading and orders" />
 class TimeInForceAlgorithm(QCAlgorithm):
 
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     def initialize(self):
 
         self.set_start_date(2013,10,7)

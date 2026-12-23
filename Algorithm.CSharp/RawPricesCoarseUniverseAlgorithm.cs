@@ -55,7 +55,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// <summary>
         /// Initialize the security with raw prices and zero fees 
         /// </summary>
-        /// <param name="security">Security which characteristics we want to change</param>
+        /// <param name="security">Security whose characteristics we want to change</param>
         private void CustomSecurityInitializer(Security security)
         {
             security.SetDataNormalizationMode(DataNormalizationMode.Raw);

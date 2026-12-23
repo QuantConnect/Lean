@@ -33,7 +33,7 @@ class KerasNeuralNetworkAlgorithm(QCAlgorithm):
 
             # Read the model saved in the ObjectStore
             for kvp in self.object_store:
-                key = f'{symbol}_model'
+                key = f'{symbol}_model.keras'
                 if not (key == kvp.key and kvp.value):
                     continue
                 file_path = self.object_store.get_file_path(kvp.key)
@@ -56,7 +56,7 @@ class KerasNeuralNetworkAlgorithm(QCAlgorithm):
             self.trade)
 
     def on_end_of_algorithm(self) -> None:
-        ''' Save the data and the mode using the ObjectStore '''
+        ''' Save the data and the model using the ObjectStore '''
         for symbol, model in self._model_by_symbol.items():
             key = f'{symbol}_model.keras'
             file = self.object_store.get_file_path(key)

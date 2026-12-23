@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Gain or loss realized during the period of time for all kinds of investment securities. In might include trading, available-for-sale, or held-to-maturity securities. This item is usually only available for insurance industry.
+    /// Gain or loss realized during the period of time for all kinds of investment securities. It might include trading, available-for-sale, or held-to-maturity securities. This item is usually only available for insurance industry.
     /// </summary>
     public class NetRealizedGainLossOnInvestmentsIncomeStatement : MultiPeriodField
     {
@@ -100,7 +100,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_IncomeStatement_NetRealizedGainLossOnInvestments_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_IncomeStatement_NetRealizedGainLossOnInvestments", period);
 
         /// <summary>
         /// Creates a new empty instance

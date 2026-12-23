@@ -25,7 +25,7 @@ using static QuantConnect.StringExtensions;
 namespace QuantConnect
 {
     /// <summary>
-    /// Operating systems class for managing anything that is operation system specific.
+    /// Operating systems class for managing anything that is operating system specific.
     /// </summary>
     /// <remarks>Good design should remove the need for this function. Over time it should disappear.</remarks>
     public static class OS

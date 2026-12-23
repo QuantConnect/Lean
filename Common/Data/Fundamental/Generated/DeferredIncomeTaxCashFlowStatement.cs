@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The component of income tax expense for the period representing the net change in the entities deferred tax assets and liabilities pertaining to continuing operations.
+    /// The component of income tax expense for the period representing the net change in the entity's deferred tax assets and liabilities pertaining to continuing operations.
     /// </summary>
     public class DeferredIncomeTaxCashFlowStatement : MultiPeriodField
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_CashFlowStatement_DeferredIncomeTax_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_CashFlowStatement_DeferredIncomeTax", period);
 
         /// <summary>
         /// Creates a new empty instance

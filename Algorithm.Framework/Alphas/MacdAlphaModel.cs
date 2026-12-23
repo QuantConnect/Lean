@@ -69,7 +69,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Determines an insight for each security based on it's current MACD signal
+        /// Determines an insight for each security based on its current MACD signal
         /// </summary>
         /// <param name="algorithm">The algorithm instance</param>
         /// <param name="data">The new data available</param>
@@ -117,7 +117,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed.
+        /// Event fired each time we add/remove securities from the data feed.
         /// This initializes the MACD for each added security and cleans up the indicator for each removed security.
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>

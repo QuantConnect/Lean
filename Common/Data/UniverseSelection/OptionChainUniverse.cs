@@ -69,7 +69,7 @@ namespace QuantConnect.Data.UniverseSelection
         public Option Option { get; }
 
         /// <summary>
-        /// Gets the settings used for subscriptons added for this universe
+        /// Gets the settings used for subscriptions added for this universe
         /// </summary>
         public override UniverseSettings UniverseSettings
         {
@@ -122,7 +122,7 @@ namespace QuantConnect.Data.UniverseSelection
                 return false;
             }
 
-            // method take into account the case, when the option has experienced an adjustment
+            // method takes into account the case, when the option has experienced an adjustment
             // we update member reference in this case
             if (Securities.Any(x => x.Value.Security == security))
             {

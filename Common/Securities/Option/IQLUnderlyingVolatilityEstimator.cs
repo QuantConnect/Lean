@@ -35,7 +35,7 @@ namespace QuantConnect.Securities.Option
         double Estimate(Security security, Slice slice, OptionContract contract);
 
         /// <summary>
-        /// Indicates whether volatility model is warmed up or no
+        /// Indicates whether volatility model is warmed up or not
         /// </summary>
         bool IsReady { get; }
     }

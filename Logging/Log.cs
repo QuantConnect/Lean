@@ -43,7 +43,7 @@ namespace QuantConnect.Logging
         public static int UserId { get; private set; }
 
         /// <summary>
-        /// Gets the ob project id
+        /// Gets the job project id
         /// </summary>
         public static int ProjectId { get; private set; }
 
@@ -86,7 +86,7 @@ namespace QuantConnect.Logging
         }
 
         /// <summary>
-        /// Initialized the Log class
+        /// Initializes the Log class
         /// </summary>
         public static void Initialize(int userId, int projectId, string jobId)
         {
@@ -267,7 +267,7 @@ namespace QuantConnect.Logging
                                 {
                                     // Call var_dump() again to list child properties
                                     // This throws an exception if the current property value
-                                    // is of an unsupported type (eg. it has not properties)
+                                    // is of an unsupported type (eg. it has no properties)
                                     result.Append(VarDump(value, recursion + 1));
                                 }
                                 else

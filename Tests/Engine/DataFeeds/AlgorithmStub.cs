@@ -34,7 +34,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         public IDataFeed DataFeed { get; set; }
 
         /// <summary>
-        /// Lanzy PandasConverter only if used
+        /// Lazy PandasConverter only if used
         /// </summary>
         public override PandasConverter PandasConverter
         {

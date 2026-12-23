@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This is the simple average of the company's Annual Post Tax Margin over the last 5 years. Post tax margin is Post tax divided by total revenue for the same PeriodAsByte.
+    /// This is the simple average of the company's Annual Post Tax Margin over the last 5 years. Post tax margin is Post tax income divided by total revenue for the same period.
     /// </summary>
     public class PostTaxMargin5YrAvg : MultiPeriodField
     {
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"OperationRatios_PostTaxMargin5YrAvg_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("OperationRatios_PostTaxMargin5YrAvg", period);
 
         /// <summary>
         /// Creates a new empty instance

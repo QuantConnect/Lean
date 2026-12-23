@@ -266,7 +266,7 @@ namespace QuantConnect.Algorithm.CSharp
                 //2014.06  1947.09  37.38   103.12   238.343    2014.37          2.6           1923.95     36.94        101.89     25.55
                 var data = line.Split(',');
                 //Dates must be in the format YYYY-MM-DD. If your data source does not have this format, you must use
-                //DateTime.ParseExact() and explicit declare the format your data source has.
+                //DateTime.ParseExact() and explicitly declare the format your data source has.
                 var dateString = data[0];
                 index.Time = DateTime.ParseExact(dateString, Format, _provider);
                 index.Cape = Convert.ToDecimal(data[10], CultureInfo.InvariantCulture);

@@ -68,7 +68,7 @@ namespace QuantConnect.Data.Auxiliary
 
                     if (entries.ContainsKey(mapFileRowEntry.MapFileRow.Date))
                     {
-                        // check to verify it' the same data
+                        // check to verify it's the same data
                         if (!entries[mapFileRowEntry.MapFileRow.Date].Equals(mapFileRowEntry))
                         {
                             throw new DuplicateNameException("Attempted to assign different history for symbol.");
@@ -136,7 +136,7 @@ namespace QuantConnect.Data.Auxiliary
                     symbol = entries.Values[indexOf].EntitySymbol;
                 }
             }
-            // secondary search for exact mapping, find path than ends with symbol.csv
+            // secondary search for exact mapping, find path that ends with symbol.csv
             MapFile mapFile;
             if (!_mapFilesByPermtick.TryGetValue(symbol, out mapFile)
                 || mapFile.FirstDate > date && date != SecurityIdentifier.DefaultDate)
@@ -205,7 +205,7 @@ namespace QuantConnect.Data.Auxiliary
         /// Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
+        /// An <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
         /// </returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<MapFile> GetEnumerator()

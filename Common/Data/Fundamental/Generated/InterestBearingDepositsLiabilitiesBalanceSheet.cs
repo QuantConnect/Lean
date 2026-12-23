@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The aggregate of all domestic and foreign deposits in the bank that earns interests.
+    /// The aggregate of all domestic and foreign deposits in the bank that earn interest.
     /// </summary>
     public class InterestBearingDepositsLiabilitiesBalanceSheet : MultiPeriodField
     {
@@ -102,7 +102,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_InterestBearingDepositsLiabilities_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_InterestBearingDepositsLiabilities", period);
 
         /// <summary>
         /// Creates a new empty instance

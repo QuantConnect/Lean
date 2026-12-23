@@ -47,7 +47,7 @@ namespace QuantConnect.Algorithm.CSharp
                 MarketOrder(_spy, 100);
             }
         
-            // Return if hedge position presents
+            // Return if hedge position is present
             if (_tickets.Any(x => Portfolio[x.Symbol].Invested)) return;
 
             // Get the OptionChain

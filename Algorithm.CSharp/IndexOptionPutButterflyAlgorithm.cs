@@ -46,13 +46,13 @@ namespace QuantConnect.Algorithm.CSharp
 
         public override void OnData(Slice slice)
         {
-            // The order of magnitude per SPXW order's value is 10000 times of VXZ
+            // The order of magnitude per SPXW order's value is 10000 times that of VXZ
             if (!Portfolio[_vxz].Invested)
             {
                 MarketOrder(_vxz, 10000);
             }
             
-            // Return if any opening index option position
+            // Return if any open index option position
             if (_tickets.Any(x => Portfolio[x.Symbol].Invested)) return;
 
             // Get the OptionChain
@@ -69,7 +69,7 @@ namespace QuantConnect.Algorithm.CSharp
             // Select ATM put
             var atmStrike = puts.MinBy(x => Math.Abs(x.Strike - chain.Underlying.Value)).Strike;
 
-            // Get the strike prices for the ITM & OTM contracts, make sure they're in equidistance
+            // Get the strike prices for the ITM & OTM contracts, make sure they're equidistant
             var spread = Math.Min(atmStrike - sortedPutStrikes[0], sortedPutStrikes[^1] - atmStrike);
             var otmStrike = atmStrike - spread;
             var itmStrike = atmStrike + spread;

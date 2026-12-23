@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Items which adjusted back from net income but without real cash outflow or inflow.
+    /// Items which are adjusted back from net income but without real cash outflow or inflow.
     /// </summary>
     public class OtherNonCashItemsCashFlowStatement : MultiPeriodField
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_CashFlowStatement_OtherNonCashItems_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_CashFlowStatement_OtherNonCashItems", period);
 
         /// <summary>
         /// Creates a new empty instance

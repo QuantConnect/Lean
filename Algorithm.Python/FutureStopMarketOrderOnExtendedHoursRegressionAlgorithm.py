@@ -18,7 +18,7 @@ from AlgorithmImports import *
 # </summary>
 
 class FutureStopMarketOrderOnExtendedHoursRegressionAlgorithm(QCAlgorithm):
-    # Keep new created instance of stop_market_order
+    # Keep newly created instance of stop_market_order
     _stop_market_ticket = None
     
     # Initialize the Algorithm and Prepare Required Data
@@ -29,10 +29,10 @@ class FutureStopMarketOrderOnExtendedHoursRegressionAlgorithm(QCAlgorithm):
         # Add mini SP500 future with extended Market hours flag
         self._sp_500_e_mini = self.add_future(Futures.Indices.SP_500_E_MINI, Resolution.MINUTE, extended_market_hours=True)
 
-        # Init new schedule event with params: every_day, 19:00:00 PM, what should to do
+        # Init new schedule event with params: every_day, 19:00:00 PM, what to do
         self.schedule.on(self.date_rules.every_day(),self.time_rules.at(19, 0),self.make_market_and_stop_market_order)
 
-    # This method is opened 2 new orders by scheduler
+    # This method opens 2 new orders by scheduler
     def make_market_and_stop_market_order(self) -> None:
         # Don't place orders at the end of the last date, the market-on-stop order won't have time to fill
         if self.time.date() == self.end_date.date() - timedelta(1) or  not self._sp_500_e_mini.mapped:
@@ -49,7 +49,7 @@ class FutureStopMarketOrderOnExtendedHoursRegressionAlgorithm(QCAlgorithm):
         self.stop_price = self._stop_market_ticket.get(OrderField.STOP_PRICE)
         self.bar = self.securities[self._stop_market_ticket.symbol].cache.get_data()
 
-    # An order fill update the resulting information is passed to this method.
+    # On an order fill update the resulting information is passed to this method.
     def on_order_event(self, order_event: OrderEvent) -> None:
         if self.transactions.get_order_by_id(order_event.order_id).type is not OrderType.STOP_MARKET:
             return None

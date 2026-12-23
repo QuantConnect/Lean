@@ -46,7 +46,7 @@ namespace QuantConnect.Tests.Common.Securities.Options.StrategyMatcher
         public void CreateOptionStrategyLeg_RespectsProvidedMultiplier()
         {
             // multiplier of 2 w/ position quantity of 4 means leg definition quantity is +2
-            // so we request a multiplier of 1 and except +2 leg quantity
+            // so we request a multiplier of 1 and expect +2 leg quantity
             var match = new OptionStrategyLegDefinitionMatch(2, Option.Position(Option.Underlying, 4));
             var leg = match.CreateOptionStrategyLeg(1);
             Assert.IsInstanceOf<OptionStrategy.UnderlyingLegData>(leg);

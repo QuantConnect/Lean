@@ -22,7 +22,7 @@ using QLNet;
 namespace QuantConnect
 {
     /// <summary>
-    /// Class represents trading calendar, populated with variety of events relevant to currently trading instruments
+    /// Class represents trading calendar, populated with a variety of events relevant to currently trading instruments
     /// </summary>
     public class TradingCalendar
     {

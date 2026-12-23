@@ -71,7 +71,7 @@ namespace QuantConnect.Indicators
             {
                 // at this point we need to find a new maximum
                 // the window enumerates from most recent to oldest
-                // so let's scour the window for the max and it's index
+                // so let's scour the window for the max and its index
 
                 // this could be done more efficiently if we were to intelligently keep track of the 'next'
                 // maximum, so when one falls off, we have the other... but then we would also need the 'next, next' 

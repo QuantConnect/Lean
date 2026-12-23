@@ -22,7 +22,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Derivate security universe selection filter which will always return empty
+    /// Derivative security universe selection filter which will always return empty
     /// </summary>
     public class EmptyContractFilter<T> : IDerivativeSecurityFilter<T>
         where T : IChainUniverseData

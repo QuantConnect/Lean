@@ -76,6 +76,38 @@ namespace QuantConnect.Tests.Algorithm
             Config.Set("security-data-feeds", "");
         }
 
+        [TestCase("{SecurityType.EQUITY: [TickType.TRADE]}", new[] { TickType.Trade })]
+        [TestCase("get_managed_dictionary()", new[] { TickType.Trade })]
+        [TestCase("None", new[] { TickType.Trade, TickType.Quote })]
+        public void DefaultDataFeeds_CanBeOverwritten_FromPython(string availableDataTypes, TickType[] expectedTickTypes)
+        {
+            var algo = new QCAlgorithm();
+            algo.SubscriptionManager.SetDataManager(new DataManagerStub(algo));
+
+            using (Py.GIL())
+            {
+                using var module = PyModule.FromString("DefaultDataFeeds", $$"""
+                    from AlgorithmImports import *
+                    from System.Collections.Generic import Dictionary, List
+
+                    def get_managed_dictionary():
+                        tick_types = List[TickType]()
+                        tick_types.add(TickType.TRADE)
+                        data_types = Dictionary[SecurityType, List[TickType]]()
+                        data_types.add(SecurityType.EQUITY, tick_types)
+                        return data_types
+
+                    def set_available_data_types(algorithm):
+                        algorithm.set_available_data_types({{availableDataTypes}})
+                    """);
+                module.GetAttr("set_available_data_types").Invoke(algo.ToPython());
+            }
+
+            var equity = algo.AddEquity("SPY", Resolution.Tick);
+            var configs = algo.SubscriptionManager.SubscriptionDataConfigService.GetSubscriptionDataConfigs(equity.Symbol);
+            CollectionAssert.AreEquivalent(expectedTickTypes, configs.Select(config => config.TickType));
+        }
+
         [Test]
         public void DefaultDataFeeds_AreAdded_Successfully()
         {
@@ -168,7 +200,7 @@ namespace QuantConnect.Tests.Algorithm
             var bitcoinSubscription = qcAlgorithm.SubscriptionManager.Subscriptions.FirstOrDefault(x => x.Type == typeof(Bitcoin));
             Assert.AreEqual(bitcoinSubscription.Type, typeof(Bitcoin));
 
-            // Add a unlinkedData subscription
+            // Add an unlinkedData subscription
             qcAlgorithm.AddData<UnlinkedData>("EURCAD");
             var unlinkedDataSubscription = qcAlgorithm.SubscriptionManager.Subscriptions.FirstOrDefault(x => x.Type == typeof(UnlinkedData));
             Assert.AreEqual(unlinkedDataSubscription.Type, typeof(UnlinkedData));
@@ -454,7 +486,7 @@ namespace QuantConnect.Tests.Algorithm
         {
             // Adds an option contract containing an underlying future contract.
             // We test to make sure that the security returned is a specific option
-            // contract and with the future as the underlying.
+            // contract with the future as the underlying.
             var algo = new QCAlgorithm();
             algo.SubscriptionManager.SetDataManager(new DataManagerStub(algo));
 

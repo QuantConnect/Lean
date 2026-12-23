@@ -19,7 +19,7 @@ namespace QuantConnect.Securities.Positions
 {
     /// <summary>
     /// Specifies the impact on buying power from changing security holdings that affects current <see cref="IPositionGroup"/>,
-    /// including the current reserved buying power, without the change, and a contemplate reserved buying power, which takes
+    /// including the current reserved buying power, without the change, and a contemplated reserved buying power, which takes
     /// into account a contemplated change to the algorithm's positions that impacts current position groups.
     /// </summary>
     public class ReservedBuyingPowerImpact

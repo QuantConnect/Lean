@@ -27,12 +27,12 @@ namespace QuantConnect.Brokerages
     public class TDAmeritradeBrokerageModel : DefaultBrokerageModel
     {
         /// <summary>
-        /// Array's TD Ameritrade supports security types
+        /// Array of TD Ameritrade supported security types
         /// </summary>
         private readonly HashSet<SecurityType> _supportSecurityTypes = new (new [] { SecurityType.Equity });
 
         /// <summary>
-        /// Array's TD Ameritrade supports order types
+        /// Array of TD Ameritrade supported order types
         /// </summary>
         private readonly HashSet<OrderType> _supportOrderTypes = new(new [] { OrderType.Market, OrderType.Limit, OrderType.StopMarket, OrderType.StopLimit });
 
@@ -88,7 +88,7 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
-        /// TDAmeritrade support Update Order
+        /// TDAmeritrade supports Update Order
         /// </summary>
         /// <param name="security">Security</param>
         /// <param name="order">Order that should be updated</param>

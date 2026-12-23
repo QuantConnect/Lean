@@ -231,7 +231,7 @@ namespace QuantConnect.Scheduling
         }
 
         /// <summary>
-        /// Will return the ScheduledEvents name
+        /// Will return the ScheduledEvent's name
         /// </summary>
         public override string ToString()
         {

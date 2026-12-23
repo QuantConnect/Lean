@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Net utility plant might include water production, electric utility plan, natural gas, fuel and other, common utility plant and accumulated depreciation. This item is usually only available for utility industry.
+    /// Net utility plant might include water production, electric utility plant, natural gas, fuel and other, common utility plant and accumulated depreciation. This item is usually only available for utility industry.
     /// </summary>
     public class NetUtilityPlantBalanceSheet : MultiPeriodField
     {
@@ -96,7 +96,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_NetUtilityPlant_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_NetUtilityPlant", period);
 
         /// <summary>
         /// Creates a new empty instance

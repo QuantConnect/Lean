@@ -122,6 +122,15 @@ namespace QuantConnect.Brokerages
         /// </summary>
         public void Close()
         {
+            // Cancel before taking _locker so a stalled ConnectAsync inside HandleConnection unblocks and releases _locker
+            try
+            {
+                Volatile.Read(ref _cts)?.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+
             ClientWebSocket client;
             lock (_locker)
             {

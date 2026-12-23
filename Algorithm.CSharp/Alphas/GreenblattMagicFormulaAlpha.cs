@@ -230,7 +230,7 @@ namespace QuantConnect.Algorithm.CSharp.Alphas
 
             /// <summary>
             /// QC500: Performs fine selection for the coarse selection constituents
-            /// The company's headquarter must in the U.S.
+            /// The company's headquarters must be in the U.S.
             /// The stock must be traded on either the NYSE or NASDAQ
             /// At least half a year since its initial public offering
             /// The stock's market cap must be greater than 500 million

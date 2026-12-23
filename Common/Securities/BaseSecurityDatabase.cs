@@ -56,7 +56,7 @@ namespace QuantConnect.Securities
         /// Initializes a new instance of the <see cref="BaseSecurityDatabase{T, TEntry}"/> class
         /// </summary>
         /// <param name="entries">The full listing of exchange hours by key</param>
-        /// <param name="fromDataFolder">Method to load the database form the data folder</param>
+        /// <param name="fromDataFolder">Method to load the database from the data folder</param>
         /// <param name="updateEntry">Method to update a database entry</param>
         protected BaseSecurityDatabase(Dictionary<SecurityDatabaseKey, TEntry> entries,
             Func<T> fromDataFolder, Action<TEntry, TEntry> updateEntry)
@@ -90,10 +90,17 @@ namespace QuantConnect.Securities
             lock (DataFolderDatabaseLock)
             {
                 Reset();
-                var newDatabase = _loadFromFromDataFolder();
-                Merge(newDatabase, resetCustomEntries: false);
-                // Make sure we keep this as the data folder database
-                DataFolderDatabase = (T)this;
+                try
+                {
+                    var newDatabase = _loadFromFromDataFolder();
+                    Merge(newDatabase, resetCustomEntries: false);
+                }
+                finally
+                {
+                    // Make sure we keep this as the data folder database, also when the new one can't be read:
+                    // what this one holds is used until it can
+                    DataFolderDatabase = (T)this;
+                }
             }
         }
 
@@ -169,7 +176,7 @@ namespace QuantConnect.Securities
         /// Gets the correct string symbol to use as a database key
         /// </summary>
         /// <param name="symbol">The symbol</param>
-        /// <returns>The symbol string used in the database ke</returns>
+        /// <returns>The symbol string used in the database key</returns>
 #pragma warning disable CA1000 // Do not declare static members on generic types
         public static string GetDatabaseSymbolKey(Symbol symbol)
 #pragma warning restore CA1000 // Do not declare static members on generic types

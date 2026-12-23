@@ -50,6 +50,19 @@ namespace QuantConnect.Tests.Common.Securities
         }
 
         [Test]
+        public void LoadsE3GFutureSymbolProperties()
+        {
+            var db = SymbolPropertiesDatabase.FromDataFolder();
+            var symbol = Symbol.Create("E3G", SecurityType.Future, Market.CME);
+            var properties = db.GetSymbolProperties(Market.CME, symbol, SecurityType.Future, Currencies.USD);
+
+            Assert.AreEqual("EUR", properties.QuoteCurrency);
+            Assert.AreEqual("E-mini S&P Europe 350 ESG Index Futures", properties.Description);
+            Assert.AreEqual(500m, properties.ContractMultiplier);
+            Assert.AreEqual(0.05m, properties.MinimumPriceVariation);
+        }
+
+        [Test]
         public void LoadsMinimumOrderSize()
         {
             var db = SymbolPropertiesDatabase.FromDataFolder();
@@ -497,6 +510,22 @@ namespace QuantConnect.Tests.Common.Securities
 
             Assert.AreEqual((decimal)expectedMultiplier, results.ContractMultiplier);
             Assert.AreEqual((decimal)expectedMinimumPriceFluctuation, results.MinimumPriceVariation);
+        }
+
+        // MIR is priced in US dollars per 100 INR: 1,000,000 INR per contract and a tick of US$1 per contract
+        [TestCase(QuantConnect.Securities.Futures.Currencies.MicroINRUSD, 10000, 0.0001, 100)]
+        [TestCase(QuantConnect.Securities.Futures.Currencies.MicroEUR, 12500, 0.0001, 1)]
+        public void ReadsMicroCurrencyFuturesEntries(string ticker, int expectedMultiplier, double expectedMinimumPriceVariation, int expectedPriceMagnifier)
+        {
+            var future = Symbol.CreateFuture(ticker, Market.CME, SecurityIdentifier.DefaultDate);
+
+            var db = SymbolPropertiesDatabase.FromDataFolder();
+            var results = db.GetSymbolProperties(Market.CME, future, SecurityType.Future, "USD");
+
+            Assert.AreEqual((decimal)expectedMultiplier, results.ContractMultiplier);
+            Assert.AreEqual((decimal)expectedMinimumPriceVariation, results.MinimumPriceVariation);
+            Assert.AreEqual(1m, results.LotSize);
+            Assert.AreEqual((decimal)expectedPriceMagnifier, results.PriceMagnifier);
         }
 
         [TestCase("index")]

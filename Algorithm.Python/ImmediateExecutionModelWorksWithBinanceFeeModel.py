@@ -19,7 +19,7 @@ from QuantConnect.Orders import OrderEvent
 
 ### <summary>
 ### Regression algorithm to test ImmediateExecutionModel places orders with the
-### correct quantity (taking into account the fee's) so that the fill quantity
+### correct quantity (taking into account the fees) so that the fill quantity
 ### is the expected one.
 ### </summary>
 class ImmediateExecutionModelWorksWithBinanceFeeModel(QCAlgorithm):

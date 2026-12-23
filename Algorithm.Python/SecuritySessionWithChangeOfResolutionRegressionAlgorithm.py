@@ -17,7 +17,7 @@ from SecuritySessionRegressionAlgorithm import SecuritySessionRegressionAlgorith
 
 ### <summary>
 ### Regression algorithm to validate SecurityCache.Session functionality.
-### Verifies that daily session bars (Open, High, Low, Close, Volume) are correctly after resolution change
+### Verifies that daily session bars (Open, High, Low, Close, Volume) are correct after resolution change
 ### </summary>
 class SecuritySessionWithChangeOfResolutionRegressionAlgorithm(SecuritySessionRegressionAlgorithm):
     def on_securities_changed(self, changes: SecurityChanges):

@@ -58,7 +58,7 @@ namespace QuantConnect.Api
         public string NodeType { get; set; }
 
         /// <summary>
-        /// Number of days of out of sample days
+        /// Number of out of sample days
         /// </summary>
         public int OutOfSampleDays { get; set; }
 
@@ -91,7 +91,7 @@ namespace QuantConnect.Api
         public DateTime Created { get; set; }
 
         /// <summary>
-        /// Price-sales ratio stastic
+        /// Price-sales ratio statistic
         /// </summary>
         public decimal? PSR { get; set; }
 
@@ -106,7 +106,7 @@ namespace QuantConnect.Api
         public int? Trades { get; set; }
 
         /// <summary>
-        /// ID of project, were this current project was originally cloned
+        /// ID of project, where this current project was originally cloned from
         /// </summary>
         public int? CloneId { get; set; }
     }

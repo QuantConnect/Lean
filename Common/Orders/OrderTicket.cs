@@ -104,7 +104,7 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
-        /// Gets the total qantity filled for this ticket. If no fills have been processed
+        /// Gets the total quantity filled for this ticket. If no fills have been processed
         /// then this will return a value of zero.
         /// </summary>
         public decimal QuantityFilled
@@ -384,7 +384,7 @@ namespace QuantConnect.Orders
 
         /// <summary>
         /// Submits an <see cref="UpdateOrderRequest"/> with the <see cref="SecurityTransactionManager"/> to update
-        /// the ticker with limit price specified in <paramref name="limitPrice"/> and with tag specified in <paramref name="tag"/>
+        /// the ticket with limit price specified in <paramref name="limitPrice"/> and with tag specified in <paramref name="tag"/>
         /// </summary>
         /// <param name="limitPrice">The new limit price for this order ticket</param>
         /// <param name="tag">The new tag for this order ticket</param>
@@ -401,7 +401,7 @@ namespace QuantConnect.Orders
 
         /// <summary>
         /// Submits an <see cref="UpdateOrderRequest"/> with the <see cref="SecurityTransactionManager"/> to update
-        /// the ticker with stop price specified in <paramref name="stopPrice"/> and with tag specified in <paramref name="tag"/>
+        /// the ticket with stop price specified in <paramref name="stopPrice"/> and with tag specified in <paramref name="tag"/>
         /// </summary>
         /// <param name="stopPrice">The new stop price  for this order ticket</param>
         /// <param name="tag">The new tag for this order ticket</param>
@@ -418,7 +418,7 @@ namespace QuantConnect.Orders
 
         /// <summary>
         /// Submits an <see cref="UpdateOrderRequest"/> with the <see cref="SecurityTransactionManager"/> to update
-        /// the ticker with trigger price specified in <paramref name="triggerPrice"/> and with tag specified in <paramref name="tag"/>
+        /// the ticket with trigger price specified in <paramref name="triggerPrice"/> and with tag specified in <paramref name="tag"/>
         /// </summary>
         /// <param name="triggerPrice">The new price which, when touched, will trigger the setting of a limit order.</param>
         /// <param name="tag">The new tag for this order ticket</param>
@@ -435,7 +435,7 @@ namespace QuantConnect.Orders
 
         /// <summary>
         /// Submits an <see cref="UpdateOrderRequest"/> with the <see cref="SecurityTransactionManager"/> to update
-        /// the ticker with stop trailing amount specified in <paramref name="trailingAmount"/> and with tag specified in <paramref name="tag"/>
+        /// the ticket with stop trailing amount specified in <paramref name="trailingAmount"/> and with tag specified in <paramref name="tag"/>
         /// </summary>
         /// <param name="trailingAmount">The new trailing amount for this order ticket</param>
         /// <param name="tag">The new tag for this order ticket</param>
@@ -459,7 +459,7 @@ namespace QuantConnect.Orders
             lock (_lock)
             {
                 // don't submit duplicate cancel requests, if the cancel request wasn't flagged as error
-                // this could happen when trying to cancel an order which status is still new and hasn't even been submitted to the brokerage
+                // this could happen when trying to cancel an order whose status is still new and hasn't even been submitted to the brokerage
                 if (_cancelRequest != null && _cancelRequest.Status != OrderRequestStatus.Error)
                 {
                     return OrderResponse.Error(request, OrderResponseErrorCode.RequestCanceled,
@@ -610,7 +610,7 @@ namespace QuantConnect.Orders
             lock (_lock)
             {
                 // don't submit duplicate cancel requests, if the cancel request wasn't flagged as error
-                // this could happen when trying to cancel an order which status is still new and hasn't even been submitted to the brokerage
+                // this could happen when trying to cancel an order whose status is still new and hasn't even been submitted to the brokerage
                 if (_cancelRequest != null && _cancelRequest.Status != OrderRequestStatus.Error)
                 {
                     return false;
@@ -723,7 +723,7 @@ namespace QuantConnect.Orders
         /// Reference wrapper for decimal average fill price and quantity filled.
         /// In order to update the average fill price and quantity filled, we create a new instance of this class
         /// so we avoid potential race conditions when accessing these properties
-        /// (e.g. the decimals might be being updated and in a invalid state when being read)
+        /// (e.g. the decimals might be being updated and in an invalid state when being read)
         /// </summary>
         private class FillState
         {

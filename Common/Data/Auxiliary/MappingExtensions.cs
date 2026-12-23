@@ -80,11 +80,11 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Some historical provider supports ancient data. In fact, the ticker could be restructured to new one.
+        /// Some historical providers support ancient data. In fact, the ticker could be restructured to a new one.
         /// </summary>
         /// <param name="mapFileProvider">Provides instances of <see cref="MapFileResolver"/> at run time</param>
         /// <param name="symbol">Represents a unique security identifier</param>
-        /// <param name="startDateTime">The date since we began our search for the historical name of the symbol.</param>
+        /// <param name="startDateTime">The date from which we began our search for the historical name of the symbol.</param>
         /// <param name="endDateTime">The end date and time of the historical data range.</param>
         /// <returns>
         /// An enumerable collection of tuples containing symbol ticker, start date and time, and end date and time
@@ -92,7 +92,7 @@ namespace QuantConnect.Data.Auxiliary
         /// </returns>
         /// <exception cref="ArgumentNullException">Thrown when <paramref name="mapFileProvider"/> is null.</exception>
         /// <example>
-        /// For instances, get "GOOGL" since 2013 to 2018:
+        /// For instance, get "GOOGL" from 2013 to 2018:
         /// It returns: { ("GOOG", 2013, 2014), ("GOOGL", 2014, 2018) }
         /// </example>
         /// <remarks>
@@ -136,7 +136,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Retrieves all Symbol from map files based on specific Symbol.
+        /// Retrieves all Symbols from map files based on a specific Symbol.
         /// </summary>
         /// <param name="mapFileProvider">The provider for map files containing ticker data.</param>
         /// <param name="symbol">The symbol to get <see cref="MapFileResolver"/> and generate new Symbol.</param>
@@ -181,7 +181,7 @@ namespace QuantConnect.Data.Auxiliary
         /// <summary>
         /// Retrieves the date ranges associated with a specific ticker symbol from the provided map file.
         /// </summary>
-        /// <param name="mapFile">The map file containing the data ranges for various ticker.</param>
+        /// <param name="mapFile">The map file containing the date ranges for various tickers.</param>
         /// <param name="ticker">The ticker for which to retrieve the date ranges.</param>
         /// <returns>An enumerable collection of tuples representing the start and end dates for each date range associated with the specified ticker symbol.</returns>
         private static IEnumerable<(DateTime StartDate, DateTime EndDate)> GetTickerDateRanges(this MapFile mapFile, string ticker)

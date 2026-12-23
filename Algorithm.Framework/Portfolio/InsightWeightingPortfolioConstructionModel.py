@@ -16,13 +16,13 @@ from EqualWeightingPortfolioConstructionModel import EqualWeightingPortfolioCons
 
 class InsightWeightingPortfolioConstructionModel(EqualWeightingPortfolioConstructionModel):
     '''Provides an implementation of IPortfolioConstructionModel that generates percent targets based on the
-    Insight.WEIGHT. The target percent holdings of each Symbol is given by the Insight.WEIGHT from the last
+    Insight.WEIGHT. The target percent holdings of each Symbol are given by the Insight.WEIGHT from the last
     active Insight for that symbol.
     For insights of direction InsightDirection.UP, long targets are returned and for insights of direction
     InsightDirection.DOWN, short targets are returned.
-    If the sum of all the last active Insight per symbol is bigger than 1, it will factor down each target
+    If the sum of all the last active Insights per symbol is bigger than 1, it will factor down each target
     percent holdings proportionally so the sum is 1.
-    It will ignore Insight that have no Insight.WEIGHT value.'''
+    It will ignore Insights that have no Insight.WEIGHT value.'''
 
     def __init__(self, rebalance = Resolution.DAILY, portfolio_bias = PortfolioBias.LONG_SHORT):
         '''Initialize a new instance of InsightWeightingPortfolioConstructionModel
@@ -59,7 +59,7 @@ class InsightWeightingPortfolioConstructionModel(EqualWeightingPortfolioConstruc
         return result
 
     def get_value(self, insight):
-        '''Method that will determine which member will be used to compute the weights and gets its value
+        '''Method that will determine which member will be used to compute the weights and get its value
         Args:
             insight: The insight to create a target for
         Returns:

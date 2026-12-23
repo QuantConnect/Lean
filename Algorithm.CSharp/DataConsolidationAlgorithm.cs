@@ -43,7 +43,7 @@ namespace QuantConnect.Algorithm.CSharp
         private TradeBar _last;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         /// <meta name="tag" content="using data" />
         /// <meta name="tag" content="consolidating data" />
@@ -82,13 +82,13 @@ namespace QuantConnect.Algorithm.CSharp
 
             // here we combine them to make a new, 3 day trade bar. The SequentialConsolidator allows composition of consolidators.
             // it takes the consolidated output of one consolidator (in this case, the oneDayConsolidator) and pipes it through to
-            // the threeCountConsolidator.  His output will be a 3 day bar.
+            // the threeCountConsolidator.  Its output will be a 3 day bar.
             var three_oneDayBar = new SequentialConsolidator(oneDayConsolidator, threeCountConsolidator);
 
             // attach our handler
             three_oneDayBar.DataConsolidated += (sender, consolidated) => ThreeDayBarConsolidatedHandler(sender, (TradeBar) consolidated);
 
-            // this call adds our 3 day to the manager to receive updates from the engine
+            // this call adds our 3 day consolidator to the manager to receive updates from the engine
             SubscriptionManager.AddConsolidator("SPY", three_oneDayBar);
 
             // API convenience method for easily receiving consolidated data
@@ -173,7 +173,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// This is our event handler for our one hour consolidated defined using the Consolidate method
+        /// This is our event handler for our one hour consolidator defined using the Consolidate method
         /// </summary>
         private void HourBarHandler(TradeBar consolidated)
         {
@@ -182,7 +182,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// This is our event handler for our 45 minute consolidated defined using the Consolidate method
+        /// This is our event handler for our 45 minute consolidator defined using the Consolidate method
         /// </summary>
         private void FortyFiveMinuteBarHandler(TradeBar consolidated)
         {

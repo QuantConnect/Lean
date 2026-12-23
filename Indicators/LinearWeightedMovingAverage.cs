@@ -18,7 +18,7 @@ using System.Linq;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Represents the traditional Weighted Moving Average indicator. The weight are linearly
+    /// Represents the traditional Weighted Moving Average indicator. The weights are linearly
     /// distributed according to the number of periods in the indicator.
     ///
     /// For example, a 4 period indicator will have a numerator of (4 * window[0]) + (3 * window[1]) + (2 * window[2]) + window[3]

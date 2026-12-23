@@ -33,7 +33,7 @@ namespace QuantConnect.Util
         /// Write Series to Json
         /// </summary>
         /// <param name="writer">The Json Writer to use</param>
-        /// <param name="value">The value to written to Json</param>
+        /// <param name="value">The value to be written to Json</param>
         /// <param name="serializer">The Json Serializer to use</param>
         public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
         {

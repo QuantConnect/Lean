@@ -52,7 +52,7 @@ namespace QuantConnect.Orders
         }
 
         /// <summary>
-        /// Gets the order type od the order
+        /// Gets the order type of the order
         /// </summary>
         public OrderType OrderType
         {
@@ -150,8 +150,8 @@ namespace QuantConnect.Orders
         /// <param name="securityType">The symbol's <see cref="SecurityType"/></param>
         /// <param name="symbol">The symbol to be traded</param>
         /// <param name="quantity">The number of units to be ordered</param>
-        /// <param name="stopPrice">The stop price for stop orders, non-stop orders this value is ignored</param>
-        /// <param name="limitPrice">The limit price for limit orders, non-limit orders this value is ignored</param>
+        /// <param name="stopPrice">The stop price for stop orders, for non-stop orders this value is ignored</param>
+        /// <param name="limitPrice">The limit price for limit orders, for non-limit orders this value is ignored</param>
         /// <param name="triggerPrice">The trigger price for limit if touched orders, for non-limit if touched orders this value is ignored</param>
         /// <param name="trailingAmount">The trailing amount to be used to update the stop price</param>
         /// <param name="trailingAsPercentage">Whether the <paramref name="trailingAmount"/> is a percentage or an absolute currency value</param>
@@ -204,8 +204,8 @@ namespace QuantConnect.Orders
         /// <param name="securityType">The symbol's <see cref="SecurityType"/></param>
         /// <param name="symbol">The symbol to be traded</param>
         /// <param name="quantity">The number of units to be ordered</param>
-        /// <param name="stopPrice">The stop price for stop orders, non-stop orders this value is ignored</param>
-        /// <param name="limitPrice">The limit price for limit orders, non-limit orders this value is ignored</param>
+        /// <param name="stopPrice">The stop price for stop orders, for non-stop orders this value is ignored</param>
+        /// <param name="limitPrice">The limit price for limit orders, for non-limit orders this value is ignored</param>
         /// <param name="triggerPrice">The trigger price for limit if touched orders, for non-limit if touched orders this value is ignored</param>
         /// <param name="time">The time this request was created</param>
         /// <param name="tag">A custom tag for this request</param>
@@ -240,8 +240,8 @@ namespace QuantConnect.Orders
         /// <param name="securityType">The symbol's <see cref="SecurityType"/></param>
         /// <param name="symbol">The symbol to be traded</param>
         /// <param name="quantity">The number of units to be ordered</param>
-        /// <param name="stopPrice">The stop price for stop orders, non-stop orders this value is ignored</param>
-        /// <param name="limitPrice">The limit price for limit orders, non-limit orders this value is ignored</param>
+        /// <param name="stopPrice">The stop price for stop orders, for non-stop orders this value is ignored</param>
+        /// <param name="limitPrice">The limit price for limit orders, for non-limit orders this value is ignored</param>
         /// <param name="time">The time this request was created</param>
         /// <param name="tag">A custom tag for this request</param>
         /// <param name="properties">The order properties for this request</param>

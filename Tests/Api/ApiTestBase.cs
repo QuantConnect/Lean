@@ -45,6 +45,11 @@ namespace QuantConnect.Tests.API
         protected Backtest TestBacktest { get; private set; }
 
         /// <summary>
+        /// Whether the tests use <see cref="TestProject"/> and <see cref="TestBacktest"/>
+        /// </summary>
+        protected virtual bool RequiresTestProject => true;
+
+        /// <summary>
         /// Run once before any RestApiTests
         /// </summary>
         [OneTimeSetUp]
@@ -61,7 +66,10 @@ namespace QuantConnect.Tests.API
             ApiClient.Initialize(TestAccount, TestToken, DataFolder);
 
             // Let's create a project and backtest that can be used for general testing
-            CreateTestProjectAndBacktest();
+            if (RequiresTestProject)
+            {
+                CreateTestProjectAndBacktest();
+            }
         }
 
         [OneTimeTearDown]

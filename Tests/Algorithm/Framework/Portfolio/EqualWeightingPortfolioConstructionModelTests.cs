@@ -91,7 +91,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
                 return new PortfolioTarget(x.Key, quantity);
             });
 
-            // Do no include SPY in the insights
+            // Do not include SPY in the insights
             insights = Algorithm.Securities.Keys.Where(x => x.Value != "SPY")
                 .Select(x => GetInsight(x, direction, Algorithm.UtcTime)).ToArray();
 
@@ -135,7 +135,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
                 return new PortfolioTarget(x.Key, quantity);
             });
 
-            // Do no include SPY in the insights
+            // Do not include SPY in the insights
             insights = Algorithm.Securities.Keys.Where(x => x.Value != "SPY")
                 .Select(x => GetInsight(x, direction, Algorithm.UtcTime)).ToArray();
 

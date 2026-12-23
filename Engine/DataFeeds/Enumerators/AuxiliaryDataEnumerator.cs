@@ -99,7 +99,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         }
 
         /// <summary>
-        /// Initializes the underlying tradable data event providers
+        /// Initializes the underlying tradable date event providers
         /// </summary>
         protected void Initialize()
         {

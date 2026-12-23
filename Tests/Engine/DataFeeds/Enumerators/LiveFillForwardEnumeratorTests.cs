@@ -223,7 +223,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
                 yield return new(Resolution.Hour, new DateTime(2020, 5, 21, 16, 0, 0), new DateTime(2020, 5, 22, 10, 0, 0), false, false);
                 yield return new(Resolution.Hour, new DateTime(2020, 5, 21, 10, 0, 0), null, true, false);
                 yield return new(Resolution.Hour, new DateTime(2020, 5, 21, 10, 0, 0), null, false, false);
-                // over a weekend (22th is a Friday and 25th Monday is a holiday)
+                // over a weekend (22nd is a Friday and 25th Monday is a holiday)
                 yield return new(Resolution.Hour, new DateTime(2020, 5, 22, 16, 0, 0), new DateTime(2020, 5, 26, 10, 0, 0), true, true);
                 yield return new(Resolution.Hour, new DateTime(2020, 5, 22, 16, 0, 0), new DateTime(2020, 5, 26, 10, 0, 0), false, false);
                 // market close

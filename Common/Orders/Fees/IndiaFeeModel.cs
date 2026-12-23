@@ -59,7 +59,7 @@ namespace QuantConnect.Orders.Fees
         protected virtual decimal StampChargesMultiplier { get; set; }
 
         /// <summary>
-        /// Checks if Stamp Charges is calculated from order valur or turnover
+        /// Checks if Stamp Charges are calculated from order value or turnover
         /// </summary>
         protected virtual bool IsStampChargesFromOrderValue { get; set; }
 
@@ -67,7 +67,7 @@ namespace QuantConnect.Orders.Fees
         /// Gets the order fee associated with the specified order.
         /// </summary>
         /// <param name="parameters">
-        /// A <see cref="OrderFeeParameters"/> object containing the security and order
+        /// An <see cref="OrderFeeParameters"/> object containing the security and order
         /// </param>
         public OrderFee GetOrderFee(OrderFeeParameters parameters)
         {

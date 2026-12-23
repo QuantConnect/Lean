@@ -21,7 +21,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Tests.Engine.DataCacheProviders
 {
     /// <summary>
-    /// Abstract class the provides common test cases for all DataCacheProviders
+    /// Abstract class that provides common test cases for all DataCacheProviders
     /// </summary>
     public abstract class DataCacheProviderTests
     {

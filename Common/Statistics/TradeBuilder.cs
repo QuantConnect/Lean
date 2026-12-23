@@ -339,7 +339,7 @@ namespace QuantConnect.Statistics
 
             if (Math.Sign(fill.FillQuantity) == (position.PendingTrades[index].Trade.Direction == TradeDirection.Long ? +1 : -1))
             {
-                // execution has same direction of trade
+                // execution has same direction as trade
                 position.PendingTrades.Add(new TradeState
                 {
                     Trade = new Trade
@@ -468,7 +468,7 @@ namespace QuantConnect.Statistics
 
             if (Math.Sign(position.PendingFills[0].FillQuantity) == Math.Sign(fill.FillQuantity))
             {
-                // execution has same direction of trade
+                // execution has same direction as trade
                 position.PendingFills.Add(fill);
                 position.TotalFees += orderFee;
             }
@@ -587,7 +587,7 @@ namespace QuantConnect.Statistics
 
             if (Math.Sign(fill.FillQuantity) == Math.Sign(position.PendingFills[index].FillQuantity))
             {
-                // execution has same direction of trade
+                // execution has same direction as trade
                 position.PendingFills.Add(fill);
                 position.TotalFees += orderFee;
             }
@@ -645,7 +645,7 @@ namespace QuantConnect.Statistics
                     OrderIds = relatedOrderIds
 
                     // MAE, MFE, EndTradeDrawdown are zero for FlatToReduce grouping method.
-                    // See comment in FlatToFlat method for more details.541
+                    // See comment in FlatToFlat method for more details.
                 };
 
                 AddNewTrade(trade, fill);

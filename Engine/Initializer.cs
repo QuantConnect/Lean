@@ -58,7 +58,7 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Get and initializes System Handler
+        /// Gets and initializes System Handler
         /// </summary>
         public static LeanEngineSystemHandlers GetSystemHandlers()
         {
@@ -71,7 +71,7 @@ namespace QuantConnect.Lean.Engine
         }
 
         /// <summary>
-        /// Get and initializes Algorithm Handler
+        /// Gets and initializes Algorithm Handler
         /// </summary>
         public static LeanEngineAlgorithmHandlers GetAlgorithmHandlers(bool researchMode = false)
         {

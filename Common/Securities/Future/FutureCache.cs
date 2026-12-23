@@ -31,7 +31,7 @@ namespace QuantConnect.Securities.Future
         public decimal SettlementPrice { get; set; }
 
         /// <summary>
-        /// Will consume the given data point updating the cache state and it's properties
+        /// Will consume the given data point updating the cache state and its properties
         /// </summary>
         /// <param name="data">The data point to process</param>
         /// <param name="cacheByType">True if this data point should be cached by type</param>

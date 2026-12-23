@@ -30,7 +30,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators.Factories
     [TestFixture]
     public class BaseDataCollectionSubscriptionEnumeratorFactoryTests
     {
-        // This test reports higher memory usage when ran with Travis, so we exclude it for now
+        // This test reports higher memory usage when run with Travis, so we exclude it for now
         [Test, Category("TravisExclude")]
         public void DoesNotLeakMemory()
         {

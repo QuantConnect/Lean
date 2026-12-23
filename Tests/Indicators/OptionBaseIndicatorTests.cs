@@ -356,7 +356,7 @@ def getOptionIndicatorBaseIndicator(symbol: Symbol) -> OptionIndicatorBase:
             indicator.Update(new IndicatorDataPoint(_symbol, _reference, 30m));
             indicator.Update(new IndicatorDataPoint(_underlying, _reference, 300m));
 
-            // Our interest rate provider shouldn't have been called yet since it's hasn't been set to the algorithm
+            // Our interest rate provider shouldn't have been called yet since it hasn't been set to the algorithm
             interestRateProviderMock.Verify(x => x.GetInterestRate(_reference), Times.Never);
 
             // Set the interest rate provider to the algorithm

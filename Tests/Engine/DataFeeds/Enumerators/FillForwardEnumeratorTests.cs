@@ -67,6 +67,146 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             Assert.AreEqual(24, dataCount);
         }
 
+        // US equities trade overnight from the session of Monday 2026-12-07 on, which opens on Sunday 2026-12-06 at 21:00
+        [TestCase(Resolution.Minute, false, "2026-12-03", "2026-12-09")]
+        [TestCase(Resolution.Hour, false, "2026-12-03", "2026-12-09")]
+        [TestCase(Resolution.Daily, false, "2026-12-03", "2026-12-09")]
+        [TestCase(Resolution.Daily, true, "2026-12-03", "2026-12-09")]
+        // Thursday 2026-12-24 closes early and Friday is a holiday
+        [TestCase(Resolution.Minute, false, "2026-12-22", "2026-12-29")]
+        [TestCase(Resolution.Hour, false, "2026-12-22", "2026-12-29")]
+        [TestCase(Resolution.Daily, false, "2026-12-22", "2026-12-29")]
+        [TestCase(Resolution.Daily, true, "2026-12-22", "2026-12-29")]
+        public void UsEquityOvernightSessionDoesNotChangeRegularHoursFillForward(Resolution resolution, bool dailyStrictEndTimes, string start, string end)
+        {
+            var startDate = Parse.DateTimeExact(start, "yyyy-MM-dd");
+            var endDate = Parse.DateTimeExact(end, "yyyy-MM-dd");
+            var period = resolution.ToTimeSpan();
+            // a bar in the regular hours of the first and of the last date, the rest is filled forward
+            var firstBar = resolution == Resolution.Daily ? startDate : startDate.AddHours(10);
+            var lastBar = resolution == Resolution.Daily ? endDate : endDate.AddHours(15);
+
+            // the hours before the overnight session existed
+            var expected = FillForwardUsEquity("market-hours-database.json", period, false, dailyStrictEndTimes, firstBar, lastBar);
+            var result = FillForwardUsEquity("market-hours.json", period, false, dailyStrictEndTimes, firstBar, lastBar);
+
+            Assert.Greater(result.Count(x => x.IsFillForward), 2);
+            CollectionAssert.AreEqual(expected.Select(Describe).ToList(), result.Select(Describe).ToList());
+        }
+
+        [TestCase(Resolution.Minute)]
+        [TestCase(Resolution.Hour)]
+        public void UsEquityOvernightSessionIsFilledForward(Resolution resolution)
+        {
+            var period = resolution.ToTimeSpan();
+            // from the last hour of Thursday 2026-12-03, before the overnight session exists, to Tuesday morning
+            var firstBar = new DateTime(2026, 12, 3, 19, 0, 0);
+            var lastBar = new DateTime(2026, 12, 8, 10, 0, 0);
+
+            var result = FillForwardUsEquity("market-hours.json", period, true, false, firstBar, lastBar);
+            var filled = result.Where(x => x.IsFillForward).Select(x => x.Time).ToList();
+
+            AssertFillsForwardWhenOpen(period, firstBar, lastBar, filled);
+
+            // Friday is the last day without an evening: it starts at 4 AM, ends at 8 PM and nothing follows till Sunday at 9 PM
+            var friday = new DateTime(2026, 12, 4);
+            var sundayOpen = new DateTime(2026, 12, 6, 21, 0, 0);
+            Assert.AreEqual(friday.AddHours(4), filled.First(x => x >= friday));
+            Assert.AreEqual(friday.AddHours(20) - period, filled.Last(x => x < sundayOpen));
+            Assert.AreEqual(sundayOpen, filled.First(x => x > friday.AddHours(20)));
+
+            // the session of Monday goes on from Sunday evening till Monday at 8 PM, and the next one opens an hour later
+            var mondayClose = new DateTime(2026, 12, 7, 20, 0, 0);
+            Assert.AreEqual((int)(TimeSpan.FromHours(23).Ticks / period.Ticks), filled.Count(x => x >= sundayOpen && x < mondayClose));
+            Assert.IsEmpty(filled.Where(x => x >= mondayClose && x < mondayClose.AddHours(1)));
+            Assert.AreEqual(mondayClose.AddHours(1), filled.First(x => x >= mondayClose));
+        }
+
+        [TestCase(Resolution.Minute)]
+        [TestCase(Resolution.Hour)]
+        public void UsEquityOvernightSessionIsFilledForwardAroundAHoliday(Resolution resolution)
+        {
+            var period = resolution.ToTimeSpan();
+            // Thursday 2026-12-24 closes early and Friday is a holiday
+            var firstBar = new DateTime(2026, 12, 23, 19, 0, 0);
+            var lastBar = new DateTime(2026, 12, 28, 10, 0, 0);
+
+            var result = FillForwardUsEquity("market-hours.json", period, true, false, firstBar, lastBar);
+            var filled = result.Where(x => x.IsFillForward).Select(x => x.Time).ToList();
+
+            AssertFillsForwardWhenOpen(period, firstBar, lastBar, filled);
+
+            // the session of Thursday opens on Wednesday evening and ends at 5 PM. No session opens that evening, nor on the holiday
+            var thursdayClose = new DateTime(2026, 12, 24, 17, 0, 0);
+            var sundayOpen = new DateTime(2026, 12, 27, 21, 0, 0);
+            Assert.AreEqual(new DateTime(2026, 12, 23, 21, 0, 0), filled.First(x => x >= new DateTime(2026, 12, 23, 20, 0, 0)));
+            Assert.AreEqual(thursdayClose - period, filled.Last(x => x < sundayOpen));
+            Assert.AreEqual(sundayOpen, filled.First(x => x >= thursdayClose));
+        }
+
+        /// <summary>
+        /// Fills forward, with the US equity hours of the given market hours file, between a bar that starts at each of the given times
+        /// </summary>
+        private static List<BaseData> FillForwardUsEquity(string marketHoursFile, TimeSpan period, bool extendedMarketHours, bool dailyStrictEndTimes,
+            DateTime firstBar, DateTime lastBar)
+        {
+            var path = Path.Combine(Globals.GetDataFolderPath("market-hours"), marketHoursFile);
+            var hours = MarketHoursDatabase.FromFile(path).GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+            var exchange = new EquityExchange(hours);
+
+            var data = new List<BaseData>
+            {
+                new TradeBar { Symbol = Symbols.SPY, Time = firstBar, Value = 1, Period = period, Volume = 100 },
+                new TradeBar { Symbol = Symbols.SPY, Time = lastBar, Value = 2, Period = period, Volume = 100 }
+            };
+            using var fillForwardEnumerator = new FillForwardEnumerator(data.GetEnumerator(), exchange, Ref.Create(period), extendedMarketHours,
+                // the subscription ends with the last bar, so nothing is filled forward after it
+                firstBar.Date, lastBar + period, period, exchange.TimeZone, dailyStrictEndTimes);
+
+            var result = new List<BaseData>();
+            while (fillForwardEnumerator.MoveNext())
+            {
+                result.Add(fillForwardEnumerator.Current);
+                // there are 10,080 minutes in a week
+                Assert.Less(result.Count, 20000);
+            }
+
+            // the two bars are not changed, and time doesn't go back
+            Assert.AreEqual(firstBar, result[0].Time);
+            Assert.AreEqual(lastBar, result[^1].Time);
+            Assert.AreEqual(2, result.Count(x => !x.IsFillForward));
+            for (var i = 1; i < result.Count; i++)
+            {
+                Assert.Greater(result[i].EndTime, result[i - 1].EndTime);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Asserts there is a fill forward bar for each period the US equity market is open in, extended market hours included,
+        /// between the two bars that start at the given times, and no other
+        /// </summary>
+        private static void AssertFillsForwardWhenOpen(TimeSpan period, DateTime firstBar, DateTime lastBar, List<DateTime> filled)
+        {
+            var hours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+            var expected = new List<DateTime>();
+            for (var time = firstBar + period; time < lastBar; time += period)
+            {
+                if (hours.IsOpen(time, time + period, extendedMarketHours: true))
+                {
+                    expected.Add(time);
+                }
+            }
+
+            Assert.IsNotEmpty(expected);
+            CollectionAssert.AreEqual(expected, filled);
+        }
+
+        private static string Describe(BaseData data)
+        {
+            return $"{data.Time:yyyy-MM-dd HH:mm} {data.EndTime:yyyy-MM-dd HH:mm} {data.IsFillForward} {data.Value}";
+        }
+
         [Test]
         public void DelistingEvents()
         {
@@ -723,7 +863,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             var exchange = new SecurityExchange(MarketHoursDatabase.FromDataFolder().GetExchangeHours(symbol.ID.Market, symbol, symbol.SecurityType));
             bool isExtendedMarketHours = false;
             var fillForwardEnumerator = new FillForwardEnumerator(enumerator, exchange, Ref.Create(TimeSpan.FromDays(1)), isExtendedMarketHours,
-                // we add a tenth of a day to reproduce a bug where we would fill forward beyoned the expected end time
+                // we add a tenth of a day to reproduce a bug where we would fill forward beyond the expected end time
                 reference, data.Last().EndTime.AddDays(1.10), dataResolution, exchange.TimeZone, strictEndTimes);
 
             var dataReferenceTime = reference.AddDays(1);
@@ -992,7 +1132,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             // we expect 7 daily bars here, beginning tues, wed, thurs, fri, mon, tues, wed
             Assert.AreEqual(7, dailyBars);
 
-            // we expect 6 days worth of ff hourly bars at 7 bars a day
+            // we expect 6 days' worth of ff hourly bars at 7 bars a day
             Assert.AreEqual(42, hourlyBars);
             fillForwardEnumerator.Dispose();
         }
@@ -2315,7 +2455,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             {
                 Assert.NotNull(fillForwardEnumerator.Current);
                 // we don't care about .Time because lean only uses .EndTime
-                // in case some auxiliary data point comes in it will respect endtime being ascendant but it's time == endtime
+                // in case some auxiliary data point comes in it will respect endtime being ascending but its time == endtime
                 Assert.GreaterOrEqual(fillForwardEnumerator.Current.EndTime, previous?.EndTime ?? DateTime.MinValue);
                 Assert.AreEqual(
                     fillForwardEnumerator.Current.DataType != MarketDataType.Auxiliary,

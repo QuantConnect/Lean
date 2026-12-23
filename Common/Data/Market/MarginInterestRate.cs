@@ -56,7 +56,8 @@ namespace QuantConnect.Data.Market
             var interestRate = stream.GetDecimal();
             return new MarginInterestRate {
                 Time = dateTime,
-                InterestRate = Value = interestRate,
+                InterestRate = interestRate,
+                Value = interestRate,
                 Symbol = config.Symbol
             };
         }

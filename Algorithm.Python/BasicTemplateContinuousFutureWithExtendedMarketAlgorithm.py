@@ -20,7 +20,7 @@ class BasicTemplateContinuousFutureWithExtendedMarketAlgorithm(QCAlgorithm):
     '''Basic template algorithm simply initializes the date range and cash'''
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013, 7, 1)
         self.set_end_date(2014, 1, 1)
@@ -52,7 +52,7 @@ class BasicTemplateContinuousFutureWithExtendedMarketAlgorithm(QCAlgorithm):
             return
                 
         # This is just to limit the amount of orders done in this regression test, since data in the repo is limited.
-        # Also limit it to 3 orders so that the continuous contract rolls happens with an open position.
+        # Also limit it to 3 orders so that the continuous contract roll happens with an open position.
         if self.time < datetime(2013, 11, 12) and self.transactions.orders_count < 3:
             # Workaround so the C# and Python versions take the exact same trades on the limited
             # sample data in the repository (decimal vs double rounding can disagree at a cross).

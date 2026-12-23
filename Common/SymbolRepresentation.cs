@@ -96,7 +96,7 @@ namespace QuantConnect
 
         /// <summary>
         /// Function returns underlying name, expiration year, expiration month, expiration day for the future contract ticker. Function detects if
-        /// the format used is either 1 or 2 digits year, and if day code is present (will default to 1rst day of month). Returns null, if parsing failed.
+        /// the format used is either 1 or 2 digits year, and if day code is present (will default to 1st day of month). Returns null, if parsing failed.
         /// Format [Ticker][2 digit day code OPTIONAL][1 char month code][2/1 digit year code]
         /// </summary>
         /// <param name="ticker"></param>
@@ -245,12 +245,12 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Returns future symbol ticker from underlying and expiration date. Function can generate tickers of two formats: one and two digits year.
+        /// Returns future symbol ticker from underlying and expiration date. Function can generate tickers of two formats: one and two digit year.
         /// Format [Ticker][2 digit day code][1 char month code][2/1 digit year code], more information at http://help.tradestation.com/09_01/tradestationhelp/symbology/futures_symbology.htm
         /// </summary>
         /// <param name="underlying">String underlying</param>
         /// <param name="expiration">Expiration date</param>
-        /// <param name="doubleDigitsYear">True if year should represented by two digits; False - one digit</param>
+        /// <param name="doubleDigitsYear">True if year should be represented by two digits; False - one digit</param>
         /// <param name="includeExpirationDate">True if expiration date should be included</param>
         /// <returns>The user friendly future ticker</returns>
         public static string GenerateFutureTicker(string underlying, DateTime expiration, bool doubleDigitsYear = true, bool includeExpirationDate = true)
@@ -275,8 +275,8 @@ namespace QuantConnect
                 month += contractMonthDelta;
 
                 // Get the month back into the allowable range, allowing for a wrap
-                // Below is a little algorithm for wrapping numbers with a certain bounds.
-                // In this case, were dealing with months, wrapping to years once we get to January
+                // Below is a little algorithm for wrapping numbers with certain bounds.
+                // In this case, we're dealing with months, wrapping to years once we get to January
                 // As modulo works for [0, x), it's best to subtract 1 (as months are [1, 12] to convert to [0, 11]),
                 // do the modulo/integer division, then add 1 back on to get into the correct range again
                 month--;
@@ -387,7 +387,7 @@ namespace QuantConnect
                 underlyingSid = SecurityIdentifier.GenerateEquity(optionTicker, market);
                 // We have the mapped symbol in the OSI ticker
                 underlyingSymbolValue = optionTicker;
-                // let it fallback to it's default handling, which include mapping
+                // let it fallback to its default handling, which includes mapping
                 optionTicker = null;
             }
             else if (securityType == SecurityType.IndexOption)

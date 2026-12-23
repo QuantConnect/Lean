@@ -78,7 +78,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
         /// <summary>
         /// Attempts to match the positions to this definition exactly once, by evaluating the enumerable and
-        /// taking the first entry matched. If not match is found, then false is returned and <paramref name="match"/>
+        /// taking the first entry matched. If no match is found, then false is returned and <paramref name="match"/>
         /// will be null.
         /// </summary>
         public bool TryMatchOnce(OptionStrategyMatcherOptions options, OptionPositionCollection positions, out OptionStrategyDefinitionMatch match)
@@ -115,7 +115,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
 
             var multiplier = int.MaxValue;
 
-            // first check underlying lots has correct sign and sufficient magnitude
+            // first check underlying lots have correct sign and sufficient magnitude
             var underlyingLotsSign = Math.Sign(UnderlyingLots);
             if (underlyingLotsSign != 0)
             {
@@ -130,7 +130,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
                 multiplier = positions.UnderlyingQuantity / UnderlyingLots;
             }
 
-            // TODO : Consider add OptionStrategyLegDefinition for underlying for consistency purposes.
+            // TODO : Consider adding OptionStrategyLegDefinition for underlying for consistency purposes.
             //        Might want to enforce that it's always the first leg definition as well for easier slicing.
             return Match(options,
                 ImmutableList<OptionStrategyLegDefinitionMatch>.Empty,

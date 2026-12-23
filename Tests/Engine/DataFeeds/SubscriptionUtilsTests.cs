@@ -139,7 +139,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         }
 
         [Test]
-        // This unit tests reproduces GH 3885 where the consumer hanged forever
+        // This unit test reproduces GH 3885 where the consumer hung forever
         public void ConsumerDoesNotHang()
         {
             for (var i = 0; i < 10000; i++)

@@ -407,7 +407,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static T ParseForex<T>(SubscriptionDataConfig config, string line, DateTime date)
             where T : TradeBar, new()
@@ -428,7 +428,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         public static T ParseCrypto<T>(SubscriptionDataConfig config, string line, DateTime date)
             where T : TradeBar, new()
         {
@@ -447,7 +447,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         public static TradeBar ParseCrypto(SubscriptionDataConfig config, string line, DateTime date)
         {
             return LineParseNoScale(config, line, date);
@@ -458,7 +458,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         public static TradeBar ParseCrypto(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
         {
             return StreamParseNoScale(config, streamReader, date);
@@ -469,7 +469,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseForex(SubscriptionDataConfig config, string line, DateTime date)
         {
@@ -481,7 +481,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseForex(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
         {
@@ -494,7 +494,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static T ParseCfd<T>(SubscriptionDataConfig config, string line, DateTime date)
             where T : TradeBar, new()
@@ -508,7 +508,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseCfd(SubscriptionDataConfig config, string line, DateTime date)
         {
@@ -521,7 +521,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseCfd(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
         {
@@ -535,7 +535,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static T ParseOption<T>(SubscriptionDataConfig config, string line, DateTime date)
             where T : TradeBar, new()
@@ -556,7 +556,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static T ParseOption<T>(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
             where T : TradeBar, new()
@@ -577,7 +577,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static T ParseFuture<T>(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
             where T : TradeBar, new()
@@ -598,7 +598,7 @@ namespace QuantConnect.Data.Market
         /// <typeparam name="T">The requested output type, must derive from TradeBar</typeparam>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static T ParseFuture<T>(SubscriptionDataConfig config, string line, DateTime date)
             where T : TradeBar, new()
@@ -635,7 +635,7 @@ namespace QuantConnect.Data.Market
             var csv = line.ToCsv(hasVolume ? 6 : 5);
             if (config.Resolution == Resolution.Daily || config.Resolution == Resolution.Hour)
             {
-                // hourly and daily have different time format, and can use slow, robust c# parser.
+                // hourly and daily have a different time format, and can use slow, robust c# parser.
                 tradeBar.Time = DateTime.ParseExact(csv[0], DateFormat.TwelveCharacter, CultureInfo.InvariantCulture).ConvertTo(config.DataTimeZone, config.ExchangeTimeZone);
             }
             else
@@ -667,7 +667,7 @@ namespace QuantConnect.Data.Market
 
             if (config.Resolution == Resolution.Daily || config.Resolution == Resolution.Hour)
             {
-                // hourly and daily have different time format, and can use slow, robust c# parser.
+                // hourly and daily have a different time format, and can use slow, robust c# parser.
                 tradeBar.Time = streamReader.GetDateTime().ConvertTo(config.DataTimeZone, config.ExchangeTimeZone);
             }
             else
@@ -739,7 +739,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseOption(SubscriptionDataConfig config, string line, DateTime date)
         {
@@ -751,7 +751,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseOption(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
         {
@@ -763,7 +763,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="line">Line from the data file requested</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseFuture(SubscriptionDataConfig config, string line, DateTime date)
         {
@@ -775,7 +775,7 @@ namespace QuantConnect.Data.Market
         /// </summary>
         /// <param name="config">Symbols, Resolution, DataType, </param>
         /// <param name="streamReader">The data stream of the requested file</param>
-        /// <param name="date">The base data used to compute the time of the bar since the line specifies a milliseconds since midnight</param>
+        /// <param name="date">The base date used to compute the time of the bar since the line specifies the milliseconds since midnight</param>
         /// <returns></returns>
         public static TradeBar ParseFuture(SubscriptionDataConfig config, StreamReader streamReader, DateTime date)
         {

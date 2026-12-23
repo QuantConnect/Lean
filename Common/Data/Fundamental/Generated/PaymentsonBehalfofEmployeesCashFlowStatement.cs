@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Cash paid in a form of salaries or other benefits to employees of the company, in the direct cash flow.
+    /// Cash paid in the form of salaries or other benefits to employees of the company, in the direct cash flow.
     /// </summary>
     public class PaymentsonBehalfofEmployeesCashFlowStatement : MultiPeriodField
     {
@@ -100,7 +100,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_CashFlowStatement_PaymentsonBehalfofEmployees_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_CashFlowStatement_PaymentsonBehalfofEmployees", period);
 
         /// <summary>
         /// Creates a new empty instance

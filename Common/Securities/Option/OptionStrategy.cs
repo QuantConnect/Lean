@@ -78,7 +78,7 @@ namespace QuantConnect.Securities.Option
         }
 
         /// <summary>
-        /// Sets the option legs symbols based on the canonical symbol and the leg data. 
+        /// Sets the option legs' symbols based on the canonical symbol and the leg data. 
         /// If the canonical symbol is not set, it will be created using the underlying symbol.
         /// </summary>
         public void SetSymbols()

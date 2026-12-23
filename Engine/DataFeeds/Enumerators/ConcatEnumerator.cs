@@ -42,7 +42,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         /// <summary>
         /// True if emitting a null data point is expected
         /// </summary>
-        /// <remarks>Warmup enumerators are not allowed to return true and setting current to Null, this is because it's not a valid behavior for backtesting enumerators,
+        /// <remarks>Warmup enumerators are not allowed to return true and set current to Null, this is because it's not a valid behavior for backtesting enumerators,
         /// for example <see cref="FillForwardEnumerator"/></remarks>
         public bool CanEmitNull { get; set; }
 

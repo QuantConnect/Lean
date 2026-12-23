@@ -33,7 +33,7 @@ namespace QuantConnect.Data.UniverseSelection
         public bool Initialized => _dateRule != null;
 
         /// <summary>
-        /// Set a <see cref="IDateRule"/> for this schedule
+        /// Set an <see cref="IDateRule"/> for this schedule
         /// </summary>
         public void On(IDateRule dateRule)
         {

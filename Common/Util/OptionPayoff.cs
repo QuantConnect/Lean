@@ -19,7 +19,7 @@ using System.Runtime.CompilerServices;
 namespace QuantConnect.Util
 {
     /// <summary>
-    /// Static class containing useful methods related with options payoff
+    /// Static class containing useful methods related to options payoff
     /// </summary>
     public static class OptionPayoff
     {
@@ -29,7 +29,7 @@ namespace QuantConnect.Util
         /// <param name="underlyingPrice">The price of the underlying</param>
         /// <param name="strike">The strike price of the option</param>
         /// <param name="right">The option right of the option, call or put</param>
-        /// <returns>The intrinsic value remains for the option at expiry</returns>
+        /// <returns>The intrinsic value that remains for the option at expiry</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static decimal GetIntrinsicValue(decimal underlyingPrice, decimal strike, OptionRight right)
         {
@@ -42,7 +42,7 @@ namespace QuantConnect.Util
         /// <param name="underlyingPrice">The price of the underlying</param>
         /// <param name="strike">The strike price of the option</param>
         /// <param name="right">The option right of the option, call or put</param>
-        /// <returns>The intrinsic value remains for the option at expiry</returns>
+        /// <returns>The intrinsic value that remains for the option at expiry</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static double GetIntrinsicValue(double underlyingPrice, double strike, OptionRight right)
         {

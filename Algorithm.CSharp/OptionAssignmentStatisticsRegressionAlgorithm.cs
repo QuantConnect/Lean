@@ -173,7 +173,7 @@ namespace QuantConnect.Algorithm.CSharp
                 throw new RegressionTestException("AssertTradeStatistics(): Expected the 650 strike option to be a winning trade");
             }
 
-            // We expect the both underlying trades to be winning trades
+            // We expect both underlying trades to be winning trades
             var googTrades = trades.Where(t => t.Symbol == _goog.Symbol).ToList();
             if (googTrades.Count != 2)
             {
@@ -191,7 +191,7 @@ namespace QuantConnect.Algorithm.CSharp
         {
             // First, let's check the transactions, which are used to build the portfolio statistics
 
-            // We expected 2 winning transactions (one of the options assignment and the underlying liquidation)
+            // We expected 2 winning transactions (one of the option assignments and the underlying liquidation)
             // and 1 losing transaction (the other option assignment)
             if (Transactions.WinCount != 2)
             {

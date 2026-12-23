@@ -57,7 +57,7 @@ namespace QuantConnect.Algorithm.CSharp
                     new DateTime(2020, 6, 19)),
                 Resolution.Minute).Symbol;
 
-            // Select a future option expiring ITM, and adds it to the algorithm.
+            // Select a future option expiring ITM, and add it to the algorithm.
             var esOptions = OptionChain(es20m20)
                 .Concat(OptionChain(es20h20))
                 .Where(contractData => contractData.ID.StrikePrice == 3200m && contractData.ID.OptionRight == OptionRight.Call)
@@ -88,7 +88,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Ran at the end of the algorithm to ensure the algorithm has no holdings
+        /// Run at the end of the algorithm to ensure the algorithm has no holdings
         /// </summary>
         /// <exception cref="RegressionTestException">The algorithm has holdings</exception>
         public override void OnEndOfAlgorithm()

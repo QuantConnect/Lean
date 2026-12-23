@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// All the purchases of business including business acquisitions, investment in subsidiary; investing in affiliated companies, and join venture.
+    /// All the purchases of business including business acquisitions, investment in subsidiary; investing in affiliated companies, and joint ventures.
     /// </summary>
     public class PurchaseOfBusinessCashFlowStatement : MultiPeriodField
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_CashFlowStatement_PurchaseOfBusiness_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_CashFlowStatement_PurchaseOfBusiness", period);
 
         /// <summary>
         /// Creates a new empty instance

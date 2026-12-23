@@ -121,7 +121,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
 
-            //On the 5th days when not invested buy:
+            //On the 5th day when not invested buy:
             if (!Portfolio.Invested && Time.Day % 13 == 0)
             {
                 Order("SPY", (int)(Portfolio.MarginRemaining / data["SPY"].Close));

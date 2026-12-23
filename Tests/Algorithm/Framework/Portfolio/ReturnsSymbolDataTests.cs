@@ -160,7 +160,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
 
                 var data = Enumerable.Range(0, symbolsArray.Length).Select(i =>
                 {
-                    // Odd data means that one of the symbols have a different timestamp
+                    // Odd data means that one of the symbols has a different timestamp
                     if (odd && i == symbolsArray.Length - 1)
                     {
                         time = time.AddMinutes(10);

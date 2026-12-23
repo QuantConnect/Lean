@@ -29,7 +29,7 @@ namespace QuantConnect.Algorithm.CSharp
         private Correlation _correlationSpearman;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {

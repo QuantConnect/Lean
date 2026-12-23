@@ -670,7 +670,7 @@ namespace QuantConnect.Tests.Common.Securities
             _btcusd.FeeModel = new NonAccountCurrencyCustomFeeModel();
             Assert.AreEqual(10000m, _portfolio.TotalPortfolioValue);
 
-            // 0.24875621 * 100050 (ask price) + 0.5 (fee) * 15000 (conversion rate, because its BTC) = 9999.9999105
+            // 0.24875621 * 100050 (ask price) + 0.5 (fee) * 15000 (conversion rate, because it's BTC) = 9999.9999105
             var quantity = _buyingPowerModel.GetMaximumOrderQuantityForTargetBuyingPower(_portfolio, _btcusd, 1m, 0).Quantity;
             Assert.AreEqual(0.24875621m, quantity);
 

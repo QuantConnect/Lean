@@ -28,8 +28,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
     /// <summary>
     /// Provides an implementation of <see cref="IPortfolioConstructionModel"/> that generates percent targets based on the
     /// <see cref="CompanyReference.IndustryTemplateCode"/>. 
-    /// The target percent holdings of each sector is 1/S where S is the number of sectors and
-    /// the target percent holdings of each security is 1/N where N is the number of securities of each sector.
+    /// The target percent holdings of each sector are 1/S where S is the number of sectors and
+    /// the target percent holdings of each security are 1/N where N is the number of securities of each sector.
     /// For insights of direction <see cref="InsightDirection.Up"/>, long targets are returned and for insights of direction
     /// <see cref="InsightDirection.Down"/>, short targets are returned.
     /// It will ignore <see cref="Insight"/> for symbols that have no <see cref="CompanyReference.IndustryTemplateCode"/> value.
@@ -166,7 +166,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

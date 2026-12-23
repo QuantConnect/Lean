@@ -40,9 +40,9 @@ namespace QuantConnect.Securities.Future
         }
 
         /// <summary>
-        /// Dictionary of the Functions that calculates the expiry for a given year and month.
-        /// It does not matter what the day and time of day are passed into the Functions.
-        /// The Functions is responsible for calculating the day and time of day given a year and month
+        /// Dictionary of the Functions that calculate the expiry for a given year and month.
+        /// It does not matter what day and time of day are passed into the Functions.
+        /// The Function is responsible for calculating the day and time of day given a year and month
         /// </summary>
         public static readonly Dictionary<Symbol, Func<DateTime, DateTime>> FuturesExpiryDictionary = new Dictionary<Symbol, Func<DateTime, DateTime>>()
         {
@@ -417,7 +417,7 @@ namespace QuantConnect.Securities.Future
                     var market = Market.CME;
                     var symbol = Futures.Indices.TOPIXUSD;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
-                    //Quarterly Contracts listed for (Mar, Jun, Sep, Dec) for 5 months
+                    //Quarterly Contracts listed (Mar, Jun, Sep, Dec) for 5 months
                     while (!FutureExpirationCycles.HMUZ.Contains(time.Month))
                     {
                         time = time.AddMonths(1);
@@ -440,7 +440,7 @@ namespace QuantConnect.Securities.Future
                     var market = Market.CME;
                     var symbol = Futures.Indices.TOPIXYEN;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
-                    //Quarterly Contracts listed for (Mar, Jun, Sep, Dec) for 5 months
+                    //Quarterly Contracts listed (Mar, Jun, Sep, Dec) for 5 months
                     while (!FutureExpirationCycles.HMUZ.Contains(time.Month))
                     {
                         time = time.AddMonths(1);
@@ -552,7 +552,7 @@ namespace QuantConnect.Securities.Future
                     var expiryDate = nextThirdFriday.AddDays(-30);
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
 
-                    // If the next third Friday or the Wednesday are holidays, then it is moved to the previous day.
+                    // If the next third Friday or the Wednesday is a holiday, then it is moved to the previous day.
                     if (holidays.Contains(expiryDate) || holidays.Contains(nextThirdFriday))
                     {
                         expiryDate = expiryDate.AddDays(-1);
@@ -656,7 +656,7 @@ namespace QuantConnect.Securities.Future
                     var symbol = Futures.Indices.SPGSCICommodity;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
                     // Monthly contracts
-                    // Trading terminates on the11th business day of the contract month, 1:40pm.
+                    // Trading terminates on the 11th business day of the contract month, 1:40pm.
 
                     return FuturesExpiryUtilityFunctions.NthBusinessDay(time, 11, holidays).Add(new TimeSpan(18, 40, 0));
                 })
@@ -694,7 +694,7 @@ namespace QuantConnect.Securities.Future
             {Symbol.Create(Futures.Indices.Nikkei225Yen, SecurityType.Future, Market.SGX), (time =>
                 {
                     // 6 nearest serial months & 32 nearest quarterly months
-                    // The day before the second Friday of the contract month. Trading Hours on Last Day is normal Trading Hours (session T)
+                    // The day before the second Friday of the contract month. Trading Hours on Last Day are normal Trading Hours (session T)
                     // T Session
                     // 7.15 am - 2.30 pm
                     var market = Market.SGX;
@@ -776,7 +776,7 @@ namespace QuantConnect.Securities.Future
             // BSE S&P Sensex Index Futures: https://www.bseindia.com/static/markets/Derivatives/DeriReports/market_information.html#!#ach6
             {Symbol.Create(Futures.Indices.BseSensex, SecurityType.Future, Market.India), (time =>
                 {
-                    // Last Thursday of the expiring contract month. If this falls on an BSE non-business day, the last trading day shall be the preceding business day.
+                    // Last Thursday of the expiring contract month. If this falls on a BSE non-business day, the last trading day shall be the preceding business day.
                     // The expiring contract shall close on its last trading day at 3.30 pm.
                     var market = Market.India;
                     var symbol = Futures.Indices.BseSensex;
@@ -796,7 +796,7 @@ namespace QuantConnect.Securities.Future
             {Symbol.Create(Futures.Indices.HangSeng, SecurityType.Future, Market.HKFE), (time =>
                 {
                    // Short-dated Futures:
-                   // Spot, next three calendar month & next three calendar quarter months; and
+                   // Spot, next three calendar months & next three calendar quarter months; and
                    // Long-dated Futures:
                    // The three months of June and December plus the next three months of December
 
@@ -1251,7 +1251,7 @@ namespace QuantConnect.Securities.Future
                     var market = Market.CME;
                     var symbol = Futures.Currencies.RUB;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
-                    // Monthly contacts listed for 12 consecutive months and quarterly contracts (Mar, Jun, Sep, Dec) listed for16 additional quarters
+                    // Monthly contracts listed for 12 consecutive months and quarterly contracts (Mar, Jun, Sep, Dec) listed for 16 additional quarters
                     // 11:00 a.m. Moscow time on the fifteenth day of the month, or, if not a business day, on the next business day for the Moscow interbank foreign exchange market.
                     var fifteenth = new DateTime(time.Year, time.Month, 15);
 
@@ -1372,7 +1372,7 @@ namespace QuantConnect.Securities.Future
                     var market = Market.CME;
                     var symbol = Futures.Currencies.BTC;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
-                    // Monthly contracts listed for 6 consecutive months and 2 additional Dec contract months. If the 6 consecutive months includes Dec, list only 1 additional Dec contract month.
+                    // Monthly contracts listed for 6 consecutive months and 2 additional Dec contract months. If the 6 consecutive months include Dec, list only 1 additional Dec contract month.
                     // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month. If that day is not a business day in both the U.K. and the US, trading terminates on the preceding day that is a business day for both the U.K. and the U.S..
                     var lastFriday =FuturesExpiryUtilityFunctions.LastFriday(time);
                     lastFriday = FuturesExpiryUtilityFunctions.AddBusinessDaysIfHoliday(lastFriday, -1, holidays);
@@ -1387,7 +1387,7 @@ namespace QuantConnect.Securities.Future
                     var symbol = Futures.Currencies.ETH;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
                     // Monthly contracts listed for 6 consecutive months, quarterly contracts (Mar, Jun, Sep, Dec) listed for 4 additional quarters and a second Dec contract if only one is listed.
-                    // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month that is either a London or U.S. business day. If the last Friday of the contract month day is not a business day in both London and the U.S., trading terminates on the prior London or U.S. business day.
+                    // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month that is either a London or U.S. business day. If the last Friday of the contract month is not a business day in both London and the U.S., trading terminates on the prior London or U.S. business day.
                     var lastFriday = FuturesExpiryUtilityFunctions.LastFriday(time);
                     lastFriday = FuturesExpiryUtilityFunctions.AddBusinessDaysIfHoliday(lastFriday, -1, holidays);
 
@@ -2317,7 +2317,7 @@ namespace QuantConnect.Securities.Future
                     var symbol = Futures.Energy.CrudeOilWTI;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
                     // Monthly contracts listed for the current year and the next 10 calendar years and 2 additional contract months.
-                    // Trading in the current delivery month shall cease on the third business day prior to the twenty-fifth calendar day of the month preceding the delivery month. If the twenty-fifth calendar day of the month is a non-business day, trading shall cease on the third business day prior to the last business day preceding the twenty-fifth calendar day. In the event that the official Exchange holiday schedule changes subsequent to the listing of a Crude Oil futures, the originally listed expiration date shall remain in effect.In the event that the originally listed expiration day is declared a holiday, expiration will move to the business day immediately prior.
+                    // Trading in the current delivery month shall cease on the third business day prior to the twenty-fifth calendar day of the month preceding the delivery month. If the twenty-fifth calendar day of the month is a non-business day, trading shall cease on the third business day prior to the last business day preceding the twenty-fifth calendar day. In the event that the official Exchange holiday schedule changes subsequent to the listing of a Crude Oil future, the originally listed expiration date shall remain in effect.In the event that the originally listed expiration day is declared a holiday, expiration will move to the business day immediately prior.
                     var twentyFifth = new DateTime(time.Year,time.Month,25);
                     twentyFifth = twentyFifth.AddMonths(-1);
 
@@ -2355,7 +2355,7 @@ namespace QuantConnect.Securities.Future
                     return lastBusinessDay;
                 })
             },
-            // Chicago Ethanol (Platts) (CU): https://www.cmegroup.com/trading/energy/ethanol/chicago-ethanol-platts-swap_contract_specifications.html a
+            // Chicago Ethanol (Platts) (CU): https://www.cmegroup.com/trading/energy/ethanol/chicago-ethanol-platts-swap_contract_specifications.html
             {Symbol.Create(Futures.Energy.ChicagoEthanolPlatts, SecurityType.Future, Market.NYMEX), (time =>
                 {
                     var market = Market.NYMEX;
@@ -2682,7 +2682,7 @@ namespace QuantConnect.Securities.Future
                     var symbol = Futures.Energy.NaturalGas;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
                     // Monthly contracts listed for the current year and the next 12 calendar years.
-                    //Trading of any delivery month shall cease three (3) business days prior to the first day of the delivery month. In the event that the official Exchange holiday schedule changes subsequent to the listing of a Natural Gas futures, the originally listed expiration date shall remain in effect.In the event that the originally listed expiration day is declared a holiday, expiration will move to the business day immediately prior.
+                    //Trading of any delivery month shall cease three (3) business days prior to the first day of the delivery month. In the event that the official Exchange holiday schedule changes subsequent to the listing of a Natural Gas future, the originally listed expiration date shall remain in effect.In the event that the originally listed expiration day is declared a holiday, expiration will move to the business day immediately prior.
                     var firstDay = new DateTime(time.Year,time.Month,1);
                     return FuturesExpiryUtilityFunctions.AddBusinessDays(firstDay, -3, holidays);
                 })
@@ -2863,7 +2863,7 @@ namespace QuantConnect.Securities.Future
                     // One business day prior to last notice day
                     //
                     // Last Notice Day:
-                    // Seven business days prior to the last business day off the delivery month
+                    // Seven business days prior to the last business day of the delivery month
 
                     return FuturesExpiryUtilityFunctions.NthLastBusinessDay(time, 9, holidays);
                 })
@@ -3106,7 +3106,7 @@ namespace QuantConnect.Securities.Future
                         time = time.AddMonths(1);
                     }
 
-                    // Trading terminates at 9:16 a.m. CT 2 business day prior to the 3rd Wednesday of the contract quarter.
+                    // Trading terminates at 9:16 a.m. CT 2 business days prior to the 3rd Wednesday of the contract quarter.
                     var thirdWednesday = FuturesExpiryUtilityFunctions.ThirdWednesday(time);
                     var secondBusinessDayPrecedingThirdWednesday = FuturesExpiryUtilityFunctions.AddBusinessDays(thirdWednesday, -2, holidays);
                     secondBusinessDayPrecedingThirdWednesday = FuturesExpiryUtilityFunctions.AddBusinessDaysIfHoliday(secondBusinessDayPrecedingThirdWednesday, -1, holidays);
@@ -3522,12 +3522,12 @@ namespace QuantConnect.Securities.Future
                     // Monthly contracts listed for 6 consecutive months and 2 additional Dec contract months.
 
                     // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month that
-                    // is either a London or U.S. business day. If the last Friday of the contract month day is
+                    // is either a London or U.S. business day. If the last Friday of the contract month is
                     // not a business day in both London and the U.S., trading terminates on the prior London or
                     // U.S. business day.
 
                     // BTIC: Trading terminates at 4:00 p.m. London time on the last Thursday of the contract month
-                    // that is either a London or U.S. business day. If the last Thursday of the contract month day
+                    // that is either a London or U.S. business day. If the last Thursday of the contract month
                     // is not a business day in both London and the U.S., trading terminates on the prior London or U.S.
                     // business day.
 
@@ -3544,15 +3544,15 @@ namespace QuantConnect.Securities.Future
                     var symbol = Futures.Currencies.MicroBTC;
                     var holidays = FuturesExpiryUtilityFunctions.GetExpirationHolidays(market, symbol);
                     // Monthly contracts listed for 6 consecutive months and 2 additional Dec contract months.
-                    // If the 6 consecutive months includes Dec, list only 1 additional Dec contract month.
+                    // If the 6 consecutive months include Dec, list only 1 additional Dec contract month.
 
                     // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month.
                     // If this is not both a London and U.S. business day, trading terminates on the prior
-                    // London and the U.S. business day.
+                    // London and U.S. business day.
 
                     // BTIC: Trading terminates at 4:00 p.m. London time on the last Thursday of the contract
                     // month.If this is not both a London and U.S. business day, trading terminates on the prior
-                    // London and the U.S. business day.
+                    // London and U.S. business day.
 
                     var lastFriday = FuturesExpiryUtilityFunctions.LastFriday(time);
                     lastFriday = FuturesExpiryUtilityFunctions.AddBusinessDaysIfHoliday(lastFriday, -1, holidays);
@@ -3567,11 +3567,11 @@ namespace QuantConnect.Securities.Future
 
                     // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month.
                     // If this is not both a London and U.S. business day, trading terminates on the prior
-                    // London and the U.S. business day.
+                    // London and U.S. business day.
 
                     // BTIC: Trading terminates at 4:00 p.m. London time on the last Thursday of the contract
                     // month.If this is not both a London and U.S. business day, trading terminates on the prior
-                    // London and the U.S. business day.
+                    // London and U.S. business day.
 
                     var lastThursday = FuturesExpiryUtilityFunctions.LastThursday(time);
 
@@ -3591,15 +3591,15 @@ namespace QuantConnect.Securities.Future
             {Symbol.Create(Futures.Currencies.BTICMicroBTC, SecurityType.Future, Market.CME), (time =>
                 {
                     // Monthly contracts listed for 6 consecutive months and 2 additional Dec contract months.
-                    // If the 6 consecutive months includes Dec, list only 1 additional Dec contract month.
+                    // If the 6 consecutive months include Dec, list only 1 additional Dec contract month.
 
                     // Trading terminates at 4:00 p.m. London time on the last Friday of the contract month.
                     // If this is not both a London and U.S. business day, trading terminates on the prior
-                    // London and the U.S. business day.
+                    // London and U.S. business day.
 
                     // BTIC: Trading terminates at 4:00 p.m. London time on the last Thursday of the contract
                     // month.If this is not both a London and U.S. business day, trading terminates on the prior
-                    // London and the U.S. business day.
+                    // London and U.S. business day.
 
                     var lastThursday = FuturesExpiryUtilityFunctions.LastThursday(time);
 

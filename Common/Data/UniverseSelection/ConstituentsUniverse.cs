@@ -21,7 +21,7 @@ using Python.Runtime;
 namespace QuantConnect.Data.UniverseSelection
 {
     /// <summary>
-    /// ConstituentsUniverse allows to perform universe selection based on an
+    /// ConstituentsUniverse allows performing universe selection based on an
     /// already preselected set of <see cref="Symbol"/>.
     /// </summary>
     /// <remarks>Using this class allows a performance improvement, since there is no
@@ -115,7 +115,7 @@ namespace QuantConnect.Data.UniverseSelection
     }
 
     /// <summary>
-    /// ConstituentsUniverse allows to perform universe selection based on an
+    /// ConstituentsUniverse allows performing universe selection based on an
     /// already preselected set of <see cref="Symbol"/>.
     /// </summary>
     /// <remarks>Using this class allows a performance improvement, since there is no

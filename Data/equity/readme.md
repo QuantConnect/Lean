@@ -3,7 +3,7 @@
 
 QuantConnect hosts US Equity Data (market 'USA') provided by [AlgoSeek](https://www.algoseek.com/) (trade and quote data from post-2007) and QuantQuote (trade data from pre-2007). Ticks are stored unfiltered. TradeBars and QuoteBars have suspicious ticks filtered out and the resulting ticks are consolidated and saved. QuantConnect has *trade* equity ticks as `{YYYYMMDD}_trade.zip` files, and *quote* equity ticks as `{YYYYMMDD}_quote.zip`.
 
-The US equity data is in the New York timezone. Data timezones are found in the [MarketHoursDatabase.json](https://github.com/QuantConnect/Lean/blob/master/Data/market-hours/market-hours-database.json)
+The US equity data is in the New York timezone. Data timezones are found in the [market-hours.json](https://github.com/QuantConnect/Lean/blob/master/Data/market-hours/market-hours.json)
 
 Equity data supports the following Resolutions:
 
@@ -15,7 +15,7 @@ Equity data supports the following Resolutions:
 
 ### Minute, Second Data File Format ###
 
-Minute, Second files are located in the equity / usa / resolution folders. The file name uses a 8-character length date: `/data/equity/usa/minute/ticker/{YYYYMMDD}_{trade|quote}.zip`. Note that only post-2007 period has quote data.
+Minute, Second files are located in the equity / usa / resolution folders. The file name uses an 8-character length date: `/data/equity/usa/minute/ticker/{YYYYMMDD}_{trade|quote}.zip`. Note that only the post-2007 period has quote data.
 
 The zip file contains 1 CSV file which repeats the information about the path in the file name. e.g. `20140605_aapl_minute_trade.csv`.
 
@@ -43,12 +43,12 @@ The quote CSV contents are as follows:
  - Bid High - Deci-cents Bid High Price for QuoteBar.
  - Bid Low - Deci-cents Bid Low Price for QuoteBar.
  - Bid Close - Deci-cents Bid Close Price for QuoteBar.
- - Bid Size - Number of shares being bid that quoted in this QuoteBar.
+ - Bid Size - Number of shares being bid that are quoted in this QuoteBar.
  - Ask Open - Deci-cents Ask Open Price for QuoteBar.
  - Ask High - Deci-cents Ask High Price for QuoteBar.
  - Ask Low - Deci-cents Ask Low Price for QuoteBar.
  - Ask Close - Deci-cents Ask Close Price for QuoteBar.
- - Ask Size - Number of shares being ask for that quoted in this QuoteBar.
+ - Ask Size - Number of shares being asked for that are quoted in this QuoteBar.
 
 ### Hour and Daily File Format
 
@@ -71,9 +71,9 @@ Divide prices by 10,000 to convert deci-cents to dollars.
 
 ### Tick File Format
 
-Equity tick data is stored in files which are located in the `/equity/usa/tick` folder. The file name uses a 8-character length date: `/data/equity/usa/tick/{ticker}/{YYYYMMDD}_{trade|quote}.zip`.  QuantConnect currently provides *Quote* equity ticks (post-2007) and *Trade* equity ticks.
+Equity tick data is stored in files which are located in the `/equity/usa/tick` folder. The file name uses an 8-character length date: `/data/equity/usa/tick/{ticker}/{YYYYMMDD}_{trade|quote}.zip`.  QuantConnect currently provides *Quote* equity ticks (post-2007) and *Trade* equity ticks.
 
-Trade tick files are stored in files named `{YYYYMMDD}_trade.zip`. There is one file equity tick names named after the data: `20131008_bac_Trade_Tick.csv`. The CSV contains records of each trade:
+Trade tick files are stored in files named `{YYYYMMDD}_trade.zip`. There is one equity tick file named after the data: `20131008_bac_Trade_Tick.csv`. The CSV contains records of each trade:
 
 | Time | TradeSale | Trade Volume | Exchange | Trade Sale Condition | Suspicious
 | ----------- | ---------- | --------- | ---------- | --------- | ---------
@@ -87,7 +87,7 @@ Trade tick files are stored in files named `{YYYYMMDD}_trade.zip`. There is one 
  - Suspicious - Boolean indicating the tick is flagged as suspicious according to AlgoSeek's algorithms. This generally indicates the trade is far from other market prices and may be reversed.
 TradeBar data excludes suspicious ticks.
 
-Quote tick files are stored in files named `{YYYYMMDD}_quote.zip`. There is one file equity tick names named after the data: `20131008_bac_Quote_Tick.csv`. The CSV contains records of each trade:
+Quote tick files are stored in files named `{YYYYMMDD}_quote.zip`. There is one equity tick file named after the data: `20131008_bac_Quote_Tick.csv`. The CSV contains records of each quote:
 
 | Time | Bid Sale | Bid Size | Ask Sale | Ask Size | Exchange | Quote Sale Condition | Suspicious
 | ----------- | ---------- | --------- | ---------- | --------- | ---------- | --------- | ---------
@@ -153,15 +153,15 @@ Sale Condition Code | Description
 100000 | A trade where the price reported is based upon an average of the prices for transactions in a security during all or any portion of the trading day.
 200000 | Indicates that the trade resulted from a Market Center’s crossing session.
 400000 | Indicates a regular market session trade transaction that carries a price that is significantly away from the prevailing consolidated or primary market value at the time of the transaction.
-800000 | To qualify as a NYSE AMEX Rule 155
+800000 | To qualify as an NYSE AMEX Rule 155
 1000000 | Indicates the ‘Official’ closing value as determined by a Market Center. This transaction report will contain the market center generated closing price.
 2000000 | A sale condition that identifies a trade based on a price at a prior point in time i.e. more than 90 seconds prior to the time of the trade report. The execution time of the trade will be the time of the prior reference price.
 4000000 | Indicates the ‘Official’ open value as determined by a Market Center. This transaction report will contain the market
 8000000 | The CAP Election Trade highlights sales as a result of a sweep execution on the NYSE, whereby CAP orders have been elected and executed outside the best price bid or offer and the orders appear as repeat trades at subsequent execution prices. This indicator provides additional information to market participants that an automatic sweep transaction has occurred with repeat trades as one continuous electronic transaction.
-10000000 | A sale condition code that identifies a NYSE trade that has been automatically executed without the potential benefit of price improvement.
+10000000 | A sale condition code that identifies an NYSE trade that has been automatically executed without the potential benefit of price improvement.
 20000000 | Denotes whether or not a trade is exempt (Rule 611) and when used jointly with certain Sale Conditions, will more fully describe the characteristics of a particular trade.
-40000000 | This flag is present in raw data, but AlgoSeek document does not describe it.
-80000000 | Denotes the trade is an odd lot less than a 100 shares.
+40000000 | This flag is present in raw data, but the AlgoSeek document does not describe it.
+80000000 | Denotes the trade is an odd lot less than 100 shares.
 
 ##### [Quote Ticks](https://github.com/QuantConnect/Lean/blob/master/Common/Data/Auxiliary/QuoteConditionFlags.cs)
 Sale Condition Code | Description 

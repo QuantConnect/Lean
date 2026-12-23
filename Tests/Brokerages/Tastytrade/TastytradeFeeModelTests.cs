@@ -64,6 +64,10 @@ namespace QuantConnect.Tests.Brokerages.Tastytrade
                 yield return new(aaplOptionContract, 1m, -1m, 0m);
                 yield return new(aaplOptionContract, 10m, -10m, 0m);
                 yield return new(aaplOptionContract, 11m, -10m, 0m);
+                yield return new(aaplOptionContract, 20m, 0m, 10m);
+                yield return new(aaplOptionContract, -20m, 0m, 10m);
+                var spxOptionContract = Symbol.CreateOption(Symbols.SPX, Market.USA, OptionStyle.European, OptionRight.Call, 5000m, new DateTime(2025, 06, 20));
+                yield return new(spxOptionContract, 20m, 0m, 20m);
                 var SP500EMini = Symbol.CreateFuture(Futures.Indices.SP500EMini, Market.CME, new DateTime(2025, 06, 20));
                 yield return new(SP500EMini, 1m, 0m, 1.25m);
                 yield return new(SP500EMini, 10m, 1m, 12.5m);

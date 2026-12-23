@@ -15,13 +15,13 @@ from AlgorithmImports import *
 from scipy.optimize import minimize
 
 ### <summary>
-### Provides an implementation of a portfolio optimizer that calculate the optimal weights
-### with the weight range from -1 to 1 and minimize the portfolio variance with a target return of 2%
+### Provides an implementation of a portfolio optimizer that calculates the optimal weights
+### with the weight range from -1 to 1 and minimizes the portfolio variance with a target return of 2%
 ### </summary>
-### <remarks>The budged constrain is scaled down/up to ensure that the sum of the absolute value of the weights is 1.</remarks>
+### <remarks>The budget constraint is scaled down/up to ensure that the sum of the absolute value of the weights is 1.</remarks>
 class MinimumVariancePortfolioOptimizer:
-    '''Provides an implementation of a portfolio optimizer that calculate the optimal weights
-    with the weight range from -1 to 1 and minimize the portfolio variance with a target return of 2%'''
+    '''Provides an implementation of a portfolio optimizer that calculates the optimal weights
+    with the weight range from -1 to 1 and minimizes the portfolio variance with a target return of 2%'''
     def __init__(self,
                  minimum_weight = -1,
                  maximum_weight = 1,
@@ -73,7 +73,7 @@ class MinimumVariancePortfolioOptimizer:
     def portfolio_variance(self, weights, covariance):
         '''Computes the portfolio variance
         Args:
-            weighs: Portfolio weights
+            weights: Portfolio weights
             covariance: Covariance matrix of historical returns'''
         variance = np.dot(weights.T, np.dot(covariance, weights))
         if variance == 0 and np.any(weights):
@@ -90,5 +90,5 @@ class MinimumVariancePortfolioOptimizer:
         return np.sum(weights) - 1
 
     def get_target_constraint(self, weights, expected_returns):
-        '''Ensure that the portfolio return target a given return'''
+        '''Ensure that the portfolio return targets a given return'''
         return np.dot(np.matrix(expected_returns), np.matrix(weights).T).item() - self.target_return

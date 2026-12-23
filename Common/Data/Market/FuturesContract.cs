@@ -209,7 +209,7 @@ namespace QuantConnect.Data.Market
         /// <summary>
         /// Implicit conversion into <see cref="Symbol"/>
         /// </summary>
-        /// <param name="contract">The option contract to be converted</param>
+        /// <param name="contract">The futures contract to be converted</param>
         public static implicit operator Symbol(FuturesContract contract)
         {
             return contract.Symbol;

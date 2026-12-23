@@ -24,7 +24,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm asserting the resolution being used for options universe and it's data respecting universe settings
+    /// Regression algorithm asserting the resolution being used for options universe and its data respecting universe settings
     /// </summary>
     public class OptionResolutionRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

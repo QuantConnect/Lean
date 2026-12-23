@@ -112,8 +112,8 @@ namespace QuantConnect.Data.UniverseSelection
         /// <summary>
         /// Combines the results of two <see cref="SecurityChanges"/>
         /// </summary>
-        /// <param name="left">The left side of the operand</param>
-        /// <param name="right">The right side of the operand</param>
+        /// <param name="left">The left side of the operator</param>
+        /// <param name="right">The right side of the operator</param>
         /// <returns>Adds the additions together and removes any removals found in the additions, that is, additions take precedence</returns>
         public static SecurityChanges operator +(SecurityChanges left, SecurityChanges right)
         {
@@ -133,7 +133,7 @@ namespace QuantConnect.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SecurityChanges"/> class all none internal
+        /// Initializes a new instance of the <see cref="SecurityChanges"/> class all non internal
         /// </summary>
         /// <param name="additions">Added symbols list</param>
         /// <param name="removals">Removed symbols list</param>
@@ -143,7 +143,7 @@ namespace QuantConnect.Data.UniverseSelection
         public static SecurityChanges Create(IReadOnlyCollection<Security> additions, IReadOnlyCollection<Security> removals,
             IReadOnlyCollection<Security> internalAdditions, IReadOnlyCollection<Security> internalRemovals)
         {
-            // return None if there's no changes, otherwise return what we've modified
+            // return None if there are no changes, otherwise return what we've modified
             return additions?.Count + removals?.Count + internalAdditions?.Count + internalRemovals?.Count > 0
                 ? new SecurityChanges(additions, removals, internalAdditions, internalRemovals)
                 : None;
@@ -198,7 +198,7 @@ namespace QuantConnect.Data.UniverseSelection
         }
 
         /// <summary>
-        /// Helper method that will merge two security sets, taken into account an optional filter
+        /// Helper method that will merge two security sets, taking into account an optional filter
         /// </summary>
         /// <returns>Will return merged set</returns>
         private static HashSet<Security> Merge(IReadOnlyCollection<Security> left, IReadOnlyCollection<Security> right, Func<Security, bool> filter = null)

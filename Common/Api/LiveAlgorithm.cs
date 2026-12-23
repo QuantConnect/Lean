@@ -40,7 +40,7 @@ namespace QuantConnect.Api
     public class CreateLiveAlgorithmResponse : BaseLiveAlgorithm
     {
         /// <summary>
-        /// The version of the Lean used to run the algorithm
+        /// The version of Lean used to run the algorithm
         /// </summary>
         public int VersionId { get; set; }
 
@@ -77,7 +77,7 @@ namespace QuantConnect.Api
         public DateTime Launched { get; set; }
 
         /// <summary>
-        /// Datetime the algorithm was stopped in UTC, null if its still running.
+        /// Datetime the algorithm was stopped in UTC, null if it's still running.
         /// </summary>
         public DateTime? Stopped { get; set; }
 

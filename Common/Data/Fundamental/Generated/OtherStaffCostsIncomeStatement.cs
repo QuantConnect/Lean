@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Other costs in incurred in lieu of the employees that cannot be identified by other specific items in the Staff Costs section.
+    /// Other costs incurred in lieu of the employees that cannot be identified by other specific items in the Staff Costs section.
     /// </summary>
     public class OtherStaffCostsIncomeStatement : MultiPeriodField
     {
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_IncomeStatement_OtherStaffCosts_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_IncomeStatement_OtherStaffCosts", period);
 
         /// <summary>
         /// Creates a new empty instance

@@ -18,7 +18,7 @@ using System;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Class that extends CompositeIndicator to execute a given action once is reset
+    /// Class that extends CompositeIndicator to execute a given action once it is reset
     /// </summary>
     public class ResetCompositeIndicator : CompositeIndicator
     {

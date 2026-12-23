@@ -286,7 +286,7 @@ namespace QuantConnect.Tests.Common.Data
         [Test]
         public void HandlesGappingAcrossDays()
         {
-            // this test requires inspection to verify we're getting clean bars on the correct times
+            // this test requires inspection to verify we're getting clean bars at the correct times
 
             using var consolidator = new TradeBarConsolidator(TimeSpan.FromHours(1));
 
@@ -537,7 +537,7 @@ namespace QuantConnect.Tests.Common.Data
                 var timeOfDay = current.TimeOfDay;
                 if (skipAfterMarketHours && (marketStart > timeOfDay || marketStop < timeOfDay))
                 {
-                    // set current to the next days market start
+                    // set current to the next day's market start
                     current = current.Date.AddDays(1).Add(marketStart);
                     continue;
                 }

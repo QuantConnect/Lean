@@ -18,7 +18,7 @@ namespace QuantConnect.Configuration
         /// <param name="applicationDescription">The application description to be shown</param>
         /// <param name="applicationHelpText">The application help text</param>
         /// <param name="args">The command line arguments</param>
-        /// <param name="options">The applications command line available options</param>
+        /// <param name="options">The application's command line available options</param>
         /// <param name="noArgsShowHelp">To show help when no command line arguments were provided</param>
         /// <returns>The user provided options. Key is option name</returns>
         public static Dictionary<string, object> Parse(string applicationName, string applicationDescription, string applicationHelpText,
@@ -122,7 +122,7 @@ namespace QuantConnect.Configuration
         }
 
         /// <summary>
-        /// Gets the parameter object from the given parameter. If it does not exists, it returns a default parameter object
+        /// Gets the parameter object from the given parameter. If it does not exist, it returns a default parameter object
         /// </summary>
         public static string GetParameterOrDefault(IReadOnlyDictionary<string, object> optionsObject, string parameter, string defaultValue)
         {

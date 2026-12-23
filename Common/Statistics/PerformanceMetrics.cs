@@ -21,7 +21,7 @@ namespace QuantConnect.Statistics
     public static class PerformanceMetrics
     {
         /// <summary>
-        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationshio (beta) with the benchmark returns.
+        /// Algorithm "Alpha" statistic - abnormal returns over the risk free rate and the relationship (beta) with the benchmark returns.
         /// </summary>
         public const string Alpha = "Alpha";
 
@@ -44,6 +44,11 @@ namespace QuantConnect.Statistics
         /// The average rate of return for trades with positive profit loss
         /// </summary>
         public const string AverageWin = "Average Win";
+
+        /// <summary>
+        /// Pearson correlation between the algorithm and benchmark daily returns
+        /// </summary>
+        public const string BenchmarkCorrelation = "Benchmark Correlation";
 
         /// <summary>
         /// Algorithm "beta" statistic - the covariance between the algorithm and benchmark performance, divided by benchmark's variance

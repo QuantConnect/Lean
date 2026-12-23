@@ -65,11 +65,11 @@ namespace QuantConnect.Algorithm.CSharp
         public override void OnData(Slice slice)
         {
             // Equally invest into the selected stocks to evenly dissipate capital risk.
-            // Dollar neutral of long and short stocks to eliminate systematic risk, only capitalize the popularity gap.
+            // Dollar neutral of long and short stocks to eliminate systematic risk, only capitalize on the popularity gap.
             var targets = _longs.Select(symbol => new PortfolioTarget(symbol, 0.05m)).ToList();
             targets.AddRange(_shorts.Select(symbol => new PortfolioTarget(symbol, -0.05m)).ToList());
 
-            // Liquidate the ones not being the most and least popularity stocks to release fund for higher expected return trades.
+            // Liquidate the ones not being the most and least popular stocks to release funds for higher expected return trades.
             SetHoldings(targets, liquidateExistingHoldings: true);
         }
 

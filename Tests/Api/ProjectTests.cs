@@ -124,6 +124,18 @@ namespace QuantConnect.Algorithm.CSharp
                 },
             };
 
+        // An account can only create so many projects a day, so the tests that need code of their own share a project per language
+        private readonly Dictionary<Language, int> _sharedProjects = new();
+
+        [OneTimeTearDown]
+        public void DeleteSharedProjects()
+        {
+            foreach (var projectId in _sharedProjects.Values)
+            {
+                ApiClient.DeleteProject(projectId);
+            }
+        }
+
         [Test]
         public void ReadProject()
         {
@@ -150,6 +162,16 @@ namespace QuantConnect.Algorithm.CSharp
             Assert.IsTrue(project.Success);
             Assert.Greater(project.Projects.First().ProjectId, 0);
             Assert.AreEqual(name, project.Projects.First().Name);
+
+            // Make sure the project just created is now present
+            var projects = ApiClient.ListProjects();
+            Assert.IsTrue(projects.Success);
+            Assert.IsTrue(projects.Projects.Any(p => p.ProjectId == project.Projects.First().ProjectId));
+
+            // Test read back the project we just created
+            var readProject = ApiClient.ReadProject(project.Projects.First().ProjectId);
+            Assert.IsTrue(readProject.Success);
+            Assert.AreEqual(name, readProject.Projects.First().Name);
 
             // Delete the project
             var deleteProject = ApiClient.DeleteProject(project.Projects.First().ProjectId);
@@ -276,10 +298,8 @@ namespace QuantConnect.Algorithm.CSharp
         {
             var language = Language.CSharp;
             var code = File.ReadAllText("../../../Algorithm.CSharp/BasicTemplateAlgorithm.cs");
-            var algorithmName = "Main.cs";
-            var projectName = $"{GetTimestamp()} Test {TestAccount} Lang {language}";
 
-            Perform_CreateCompileBackTest_Tests(projectName, language, algorithmName, code);
+            Perform_CreateCompileBackTest_Tests(language, code);
         }
 
         /// <summary>
@@ -290,74 +310,35 @@ namespace QuantConnect.Algorithm.CSharp
         {
             var language = Language.Python;
             var code = File.ReadAllText("../../../Algorithm.Python/BasicTemplateAlgorithm.py");
-            var algorithmName = "main.py";
 
-            var projectName = $"{GetTimestamp()} Test {TestAccount} Lang {language}";
-
-            Perform_CreateCompileBackTest_Tests(projectName, language, algorithmName, code);
+            Perform_CreateCompileBackTest_Tests(language, code);
         }
 
-        private void Perform_CreateCompileBackTest_Tests(string projectName, Language language, string algorithmName, string code, string expectedStatus = "Completed.")
+        private void Perform_CreateCompileBackTest_Tests(Language language, string code, string expectedStatus = "Completed.")
         {
-            //Test create a new project successfully
-            var project = ApiClient.CreateProject(projectName, language, TestOrganization);
-            Assert.IsTrue(project.Success);
-            Assert.Greater(project.Projects.First().ProjectId, 0);
-            Assert.AreEqual(projectName, project.Projects.First().Name);
-
-            // Make sure the project just created is now present
-            var projects = ApiClient.ListProjects();
-            Assert.IsTrue(projects.Success);
-            Assert.IsTrue(projects.Projects.Any(p => p.ProjectId == project.Projects.First().ProjectId));
-
-            // Test read back the project we just created
-            var readProject = ApiClient.ReadProject(project.Projects.First().ProjectId);
-            Assert.IsTrue(readProject.Success);
-            Assert.AreEqual(projectName, readProject.Projects.First().Name);
-
-            // Test change project file name and content
-            var file = new ProjectFile { Name = algorithmName, Code = code };
-            var updateProjectFileContent = ApiClient.UpdateProjectFileContent(project.Projects.First().ProjectId, file.Name, file.Code);
-            Assert.IsTrue(updateProjectFileContent.Success);
-
-            // Download the project again to validate its got the new file
-            var verifyRead = ApiClient.ReadProject(project.Projects.First().ProjectId);
-            Assert.IsTrue(verifyRead.Success);
-
-            // Compile the project we've created
-            var compileCreate = ApiClient.CreateCompile(project.Projects.First().ProjectId);
-            Assert.IsTrue(compileCreate.Success);
-            Assert.AreEqual(CompileState.InQueue, compileCreate.State);
-
-            // Read out the compile
-            var compileSuccess = WaitForCompilerResponse(ApiClient, project.Projects.First().ProjectId, compileCreate.CompileId);
-            Assert.IsTrue(compileSuccess.Success);
+            var compileSuccess = CompileInSharedProject(language, code, out var projectId);
             Assert.AreEqual(CompileState.BuildSuccess, compileSuccess.State);
 
             // Update the file, create a build error, test we get build error
-            file.Code += "[Jibberish at end of the file to cause a build error]";
-            ApiClient.UpdateProjectFileContent(project.Projects.First().ProjectId, file.Name, file.Code);
-            var compileError = ApiClient.CreateCompile(project.Projects.First().ProjectId);
-            compileError = WaitForCompilerResponse(ApiClient, project.Projects.First().ProjectId, compileError.CompileId);
-            Assert.IsTrue(compileError.Success); // Successfully processed rest request.
+            var compileError = CompileInSharedProject(language, code + "[Jibberish at end of the file to cause a build error]", out _);
             Assert.AreEqual(CompileState.BuildError, compileError.State); //Resulting in build fail.
 
             // Using our successful compile; launch a backtest!
             var backtestName = $"{DateTime.UtcNow.ToStringInvariant("yyyy-MM-dd HH-mm-ss")} API Backtest";
-            var backtest = CreateBacktest(project.Projects.First().ProjectId, compileSuccess.CompileId, backtestName);
+            var backtest = CreateBacktest(projectId, compileSuccess.CompileId, backtestName);
             Assert.IsTrue(backtest.Success);
 
             // Now read the backtest and wait for it to complete
-            var backtestRead = WaitForBacktestCompletion(ApiClient, project.Projects.First().ProjectId, backtest.BacktestId, secondsTimeout: 600, returnFailedBacktest: true);
+            var backtestRead = WaitForBacktestCompletion(ApiClient, projectId, backtest.BacktestId, secondsTimeout: 600, returnFailedBacktest: true);
             Assert.IsTrue(backtestRead.Success);
 
             // Backtest completed, the api can report its final statistics before its final status
             var finish = DateTime.UtcNow.AddMinutes(1);
-            backtestRead = ApiClient.ReadBacktest(project.Projects.First().ProjectId, backtestRead.BacktestId);
+            backtestRead = ApiClient.ReadBacktest(projectId, backtestRead.BacktestId);
             while (backtestRead.Status != expectedStatus && DateTime.UtcNow < finish)
             {
                 Thread.Sleep(1000);
-                backtestRead = ApiClient.ReadBacktest(project.Projects.First().ProjectId, backtestRead.BacktestId);
+                backtestRead = ApiClient.ReadBacktest(projectId, backtestRead.BacktestId);
             }
             Assert.AreEqual(expectedStatus, backtestRead.Status);
 
@@ -373,39 +354,34 @@ namespace QuantConnect.Algorithm.CSharp
                 Assert.Greater(backtestRead.Charts["Benchmark"].Series.Count, 0);
 
                 // In the same way, read the orders returned in the backtest
-                var backtestOrdersRead = ApiClient.ReadBacktestOrders(project.Projects.First().ProjectId, backtest.BacktestId, 0, 1);
+                var backtestOrdersRead = ApiClient.ReadBacktestOrders(projectId, backtest.BacktestId, 0, 1);
                 Assert.GreaterOrEqual(backtestOrdersRead.Length, backtestOrdersRead.Orders.Count);
                 Assert.IsTrue(backtestOrdersRead.Orders.Any());
                 Assert.AreEqual(Symbols.SPY.Value, backtestOrdersRead.Orders.First().Symbol.Value);
 
                 // Verify we have the backtest in our project
-                var listBacktests = ApiClient.ListBacktests(project.Projects.First().ProjectId);
+                var listBacktests = ApiClient.ListBacktests(projectId);
                 Assert.IsTrue(listBacktests.Success);
-                Assert.GreaterOrEqual(listBacktests.Backtests.Count, 1);
-                Assert.AreEqual(backtestName, listBacktests.Backtests[0].Name);
+                Assert.AreEqual(backtestName, listBacktests.Backtests.Single(x => x.BacktestId == backtest.BacktestId).Name);
 
-                // Update the backtest name and test its been updated
+                // Update the backtest name and test it's been updated
                 backtestName += "-Amendment";
-                var renameBacktest = ApiClient.UpdateBacktest(project.Projects.First().ProjectId, backtest.BacktestId, backtestName);
+                var renameBacktest = ApiClient.UpdateBacktest(projectId, backtest.BacktestId, backtestName);
                 Assert.IsTrue(renameBacktest.Success);
-                backtestRead = ApiClient.ReadBacktest(project.Projects.First().ProjectId, backtest.BacktestId);
+                backtestRead = ApiClient.ReadBacktest(projectId, backtest.BacktestId);
                 Assert.AreEqual(backtestName, backtestRead.Name);
 
-                //Update the note and make sure its been updated:
+                //Update the note and make sure it's been updated:
                 var newNote = DateTime.Now.ToStringInvariant("yyyy-MM-dd HH-mm-ss");
-                var noteBacktest = ApiClient.UpdateBacktest(project.Projects.First().ProjectId, backtest.BacktestId, note: newNote);
+                var noteBacktest = ApiClient.UpdateBacktest(projectId, backtest.BacktestId, note: newNote);
                 Assert.IsTrue(noteBacktest.Success);
-                backtestRead = ApiClient.ReadBacktest(project.Projects.First().ProjectId, backtest.BacktestId);
+                backtestRead = ApiClient.ReadBacktest(projectId, backtest.BacktestId);
                 Assert.AreEqual(newNote, backtestRead.Note);
             }
 
             // Delete the backtest we just created
-            var deleteBacktest = ApiClient.DeleteBacktest(project.Projects.First().ProjectId, backtest.BacktestId);
+            var deleteBacktest = ApiClient.DeleteBacktest(projectId, backtest.BacktestId);
             Assert.IsTrue(deleteBacktest.Success);
-
-            // Test delete the project we just created
-            var deleteProject = ApiClient.DeleteProject(project.Projects.First().ProjectId);
-            Assert.IsTrue(deleteProject.Success);
         }
 
         /// <summary>
@@ -417,52 +393,31 @@ namespace QuantConnect.Algorithm.CSharp
         [TestCase(100)]
         public void ReadBacktestOrdersPaginatesThroughAllOrders(int windowSize)
         {
-            var projectName = $"{GetTimestamp()} Test {TestAccount} Orders Pagination";
-            var projectResult = ApiClient.CreateProject(projectName, Language.CSharp, TestOrganization);
-            Assert.IsTrue(projectResult.Success, $"Error creating project:\n    {string.Join("\n    ", projectResult.Errors)}");
-            var project = projectResult.Projects.First();
+            RunBacktest(ManyOrdersAlgorithm, "Orders Pagination", out var projectId, out var backtestId);
+            var backtest = ApiClient.ReadBacktest(projectId, backtestId);
+            var totalOrders = int.Parse(backtest.Statistics["Total Orders"], System.Globalization.CultureInfo.InvariantCulture);
+            Assert.Greater(totalOrders, windowSize, "The backtest needs more orders than the window size to exercise pagination");
 
-            try
+            var orders = new List<QuantConnect.Orders.ApiOrderResponse>();
+            var pages = 0;
+            int length;
+            do
             {
-                var updateProjectFileContent = ApiClient.UpdateProjectFileContent(project.ProjectId, "Main.cs", ManyOrdersAlgorithm);
-                Assert.IsTrue(updateProjectFileContent.Success,
-                    $"Error updating project file:\n    {string.Join("\n    ", updateProjectFileContent.Errors)}");
+                var page = ApiClient.ReadBacktestOrders(projectId, backtestId, orders.Count, orders.Count + windowSize);
+                Assert.IsTrue(page.Success, $"Error reading orders:\n    {string.Join("\n    ", page.Errors)}");
+                Assert.IsNotEmpty(page.Orders, $"Received an empty page at index {orders.Count} of {page.Length}");
+                pages++;
+                QuantConnect.Logging.Log.Trace($"Page {pages}: start {orders.Count}, window {windowSize}, received {page.Orders.Count}, length {page.Length}");
 
-                var compile = ApiClient.CreateCompile(project.ProjectId);
-                compile = WaitForCompilerResponse(ApiClient, project.ProjectId, compile.CompileId);
-                Assert.IsTrue(compile.Success, $"Error compiling project:\n    {string.Join("\n    ", compile.Errors)}");
-
-                var backtest = CreateBacktest(project.ProjectId, compile.CompileId, $"Orders Pagination Backtest {GetTimestamp()}");
-                backtest = WaitForBacktestCompletion(ApiClient, project.ProjectId, backtest.BacktestId, secondsTimeout: 300);
-                Assert.IsTrue(backtest.Success, $"Error running backtest:\n    {string.Join("\n    ", backtest.Errors)}");
-                var totalOrders = int.Parse(backtest.Statistics["Total Orders"], System.Globalization.CultureInfo.InvariantCulture);
-                Assert.Greater(totalOrders, windowSize, "The backtest needs more orders than the window size to exercise pagination");
-
-                var orders = new List<QuantConnect.Orders.ApiOrderResponse>();
-                var pages = 0;
-                int length;
-                do
-                {
-                    var page = ApiClient.ReadBacktestOrders(project.ProjectId, backtest.BacktestId, orders.Count, orders.Count + windowSize);
-                    Assert.IsTrue(page.Success, $"Error reading orders:\n    {string.Join("\n    ", page.Errors)}");
-                    Assert.IsNotEmpty(page.Orders, $"Received an empty page at index {orders.Count} of {page.Length}");
-                    pages++;
-                    QuantConnect.Logging.Log.Trace($"Page {pages}: start {orders.Count}, window {windowSize}, received {page.Orders.Count}, length {page.Length}");
-
-                    length = page.Length;
-                    orders.AddRange(page.Orders);
-                }
-                while (orders.Count < length);
-
-                Assert.AreEqual(totalOrders, length, "The length reported by the API should be the total order count of the backtest");
-                Assert.AreEqual(totalOrders, orders.Count, "Paging should have received every order exactly once");
-                CollectionAssert.AllItemsAreUnique(orders.Select(x => x.Order.Id));
-                Assert.Greater(pages, 1);
+                length = page.Length;
+                orders.AddRange(page.Orders);
             }
-            finally
-            {
-                ApiClient.DeleteProject(project.ProjectId);
-            }
+            while (orders.Count < length);
+
+            Assert.AreEqual(totalOrders, length, "The length reported by the API should be the total order count of the backtest");
+            Assert.AreEqual(totalOrders, orders.Count, "Paging should have received every order exactly once");
+            CollectionAssert.AllItemsAreUnique(orders.Select(x => x.Order.Id));
+            Assert.Greater(pages, 1);
         }
         /// <summary>
         /// Pages through every log line of a backtest using the given window size and checks that
@@ -473,24 +428,17 @@ namespace QuantConnect.Algorithm.CSharp
         public void ReadBacktestLogPaginatesThroughAllLines(int windowSize)
         {
             RunBacktest(ManyLogsAlgorithm, "Logs Pagination", out var projectId, out var backtestId);
-            try
-            {
-                var lines = ReadAllBacktestLogLines(projectId, backtestId, null, windowSize, out var length);
+            var lines = ReadAllBacktestLogLines(projectId, backtestId, null, windowSize, out var length);
 
-                foreach (var line in lines.Take(20))
-                {
-                    Console.WriteLine(line);
-                }
-
-                Assert.AreEqual(length, lines.Count, "Paging should have received every log line exactly once");
-                var numbers = NumberedLines(lines);
-                Assert.Greater(numbers.Count, windowSize, "The backtest needs more numbered lines than the window size to exercise pagination");
-                CollectionAssert.AreEqual(Enumerable.Range(1, numbers.Count), numbers, "The numbered lines should arrive in order with no gaps or duplicates");
-            }
-            finally
+            foreach (var line in lines.Take(20))
             {
-                ApiClient.DeleteProject(projectId);
+                Console.WriteLine(line);
             }
+
+            Assert.AreEqual(length, lines.Count, "Paging should have received every log line exactly once");
+            var numbers = NumberedLines(lines);
+            Assert.Greater(numbers.Count, windowSize, "The backtest needs more numbered lines than the window size to exercise pagination");
+            CollectionAssert.AreEqual(Enumerable.Range(1, numbers.Count), numbers, "The numbered lines should arrive in order with no gaps or duplicates");
         }
 
         /// <summary>
@@ -502,27 +450,20 @@ namespace QuantConnect.Algorithm.CSharp
         public void ReadBacktestLogFiltersLinesByQuery(int windowSize)
         {
             RunBacktest(ManyLogsAlgorithm, "Logs Query", out var projectId, out var backtestId);
-            try
+            var allNumbers = NumberedLines(ReadAllBacktestLogLines(projectId, backtestId, null, 200, out _));
+            var expected = allNumbers.Where(x => x % 10 == 0).ToList();
+            Assert.Greater(expected.Count, 1);
+
+            var lines = ReadAllBacktestLogLines(projectId, backtestId, "Marker", windowSize, out var length);
+
+            foreach (var line in lines.Take(20))
             {
-                var allNumbers = NumberedLines(ReadAllBacktestLogLines(projectId, backtestId, null, 200, out _));
-                var expected = allNumbers.Where(x => x % 10 == 0).ToList();
-                Assert.Greater(expected.Count, 1);
-
-                var lines = ReadAllBacktestLogLines(projectId, backtestId, "Marker", windowSize, out var length);
-
-                foreach (var line in lines.Take(20))
-                {
-                    Console.WriteLine(line);
-                }
-
-                Assert.AreEqual(length, lines.Count, "Paging should have received every matching line exactly once");
-                Assert.IsTrue(lines.All(x => x.Contains("Marker", StringComparison.Ordinal)), "Every returned line should contain the query");
-                CollectionAssert.AreEqual(expected, NumberedLines(lines), "The query should return exactly the marked lines, in order");
+                Console.WriteLine(line);
             }
-            finally
-            {
-                ApiClient.DeleteProject(projectId);
-            }
+
+            Assert.AreEqual(length, lines.Count, "Paging should have received every matching line exactly once");
+            Assert.IsTrue(lines.All(x => x.Contains("Marker", StringComparison.Ordinal)), "Every returned line should contain the query");
+            CollectionAssert.AreEqual(expected, NumberedLines(lines), "The query should return exactly the marked lines, in order");
         }
 
         /// <summary>
@@ -557,20 +498,41 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Creates a project with the given algorithm, compiles it and runs a backtest to completion
+        /// Compiles the given code in the project the tests of its language share. A compile keeps the code it was created with,
+        /// so the tests only take turns until it's created
+        /// </summary>
+        private Compile CompileInSharedProject(Language language, string code, out int projectId)
+        {
+            Compile compile;
+            lock (_sharedProjects)
+            {
+                if (!_sharedProjects.TryGetValue(language, out projectId))
+                {
+                    var project = ApiClient.CreateProject($"{GetTimestamp()} Test {TestAccount} Lang {language}", language, TestOrganization);
+                    Assert.IsTrue(project.Success, $"Error creating project: {string.Join(", ", project.Errors)}");
+                    _sharedProjects[language] = projectId = project.Projects.First().ProjectId;
+                }
+
+                var update = ApiClient.UpdateProjectFileContent(projectId, language == Language.Python ? "main.py" : "Main.cs", code);
+                Assert.IsTrue(update.Success, $"Error updating project file: {string.Join(", ", update.Errors)}");
+
+                compile = ApiClient.CreateCompile(projectId);
+            }
+            Assert.IsTrue(compile.Success, $"Error creating compile: {string.Join(", ", compile.Errors)}");
+            Assert.AreEqual(CompileState.InQueue, compile.State);
+            Assert.IsTrue(IsValidJson(compile.ToString()));
+
+            compile = WaitForCompilerResponse(ApiClient, projectId, compile.CompileId);
+            Assert.IsTrue(compile.Success, $"Error compiling project: {string.Join(", ", compile.Errors)}");
+            return compile;
+        }
+
+        /// <summary>
+        /// Compiles the given algorithm in the shared project and runs a backtest to completion
         /// </summary>
         private void RunBacktest(string algorithm, string testName, out int projectId, out string backtestId)
         {
-            var projectResult = ApiClient.CreateProject($"{GetTimestamp()} Test {TestAccount} {testName}", Language.CSharp, TestOrganization);
-            Assert.IsTrue(projectResult.Success, $"Error creating project: {string.Join(", ", projectResult.Errors)}");
-            projectId = projectResult.Projects.First().ProjectId;
-
-            var updateProjectFileContent = ApiClient.UpdateProjectFileContent(projectId, "Main.cs", algorithm);
-            Assert.IsTrue(updateProjectFileContent.Success, $"Error updating project file: {string.Join(", ", updateProjectFileContent.Errors)}");
-
-            var compile = ApiClient.CreateCompile(projectId);
-            compile = WaitForCompilerResponse(ApiClient, projectId, compile.CompileId);
-            Assert.IsTrue(compile.Success, $"Error compiling project: {string.Join(", ", compile.Errors)}");
+            var compile = CompileInSharedProject(Language.CSharp, algorithm, out projectId);
 
             var backtest = CreateBacktest(projectId, compile.CompileId, $"{testName} Backtest {GetTimestamp()}");
             backtest = WaitForBacktestCompletion(ApiClient, projectId, backtest.BacktestId, secondsTimeout: 300);
@@ -615,36 +577,19 @@ namespace QuantConnect.Algorithm.CSharp
         [Test]
         public void ReadBacktestOrdersReportAndChart()
         {
-            // Project settings
-            var language = Language.CSharp;
             var code = File.ReadAllText("../../../Algorithm.CSharp/BasicTemplateAlgorithm.cs");
-            var algorithmName = "Main.cs";
-            var projectName = $"{GetTimestamp()} Test {TestAccount} Lang {language}";
-
-            // Create a default project
-            var projectResult = ApiClient.CreateProject(projectName, language, TestOrganization);
-            Assert.IsTrue(projectResult.Success, $"Error creating project:\n    {string.Join("\n    ", projectResult.Errors)}");
-            var project = projectResult.Projects.First();
-
-            var file = new ProjectFile { Name = algorithmName, Code = code };
-            var updateProjectFileContent = ApiClient.UpdateProjectFileContent(project.ProjectId, file.Name, file.Code);
-            Assert.IsTrue(updateProjectFileContent.Success,
-                $"Error updating project file:\n    {string.Join("\n    ", updateProjectFileContent.Errors)}");
-
-            var compileCreate = ApiClient.CreateCompile(project.ProjectId);
-            var compileSuccess = WaitForCompilerResponse(ApiClient, project.ProjectId, compileCreate.CompileId);
-            Assert.IsTrue(compileSuccess.Success, $"Error compiling project:\n    {string.Join("\n    ", compileSuccess.Errors)}");
+            var compileSuccess = CompileInSharedProject(Language.CSharp, code, out var projectId);
 
             var backtestName = $"ReadBacktestOrders Backtest {GetTimestamp()}";
-            var backtest = CreateBacktest(project.ProjectId, compileSuccess.CompileId, backtestName);
+            var backtest = CreateBacktest(projectId, compileSuccess.CompileId, backtestName);
 
             // Read ongoing backtest
-            var backtestRead = ApiClient.ReadBacktest(project.ProjectId, backtest.BacktestId);
+            var backtestRead = ApiClient.ReadBacktest(projectId, backtest.BacktestId);
             Assert.IsTrue(backtestRead.Success);
 
             // Now wait until the backtest is completed and request the orders again
-            WaitForBacktestCompletion(ApiClient, project.ProjectId, backtest.BacktestId);
-            var backtestOrdersRead = ApiClient.ReadBacktestOrders(project.ProjectId, backtest.BacktestId);
+            WaitForBacktestCompletion(ApiClient, projectId, backtest.BacktestId);
+            var backtestOrdersRead = ApiClient.ReadBacktestOrders(projectId, backtest.BacktestId);
             string stringRepresentation;
             foreach (var backtestOrder in backtestOrdersRead.Orders)
             {
@@ -655,14 +600,14 @@ namespace QuantConnect.Algorithm.CSharp
             Assert.IsTrue(backtestOrdersRead.Orders.Any());
             Assert.AreEqual(Symbols.SPY.Value, backtestOrdersRead.Orders.First().Symbol.Value);
 
-            var readBacktestReport = WaitForBacktestReport(project.ProjectId, backtest.BacktestId);
+            var readBacktestReport = WaitForBacktestReport(projectId, backtest.BacktestId);
             stringRepresentation = readBacktestReport.ToString();
             Assert.IsTrue(ApiTestBase.IsValidJson(stringRepresentation));
             Assert.IsTrue(readBacktestReport.Success);
             Assert.IsFalse(string.IsNullOrEmpty(readBacktestReport.Report));
 
             var readBacktestChart = ApiClient.ReadBacktestChart(
-                project.ProjectId, "Strategy Equity",
+                projectId, "Strategy Equity",
                 new DateTime(2013, 10, 07).Second,
                 new DateTime(2013, 10, 11).Second,
                 1000,
@@ -673,12 +618,8 @@ namespace QuantConnect.Algorithm.CSharp
             Assert.IsNotNull(readBacktestChart.Chart);
 
             // Delete the backtest we just created
-            var deleteBacktest = ApiClient.DeleteBacktest(project.ProjectId, backtest.BacktestId);
+            var deleteBacktest = ApiClient.DeleteBacktest(projectId, backtest.BacktestId);
             Assert.IsTrue(deleteBacktest.Success);
-
-            // Delete the project we just created
-            var deleteProject = ApiClient.DeleteProject(project.ProjectId);
-            Assert.IsTrue(deleteProject.Success);
         }
 
         [Test, NonParallelizable]
@@ -807,43 +748,32 @@ namespace QuantConnect.Algorithm.CSharp
         [Test]
         public void ReadBacktestInsightsWorksAsExpected()
         {
-            GetProjectAndCompileIdToReadInsights(out var projectId, out var compileId);
-            try
+            var code = File.ReadAllText("../../../Algorithm.CSharp/BasicTemplateCryptoFrameworkAlgorithm.cs");
+            var compileId = CompileInSharedProject(Language.CSharp, code, out var projectId).CompileId;
+
+            // Create backtest
+            var backtestName = $"ReadBacktestOrders Backtest {GetTimestamp()}";
+            var backtest = CreateBacktest(projectId, compileId, backtestName);
+            var stringRepresentation = backtest.ToString();
+            Assert.IsTrue(ApiTestBase.IsValidJson(stringRepresentation));
+
+            // Try to read the insights from the algorithm
+            var readInsights = ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId, 0, 5);
+            stringRepresentation = readInsights.ToString();
+            Assert.IsTrue(ApiTestBase.IsValidJson(stringRepresentation));
+            var finish = DateTime.UtcNow.AddMinutes(2);
+            do
             {
-                // Create backtest
-                var backtestName = $"ReadBacktestOrders Backtest {GetTimestamp()}";
-                var backtest = CreateBacktest(projectId, compileId, backtestName);
-                var stringRepresentation = backtest.ToString();
-                Assert.IsTrue(ApiTestBase.IsValidJson(stringRepresentation));
-
-                // Try to read the insights from the algorithm
-                var readInsights = ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId, 0, 5);
-                stringRepresentation = readInsights.ToString();
-                Assert.IsTrue(ApiTestBase.IsValidJson(stringRepresentation));
-                var finish = DateTime.UtcNow.AddMinutes(2);
-                do
-                {
-                    Thread.Sleep(1000);
-                    readInsights = ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId, 0, 5);
-                }
-                while (finish > DateTime.UtcNow && !readInsights.Insights.Any());
-
-                Assert.IsTrue(readInsights.Success, $"ApiClient.ReadBacktestInsights(): Error: {string.Join(",", readInsights.Errors)}");
-                Assert.IsNotEmpty(readInsights.Insights);
-                Assert.IsTrue(readInsights.Length >= 0);
-                Assert.Throws<ArgumentException>(() => ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId, 0, 101));
-                Assert.DoesNotThrow(() => ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId));
+                Thread.Sleep(1000);
+                readInsights = ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId, 0, 5);
             }
-            catch (Exception ex)
-            {
-                // Delete the project in case of an error
-                Assert.IsTrue(ApiClient.DeleteProject(projectId).Success);
-                throw ex;
-            }
+            while (finish > DateTime.UtcNow && !readInsights.Insights.Any());
 
-            // Delete the project
-            var deleteProject = ApiClient.DeleteProject(projectId);
-            Assert.IsTrue(deleteProject.Success);
+            Assert.IsTrue(readInsights.Success, $"ApiClient.ReadBacktestInsights(): Error: {string.Join(",", readInsights.Errors)}");
+            Assert.IsNotEmpty(readInsights.Insights);
+            Assert.IsTrue(readInsights.Length >= 0);
+            Assert.Throws<ArgumentException>(() => ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId, 0, 101));
+            Assert.DoesNotThrow(() => ApiClient.ReadBacktestInsights(projectId, backtest.BacktestId));
         }
 
         [Test]
@@ -945,29 +875,9 @@ namespace QuantConnect.Algorithm.CSharp
         [Test]
         public void CreatesOptimization()
         {
-            var file = new ProjectFile
-            {
-                Name = "Main.cs",
-                Code = File.ReadAllText("../../../Algorithm.CSharp/ParameterizedAlgorithm.cs")
-            };
-
-
-            // Create a new project
-            var project = ApiClient.CreateProject($"Test project optimization - {DateTime.Now.ToStringInvariant()}", Language.CSharp, TestOrganization);
-            var projectId = project.Projects.First().ProjectId;
-
-            // Update Project Files
-            var updateProjectFileContent = ApiClient.UpdateProjectFileContent(projectId, "Main.cs", file.Code);
-            Assert.IsTrue(updateProjectFileContent.Success);
-
-            // Create compile
-            var compile = ApiClient.CreateCompile(projectId);
-            Assert.IsTrue(compile.Success);
-
-            // Wait at max 30 seconds for project to compile
-            var compileCheck = WaitForCompilerResponse(ApiClient, projectId, compile.CompileId);
-            Assert.IsTrue(compileCheck.Success);
-            Assert.IsTrue(compileCheck.State == CompileState.BuildSuccess);
+            var code = File.ReadAllText("../../../Algorithm.CSharp/ParameterizedAlgorithm.cs");
+            var compile = CompileInSharedProject(Language.CSharp, code, out var projectId);
+            Assert.AreEqual(CompileState.BuildSuccess, compile.State);
 
             var backtestName = $"Estimate optimization Backtest";
             var backtest = CreateBacktest(projectId, compile.CompileId, backtestName);
@@ -1020,10 +930,6 @@ namespace QuantConnect.Algorithm.CSharp
             Assert.IsTrue(0 <= optimization.OutOfSampleDays);
             Assert.AreNotEqual(default(DateTime), optimization.OutOfSampleMaxEndDate);
             Assert.IsNotNull(optimization.Criterion);
-
-            // Delete the project
-            var deleteProject = ApiClient.DeleteProject(projectId);
-            Assert.IsTrue(deleteProject.Success);
         }
 
         /// <summary>
@@ -1095,38 +1001,20 @@ namespace QuantConnect.Algorithm.CSharp
         [Test]
         public void CreateBacktestSendsTheGivenParameters()
         {
-            var projectResult = ApiClient.CreateProject($"{GetTimestamp()} Test {TestAccount} Backtest Parameters",
-                Language.CSharp, TestOrganization);
-            Assert.IsTrue(projectResult.Success, $"Error creating project: {string.Join(", ", projectResult.Errors)}");
-            var projectId = projectResult.Projects.First().ProjectId;
+            var code = File.ReadAllText("../../../Algorithm.CSharp/ParameterizedAlgorithm.cs");
+            var compile = CompileInSharedProject(Language.CSharp, code, out var projectId);
 
-            try
-            {
-                var code = File.ReadAllText("../../../Algorithm.CSharp/ParameterizedAlgorithm.cs");
-                var updateProjectFileContent = ApiClient.UpdateProjectFileContent(projectId, "Main.cs", code);
-                Assert.IsTrue(updateProjectFileContent.Success,
-                    $"Error updating project file: {string.Join(", ", updateProjectFileContent.Errors)}");
+            var parameters = new Dictionary<string, string> { { "ema-fast", "20" }, { "ema-slow", "60" } };
+            var backtest = CreateBacktest(projectId, compile.CompileId, $"Parameters Backtest {GetTimestamp()}", parameters);
+            Assert.IsTrue(backtest.Success, $"Error creating backtest: {string.Join(", ", backtest.Errors)}");
+            Assert.IsFalse(backtest.Debugging, "A backtest created through the api does not run under debugging mode");
 
-                var compile = ApiClient.CreateCompile(projectId);
-                compile = WaitForCompilerResponse(ApiClient, projectId, compile.CompileId);
-                Assert.IsTrue(compile.Success, $"Error compiling project: {string.Join(", ", compile.Errors)}");
-
-                var parameters = new Dictionary<string, string> { { "ema-fast", "20" }, { "ema-slow", "60" } };
-                var backtest = CreateBacktest(projectId, compile.CompileId, $"Parameters Backtest {GetTimestamp()}", parameters);
-                Assert.IsTrue(backtest.Success, $"Error creating backtest: {string.Join(", ", backtest.Errors)}");
-                Assert.IsFalse(backtest.Debugging, "A backtest created through the api does not run under debugging mode");
-
-                backtest = WaitForBacktestCompletion(ApiClient, projectId, backtest.BacktestId, secondsTimeout: 300);
-                Assert.IsTrue(backtest.Success, $"Error running backtest: {string.Join(", ", backtest.Errors)}");
-                Assert.IsFalse(backtest.Debugging);
-                Assert.IsNotNull(backtest.ParameterSet, "The backtest reports the parameters it ran with");
-                Assert.AreEqual("20", backtest.ParameterSet.Value["ema-fast"]);
-                Assert.AreEqual("60", backtest.ParameterSet.Value["ema-slow"]);
-            }
-            finally
-            {
-                ApiClient.DeleteProject(projectId);
-            }
+            backtest = WaitForBacktestCompletion(ApiClient, projectId, backtest.BacktestId, secondsTimeout: 300);
+            Assert.IsTrue(backtest.Success, $"Error running backtest: {string.Join(", ", backtest.Errors)}");
+            Assert.IsFalse(backtest.Debugging);
+            Assert.IsNotNull(backtest.ParameterSet, "The backtest reports the parameters it ran with");
+            Assert.AreEqual("20", backtest.ParameterSet.Value["ema-fast"]);
+            Assert.AreEqual("60", backtest.ParameterSet.Value["ema-slow"]);
         }
 
         /// <summary>
@@ -1366,10 +1254,8 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 code = code.Replace("Debug(\"Purchased Stock\");", "throw new RegressionTestException($\"Intentional Failure\");", StringComparison.InvariantCulture);
             }
-            var algorithmName = "Main.cs";
-            var projectName = $"{GetTimestamp()} Test {TestAccount} Lang {language}";
 
-            Perform_CreateCompileBackTest_Tests(projectName, language, algorithmName, code, "Runtime Error");
+            Perform_CreateCompileBackTest_Tests(language, code, "Runtime Error");
         }
 
         /// <summary>
@@ -1399,10 +1285,8 @@ namespace QuantConnect.Algorithm.CSharp
                     "self.set_holdings(\"SPY\", 1)\r\n" +
                     "        raise Exception(\"Intentional Failure\")", StringComparison.InvariantCulture);
             }
-            var algorithmName = "main.py";
-            var projectName = $"{GetTimestamp()} Test {TestAccount} Lang {language}";
 
-            Perform_CreateCompileBackTest_Tests(projectName, language, algorithmName, code, "Runtime Error");
+            Perform_CreateCompileBackTest_Tests(language, code, "Runtime Error");
         }
     }
 }

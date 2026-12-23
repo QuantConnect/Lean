@@ -19,6 +19,7 @@ using QuantConnect.Orders;
 using QuantConnect.Benchmarks;
 using QuantConnect.Securities;
 using QuantConnect.Orders.Fees;
+using QuantConnect.Orders.TimeInForces;
 using System.Collections.Generic;
 
 namespace QuantConnect.Brokerages
@@ -209,8 +210,8 @@ namespace QuantConnect.Brokerages
                 case StopMarketOrder stopMarketOrder:
                     if (security.Symbol.SecurityType != SecurityType.CryptoFuture)
                     {
-                        // despite Binance API allows you to post STOP_LOSS and TAKE_PROFIT order types
-                        // they always fails with the content
+                        // although Binance API allows you to post STOP_LOSS and TAKE_PROFIT order types
+                        // they always fail with the content
                         // {"code":-1013,"msg":"Take profit orders are not supported for this symbol."}
                         // currently no symbols supporting TAKE_PROFIT or STOP_LOSS orders
 
@@ -240,6 +241,14 @@ namespace QuantConnect.Brokerages
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
                     Messages.DefaultBrokerageModel.UnsupportedSecurityType(this, security));
+
+                return false;
+            }
+
+            if (order.TimeInForce is not GoodTilCanceledTimeInForce)
+            {
+                message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
+                    Messages.DefaultBrokerageModel.UnsupportedTimeInForce(this, order));
 
                 return false;
             }

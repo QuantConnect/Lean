@@ -30,7 +30,7 @@ namespace QuantConnect.Exceptions
         public virtual int Order => int.MaxValue - 1;
 
         /// <summary>
-        /// Determines if this interpreter should be applied to the specified exception. f
+        /// Determines if this interpreter should be applied to the specified exception.
         /// </summary>
         /// <param name="exception">The exception to check</param>
         /// <returns>True if the exception can be interpreted, false otherwise</returns>

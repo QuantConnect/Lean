@@ -45,7 +45,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             var spx = AddIndex("SPX", Resolution.Minute).Symbol;
 
-            // Select a index option expiring ITM, and adds it to the algorithm.
+            // Select an index option expiring ITM, and add it to the algorithm.
             var spxOptions = OptionChain(spx)
                 .Where(x => (x.ID.StrikePrice == 3700m || x.ID.StrikePrice == 3800m) && x.ID.OptionRight == OptionRight.Call && x.ID.Date.Year == 2021 && x.ID.Date.Month == 1)
                 .Select(x => AddIndexOptionContract(x, Resolution.Minute).Symbol)
@@ -94,7 +94,7 @@ namespace QuantConnect.Algorithm.CSharp
         }
 
         /// <summary>
-        /// Ran at the end of the algorithm to ensure the algorithm has no holdings
+        /// Run at the end of the algorithm to ensure the algorithm has no holdings
         /// </summary>
         /// <exception cref="RegressionTestException">The algorithm has holdings</exception>
         public override void OnEndOfAlgorithm()

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// The amount of pension and other (such as medical, dental and life insurance) postretirement benefit costs recognized during the PeriodAsByte.
+    /// The amount of pension and other (such as medical, dental and life insurance) postretirement benefit costs recognized during the period.
     /// </summary>
     public class PensionAndEmployeeBenefitExpenseCashFlowStatement : MultiPeriodField
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_CashFlowStatement_PensionAndEmployeeBenefitExpense_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_CashFlowStatement_PensionAndEmployeeBenefitExpense", period);
 
         /// <summary>
         /// Creates a new empty instance

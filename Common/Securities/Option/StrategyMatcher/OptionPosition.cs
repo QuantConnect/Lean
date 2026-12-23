@@ -189,7 +189,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
         }
 
         /// <summary>
-        /// OptionPosition * Operator, will multiple quantity by given factor
+        /// OptionPosition * Operator, will multiply quantity by given factor
         /// </summary>
         /// <param name="left">OptionPosition to operate on</param>
         /// <param name="factor">Factor to multiply by</param>
@@ -200,7 +200,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
         }
 
         /// <summary>
-        /// OptionPosition * Operator, will multiple quantity by given factor
+        /// OptionPosition * Operator, will multiply quantity by given factor
         /// </summary>
         /// <param name="right">OptionPosition to operate on</param>
         /// <param name="factor">Factor to multiply by</param>

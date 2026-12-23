@@ -251,7 +251,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 // Don't move, the current data date still needs to be consumed
                 _needsMoveNext = false;
             }
-            // The exchange is behind of (or in sync with) data: exchange has not passed to this new date, but with emit it here
+            // The exchange is behind (or in sync with) data: exchange has not passed to this new date, but we emit it here
             // so that first daily things are done (mappings, delistings, etc.)
             else
             {
@@ -295,16 +295,16 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// Checks that before moving to the next data date, if the exchange date has already passed and has been emitted, else it emits it.
-        /// This can happen when the exchange is behind of the data. e.g We advance data date from Monday to Tuesday, then the data itself
-        /// will drive the exchange data change (N hours later, depending on the time zones offset).
-        /// But if there is no enough data or the file is not found, the new exchange date will not be emitted, so we need to do it here.
+        /// Checks before moving to the next data date, if the exchange date has already passed and has been emitted, else it emits it.
+        /// This can happen when the exchange is behind the data. e.g We advance data date from Monday to Tuesday, then the data itself
+        /// will drive the exchange date change (N hours later, depending on the time zones offset).
+        /// But if there is not enough data or the file is not found, the new exchange date will not be emitted, so we need to do it here.
         /// </summary>
         private bool TryEmitPassedExchangeDate()
         {
             if (_needsMoveNext && _tradableDatesInDataTimeZone.Current != default)
             {
-                // This data date passed, and it should have emitted as an exchange tradable date when detected
+                // This data date passed, and it should have been emitted as an exchange tradable date when detected
                 // as a date change in the data itself, if not, emit it now before moving to the next data date
                 var currentDataDate = _tradableDatesInDataTimeZone.Current;
                 if (_previousNewExchangeDate < currentDataDate &&

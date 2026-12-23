@@ -47,6 +47,15 @@ namespace QuantConnect.Tests.Python
             }
 
             Assert.IsTrue(PythonInitializer.ActivatePythonVirtualEnvironment("testenv"));
+
+            using (Py.GIL())
+            {
+                // the worker processes Python libraries start use the interpreter of the virtual environment
+                using dynamic sys = Py.Import("sys");
+                var interpreter = (string)sys.executable;
+                Assert.IsTrue(interpreter.StartsWith(Path.GetFullPath("testenv"), StringComparison.InvariantCulture), interpreter);
+                Assert.IsTrue(File.Exists(interpreter), interpreter);
+            }
         }
 
         [Test, Explicit("Requires a virtual env setup")]

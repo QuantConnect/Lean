@@ -33,7 +33,7 @@ class DropboxUniverseSelectionAlgorithm(QCAlgorithm):
 
         self.universe_settings.resolution = Resolution.DAILY
 
-        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
         # Commented so regression algorithm is more sensitive
         #self.settings.minimum_order_margin_portfolio_percentage = 0.005
 

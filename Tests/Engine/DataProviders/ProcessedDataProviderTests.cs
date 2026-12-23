@@ -52,7 +52,7 @@ namespace QuantConnect.Tests.Engine.DataProviders
             new TestCaseData(Path.Combine(Globals.DataFolder, "spy_10_min.txt"), true),
             // Does not exist in the processed data directory but exists in the main data folder
             new TestCaseData(Path.Combine(Globals.DataFolder, "equity/usa/minute/aapl/20140606_trade.zip"), true),
-            // Neither the processed data directory nor in the main data folder
+            // Neither in the processed data directory nor in the main data folder
             new TestCaseData(Path.Combine(Globals.DataFolder, "equity/usa/minute/somestock/19980606_trade.zip"), false)
         };
 

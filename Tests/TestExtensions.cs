@@ -26,7 +26,7 @@ namespace QuantConnect.Tests
     {
         /// <summary>
         /// Calls <see cref="WaitHandle.WaitOne(int)"/> on the specified <see cref="WaitHandle"></see> and then
-        /// call <see cref="Assert.Fail(string)"/> if <paramref name="wait"/> was not set.
+        /// calls <see cref="Assert.Fail(string)"/> if <paramref name="wait"/> was not set.
         /// </summary>
         /// <param name="wait">The <see cref="WaitHandle"/></param> instance to wait on
         /// <param name="milliseconds">The timeout, in milliseconds</param>

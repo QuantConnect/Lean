@@ -36,7 +36,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
         BodyShort,
 
         /// <summary>
-        /// Real body is like doji's body when it's shorter than 10% the average of the 10 previous candles' high-low range (3)
+        /// Real body is like doji's body when it's shorter than 10% of the average of the 10 previous candles' high-low range (3)
         /// </summary>
         BodyDoji,
 
@@ -56,7 +56,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
         ShadowShort,
 
         /// <summary>
-        /// Shadow is very short when it's shorter than 10% the average of the 10 previous candles' high-low range (7)
+        /// Shadow is very short when it's shorter than 10% of the average of the 10 previous candles' high-low range (7)
         /// </summary>
         ShadowVeryShort,
 
@@ -106,7 +106,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     public enum CandleColor
     {
         /// <summary>
-        /// White is an up candle (close higher or equal than open) (1)
+        /// White is an up candle (close higher than or equal to open) (1)
         /// </summary>
         White = 1,
 

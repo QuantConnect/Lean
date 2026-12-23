@@ -35,7 +35,7 @@ namespace QuantConnect.Orders
         public BaseExtendedDictionary<string, string> AdditionalProperties { get; set; } = [];
 
         /// <summary>
-        /// The EMSX Instructions is the free form instructions that may be sent to the broker
+        /// The EMSX Instructions are the free form instructions that may be sent to the broker
         /// </summary>
         public string Notes { get; set; }
 

@@ -46,7 +46,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
             DateTime startTime,
             ITimeProvider timeProvider,
             SecurityCache securityCache)
-            // tradableDayNotifier: null -> we are going to trigger the new tradables events for the base implementation
+            // tradableDayNotifier: null -> we are going to trigger the new tradable date events for the base implementation
             : base(config, factorFileProvider, mapFileProvider, tradableDateEventProviders, tradableDayNotifier:null, startTime)
         {
             _securityCache = securityCache;

@@ -75,7 +75,7 @@ namespace QuantConnect.Orders
         public bool NoMarketPriceProtection { get; set; }
 
         /// <summary>
-        /// Conditional close orders are triggered by execution of the primary order in the same quantity and opposite direction. Ordertypes can be the same with primary order.
+        /// Conditional close orders are triggered by execution of the primary order in the same quantity and opposite direction. Ordertypes can be the same as primary order.
         /// </summary>
         public Order ConditionalOrder { get; set; }
     }

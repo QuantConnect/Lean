@@ -121,7 +121,7 @@ namespace QuantConnect.Tests.Common
 
             Log.Trace($"Took {stopwatch.ElapsedMilliseconds}ms. TickCount : {tickCount}.");
 
-            // verify its correct
+            // verify it's correct
             using (var stream = new MemoryStream(serializedTick))
             {
                 var results = Serializer.Deserialize<List<Tick>>(stream);
@@ -155,7 +155,7 @@ namespace QuantConnect.Tests.Common
 
             var serializedTick = openInterest.ProtobufSerialize(new Guid());
 
-            // verify its correct
+            // verify it's correct
             using (var stream = new MemoryStream(serializedTick))
             {
                 var result = (Tick)Serializer.Deserialize<IEnumerable<BaseData>>(stream).First();
@@ -189,7 +189,7 @@ namespace QuantConnect.Tests.Common
 
             var serializedTick = tick.ProtobufSerialize(new Guid());
 
-            // verify its correct
+            // verify it's correct
             using (var stream = new MemoryStream(serializedTick))
             {
                 var result = (Tick) Serializer.Deserialize<IEnumerable<BaseData>>(stream).First();
@@ -229,7 +229,7 @@ namespace QuantConnect.Tests.Common
             var serializedTradeBar = tradeBar.ProtobufSerialize(new Guid());
             using (var stream = new MemoryStream(serializedTradeBar))
             {
-                // verify its correct
+                // verify it's correct
                 var result = (TradeBar) Serializer.Deserialize<IEnumerable<BaseData>>(stream).First();
 
                 Assert.AreEqual(tradeBar.Time, result.Time);
@@ -264,7 +264,7 @@ namespace QuantConnect.Tests.Common
             var serializedQuoteBar = quoteBar.ProtobufSerialize(new Guid());
             using (var stream = new MemoryStream(serializedQuoteBar))
             {
-                // verify its correct
+                // verify it's correct
                 var result = (QuoteBar)Serializer.Deserialize<IEnumerable<BaseData>>(stream).First();
 
                 Assert.AreEqual(quoteBar.Time, result.Time);
@@ -383,7 +383,7 @@ namespace QuantConnect.Tests.Common
                 var serialized = ticks.ProtobufSerialize(guid);
                 using (var stream = new MemoryStream(serialized))
                 {
-                    // verify its correct
+                    // verify it's correct
                     Serializer.Deserialize<List<Tick>>(stream);
                 }
 

@@ -33,7 +33,7 @@ namespace QuantConnect.Tests.Python
 
             using (Py.GIL())
             {
-                // Test function that will used named args in Python -> C#
+                // Test function that will use named args in Python -> C#
                 var module = PyModule.FromString(Guid.NewGuid().ToString(),
                     "def test(algorithm):\n" +
                     "   aapl = algorithm.AddEquity(ticker='AAPL')\n" +

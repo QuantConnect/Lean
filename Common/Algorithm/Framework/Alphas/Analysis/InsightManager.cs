@@ -71,7 +71,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas.Analysis
         /// <summary>
         /// Expire the insights of the given symbols
         /// </summary>
-        /// <param name="symbols">Symbol we want to expire insights for</param>
+        /// <param name="symbols">Symbols we want to expire insights for</param>
         public void Expire(IEnumerable<Symbol> symbols)
         {
             if (symbols == null)
@@ -91,7 +91,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas.Analysis
         /// <summary>
         /// Cancel the insights of the given symbols
         /// </summary>
-        /// <param name="symbols">Symbol we want to cancel insights for</param>
+        /// <param name="symbols">Symbols we want to cancel insights for</param>
         public void Cancel(IEnumerable<Symbol> symbols)
         {
             Expire(symbols);

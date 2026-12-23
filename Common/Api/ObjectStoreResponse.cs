@@ -110,7 +110,7 @@ namespace QuantConnect.Api
     }
 
     /// <summary>
-    /// Response received containing a list of stored objects metadata, as well as the total size of all of them.
+    /// Response received containing a list of stored objects' metadata, as well as the total size of all of them.
     /// </summary>
     public class ListObjectStoreResponse : RestResponse
     {

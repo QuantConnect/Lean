@@ -14,13 +14,13 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Regression algorithm showing how to define a custom insight scoring function and using the insight manager
+### Regression algorithm showing how to define a custom insight scoring function and use the insight manager
 ### </summary>
 class InsightScoringRegressionAlgorithm(QCAlgorithm):
     '''Regression algorithm showing how to define a custom insight evaluator'''
 
     def initialize(self):
-        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        ''' Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
         self.set_start_date(2013,10,7)
         self.set_end_date(2013,10,11)
         

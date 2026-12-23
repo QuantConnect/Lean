@@ -20,7 +20,7 @@ from AlgorithmImports import *
 ### </summary>
 class SetHoldingsMultipleTargetsRegressionAlgorithm(QCAlgorithm):
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10, 7)
         self.set_end_date(2013,10,11)
@@ -29,7 +29,7 @@ class SetHoldingsMultipleTargetsRegressionAlgorithm(QCAlgorithm):
         self._spy = self.add_equity("SPY", Resolution.MINUTE, Market.USA, False, 1).symbol
         self._ibm = self.add_equity("IBM", Resolution.MINUTE, Market.USA, False, 1).symbol
 
-        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reduce fees.
+        # Order margin value has to have a minimum of 0.5% of Portfolio value, allows filtering out small trades and reducing fees.
         # Commented so regression algorithm is more sensitive
         #self.settings.minimum_order_margin_portfolio_percentage = 0.005
 

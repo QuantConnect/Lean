@@ -49,8 +49,8 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Executes the provided code block and while the code block is running, continually consume from
-        /// the limit result provided one token each minute. This function allows the code to run for the
+        /// Executes the provided code block and while the code block is running, continually consumes from
+        /// the limit result provider one token each minute. This function allows the code to run for the
         /// first full minute without requesting additional time from the provider. Following that, every
         /// minute an additional one minute will be requested from the provider.
         /// </summary>

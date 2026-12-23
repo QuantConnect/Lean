@@ -43,7 +43,7 @@ namespace QuantConnect.Tests.Common.Securities.Options.StrategyMatcher
             // this behavior is different than the OptionStrategyDefinition.Match, which by design produces all possible
             // matches which permits the same position to appear in different matches, allowing the matcher to pick matches
 
-            // this test aims to verify that we can match the same definition multiple times if positions allows
+            // this test aims to verify that we can match the same definition multiple times if positions allow
             // 0: -C110 +C105
             // 1: -C115 +C100
             var positions = OptionPositionCollection.Empty.AddRange(

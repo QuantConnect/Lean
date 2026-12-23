@@ -16,7 +16,7 @@ from AlgorithmImports import *
 from OptionStrategyFactoryMethodsBaseAlgorithm import *
 
 ### <summary>
-### This algorithm demonstrate how to use OptionStrategies helper class to batch send orders for common strategies.
+### This algorithm demonstrates how to use OptionStrategies helper class to batch send orders for common strategies.
 ### In this case, the algorithm tests the Covered and Protective Put strategies.
 ### </summary>
 class CoveredAndProtectivePutStrategiesAlgorithm(OptionStrategyFactoryMethodsBaseAlgorithm):

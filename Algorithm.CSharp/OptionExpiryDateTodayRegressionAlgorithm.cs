@@ -25,7 +25,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm exercising an equity covered option asserting that greeks can be accessed
-    /// and have are not all zero, the same day as the contract expiration date.
+    /// and are not all zero, the same day as the contract expiration date.
     /// </summary>
     public class OptionExpiryDateTodayRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

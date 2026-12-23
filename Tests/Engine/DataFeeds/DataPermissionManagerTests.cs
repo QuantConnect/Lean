@@ -78,7 +78,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
 
             // algorithm was never set
             Assert.IsEmpty(result.AlgorithmManager.AlgorithmId);
-            // let's assert initialize was called by the history call failed
+            // let's assert initialize was called but the history call failed
             Assert.AreEqual(1, TestInvalidConfigurationAlgorithm.Count);
         }
 

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This ratio represents the value of a company's free cash flow relative to its total assets. This can be used to measure a company's ability to transfer each dollar worth of assets into cash. This is calculated using the Free Cash Flow (TTM) divided by Average Total Assets.
+    /// This ratio represents the value of a company's free cash flow relative to its total assets. This can be used to measure a company's ability to transfer each dollar's worth of assets into cash. This is calculated using the Free Cash Flow (TTM) divided by Average Total Assets.
     /// </summary>
     public class FreeCashFlowToAssetsRatio : MultiPeriodField
     {
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"OperationRatios_FreeCashFlowToAssetsRatio_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("OperationRatios_FreeCashFlowToAssetsRatio", period);
 
         /// <summary>
         /// Creates a new empty instance

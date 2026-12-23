@@ -27,9 +27,9 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators.Factories
 {
     /// <summary>
-    /// Provides an implementation of <see cref="ISubscriptionEnumeratorFactory"/> that used the <see cref="SubscriptionDataReader"/>
+    /// Provides an implementation of <see cref="ISubscriptionEnumeratorFactory"/> that uses the <see cref="SubscriptionDataReader"/>
     /// </summary>
-    /// <remarks>Only used on backtesting by the <see cref="FileSystemDataFeed"/></remarks>
+    /// <remarks>Only used in backtesting by the <see cref="FileSystemDataFeed"/></remarks>
     public class SubscriptionDataReaderSubscriptionEnumeratorFactory : ISubscriptionEnumeratorFactory, IDisposable
     {
         private readonly IResultHandler _resultHandler;

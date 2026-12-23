@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This is the simple average of the company's ROA over the last 5 years. Return on asset is calculated by dividing a company's annual earnings by its average total assets.
+    /// This is the simple average of the company's ROA over the last 5 years. Return on assets is calculated by dividing a company's annual earnings by its average total assets.
     /// </summary>
     public class ROA5YrAvg : MultiPeriodField
     {
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"OperationRatios_ROA5YrAvg_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("OperationRatios_ROA5YrAvg", period);
 
         /// <summary>
         /// Creates a new empty instance

@@ -34,7 +34,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Creates a new Momentum indicator with the specified period
         /// </summary>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         public Momentum(int period)
             : base($"MOM({period})", period)
         {
@@ -44,7 +44,7 @@ namespace QuantConnect.Indicators
         /// Creates a new Momentum indicator with the specified period
         /// </summary>
         /// <param name="name">The name of this indicator</param>
-        /// <param name="period">The period over which to perform to computation</param>
+        /// <param name="period">The period over which to perform the computation</param>
         public Momentum(string name, int period)
             : base(name, period)
         {

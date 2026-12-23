@@ -17,7 +17,7 @@
 namespace QuantConnect.Orders
 {
     /// <summary>
-    /// Provides an implementation of the <see cref="OrderProperties"/> specific to Alpaca order.
+    /// Provides an implementation of the <see cref="OrderProperties"/> specific to Alpaca orders.
     /// </summary>
     public class AlpacaOrderProperties : OrderProperties
     {

@@ -44,7 +44,7 @@ namespace QuantConnect.Indicators
         /// <param name="name">The name.</param>
         /// <param name="minPeriod">The minimum period.</param>
         /// <param name="fullPeriod">The full period.</param>
-        /// <exception cref="System.ArgumentException">The minimum period should be greater of 3.;minPeriod</exception>
+        /// <exception cref="System.ArgumentException">The minimum period should be greater than 3.;minPeriod</exception>
         public Momersion(string name, int? minPeriod, int fullPeriod)
             : base(name, fullPeriod)
         {
@@ -120,7 +120,7 @@ namespace QuantConnect.Indicators
                 _multipliedDiffWindow.Add((window[0].Value - window[1].Value) * (window[1].Value - window[2].Value));
             }
 
-            // Estimate the indicator if less than 50% of observation are zero. Avoid division by
+            // Estimate the indicator if less than 50% of observations are zero. Avoid division by
             // zero and estimations with few real observations in case of forward filled data.
             if (IsReady && _multipliedDiffWindow.Count(obs => obs == 0) < 0.5 * _multipliedDiffWindow.Count)
             {

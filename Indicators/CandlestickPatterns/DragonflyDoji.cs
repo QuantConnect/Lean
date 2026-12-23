@@ -28,7 +28,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// - lower shadow(to distinguish from other dojis, here lower shadow should not be very short)
     /// The meaning of "doji" and "very short" is specified with SetCandleSettings
     /// The returned value is always positive(+1) but this does not mean it is bullish: dragonfly doji must be considered
-    /// relatively to the trend
+    /// relative to the trend
     /// </remarks>
     public class DragonflyDoji : CandlestickPattern
     {

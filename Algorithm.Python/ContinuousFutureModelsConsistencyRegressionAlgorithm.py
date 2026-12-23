@@ -17,7 +17,7 @@ from OptionModelsConsistencyRegressionAlgorithm import OptionModelsConsistencyRe
 
 ### <summary>
 ### Regression algorithm asserting that when setting custom models for canonical future, a one-time warning is sent
-### informing the user that the contracts models are different (not the custom ones).
+### informing the user that the contracts' models are different (not the custom ones).
 ### </summary>
 class ContinuousFutureModelsConsistencyRegressionAlgorithm(OptionModelsConsistencyRegressionAlgorithm):
 

@@ -33,7 +33,7 @@ class CustomDataNIFTYAlgorithm(QCAlgorithm):
 
         self.settings.automatic_indicator_warm_up = True
         rupee_sma = self.sma(rupee, 20)
-        nifty_sma = self.sma(rupee, 20)
+        nifty_sma = self.sma(nifty, 20)
         self.log(f"SMA - Is ready? USDINR: {rupee_sma.is_ready} NIFTY: {nifty_sma.is_ready}")
 
         self.minimum_correlation_history = 50
@@ -106,7 +106,7 @@ class Nifty(PythonData):
 
 
 class DollarRupee(PythonData):
-    '''Dollar Rupe is a custom data type we create for this algorithm'''
+    '''Dollar Rupee is a custom data type we create for this algorithm'''
     def get_source(self, config, date, is_live_mode):
         return SubscriptionDataSource("https://www.dropbox.com/s/m6ecmkg9aijwzy2/USDINR.csv?dl=1", SubscriptionTransportMedium.REMOTE_FILE)
 

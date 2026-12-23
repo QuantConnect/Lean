@@ -19,9 +19,9 @@ using System.Linq;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// Smooth and high sensitive moving Average. This moving average reduce lag of the information
-    /// but still being smooth to reduce noises.
-    /// Is a weighted moving average, which weights have a Normal shape;
+    /// Smooth and highly sensitive moving Average. This moving average reduces lag of the information
+    /// while still being smooth to reduce noise.
+    /// Is a weighted moving average, whose weights have a Normal shape;
     /// the parameters Sigma and Offset affect the kurtosis and skewness of the weights respectively.
     /// Source: https://www.cjournal.cz/files/308.pdf
     /// </summary>

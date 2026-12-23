@@ -65,7 +65,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseDataConsolidator"/> class
         /// </summary>
-        /// <param name="func">Func that defines the start time of a consolidated data</param>
+        /// <param name="func">Func that defines the start time of consolidated data</param>
         public BaseDataConsolidator(Func<DateTime, CalendarInfo> func)
             : base(func)
         {
@@ -75,7 +75,7 @@ namespace QuantConnect.Data.Consolidators
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseDataConsolidator"/> class
         /// </summary>
-        /// <param name="pyfuncobj">Func that defines the start time of a consolidated data</param>
+        /// <param name="pyfuncobj">Func that defines the start time of consolidated data</param>
         public BaseDataConsolidator(PyObject pyfuncobj)
             : base(pyfuncobj)
         {

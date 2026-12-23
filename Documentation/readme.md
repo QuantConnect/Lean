@@ -16,7 +16,7 @@ Lean outsourced key infrastructure management to plugins. The most important plu
    > Process new order requests; either using the fill models provided by the algorithm, or with an actual brokerage. Send the processed orders back to the algorithm's portfolio to be filled.
 
  - **Realtime Event Management**
-   > Generate real time events - such as end of day events. Trigger callbacks to real time event handlers. For backtesting this is mocked-up an works on simulated time. 
+   > Generate real time events - such as end of day events. Trigger callbacks to real time event handlers. For backtesting this is mocked-up and works on simulated time. 
  
  - **Algorithm State Setup**
    > Configure the algorithm cash, portfolio and data requested. Initialize all state parameters required.

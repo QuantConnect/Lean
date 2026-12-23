@@ -170,7 +170,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Create a simple JSON holdings from a Security holding class.
+        /// Create a simple JSON holding from a Security holding class.
         /// </summary>
         /// <param name="security">The security instance</param>
         public Holding(Security security)
@@ -678,7 +678,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Register this control packet as not defaults.
+        /// Register this control packet as not default.
         /// </summary>
         public bool Initialized { get; set; }
 
@@ -693,7 +693,7 @@ namespace QuantConnect
         public string ChartSubscription { get; set; }
 
         /// <summary>
-        /// True if there's subscribers on the channel
+        /// True if there are subscribers on the channel
         /// </summary>
         public bool HasSubscribers { get; set; }
     }
@@ -816,7 +816,7 @@ namespace QuantConnect
         Overwrite = 0,
 
         /// <summary>
-        /// Will inject and merge new content with the existings file content (1)
+        /// Will inject and merge new content with the existing file content (1)
         /// </summary>
         Merge,
 
@@ -939,7 +939,7 @@ namespace QuantConnect
         /// <remarks>Last contract is the true one, factor 1</remarks>
         BackwardsRatio,
         /// <summary>
-        /// Splits and dividends are adjusted into the prices in a given date. Only for history requests. (7)
+        /// Splits and dividends are adjusted into the prices on a given date. Only for history requests. (7)
         /// </summary>
         ScaledRaw,
     }
@@ -990,7 +990,7 @@ namespace QuantConnect
     }
 
     /// <summary>
-    /// Defines Lean exchanges codes and names
+    /// Defines Lean exchange codes and names
     /// </summary>
     public static class Exchanges
     {
@@ -1115,6 +1115,12 @@ namespace QuantConnect
                     case "MM":
                     case "MEMX":
                         return Exchange.MEMX;
+                    case "G":
+                    case "NE24X":
+                        return Exchange.NE24X;
+                    case "F":
+                    case "TXSE":
+                        return Exchange.TXSE;
                     case "CSFB":
                         return Exchange.CSFB;
                 }
@@ -1169,6 +1175,8 @@ namespace QuantConnect
                     case "MIAX SAPPHIRE":
                     case "MIAX_SAPPHIRE":
                         return Exchange.MIAX_SAPPHIRE;
+                    case "MX2":
+                        return Exchange.MX2;
                     default:
                         return Exchange.UNKNOWN;
                 }
@@ -1218,7 +1226,7 @@ namespace QuantConnect
     }
 
     /// <summary>
-    /// Represents the types deployment targets for algorithms
+    /// Represents the types of deployment targets for algorithms
     /// </summary>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum DeploymentTarget

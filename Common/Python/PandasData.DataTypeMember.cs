@@ -35,7 +35,7 @@ namespace QuantConnect.Python
         }
 
         /// <summary>
-        /// Represents a member of a data type, either a property or a field and it's children members in case it's a complex type.
+        /// Represents a member of a data type, either a property or a field and its children members in case it's a complex type.
         /// It contains logic to get the member name and the children names, taking into account the parent prefixes.
         /// </summary>
         private abstract class DataTypeMember

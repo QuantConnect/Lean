@@ -201,7 +201,7 @@ namespace QuantConnect.Lean.Engine.Results
         protected List<LogEntry> LogStore { get; }
 
         /// <summary>
-        /// Algorithms performance related chart names
+        /// Algorithm's performance related chart names
         /// </summary>
         /// <remarks>Used to calculate the probabilistic sharpe ratio</remarks>
         protected List<string> AlgorithmPerformanceCharts { get; } = new List<string> { StrategyEquityKey, BenchmarkKey };
@@ -263,12 +263,12 @@ namespace QuantConnect.Lean.Engine.Results
         protected IMessagingHandler MessagingHandler { get; set; }
 
         /// <summary>
-        /// The transaction handler used to get the algorithms Orders information
+        /// The transaction handler used to get the algorithm's Orders information
         /// </summary>
         protected ITransactionHandler TransactionHandler { get; set; }
 
         /// <summary>
-        /// The algorithms starting portfolio value.
+        /// The algorithm's starting portfolio value.
         /// Used to calculate the portfolio return
         /// </summary>
         protected decimal StartingPortfolioValue { get; set; }
@@ -542,7 +542,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         /// <param name="algorithm">Algorithm we're working on.</param>
         /// <param name="startingPortfolioValue">Algorithm starting capital for statistics calculations</param>
-        /// <remarks>While setting the algorithm the backtest result handler.</remarks>
+        /// <remarks>While setting the algorithm of the backtest result handler.</remarks>
         public virtual void SetAlgorithm(IAlgorithm algorithm, decimal startingPortfolioValue)
         {
             Algorithm = algorithm;
@@ -768,8 +768,12 @@ namespace QuantConnect.Lean.Engine.Results
             // Sample all our default charts
             UpdateAlgorithmEquity();
             SampleEquity(time);
-            SampleBenchmark(time, GetBenchmarkValue());
-            SamplePerformance(time, portfolioPerformance);
+            // The statistics need both series aligned, so a reader must never see one sampled without the other
+            lock (ChartLock)
+            {
+                SampleBenchmark(time, GetBenchmarkValue());
+                SamplePerformance(time, portfolioPerformance);
+            }
             SampleDrawdown(time, currentPortfolioValue);
             SampleSalesVolume(time);
             SampleExposure(time, currentPortfolioValue);
@@ -810,7 +814,7 @@ namespace QuantConnect.Lean.Engine.Results
         {
             Sample(StrategyEquityKey, EquityKey, 0, SeriesType.Candle, new Candlestick(time, CurrentAlgorithmEquity), AlgorithmCurrencySymbol);
 
-            // Reset the current algorithm equity object so another bar is create on the next sample
+            // Reset the current algorithm equity object so another bar is created on the next sample
             CurrentAlgorithmEquity = null;
         }
 
@@ -875,7 +879,7 @@ namespace QuantConnect.Lean.Engine.Results
                 if (_previousPortfolioTurnoverSample == time)
                 {
                     // we are sampling the same time twice, this can happen if we sample at the start of the portfolio loop
-                    // and the algorithm happen to end at the same time and we trigger the final sample to take into account that last loop
+                    // and the algorithm happens to end at the same time and we trigger the final sample to take into account that last loop
                     // this new sample will overwrite the previous, so we resample using T-2 sales volume
                     todayPortfolioTurnOver = (currentTotalSaleVolume - _previousSalesVolume[1]) / currentPortfolioValue;
                 }
@@ -892,7 +896,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Sample assets sales volume
+        /// Sample assets' sales volume
         /// </summary>
         /// <param name="time">Time of the sample</param>
         protected virtual void SampleSalesVolume(DateTime time)
@@ -919,7 +923,7 @@ namespace QuantConnect.Lean.Engine.Results
                 return;
             }
 
-            // Split up our holdings in one enumeration into long and shorts holding values
+            // Split up our holdings in one enumeration into long and short holding values
             // only process those that we hold stock in.
             var shortHoldings = new Dictionary<SecurityType, decimal>();
             var longHoldings = new Dictionary<SecurityType, decimal>();
@@ -979,7 +983,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <param name="time">Time of the sample</param>
         protected virtual void SampleCapacity(DateTime time)
         {
-            // NOP; Used only by BacktestingResultHandler because he owns a CapacityEstimate
+            // NOP; Used only by BacktestingResultHandler because it owns a CapacityEstimate
         }
 
         /// <summary>
@@ -987,7 +991,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         /// <param name="chartName">String chart name to place the sample.</param>
         /// <param name="seriesName">Series name for the chart.</param>
-        /// <param name="seriesIndex">Series chart index - which chart should this series belong</param>
+        /// <param name="seriesIndex">Series chart index - which chart should this series belong to</param>
         /// <param name="seriesType">Series type for the chart.</param>
         /// <param name="value">Value for the chart sample.</param>
         /// <param name="unit">Unit for the chart axis</param>
@@ -999,15 +1003,49 @@ namespace QuantConnect.Lean.Engine.Results
             ISeriesPoint value,
             string unit = "$");
 
-        private bool _runtimeStatisticRejectedWarningSent;
+        /// <summary>
+        /// Maximum length of the names, units and tooltips of the charts, longer ones are truncated
+        /// </summary>
+        public const int MaxChartTextLength = 200;
 
         /// <summary>
-        /// Maximum number of runtime statistics
+        /// Gets the series the update belongs to, adding it to the chart if it isn't there yet, and limits the length of their text
+        /// </summary>
+        /// <param name="chart">The chart the series belongs to</param>
+        /// <param name="name">The name of the series</param>
+        /// <param name="update">The series holding the new points</param>
+        /// <returns>The series of the chart</returns>
+        protected static BaseSeries GetOrAddSeries(Chart chart, string name, BaseSeries update)
+        {
+            foreach (var point in update.Values)
+            {
+                if (point is ScatterChartPoint scatterPoint)
+                {
+                    scatterPoint.Tooltip = scatterPoint.Tooltip?.Truncate(MaxChartTextLength);
+                }
+            }
+
+            if (!chart.Series.TryGetValue(name, out var series))
+            {
+                series = chart.TryAddAndGetSeries(name, update);
+                series.Name = name;
+                series.Unit = series.Unit?.Truncate(MaxChartTextLength);
+                series.IndexName = series.IndexName?.Truncate(MaxChartTextLength);
+                series.Tooltip = series.Tooltip?.Truncate(MaxChartTextLength);
+            }
+            return series;
+        }
+
+        private bool _runtimeStatisticRejectedWarningSent;
+        private bool _summaryStatisticRejectedWarningSent;
+
+        /// <summary>
+        /// Maximum number of runtime statistics, and of custom summary statistics
         /// </summary>
         public const int MaxRuntimeStatisticsCount = 50;
 
         /// <summary>
-        /// Maximum length of a runtime statistic key and value
+        /// Maximum length of a runtime or custom summary statistic key and value
         /// </summary>
         public const int MaxRuntimeStatisticLength = 200;
 
@@ -1019,6 +1057,14 @@ namespace QuantConnect.Lean.Engine.Results
         /// <param name="value">Runtime headline statistic value</param>
         /// <returns>True if the statistic was stored</returns>
         protected bool TrySetRuntimeStatistic(string key, string value)
+        {
+            return TrySetStatistic(RuntimeStatistics, "Runtime", key, value, ref _runtimeStatisticRejectedWarningSent);
+        }
+
+        /// <summary>
+        /// Stores a statistic, enforcing the configured count, length and format limits.
+        /// </summary>
+        private bool TrySetStatistic(IDictionary<string, string> statistics, string type, string key, string value, ref bool rejectedWarningSent)
         {
             if (string.IsNullOrEmpty(key))
             {
@@ -1035,32 +1081,32 @@ namespace QuantConnect.Lean.Engine.Results
                 value = value.Substring(0, MaxRuntimeStatisticLength);
             }
 
-            if (IsEncodedRuntimeStatistic(key) || IsEncodedRuntimeStatistic(value))
+            if (IsEncodedStatistic(key) || IsEncodedStatistic(value))
             {
-                SendRuntimeStatisticRejectedWarning($"Runtime statistic '{key}' was ignored: encoded values are not supported, statistics must be human readable text.");
+                SendStatisticRejectedWarning(ref rejectedWarningSent, $"{type} statistic '{key}' was ignored: encoded values are not supported, statistics must be human readable text.");
                 return false;
             }
 
-            if (!RuntimeStatistics.ContainsKey(key) && RuntimeStatistics.Count >= MaxRuntimeStatisticsCount)
+            if (!statistics.ContainsKey(key) && statistics.Count >= MaxRuntimeStatisticsCount)
             {
-                SendRuntimeStatisticRejectedWarning($"Runtime statistic '{key}' was ignored: exceeded maximum runtime statistics count, new statistics will be ignored. Limit is currently set at {MaxRuntimeStatisticsCount}.");
+                SendStatisticRejectedWarning(ref rejectedWarningSent, $"{type} statistic '{key}' was ignored: exceeded maximum {type.ToLowerInvariant()} statistics count, new statistics will be ignored. Limit is currently set at {MaxRuntimeStatisticsCount}.");
                 return false;
             }
 
-            RuntimeStatistics[key] = value;
+            statistics[key] = value;
             return true;
         }
 
         /// <summary>
-        /// Sends a one time debug message to the algorithm when a runtime statistic is rejected
+        /// Sends a one time debug message to the algorithm when a statistic is rejected
         /// </summary>
-        private void SendRuntimeStatisticRejectedWarning(string message)
+        private void SendStatisticRejectedWarning(ref bool rejectedWarningSent, string message)
         {
-            if (_runtimeStatisticRejectedWarningSent)
+            if (rejectedWarningSent)
             {
                 return;
             }
-            _runtimeStatisticRejectedWarningSent = true;
+            rejectedWarningSent = true;
 
             if (this is IResultHandler resultHandler)
             {
@@ -1068,14 +1114,14 @@ namespace QuantConnect.Lean.Engine.Results
             }
             else
             {
-                Log.Trace($"BaseResultsHandler.TrySetRuntimeStatistic(): {message}");
+                Log.Trace($"BaseResultsHandler.TrySetStatistic(): {message}");
             }
         }
 
         /// <summary>
         /// Determines whether the given text looks like an encoded blob (base64 or hexadecimal) rather than a human readable statistic
         /// </summary>
-        private static bool IsEncodedRuntimeStatistic(string text)
+        private static bool IsEncodedStatistic(string text)
         {
             const int minimumLength = 16;
             if (text.Length < minimumLength)
@@ -1123,7 +1169,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <summary>
         /// Gets the algorithm runtime statistics
         /// </summary>
-        protected SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)
+        protected virtual SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)
         {
             var runtimeStatistics = new SortedDictionary<string, string>();
             lock (RuntimeStatistics)
@@ -1344,7 +1390,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Save an algorithm message to the log store. Uses a different timestamped method of adding messaging to interweve debug and logging messages.
+        /// Save an algorithm message to the log store. Uses a different timestamped method of adding messaging to interweave debug and logging messages.
         /// </summary>
         /// <param name="message">String message to store</param>
         protected virtual void AddToLogStore(string message)
@@ -1419,13 +1465,16 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Sets or updates a custom summary statistic
+        /// Sets or updates a custom summary statistic, enforcing the same limits as for the runtime statistics
         /// </summary>
         /// <param name="name">The statistic name</param>
         /// <param name="value">The statistic value</param>
         protected void SummaryStatistic(string name, string value)
         {
-            _customSummaryStatistics.AddOrUpdate(name, value);
+            lock (_customSummaryStatistics)
+            {
+                TrySetStatistic(_customSummaryStatistics, "Summary", name, value, ref _summaryStatisticRejectedWarningSent);
+            }
         }
 
         /// <summary>

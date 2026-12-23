@@ -39,7 +39,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             var tzOffsetProvider = new TimeZoneOffsetProvider(security.Exchange.TimeZone, time, time.AddDays(1));
 
 
-            // Make a aux data stream; for this testing case we will just use delisting data points
+            // Make an aux data stream; for this testing case we will just use delisting data points
             var totalPoints = 8;
             var stream = Enumerable.Range(0, totalPoints).Select(x => new Delisting { Time = time.AddHours(x) }).GetEnumerator();
             using var enumerator = new SubscriptionDataEnumerator(config, security.Exchange.Hours, tzOffsetProvider, stream, false, false);

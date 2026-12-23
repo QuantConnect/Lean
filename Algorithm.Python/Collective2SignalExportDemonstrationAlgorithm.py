@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### This algorithm sends a list of portfolio targets to Collective2 API every time the ema indicators crosses between themselves.
+### This algorithm sends a list of portfolio targets to Collective2 API every time the ema indicators cross between themselves.
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="using quantconnect" />
@@ -49,7 +49,7 @@ class Collective2SignalExportDemonstrationAlgorithm(QCAlgorithm):
         self.fast = self.ema("SPY", 10)
         self.slow = self.ema("SPY", 100)
 
-        # Initialize these flags, to check when the ema indicators crosses between themselves
+        # Initialize these flags, to check when the ema indicators cross between themselves
         self.ema_fast_is_not_set = True
         self.ema_fast_was_above = False
 
@@ -75,8 +75,8 @@ class Collective2SignalExportDemonstrationAlgorithm(QCAlgorithm):
         self.set_warm_up(100)
 
     def on_data(self, data):
-        ''' Reduce the quantity of holdings for one security and increase the holdings to the another
-        one when the EMA's indicators crosses between themselves, then send a signal to Collective2 API '''
+        ''' Reduce the quantity of holdings for one security and increase the holdings to another
+        one when the EMA indicators cross between themselves, then send a signal to Collective2 API '''
         if self.is_warming_up: return
 
         # Place an order as soon as possible to send a signal.
@@ -89,7 +89,7 @@ class Collective2SignalExportDemonstrationAlgorithm(QCAlgorithm):
         fast = self.fast.current.value
         slow = self.slow.current.value
 
-        # Set the value of flag _ema_fast_was_above, to know when the ema indicators crosses between themselves
+        # Set the value of flag _ema_fast_was_above, to know when the ema indicators cross between themselves
         if self.ema_fast_is_not_set == True:
             if fast > slow *1.001:
                 self.ema_fast_was_above = True
@@ -97,7 +97,7 @@ class Collective2SignalExportDemonstrationAlgorithm(QCAlgorithm):
                 self.ema_fast_was_above = False
             self.ema_fast_is_not_set = False
 
-        # Check whether ema fast and ema slow crosses. If they do, set holdings to SPY
+        # Check whether ema fast and ema slow cross. If they do, set holdings to SPY
         # or reduce its holdings, change its value in self.targets list and send signals
         #  to Collective2 API from self.targets
         if fast > slow * 1.001 and (not self.ema_fast_was_above):

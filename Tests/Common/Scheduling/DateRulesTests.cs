@@ -194,7 +194,7 @@ namespace QuantConnect.Tests.Common.Scheduling
 
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 10, 8, 8, 10, 8, 8 }, 5)]
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 20, 17, 17, 19, 17, 19 }, 12)] // Contains holiday 1/17
-        [TestCase(Symbols.SymbolsKey.SPY, new[] { 31, 29, 31, 28, 31, 30 }, 25)] // Always last trading day of the month (25 > than trading days)
+        [TestCase(Symbols.SymbolsKey.SPY, new[] { 31, 29, 31, 28, 31, 30 }, 25)] // Always last trading day of the month (25 > trading days)
         [TestCase(Symbols.SymbolsKey.BTCUSD, new[] { 6, 6, 6, 6, 6, 6 }, 5)]
         [TestCase(Symbols.SymbolsKey.EURUSD, new[] { 7, 7, 7, 7, 7, 7 }, 5)]
         public void StartOfMonthWithSymbolWithOffset(Symbols.SymbolsKey symbolKey, int[] expectedDays, int offset)
@@ -294,7 +294,7 @@ namespace QuantConnect.Tests.Common.Scheduling
 
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 24, 22, 24, 20, 23, 23 }, 5)] // This case contains two Holidays 4/21 & 5/29
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 12, 10, 15, 11, 12, 14 }, 12)] // Contains holiday 1/17
-        [TestCase(Symbols.SymbolsKey.SPY, new[] { 3, 1, 1, 3, 1, 1 }, 25)] // Always first trading day of the month (25 > than trading days)
+        [TestCase(Symbols.SymbolsKey.SPY, new[] { 3, 1, 1, 3, 1, 1 }, 25)] // Always first trading day of the month (25 > trading days)
         [TestCase(Symbols.SymbolsKey.BTCUSD, new[] { 26, 24, 26, 25, 26, 25 }, 5)]
         [TestCase(Symbols.SymbolsKey.EURUSD, new[] { 25, 23, 26, 24, 25, 25 }, 5)]
         public void EndOfMonthWithSymbolWithOffset(Symbols.SymbolsKey symbolKey, int[] expectedDays, int offset)
@@ -681,7 +681,7 @@ namespace QuantConnect.Tests.Common.Scheduling
 
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 21, 21, 23, 23, 23 }, 5)] // This case contains two Holidays 12/25 & 12/29
         [TestCase(Symbols.SymbolsKey.SPY, new[] { 12, 12, 12, 12, 14 }, 12)] // Contains holiday 1/25
-        [TestCase(Symbols.SymbolsKey.SPY, new[] { 1, 3, 3, 3, 3 }, 19)] // Always first trading day of the month (25 > than trading days)
+        [TestCase(Symbols.SymbolsKey.SPY, new[] { 1, 3, 3, 3, 3 }, 19)] // Always first trading day of the month (25 > trading days)
         [TestCase(Symbols.SymbolsKey.BTCUSD, new[] { 26, 26, 26, 26, 26 }, 5)]
         [TestCase(Symbols.SymbolsKey.EURUSD, new[] { 25, 25, 25, 25, 26 }, 5)]
         public void EndOfYearWithSymbolWithOffset(Symbols.SymbolsKey symbolKey, int[] expectedDays, int offset)
@@ -738,7 +738,7 @@ namespace QuantConnect.Tests.Common.Scheduling
                 Assert.AreEqual(expectedDayOfWeek, date.DayOfWeek);
             }
 
-            // There are 53 saturday and sundays in 2000, otherwise we expect only 52
+            // There are 53 saturdays and sundays in 2000, otherwise we expect only 52
             int expected = expectedDayOfWeek == DayOfWeek.Saturday || expectedDayOfWeek == DayOfWeek.Sunday ? 53 : 52;
             Assert.AreEqual(expected, count);
         }
@@ -844,7 +844,7 @@ namespace QuantConnect.Tests.Common.Scheduling
         public void StartOfWeekSameWeekSchedule(int startingDateDay, bool expectNone)
         {
             // Related to issue #5678, Assert that even though starting date may not be
-            // not monday we still schedule for that week.
+            // monday we still schedule for that week.
 
             // For this test and the EndOfWeek counterpart we will use the week of
             // 1/3/2000 Monday to 1/9/2000 Sunday; with our variable date applied.
@@ -861,6 +861,33 @@ namespace QuantConnect.Tests.Common.Scheduling
             {
                 Assert.AreEqual(new DateTime(2000, 1, 6), dates.First());
             }
+        }
+
+        [Test]
+        public void SymbolRulesUseTheTradingDayOfSessionsThatStartTheEveningBefore()
+        {
+            // from December 2026 US equities open Sunday at 21:00, which is the start of Monday's session: Sunday isn't a trading day
+            var rules = GetDateRules();
+            var start = new DateTime(2027, 1, 11);
+            var end = new DateTime(2027, 1, 31);
+
+            // Martin Luther King day is Monday the 18th and trading resumes that evening, the week starts with Tuesday's session
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 11), new DateTime(2027, 1, 19), new DateTime(2027, 1, 25) },
+                rules.WeekStart(Symbols.SPY).GetDates(start, end));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 12), new DateTime(2027, 1, 20), new DateTime(2027, 1, 26) },
+                rules.WeekStart(Symbols.SPY, 1).GetDates(start, end));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 15), new DateTime(2027, 1, 22), new DateTime(2027, 1, 29) },
+                rules.WeekEnd(Symbols.SPY).GetDates(start, end));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 15), new DateTime(2027, 1, 19), new DateTime(2027, 1, 20) },
+                rules.EveryDay(Symbols.SPY, extendedMarketHours: true).GetDates(new DateTime(2027, 1, 15), new DateTime(2027, 1, 20)));
+
+            // August starts on a Sunday, January ends on one and May ends on Memorial day
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 8, 2) },
+                rules.MonthStart(Symbols.SPY).GetDates(new DateTime(2027, 8, 1), new DateTime(2027, 8, 31)));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 1, 29) },
+                rules.MonthEnd(Symbols.SPY).GetDates(new DateTime(2027, 1, 1), new DateTime(2027, 1, 31)));
+            CollectionAssert.AreEqual(new[] { new DateTime(2027, 5, 28) },
+                rules.MonthEnd(Symbols.SPY).GetDates(new DateTime(2027, 5, 1), new DateTime(2027, 5, 31)));
         }
 
         [TestCase(5)] // Monday + 5 = Saturday
@@ -965,7 +992,7 @@ namespace QuantConnect.Tests.Common.Scheduling
         public void EndOfWeekSameWeekSchedule(int endDateDay, bool expectNone)
         {
             // Related to issue #5678, Assert that even though starting date may not be
-            // not monday we still schedule for that week.
+            // monday we still schedule for that week.
 
             // For this test and the EndOfWeek counterpart we will use the week of
             // 1/3/2000 Monday to 1/9/2000 Sunday; with our variable date applied.

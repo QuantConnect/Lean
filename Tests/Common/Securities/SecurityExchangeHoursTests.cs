@@ -80,6 +80,51 @@ namespace QuantConnect.Tests.Common.Securities
         }
 
         [Test]
+        public void SetMarketHoursKeepsSchedulesAndCalendarDates()
+        {
+            var hours = MarketHoursDatabase.FromDataFolder().GetExchangeHours(Market.USA, Symbols.SPY, SecurityType.Equity);
+            var exchange = new SecurityExchange(hours);
+            exchange.SetMarketHours(new[] { new MarketHoursSegment(MarketHoursState.Market, TimeSpan.FromHours(10), TimeSpan.FromHours(15)) }, DayOfWeek.Monday);
+
+            // the schedule that applied before US equities started to trade overnight is still there
+            Assert.AreEqual(2, hours.Schedules.Count);
+            Assert.AreEqual(2, exchange.Hours.Schedules.Count);
+
+            // mondays have the new hours, before and after that change. After it the evening is the start of Tuesday's session
+            Assert.AreEqual("Monday: Market: 10:00:00-15:00:00", exchange.Hours.GetMarketHours(new DateTime(2024, 6, 3)).ToString());
+            Assert.AreEqual("Monday: Market: 10:00:00-15:00:00 | Overnight: 21:00:00-1.00:00:00", exchange.Hours.GetMarketHours(new DateTime(2027, 1, 11)).ToString());
+            // and Sunday evening was the start of Monday's session
+            Assert.IsFalse(hours.GetMarketHours(new DateTime(2027, 1, 10)).IsClosedAllDay);
+            Assert.IsTrue(exchange.Hours.GetMarketHours(new DateTime(2027, 1, 10)).IsClosedAllDay);
+
+            // an early close on a Monday applies to the new hours, and holidays are kept
+            Assert.AreEqual("Monday: Market: 10:00:00-13:00:00", exchange.Hours.GetMarketHours(new DateTime(2018, 12, 24)).ToString());
+            Assert.IsTrue(exchange.Hours.GetMarketHours(new DateTime(2024, 1, 15)).IsClosedAllDay);
+
+            // the other days keep the hours of their date: regular days, an early close and a holiday
+            foreach (var date in new[] { new DateTime(2024, 6, 4), new DateTime(2027, 1, 12), new DateTime(2024, 7, 3), new DateTime(2026, 12, 24), new DateTime(2026, 12, 25) })
+            {
+                Assert.AreEqual(hours.GetMarketHours(date).ToString(), exchange.Hours.GetMarketHours(date).ToString(), date.ToStringInvariant());
+            }
+        }
+
+        [Test]
+        public void SetMarketHoursKeepsBankHolidays()
+        {
+            var hours = MarketHoursDatabase.FromDataFolder().GetEntry(Market.CME, "ES", SecurityType.Future).ExchangeHours;
+            Assert.IsNotEmpty(hours.BankHolidays);
+
+            var exchange = new SecurityExchange(hours);
+            exchange.SetMarketHours(new[] { MarketHoursSegment.OpenAllDay() });
+
+            Assert.IsTrue(exchange.Hours.MarketHours.Values.All(x => x.IsOpenAllDay));
+            CollectionAssert.AreEquivalent(hours.BankHolidays, exchange.Hours.BankHolidays);
+            CollectionAssert.AreEquivalent(hours.Holidays, exchange.Hours.Holidays);
+            CollectionAssert.AreEquivalent(hours.EarlyCloses, exchange.Hours.EarlyCloses);
+            CollectionAssert.AreEquivalent(hours.LateOpens, exchange.Hours.LateOpens);
+        }
+
+        [Test]
         public void StartIsOpen()
         {
             var exchangeHours = CreateForexSecurityExchangeHours();
@@ -366,7 +411,7 @@ namespace QuantConnect.Tests.Common.Securities
             Assert.AreEqual(new DateTime(2015, 6, 29, 9, 30, 0), nextMarketOpen);
         }
 
-        // The purpose of define explicitly the exchange market hours for futures,
+        // The purpose of defining explicitly the exchange market hours for futures,
         // which is pretty similar to exchange market hours for ES, was to consider
         // the case when the market opens at 00 hours on Sunday but the input date
         // was the Saturday. In that case when GetNextMarketOpen() processed the Sunday
@@ -851,7 +896,7 @@ namespace QuantConnect.Tests.Common.Securities
             var exchangeHours = new SecurityExchangeHours(TimeZones.NewYork, Enumerable.Empty<DateTime>(),
                 new Dictionary<DayOfWeek, LocalMarketHours>
                 {
-                    // fake market hours schedule with random durations, the most common of which is 5 hours and 2 hours, it will pick the larger
+                    // fake market hours schedule with random durations, the most common of which are 5 hours and 2 hours, it will pick the larger
                     {DayOfWeek.Sunday, new LocalMarketHours(DayOfWeek.Sunday, TimeSpan.FromHours(4), TimeSpan.FromHours(6))},           //2hr
                     {DayOfWeek.Monday, new LocalMarketHours(DayOfWeek.Monday, TimeSpan.FromHours(13), TimeSpan.FromHours(15))},         //2hr
                     {DayOfWeek.Tuesday, new LocalMarketHours(DayOfWeek.Tuesday, TimeSpan.FromHours(5), TimeSpan.FromHours(10))},        //5hr

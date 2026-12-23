@@ -21,7 +21,7 @@ class ConstantAlphaModel(AlphaModel):
         Args:
             type: The type of insight
             direction: The direction of the insight
-            period: The period over which the insight with come to fruition
+            period: The period over which the insight will come to fruition
             magnitude: The predicted change in magnitude as a +- percentage
             confidence: The confidence in the insight
             weight: The portfolio weight of the insights'''
@@ -62,7 +62,7 @@ class ConstantAlphaModel(AlphaModel):
 
 
     def on_securities_changed(self, algorithm, changes):
-        ''' Event fired each time the we add/remove securities from the data feed
+        ''' Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''
@@ -79,18 +79,18 @@ class ConstantAlphaModel(AlphaModel):
 
     def should_emit_insight(self, utc_time, symbol):
         if symbol.is_canonical():
-            # canonical futures & options are none tradable
+            # canonical futures & options are non-tradable
             return False
 
         generated_time_utc = self.insights_time_by_symbol.get(symbol)
 
         if generated_time_utc is not None:
-            # we previously emitted a insight for this symbol, check it's period to see
+            # we previously emitted an insight for this symbol, check its period to see
             # if we should emit another insight
             if utc_time - generated_time_utc < self.period:
                 return False
 
-        # we either haven't emitted a insight for this symbol or the previous
+        # we either haven't emitted an insight for this symbol or the previous
         # insight's period has expired, so emit a new insight now for this symbol
         self.insights_time_by_symbol[symbol] = utc_time
         return True

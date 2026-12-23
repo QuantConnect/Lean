@@ -30,7 +30,7 @@ namespace QuantConnect.Indicators
         private readonly int _surroundingBarsCountForLowPoint;
         private readonly RollingWindow<IBaseDataBar> _windowHighs;
         private readonly RollingWindow<IBaseDataBar> _windowLows;
-        // Stores information of that last N pivot points
+        // Stores information of the last N pivot points
         private readonly RollingWindow<PivotPoint> _windowPivotPoints;
         private readonly bool _strict;
 
@@ -52,7 +52,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Creates a new instance of <see cref="PivotPointsHighLow"/> indicator with an equal high and low length
         /// </summary>
-        /// <param name="surroundingBarsCount">The length parameter here defines the number of surrounding bars that we compare against the current bar high and lows for the max/min </param>
+        /// <param name="surroundingBarsCount">The length parameter here defines the number of surrounding bars that we compare against the current bar high and low for the max/min </param>
         /// <param name="lastStoredValues">The number of last stored indicator values</param>
         public PivotPointsHighLow(int surroundingBarsCount, int lastStoredValues = 100)
             : this($"PivotPointsHighLow({surroundingBarsCount})", surroundingBarsCount, surroundingBarsCount, lastStoredValues)
@@ -194,7 +194,7 @@ namespace QuantConnect.Indicators
             {
                 if (lowPoint != null)
                 {
-                    // Can be the bar forms both high and low pivot points at the same time
+                    // It can be that the bar forms both high and low pivot points at the same time
                     return (decimal)PivotPointType.Both;
                 }
                 return (decimal)PivotPointType.High;

@@ -225,7 +225,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         /// Determines if a given data point is valid and can be emitted
         /// </summary>
         /// <param name="collection">The collection to be emitted</param>
-        /// <returns>True if its a valid data point</returns>
+        /// <returns>True if it's a valid data point</returns>
         private static bool IsValid(BaseDataCollection collection)
         {
             return collection != null && collection.Data?.Count > 0;

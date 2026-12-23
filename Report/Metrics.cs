@@ -169,7 +169,7 @@ namespace QuantConnect.Report
                         .Select(pointInTimeHoldings => pointInTimeHoldings.AbsoluteHoldingsValue)
                         .Sum();
 
-                    holdings.Add(new KeyValuePair<DateTime, double>(portfolio.Time, sum / (double)portfolio.TotalPortfolioValue));
+                    holdings.Add(new KeyValuePair<DateTime, double>(portfolio.Time, portfolio.TotalPortfolioValue == 0 ? 0 : sum / (double)portfolio.TotalPortfolioValue));
                 }
             }
 

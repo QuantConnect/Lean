@@ -21,7 +21,7 @@ using QuantConnect.Algorithm.Framework.Portfolio;
 namespace QuantConnect.Algorithm.Framework.Execution
 {
     /// <summary>
-    /// Execution model that submits orders while the current spread is in desirably tight extent.
+    /// Execution model that submits orders while the current spread is in a desirably tight extent.
     /// </summary>
     /// <remarks>Note this execution model will not work using <see cref="Resolution.Daily"/>
     /// since Exchange.ExchangeOpen will be false, suggested resolution is <see cref="Resolution.Minute"/></remarks>
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.Framework.Execution
         /// <summary>
         /// Initializes a new instance of the <see cref="SpreadExecutionModel"/> class
         /// </summary>
-        /// <param name="acceptingSpreadPercent">Maximum spread accepted comparing to current price in percentage.</param>
+        /// <param name="acceptingSpreadPercent">Maximum spread accepted compared to current price in percentage.</param>
         /// <param name="asynchronous">If true, orders will be submitted asynchronously</param>
         public SpreadExecutionModel(decimal acceptingSpreadPercent = 0.005m, bool asynchronous = true)
             : base(asynchronous)
@@ -90,7 +90,7 @@ namespace QuantConnect.Algorithm.Framework.Execution
             }
 
             // Has to be in opening hours of exchange to avoid extreme spread in OTC period
-            // Price has to be larger than zero to avoid zero division error, or negative price causing the spread percentage lower than preset value by accident
+            // Price has to be larger than zero to avoid zero division error, or negative price causing the spread percentage to be lower than preset value by accident
             return security.Exchange.ExchangeOpen
                 && security.Price > 0 && security.AskPrice > 0 && security.BidPrice > 0
                 && (security.AskPrice - security.BidPrice) / security.Price <= _acceptingSpreadPercent;

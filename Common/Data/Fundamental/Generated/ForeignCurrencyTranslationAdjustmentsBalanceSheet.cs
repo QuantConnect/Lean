@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Changes to accumulated comprehensive income that results from the process of translating subsidiary financial statements and foreign equity investments into functional currency of the reporting company.
+    /// Changes to accumulated comprehensive income that result from the process of translating subsidiary financial statements and foreign equity investments into the functional currency of the reporting company.
     /// </summary>
     public class ForeignCurrencyTranslationAdjustmentsBalanceSheet : MultiPeriodField
     {
@@ -110,7 +110,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_ForeignCurrencyTranslationAdjustments_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_ForeignCurrencyTranslationAdjustments", period);
 
         /// <summary>
         /// Creates a new empty instance

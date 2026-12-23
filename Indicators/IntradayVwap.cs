@@ -62,7 +62,7 @@ namespace QuantConnect.Indicators
         /// <summary>
         /// Computes the next value of this indicator from the given state.
         /// NOTE: This must be overridden since it's abstract in the base, but
-        /// will never be invoked since we've override the validate method above.
+        /// will never be invoked since we've overridden the validate method above.
         /// </summary>
         /// <param name="input">The input given to the indicator</param>
         /// <returns>A new value for this indicator</returns>

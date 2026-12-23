@@ -27,7 +27,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Demonstration of how to use custom security properties.
-    /// In this algorithm we trade a security based on the values of a slow and fast EMAs which are stored in the security itself.
+    /// In this algorithm we trade a security based on the values of slow and fast EMAs which are stored in the security itself.
     /// </summary>
     public class SecurityCustomPropertiesAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

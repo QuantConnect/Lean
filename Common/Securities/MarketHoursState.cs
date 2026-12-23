@@ -47,6 +47,13 @@ namespace QuantConnect.Securities
         /// The market is open, but after normal trading hours (3)
         /// </summary>
         [EnumMember(Value = "postmarket")]
-        PostMarket
+        PostMarket,
+
+        /// <summary>
+        /// The market is open in its overnight session, which is extended market hours
+        /// and belongs to the trade date of the regular trading hours that follow it (4)
+        /// </summary>
+        [EnumMember(Value = "overnight")]
+        Overnight
     }
 }

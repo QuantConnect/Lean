@@ -64,7 +64,7 @@ class MaximumSectorExposureRiskManagementModel(RiskManagementModel):
                 sector_absolute_holdings_value += absolute_holdings_value
 
             # If the ratio between the sector absolute holdings value and the maximum sector exposure value
-            # exceeds the unity, it means we need to reduce each security of that sector by that ratio
+            # exceeds unity, it means we need to reduce each security of that sector by that ratio
             # Otherwise, it means that the sector exposure is below the maximum and there is nothing to do.
             ratio = float(sector_absolute_holdings_value) / maximum_sector_exposure_value
 
@@ -76,7 +76,7 @@ class MaximumSectorExposureRiskManagementModel(RiskManagementModel):
         return risk_targets
 
     def on_securities_changed(self, algorithm, changes):
-        '''Event fired each time the we add/remove securities from the data feed
+        '''Event fired each time we add/remove securities from the data feed
         Args:
             algorithm: The algorithm instance that experienced the change in securities
             changes: The security additions and removals from the algorithm'''

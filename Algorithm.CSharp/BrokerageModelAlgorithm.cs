@@ -41,7 +41,7 @@ namespace QuantConnect.Algorithm.CSharp
             // Find more symbols here: http://quantconnect.com/data
             AddSecurity(SecurityType.Equity, "SPY", Resolution.Second);
 
-            // there's two ways to set your brokerage model. The easiest would be to call
+            // there are two ways to set your brokerage model. The easiest would be to call
             // SetBrokerageModel( BrokerageName ); // BrokerageName is an enum
             //SetBrokerageModel(BrokerageName.InteractiveBrokersBrokerage);
             //SetBrokerageModel(BrokerageName.Default);

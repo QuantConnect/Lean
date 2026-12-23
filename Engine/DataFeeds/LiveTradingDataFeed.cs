@@ -154,7 +154,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
-        /// External controller calls to signal a terminate of the thread.
+        /// External controller calls to signal a termination of the thread.
         /// </summary>
         public override void Exit()
         {
@@ -252,7 +252,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 }
             }
 
-            // scale prices before 'SubscriptionFilterEnumerator' since it updates securities realtime price
+            // scale prices before 'SubscriptionFilterEnumerator' since it updates securities' realtime price
             // and before fill forwarding so we don't happen to apply twice the factor
             if (request.Configuration.PricesShouldBeScaled(liveMode: true))
             {
@@ -279,7 +279,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             // make our subscriptions aware of the frontier of the data feed, prevents future data from spewing into the feed
             enumerator = new FrontierAwareEnumerator(enumerator, _frontierTimeProvider, timeZoneOffsetProvider);
 
-            // define market hours and user filters to incoming data after the frontier enumerator so during warmup we avoid any realtime data making it's way into the securities
+            // define market hours and user filters to incoming data after the frontier enumerator so during warmup we avoid any realtime data making its way into the securities
             if (request.Configuration.IsFilteredSubscription)
             {
                 enumerator = new SubscriptionFilterEnumerator(enumerator, request.Security, localEndTime, request.Configuration.ExtendedMarketHours, true, request.ExchangeHours);
@@ -349,7 +349,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 Log.Trace($"LiveTradingDataFeed.CreateUniverseSubscription(): Creating {config.Type.Name} universe: {config.Symbol.ID}");
 
-                // Will try to pull data from the data folder every 10min, file with yesterdays date.
+                // Will try to pull data from the data folder every 10min, file with yesterday's date.
                 // If lean is started today it will trigger initial coarse universe selection
                 var factory = new LiveCustomDataSubscriptionEnumeratorFactory(_timeProvider,
                     _algorithm.ObjectStore,
@@ -424,14 +424,14 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             if (_algorithm.IsWarmingUp)
             {
                 var warmupRequest = new SubscriptionRequest(request, endTimeUtc: _timeProvider.GetUtcNow(),
-                    // we will not fill forward each warmup enumerators separately but concatenated below
+                    // we will not fill forward each warmup enumerator separately but concatenated below
                     configuration: new SubscriptionDataConfig(request.Configuration, fillForward: false,
                     resolution: _algorithm.Settings.WarmupResolution));
                 if (warmupRequest.TradableDaysInDataTimeZone.Any()
                     // make sure there is at least room for a single bar of the requested resolution, else can cause issues with some history providers
                     // this could happen when we create some internal subscription whose start time is 'Now', which we don't really want to warmup
                     && warmupRequest.EndTimeUtc - warmupRequest.StartTimeUtc >= warmupRequest.Configuration.Resolution.ToTimeSpan()
-                    // since we change the resolution, let's validate it's still valid configuration (example daily equity quotes are not!)
+                    // since we change the resolution, let's validate it's still a valid configuration (example daily equity quotes are not!)
                     && LeanData.IsValidConfiguration(warmupRequest.Configuration.SecurityType, warmupRequest.Configuration.Resolution, warmupRequest.Configuration.TickType))
                 {
                     // since we will source data locally and from the history provider, let's limit the history request size
@@ -564,7 +564,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// using a <see cref="PredicateTimeProvider"/> that will advance time based on the provided
         /// function
         /// </summary>
-        /// <remarks>Won't advance time if now.Hour is bigger or equal than 23pm, less or equal than 5am or Saturday.
+        /// <remarks>Won't advance time if now.Hour is bigger than or equal to 23pm, less than or equal to 5am or Saturday.
         /// This is done to prevent universe selection occurring in those hours so that the subscription changes
         /// are handled correctly.</remarks>
         private IEnumerator<BaseData> GetConfiguredFrontierAwareEnumerator(

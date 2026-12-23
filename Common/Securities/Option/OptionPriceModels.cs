@@ -21,7 +21,7 @@ namespace QuantConnect.Securities.Option
     /// Static class contains definitions of major option pricing models that can be used in LEAN
     /// </summary>
     /// <remarks>
-    /// To introduce particular model into algorithm add the following line to the algorithm's Initialize() method:
+    /// To introduce a particular model into an algorithm add the following line to the algorithm's Initialize() method:
     ///
     ///     option.PriceModel = OptionPriceModels.BlackScholes(); // Option pricing model of choice
     ///

@@ -22,7 +22,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Data.Auxiliary
 {
     /// <summary>
-    /// Collection of factors for continuous contracts and their back months contracts for a specific mapping mode <see cref="DataMappingMode"/> and date
+    /// Collection of factors for continuous contracts and their back month contracts for a specific mapping mode <see cref="DataMappingMode"/> and date
     /// </summary>
     public class MappingContractFactorRow : IFactorRow
     {
@@ -32,19 +32,19 @@ namespace QuantConnect.Data.Auxiliary
         public DateTime Date { get; set; }
 
         /// <summary>
-        /// Backwards ratio price scaling factors for the front month [index 0] and it's 'i' back months [index 0 + i]
+        /// Backwards ratio price scaling factors for the front month [index 0] and its 'i' back months [index 0 + i]
         /// <see cref="DataNormalizationMode.BackwardsRatio"/>
         /// </summary>
         public IReadOnlyList<decimal> BackwardsRatioScale { get; set;  } = new List<decimal>();
 
         /// <summary>
-        /// Backwards Panama Canal price scaling factors for the front month [index 0] and it's 'i' back months [index 0 + i]
+        /// Backwards Panama Canal price scaling factors for the front month [index 0] and its 'i' back months [index 0 + i]
         /// <see cref="DataNormalizationMode.BackwardsPanamaCanal"/>
         /// </summary>
         public IReadOnlyList<decimal> BackwardsPanamaCanalScale { get; set;  } = new List<decimal>();
 
         /// <summary>
-        /// Forward Panama Canal price scaling factors for the front month [index 0] and it's 'i' back months [index 0 + i]
+        /// Forward Panama Canal price scaling factors for the front month [index 0] and its 'i' back months [index 0 + i]
         /// <see cref="DataNormalizationMode.ForwardPanamaCanal"/>
         /// </summary>
         public IReadOnlyList<decimal> ForwardPanamaCanalScale { get; set;  } = new List<decimal>();
@@ -62,7 +62,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Writes factor file row into it's file format
+        /// Writes factor file row into its file format
         /// </summary>
         /// <remarks>Json formatted</remarks>
         public string GetFileFormat(string source = null)
@@ -71,7 +71,7 @@ namespace QuantConnect.Data.Auxiliary
         }
 
         /// <summary>
-        /// Parses the lines as factor files rows while properly handling inf entries
+        /// Parses the lines as factor file rows while properly handling inf entries
         /// </summary>
         /// <param name="lines">The lines from the factor file to be parsed</param>
         /// <param name="factorFileMinimumDate">The minimum date from the factor file</param>

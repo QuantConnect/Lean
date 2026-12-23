@@ -27,17 +27,17 @@ using MathNet.Numerics.Statistics;
 namespace QuantConnect.Orders.Slippage
 {
     /// <summary>
-    /// Slippage model that mimic the effect brought by market impact,
+    /// Slippage model that mimics the effect brought by market impact,
     /// i.e. consume the volume listed in the order book
     /// </summary>
     /// <remark>Almgren, R., Thum, C., Hauptmann, E., and Li, H. (2005). 
     /// Direct estimation of equity market impact. Risk, 18(7), 58-62.
     /// Available from: https://www.ram-ai.com/sites/default/files/2022-06/costestim.pdf</remark>
-    /// <remark>The default parameters are calibrated around 2 decades ago,
-    /// the trading time effect is not accounted (volume near market open/close is larger),
+    /// <remark>The default parameters were calibrated around 2 decades ago,
+    /// the trading time effect is not accounted for (volume near market open/close is larger),
     /// the market regime is not taken into account,
-    /// and the market environment does not have many market makers at that time,
-    /// so it is recommend to recalibrate with reference to the original paper.</remark>
+    /// and the market environment did not have many market makers at that time,
+    /// so it is recommended to recalibrate with reference to the original paper.</remark>
     public class MarketImpactSlippageModel : ISlippageModel
     {
         private readonly IAlgorithm _algorithm;
@@ -57,7 +57,7 @@ namespace QuantConnect.Orders.Slippage
         /// </summary>
         /// <param name="algorithm">IAlgorithm instance</param>
         /// <param name="nonNegative">Indicator whether only non-negative slippage allowed</param>
-        /// <param name="latency">Time between order submitted and filled, in seconds(s)</param>
+        /// <param name="latency">Time between order submitted and filled, in second(s)</param>
         /// <param name="impactTime">Time between order filled and new equilibrium established, in second(s)</param>
         /// <param name="alpha">Exponent of the permanent impact function</param>
         /// <param name="beta">Exponent of the temporary impact function</param>
@@ -161,7 +161,7 @@ namespace QuantConnect.Orders.Slippage
         /// <return>Slippage estimation</return>
         private decimal SlippageFromImpactEstimation(double impact)
         {
-            // The percentage of impact that an order is averagely being affected is random from 0.0 to 1.0
+            // The percentage of impact that an order is averagely being affected by is random from 0.0 to 1.0
             var ultimateSlippage = (impact * _random.NextDouble()).SafeDecimalCast();
             // Impact at max can be the asset's price
             ultimateSlippage = Math.Min(ultimateSlippage, 1m);

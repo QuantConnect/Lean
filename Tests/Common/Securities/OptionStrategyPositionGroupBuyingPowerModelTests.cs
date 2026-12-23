@@ -876,7 +876,7 @@ namespace QuantConnect.Tests.Common.Securities
             var initialMarginRequirement = positionGroup.BuyingPowerModel.GetInitialMarginRequirement(_portfolio, positionGroup);
             var maintenanceMargin = positionGroup.BuyingPowerModel.GetMaintenanceMargin(_portfolio, positionGroup);
             // Adjust the delta buying power:
-            // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and used that as a target margin,
+            // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and use that as a target margin,
             // but then GetMaximumLotsForTargetBuyingPower will work with initial margin requirement so we make sure the resulting quantity
             // can be ordered. In order to match this, we need to adjust the delta buying power by the difference between the initial margin
             // requirement  and maintenance margin.
@@ -899,7 +899,7 @@ namespace QuantConnect.Tests.Common.Securities
         [TestCase(10, 2, -1)]
         public void OrderQuantityCalculation(int initialHoldingsQuantity, decimal targetMarginPercent, int targetMarginDirection)
         {
-            // The targetMarginDirection whether we want to go in the same direction as the holdings:
+            // The targetMarginDirection indicates whether we want to go in the same direction as the holdings:
             //   +1: short will go shorter and long will go longer
             //   -1: short will go towards long and vice-versa
 
@@ -960,7 +960,7 @@ namespace QuantConnect.Tests.Common.Securities
         /// The approximate values from IB for the prices used in the test are in the comments.
         /// For instance, see the test case for the CoveredCall strategy. The margin values do not match IB's values.
         ///
-        /// Test cases marked as explicit will fail if ran, they have an approximate expected value based on IB's margin requirements.
+        /// Test cases marked as explicit will fail if run, they have an approximate expected value based on IB's margin requirements.
         /// </summary>
         private static readonly TestCaseData[] InitialMarginRequirementsTestCases = new[]
         {
@@ -1082,7 +1082,7 @@ namespace QuantConnect.Tests.Common.Securities
         /// The approximate values from IB for the prices used in the test are in the comments.
         /// For instance, see the test case for the CoveredCall strategy. The margin values do not match IB's values.
         ///
-        /// Test cases marked as explicit will fail if ran, they have an approximate expected value based on IB's margin requirements.
+        /// Test cases marked as explicit will fail if run, they have an approximate expected value based on IB's margin requirements.
         /// </summary>
         private static readonly TestCaseData[] MaintenanceMarginTestCases = new[]
         {
@@ -1598,7 +1598,7 @@ namespace QuantConnect.Tests.Common.Securities
             var initialMarginRequirement = positionGroup.BuyingPowerModel.GetInitialMarginRequirement(_portfolio, positionGroup);
             var maintenanceMargin = positionGroup.BuyingPowerModel.GetMaintenanceMargin(_portfolio, positionGroup);
             // Adjust the delta buying power:
-            // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and used that as a target margin,
+            // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and use that as a target margin,
             // but then GetMaximumLotsForTargetBuyingPower will work with initial margin requirement so we make sure the resulting quantity
             // can be ordered. In order to match this, we need to adjust the delta buying power by the difference between the initial margin
             // requirement  and maintenance margin.
@@ -1653,7 +1653,7 @@ namespace QuantConnect.Tests.Common.Securities
         /// Tests <see cref="OptionStrategyPositionGroupBuyingPowerModel.GetMaximumLotsForDeltaBuyingPower"/> with reference position group in
         /// same and opposite side of the existing position group.
         ///
-        /// The reference position group is not necessarily in the same side as the position group in the portfolio, it could be the inverted.
+        /// The reference position group is not necessarily on the same side as the position group in the portfolio, it could be the inverted one.
         /// So the consumer needs the result relative to that position group instead of the one being held.
         /// </summary>
         [TestCaseSource(nameof(OrderQuantityForDeltaBuyingPowerWithCustomPositionGroupParameterTestCases))]
@@ -1666,7 +1666,7 @@ namespace QuantConnect.Tests.Common.Securities
             var initialMarginRequirement = currentPositionGroup.BuyingPowerModel.GetInitialMarginRequirement(_portfolio, currentPositionGroup);
             var maintenanceMargin = currentPositionGroup.BuyingPowerModel.GetMaintenanceMargin(_portfolio, currentPositionGroup);
             // Adjust the delta buying power:
-            // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and used that as a target margin,
+            // GetMaximumLotsForDeltaBuyingPower will add the delta buying power to the maintenance margin and use that as a target margin,
             // but then GetMaximumLotsForTargetBuyingPower will work with initial margin requirement so we make sure the resulting quantity
             // can be ordered. In order to match this, we need to adjust the delta buying power by the difference between the initial margin
             // requirement  and maintenance margin.
@@ -1679,7 +1679,7 @@ namespace QuantConnect.Tests.Common.Securities
                 deltaBuyingPower *= deltaBuyingPower > 0 || Math.Abs(deltaBuyingPower) > usedMargin ? 1.00001m : 0.99999m;
             }
 
-            // Using a reference position with in the same position side as the one in the portfolio
+            // Using a reference position in the same position side as the one in the portfolio
             var referencePositionGroup = new PositionGroup(currentPositionGroup.BuyingPowerModel, 1,
                 currentPositionGroup.Select(position => new Position(position.Symbol,
                     referencePositionSideSign * Math.Sign(position.Quantity) * position.UnitQuantity, position.UnitQuantity)).ToArray());
@@ -2083,7 +2083,7 @@ namespace QuantConnect.Tests.Common.Securities
         /// Tests <see cref="OptionStrategyPositionGroupBuyingPowerModel.GetMaximumLotsForTargetBuyingPower"/> with reference position group in
         /// same and opposite side of the existing position group.
         ///
-        /// The reference position group is not necessarily in the same side as the position group in the portfolio, it could be the inverted.
+        /// The reference position group is not necessarily on the same side as the position group in the portfolio, it could be the inverted one.
         /// So the consumer needs the result relative to that position group instead of the one being held.
         /// </summary>
         [TestCaseSource(nameof(OrderQuantityForTargetBuyingPowerWithCustomPositionGroupParameterTestCases))]
@@ -2489,7 +2489,7 @@ namespace QuantConnect.Tests.Common.Securities
             // 1. Buy 10 call options
             spyMay19_300Call.Holdings.SetHoldings(spyMay19_300Call.Price, 10);
 
-            // Buying 4 bear call with spyMay19_300Call as the short leg and spyMay19_350Call as the long leg,
+            // Buying 4 bear calls with spyMay19_300Call as the short leg and spyMay19_350Call as the long leg,
             // would leave us with 6 spyMay19_300Call and 4 spyMay19_350Call, so the resolved position group will be a long call
             // (for spyMay19_350Call)
             var finalPositionGroup = new PositionGroup(new OptionStrategyPositionGroupBuyingPowerModel(
@@ -2528,7 +2528,7 @@ namespace QuantConnect.Tests.Common.Securities
 
             var initialPositionGroup = _portfolio.Positions.Groups.Single();
 
-            // Buying 12 bear call with spyMay19_300Call as the short leg and spyMay19_350Call as the long leg,
+            // Buying 12 bear calls with spyMay19_300Call as the short leg and spyMay19_350Call as the long leg,
             // would leave us with -2 spyMay19_300Call (since holdings is 10) and 12 spyMay19_350Call,
             // so the resolved position group will be a bear call with quantity -2
             var quantity = 10 - 12;

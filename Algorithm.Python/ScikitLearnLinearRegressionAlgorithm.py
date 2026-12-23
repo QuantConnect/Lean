@@ -25,7 +25,7 @@ class ScikitLearnLinearRegressionAlgorithm(QCAlgorithm):
         self.set_cash(100000)  # Set Strategy Cash
         spy = self.add_equity("SPY", Resolution.MINUTE)
 
-        self.symbols = [ spy.symbol ] # In the future, we can include more symbols to the list in this way
+        self.symbols = [ spy.symbol ] # In the future, we can include more symbols in the list in this way
 
         self.schedule.on(self.date_rules.every_day("SPY"), self.time_rules.after_market_open("SPY", 28), self.regression)
         self.schedule.on(self.date_rules.every_day("SPY"), self.time_rules.after_market_open("SPY", 30), self.trade)

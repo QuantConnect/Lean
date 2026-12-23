@@ -48,7 +48,7 @@ namespace QuantConnect.ToolBox.AlgoSeekFuturesConverter
         /// <param name="remote">Remote directory of the .bz algoseek files</param>
         /// <param name="source">Source directory of the .csv algoseek files</param>
         /// <param name="destination">Destination directory of the processed future files</param>
-        /// <param name="symbolFilter">Collection of underlying ticker to process.</param>
+        /// <param name="symbolFilter">Collection of underlying tickers to process.</param>
         public AlgoSeekFuturesConverter(List<Resolution> resolutions, DateTime referenceDate, string remote, string source, string destination, HashSet<string> symbolFilter = null)
         {
             _source = new DirectoryInfo(source);
@@ -60,12 +60,12 @@ namespace QuantConnect.ToolBox.AlgoSeekFuturesConverter
         }
 
         /// <summary>
-        /// Give the reference date and source directory, convert the algoseek data into n-resolutions LEAN format.
+        /// Given the reference date and source directory, convert the algoseek data into n-resolutions LEAN format.
         /// </summary>
         public void Convert()
         {
             Log.Trace("AlgoSeekFuturesConverter.Convert(): Copying remote raw data files locally.");
-            //Get the list of available raw files, copy from its remote location to a local folder and then for each file open a separate streamer.
+            //Get the list of available raw files, copy from their remote location to a local folder and then for each file open a separate streamer.
 
             var files = GetFilesInRawFolder()
                 .Where(f => (f.Extension == ".gz" || f.Extension == ".bz2") && !f.Name.Contains("option"))

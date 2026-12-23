@@ -87,7 +87,7 @@ namespace QuantConnect.Tests.Engine.RealTime
             realTimeHandler.Exit();
 
             Assert.IsTrue(secondCalled);
-            // 'first' should of been called and should be moved behind 'second' after setup
+            // 'first' should have been called and should be moved behind 'second' after setup
             Assert.IsFalse(firstCalled);
         }
 
@@ -443,7 +443,7 @@ namespace QuantConnect.Tests.Engine.RealTime
                 null,
                 new TestTimeLimitManager());
             
-            // Because neither implement EOD() deprecated it should be zero
+            // Because neither implements EOD() deprecated it should be zero
             Assert.AreEqual(0, realTimeHandler.GetScheduledEventsCount);
 
             realTimeHandler.OnSecuritiesChanged(

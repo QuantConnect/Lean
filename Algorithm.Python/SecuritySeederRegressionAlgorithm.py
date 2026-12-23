@@ -14,11 +14,11 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Regression algorithm reproducing GH issue #5921. Asserting a security can be warmup correctly on initialize
+### Regression algorithm reproducing GH issue #5921. Asserting a security can be warmed up correctly on initialize
 ### </summary>
 class SecuritySeederRegressionAlgorithm(QCAlgorithm):
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013,10, 8)
         self.set_end_date(2013,10,10)

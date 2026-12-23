@@ -16,11 +16,11 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Demonstration of how to use custom security properties.
-### In this algorithm we trade a security based on the values of a slow and fast EMAs which are stored in the security itself.
+### In this algorithm we trade a security based on the values of slow and fast EMAs which are stored in the security itself.
 ### </summary>
 class SecurityCustomPropertiesAlgorithm(QCAlgorithm):
     '''Demonstration of how to use custom security properties.
-    In this algorithm we trade a security based on the values of a slow and fast EMAs which are stored in the security itself.'''
+    In this algorithm we trade a security based on the values of slow and fast EMAs which are stored in the security itself.'''
 
     def initialize(self):
         self.set_start_date(2013,10, 7)

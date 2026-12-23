@@ -81,7 +81,7 @@ namespace QuantConnect.Data.Market
             Symbol = symbol;
 
             Time = (config.Resolution == Resolution.Daily || config.Resolution == Resolution.Hour) ?
-                // hourly and daily have different time format, and can use slow, robust c# parser.
+                // hourly and daily have a different time format, and can use slow, robust c# parser.
                 DateTime.ParseExact(csv[0], DateFormat.TwelveCharacter,
                     System.Globalization.CultureInfo.InvariantCulture)
                     .ConvertTo(config.DataTimeZone, config.ExchangeTimeZone)

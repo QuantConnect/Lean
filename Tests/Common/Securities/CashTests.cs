@@ -721,11 +721,11 @@ namespace QuantConnect.Tests.Common.Securities
 
         // Crypto brokerage model stable coin and account currency cases
         // The last var is expectedConversionSymbol, and is null when we expect there
-        // not to be an (indirect) conversion for our tests output
+        // not to be an (indirect) conversion for our tests' output
         private static object[] cryptoBrokerageStableCoinCases =
         {
             // *** Bitfinex ***
-            // Trades USDC, EURS, USDT y XCHF
+            // Trades USDC, EURS, USDT and XCHF
             // USDC Cases
             new object[] { new BitfinexBrokerageModel(), Currencies.USD, "USDC", false, new[] { Symbol.Create("USDCUSD", SecurityType.Crypto, Market.Bitfinex) } },
             new object[] { new BitfinexBrokerageModel(), Currencies.EUR, "USDC", false, new[] { Symbol.Create("USDCUSD", SecurityType.Crypto, Market.Bitfinex), Symbol.Create("EURUSD", SecurityType.Forex, Market.Oanda) } }, // No USDCEUR, but indirect conversion exists

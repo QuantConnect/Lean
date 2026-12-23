@@ -19,7 +19,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// This regressions tests the BasicTemplateFuturesDailyAlgorithm with hour data
+    /// This regression tests the BasicTemplateFuturesDailyAlgorithm with hour data
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="benchmarks" />
@@ -36,7 +36,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// <summary>
         /// Data Points count of all timeslices of algorithm
         /// </summary>
-        public override long DataPoints => 25409;
+        public override long DataPoints => 25502;
 
         /// <summary>
         /// This is used by the regression test system to indicate what the expected statistics are from running the algorithm

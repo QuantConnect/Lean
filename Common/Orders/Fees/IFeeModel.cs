@@ -18,7 +18,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Orders.Fees
 {
     /// <summary>
-    /// Represents a model the simulates order fees
+    /// Represents a model that simulates order fees
     /// </summary>
     /// <remarks>Please use <see cref="FeeModel"/> as the base class for
     /// any implementations of <see cref="IFeeModel"/></remarks>
@@ -27,7 +27,7 @@ namespace QuantConnect.Orders.Fees
         /// <summary>
         /// Gets the order fee associated with the specified order.
         /// </summary>
-        /// <param name="parameters">A <see cref="OrderFeeParameters"/> object
+        /// <param name="parameters">An <see cref="OrderFeeParameters"/> object
         /// containing the security and order</param>
         /// <returns>The cost of the order in a <see cref="CashAmount"/> instance</returns>
         OrderFee GetOrderFee(OrderFeeParameters parameters);

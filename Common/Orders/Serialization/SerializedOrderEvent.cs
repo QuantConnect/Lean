@@ -61,7 +61,7 @@ namespace QuantConnect.Orders.Serialization
         public string SymbolValue { get; set; }
 
         /// <summary>
-        /// The symbols permanent ticker. For equities, by convention this is the first ticker symbol for which the security traded
+        /// The symbol's permanent ticker. For equities, by convention this is the first ticker symbol for which the security traded
         /// </summary>
         [JsonProperty(PropertyName = "symbolPermtick")]
         public string SymbolPermtick { get; set; }
@@ -103,7 +103,7 @@ namespace QuantConnect.Orders.Serialization
         public string FillPriceCurrency { get; set; }
 
         /// <summary>
-        /// Number of shares of the order that was filled in this event.
+        /// Number of shares of the order that were filled in this event.
         /// </summary>
         [JsonProperty("fillQuantity")]
         public decimal FillQuantity { get; set; }
@@ -170,7 +170,7 @@ namespace QuantConnect.Orders.Serialization
         }
 
         /// <summary>
-        /// Creates a new instances based on the provided order event and algorithm Id
+        /// Creates a new instance based on the provided order event and algorithm Id
         /// </summary>
         public SerializedOrderEvent(OrderEvent orderEvent, string algorithmId)
         {

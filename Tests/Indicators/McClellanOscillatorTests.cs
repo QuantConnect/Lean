@@ -188,7 +188,7 @@ namespace QuantConnect.Tests.Indicators
                 _symbols[symbol] = 0m;
             }
 
-            // Set to the first EMA values to account for past A/D Difference values that we don't have access
+            // Set to the first EMA values to account for past A/D Difference values that we don't have access to
             EMAFast.Update(new DateTime(2022, 6, 30), -209.85m);
             EMASlow.Update(new DateTime(2022, 6, 30), -186.41m);
         }

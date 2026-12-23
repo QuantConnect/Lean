@@ -16,7 +16,7 @@ from AlgorithmImports import *
 ### <summary>
 ### EMA cross with SP500 E-mini futures
 ### In this example, we demonstrate how to trade futures contracts using
-### a equity to generate the trading signals
+### an equity to generate the trading signals
 ### It also shows how you can prefilter contracts easily based on expirations.
 ### It also shows how you can inspect the futures chain to pick a specific contract to trade.
 ### </summary>
@@ -42,7 +42,7 @@ class FuturesMomentumAlgorithm(QCAlgorithm):
         self._fast = self.ema(equity.symbol, fast_period, Resolution.DAILY)
         self._slow = self.ema(equity.symbol, slow_period, Resolution.DAILY)
         # Adds the future that will be traded and
-        # set our expiry filter for this futures chain
+        # sets our expiry filter for this futures chain
         future = self.add_future(Futures.Indices.SP_500_E_MINI)
         future.set_filter(timedelta(0), timedelta(182))
 

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Earnings or losses attributable to occurrences or actions by the firm that is either infrequent or unusual.
+    /// Earnings or losses attributable to occurrences or actions by the firm that are either infrequent or unusual.
     /// </summary>
     public class SpecialIncomeChargesIncomeStatement : MultiPeriodField
     {
@@ -112,7 +112,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_IncomeStatement_SpecialIncomeCharges_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_IncomeStatement_SpecialIncomeCharges", period);
 
         /// <summary>
         /// Creates a new empty instance

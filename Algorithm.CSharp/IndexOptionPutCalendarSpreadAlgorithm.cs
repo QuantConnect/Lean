@@ -58,7 +58,7 @@ namespace QuantConnect.Algorithm.CSharp
                     Liquidate(holding.Symbol);
                 }
             }
-            // Return if there is any opening index option position
+            // Return if there is any open index option position
             else if (indexOptionsInvested.Count > 0)
             {
                 return;

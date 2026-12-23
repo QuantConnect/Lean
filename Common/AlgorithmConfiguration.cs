@@ -128,7 +128,7 @@ namespace QuantConnect
         }
 
         /// <summary>
-        /// Provides a convenience method for creating a <see cref="AlgorithmConfiguration"/> for a given algorithm.
+        /// Provides a convenience method for creating an <see cref="AlgorithmConfiguration"/> for a given algorithm.
         /// </summary>
         /// <param name="algorithm">Algorithm for which the configuration object is being created</param>
         /// <param name="backtestNodePacket">The associated backtest node packet if any</param>

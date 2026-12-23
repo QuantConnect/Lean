@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 ### <summary>
 ### Regression algorithm to validate SecurityCache.Session functionality.
-### Verifies that daily session bars (Open, High, Low, Close, Volume) are correctly
+### Verifies that daily session bars (Open, High, Low, Close, Volume) are correct
 ### </summary>
 class SecuritySessionRegressionAlgorithm(QCAlgorithm):
     

@@ -80,7 +80,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Execution
 
             var security = algorithm.AddEquity(Symbols.AAPL.Value);
             security.SetMarketPrice(new TradeBar { Value = 250 });
-            // pushing the ask higher will cause the spread the widen and no trade to happen
+            // pushing the ask higher will cause the spread to widen and no trade to happen
             var ask = expectedOrdersSubmitted == 0 ? currentPrice * 1.1m : currentPrice;
             security.SetMarketPrice(new QuoteBar
             {

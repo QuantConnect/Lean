@@ -36,7 +36,7 @@ namespace QuantConnect.ToolBox.KaikoDataConverter
         /// <param name="sourceDirectory">The source directory where all Kaiko zipped files are stored..</param>
         /// <param name="date">The date to process.</param>
         /// <param name="exchange">The exchange to process, if not defined, all exchanges will be processed.</param>
-        /// <exception cref="ArgumentException">Source folder does not exists.</exception>
+        /// <exception cref="ArgumentException">Source folder does not exist.</exception>
         /// <remarks>This converter will process automatically data for every exchange and for both tick types if the raw data files are available in the sourceDirectory</remarks>
         public static void KaikoDataConverter(string sourceDirectory, string date, string exchange = "")
         {

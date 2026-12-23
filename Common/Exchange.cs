@@ -42,6 +42,18 @@ namespace QuantConnect
             = new("LTSE", "L", "The Long-Term Stock Exchange", QuantConnect.Market.USA, SecurityType.Equity);
 
         /// <summary>
+        /// 24X National Exchange
+        /// </summary>
+        public static Exchange NE24X { get; }
+            = new("NE24X", "G", "24X National Exchange", QuantConnect.Market.USA, SecurityType.Equity);
+
+        /// <summary>
+        /// Texas Stock Exchange
+        /// </summary>
+        public static Exchange TXSE { get; }
+            = new("TXSE", "F", "Texas Stock Exchange", QuantConnect.Market.USA, SecurityType.Equity);
+
+        /// <summary>
         /// National Association of Securities Dealers Automated Quotation.
         /// </summary>
         public static Exchange NASDAQ { get; }
@@ -249,6 +261,12 @@ namespace QuantConnect
         /// </summary>
         public static Exchange MIAX_SAPPHIRE { get; }
             = new("MIAX_SAPPHIRE", "SPHR", "Miax Sapphire, LLC", QuantConnect.Market.USA, SecurityType.Option, SecurityType.IndexOption);
+
+        /// <summary>
+        /// MX2 Options, the second options exchange of the MEMX group
+        /// </summary>
+        public static Exchange MX2 { get; }
+            = new("MX2", "MX2", "MX2 Options", QuantConnect.Market.USA, SecurityType.Option);
 
         /// <summary>
         /// International Securities Options Exchange GEMINI

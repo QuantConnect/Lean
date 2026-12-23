@@ -50,7 +50,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
         }
 
         /// <summary>
-        /// Event fired each time the we add/remove securities from the data feed
+        /// Event fired each time we add/remove securities from the data feed
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>
@@ -106,7 +106,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
             var symbols = Securities.Select(x => x.Symbol).ToArray();
             var timeZones = Securities.ToDictionary(x => x.Symbol, y => y.Exchange.TimeZone);
 
-            // Special case: daily data and securities from different timezone
+            // Special case: daily data and securities from different timezones
             var isDailyAndMultipleTimeZone = _resolution == Resolution.Daily && timeZones.Values.Distinct().Count() > 1;
 
             var bars = new List<BaseData>();

@@ -22,8 +22,8 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression test algorithm simply fetch and compare data of minute resolution around daylight saving period
-    /// reproduces issue reported in GB issue GH issue https://github.com/QuantConnect/Lean/issues/4925
+    /// Regression test algorithm simply fetches and compares data of minute resolution around daylight saving period
+    /// reproduces issue reported in GH issue https://github.com/QuantConnect/Lean/issues/4925
     /// related issues https://github.com/QuantConnect/Lean/issues/3707; https://github.com/QuantConnect/Lean/issues/4630
     /// </summary>
     public class FillForwardEnumeratorOutOfOrderBarRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
@@ -33,14 +33,14 @@ namespace QuantConnect.Algorithm.CSharp
         private Symbol _shy;
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
             SetStartDate(2008, 3, 7);
             SetEndDate(2008, 3, 10);
             _shy = AddEquity("SHY", Resolution.Minute).Symbol;
-            // just to make debugging easier, less subscriptions
+            // just to make debugging easier, fewer subscriptions
             SetBenchmark(time => 1);
         }
 

@@ -33,11 +33,11 @@ class IndexOptionCallButterflyAlgorithm(QCAlgorithm):
         self.tickets = []
 
     def on_data(self, slice: Slice) -> None:
-        # The order of magnitude per SPXW order's value is 10000 times of VXZ
+        # The order of magnitude per SPXW order's value is 10000 times that of VXZ
         if not self.portfolio[self.vxz].invested:
             self.market_order(self.vxz, 10000)
         
-        # Return if any opening index option position
+        # Return if any open index option position
         if any([self.portfolio[x.symbol].invested for x in self.tickets]): return
 
         # Get the OptionChain
@@ -55,7 +55,7 @@ class IndexOptionCallButterflyAlgorithm(QCAlgorithm):
         # Select ATM call
         atm_strike = min([abs(x - chain.underlying.value) for x in sorted_call_strikes])
 
-        # Get the strike prices for the ITM & OTM contracts, make sure they're in equidistance
+        # Get the strike prices for the ITM & OTM contracts, make sure they're equidistant
         spread = min(atm_strike - sorted_call_strikes[0], sorted_call_strikes[-1] - atm_strike)
         itm_strike = atm_strike - spread
         otm_strike = atm_strike + spread

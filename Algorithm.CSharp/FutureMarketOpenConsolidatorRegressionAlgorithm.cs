@@ -65,7 +65,7 @@ namespace QuantConnect.Algorithm.CSharp
 
             Consolidate<BaseData>(es.Symbol, dataTime =>
             {
-                // based on the given data time we return the start time of it's bar and the expected period size
+                // based on the given data time we return the start time of its bar and the expected period size
                 return LeanData.GetDailyCalendar(dataTime, es.Exchange, ExtendedMarketHours);
             }, bar => Assert(bar));
         }

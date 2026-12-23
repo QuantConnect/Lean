@@ -55,7 +55,7 @@ namespace QuantConnect.Algorithm.CSharp
 
         public override void OnData(Slice data)
         {
-            // wait for our indicators to ready
+            // wait for our indicators to be ready
             if (!_fast.IsReady || !_slow.IsReady) return;
 
             if (_fast > _slow*1.001m)

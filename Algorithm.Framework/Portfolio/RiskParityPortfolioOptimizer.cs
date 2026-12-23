@@ -21,8 +21,8 @@ using Accord.Statistics;
 namespace QuantConnect.Algorithm.Framework.Portfolio
 {
     /// <summary>
-    /// Provides an implementation of a risk parity portfolio optimizer that calculate the optimal weights
-    /// with the weight range from 0 to 1 and equalize the risk carried by each asset
+    /// Provides an implementation of a risk parity portfolio optimizer that calculates the optimal weights
+    /// with the weight range from 0 to 1 and equalizes the risk carried by each asset
     /// </summary>
     public class RiskParityPortfolioOptimizer : IPortfolioOptimizer
     {
@@ -100,7 +100,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio
                 // Store old objective value
                 oldObjective = newObjective;
 
-                // Get parameters for Newton method gradient descend
+                // Get parameters for Newton method gradient descent
                 var invHess = Matrix.Inverse(hessian(weight));
                 var jacobian = gradient(weight);
 

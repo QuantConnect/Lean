@@ -21,7 +21,7 @@ using QuantConnect.Data.Consolidators;
 namespace QuantConnect.Python
 {
     /// <summary>
-    /// Provides an Data Consolidator that wraps a <see cref="PyObject"/> object that represents a custom Python consolidator
+    /// Provides a Data Consolidator that wraps a <see cref="PyObject"/> object that represents a custom Python consolidator
     /// </summary>
     public class DataConsolidatorPythonWrapper : ConsolidatorBase
     {

@@ -37,7 +37,7 @@ namespace QuantConnect.Tests.Algorithm.Framework.Portfolio
         {
             SetPortfolioConstruction(language);
 
-            // create two insights whose weights sums up to 2
+            // create two insights whose weights sum up to 2
             var insights = new[]
             {
                 GetInsight(Symbols.SPY, InsightDirection.Up, Algorithm.UtcTime, weight:1),

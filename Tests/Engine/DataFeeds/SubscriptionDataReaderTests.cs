@@ -35,7 +35,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         // and it shouldn't be emitted because we have a new source for the next tradable date
         [TestCase(@"25980000,1679600,1679700,1679600,1679700,200
                 99900000,1679400,1679400,1679200,1679200,600", false, Resolution.Minute)]
-        // this test case has two data point which should be emitted because they correspond to the same tradable date
+        // this test case has two data points which should be emitted because they correspond to the same tradable date
         [TestCase(@"25980000,1679600,1679700,1679600,1679700,200
                 30980000,1679400,1679400,1679200,1679200,600", true, Resolution.Minute)]
         // even if the second data point is another tradable date we emit it because daily resolution

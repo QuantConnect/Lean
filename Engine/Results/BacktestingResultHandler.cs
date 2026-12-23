@@ -35,7 +35,7 @@ using System.Linq;
 namespace QuantConnect.Lean.Engine.Results
 {
     /// <summary>
-    /// Backtesting result handler passes messages back from the Lean to the User.
+    /// Backtesting result handler passes messages back from Lean to the User.
     /// </summary>
     public class BacktestingResultHandler : BaseResultsHandler, IResultHandler
     {
@@ -155,7 +155,7 @@ namespace QuantConnect.Lean.Engine.Results
         } // End Run();
 
         /// <summary>
-        /// Send a backtest update to the browser taking a latest snapshot of the charting data.
+        /// Send a backtest update to the browser taking the latest snapshot of the charting data.
         /// </summary>
         private void Update()
         {
@@ -189,7 +189,7 @@ namespace QuantConnect.Lean.Engine.Results
                 var serverStatistics = GetServerStatistics(utcNow);
                 var performanceCharts = new Dictionary<string, Chart>();
 
-                // Process our charts updates
+                // Process our chart updates
                 lock (ChartLock)
                 {
                     foreach (var kvp in Charts)
@@ -557,7 +557,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// </summary>
         /// <param name="algorithm">Algorithm we're working on.</param>
         /// <param name="startingPortfolioValue">Algorithm starting capital for statistics calculations</param>
-        /// <remarks>While setting the algorithm the backtest result handler.</remarks>
+        /// <remarks>While setting the algorithm of the backtest result handler.</remarks>
         public override void SetAlgorithm(IAlgorithm algorithm, decimal startingPortfolioValue)
         {
             base.SetAlgorithm(algorithm, startingPortfolioValue);
@@ -600,7 +600,7 @@ namespace QuantConnect.Lean.Engine.Results
         /// <summary>
         /// Send a logging message to the log list for storage.
         /// </summary>
-        /// <param name="message">Message we'd in the log.</param>
+        /// <param name="message">Message we'd like in the log.</param>
         public virtual void LogMessage(string message)
         {
             message = FormatMessage(message);
@@ -622,7 +622,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Send a runtime error message back to the browser highlighted with in red
+        /// Send a runtime error message back to the browser highlighted in red
         /// </summary>
         /// <param name="message">Error message.</param>
         /// <param name="stacktrace">Stacktrace information string</param>
@@ -702,7 +702,7 @@ namespace QuantConnect.Lean.Engine.Results
         }
 
         /// <summary>
-        /// Add a range of samples from the users algorithms to the end of our current list.
+        /// Add a range of samples from the user's algorithms to the end of our current list.
         /// </summary>
         /// <param name="updates">Chart updates since the last request.</param>
         protected void SampleRange(IEnumerable<Chart> updates)
@@ -713,21 +713,23 @@ namespace QuantConnect.Lean.Engine.Results
                 {
                     //Create the chart if it doesn't exist already:
                     Chart chart;
-                    if (!Charts.TryGetValue(update.Name, out chart))
+                    var chartName = update.Name.Truncate(MaxChartTextLength);
+                    if (!Charts.TryGetValue(chartName, out chart))
                     {
-                        chart = new Chart(update.Name);
-                        Charts.AddOrUpdate(update.Name, chart);
+                        chart = new Chart(chartName);
+                        Charts.AddOrUpdate(chartName, chart);
                     }
 
                     //Add these samples to this chart.
                     foreach (var series in update.Series.Values)
                     {
+                        var seriesName = series.Name.Truncate(MaxChartTextLength);
                         // let's assert we are within series count limit
                         if (_chartSeriesCount.Count < _job.Controls.MaximumChartSeries)
                         {
-                            _chartSeriesCount.Add(series.Name);
+                            _chartSeriesCount.Add(seriesName);
                         }
-                        else if (!_chartSeriesCount.Contains(series.Name))
+                        else if (!_chartSeriesCount.Contains(seriesName))
                         {
                             // above the limit and this is a new series
                             if(!_chartSeriesCountExceededError)
@@ -740,7 +742,7 @@ namespace QuantConnect.Lean.Engine.Results
 
                         if (series.Values.Count > 0)
                         {
-                            var thisSeries = chart.TryAddAndGetSeries(series.Name, series, forceAddNew: false);
+                            var thisSeries = GetOrAddSeries(chart, seriesName, series);
                             if (series.SeriesType == SeriesType.Pie)
                             {
                                 var dataPoint = series.ConsolidateChartPoints();
@@ -754,13 +756,13 @@ namespace QuantConnect.Lean.Engine.Results
                                 var values = thisSeries.Values;
                                 if ((values.Count + series.Values.Count) <= _job.Controls.MaximumDataPointsPerChartSeries) // check chart data point limit first
                                 {
-                                    //We already have this record, so just the new samples to the end:
+                                    //We already have this record, so just add the new samples to the end:
                                     values.AddRange(series.Values);
                                 }
-                                else if (!_chartSeriesExceededDataPoints.Contains(chart.Name + series.Name))
+                                else if (!_chartSeriesExceededDataPoints.Contains(chartName + seriesName))
                                 {
-                                    _chartSeriesExceededDataPoints.Add(chart.Name + series.Name);
-                                    DebugMessage($"Exceeded maximum data points per series for organization tier, chart update skipped. Chart Name {update.Name}. Series name {series.Name}. https://qnt.co/docs-charting-quotas" +
+                                    _chartSeriesExceededDataPoints.Add(chartName + seriesName);
+                                    DebugMessage($"Exceeded maximum data points per series for organization tier, chart update skipped. Chart Name {chartName}. Series name {seriesName}. https://qnt.co/docs-charting-quotas" +
                                                  $"Limit is currently set at {_job.Controls.MaximumDataPointsPerChartSeries}");
                                 }
                             }
@@ -909,6 +911,23 @@ namespace QuantConnect.Lean.Engine.Results
         public StatisticsResults StatisticsResults()
         {
             return GenerateStatisticsResults(_capacityEstimate);
+        }
+
+        /// <summary>
+        /// Gets the algorithm runtime statistics
+        /// </summary>
+        protected override SortedDictionary<string, string> GetAlgorithmRuntimeStatistics(Dictionary<string, string> summary, CapacityEstimate capacityEstimate = null)
+        {
+            var runtimeStatistics = base.GetAlgorithmRuntimeStatistics(summary, capacityEstimate);
+
+            runtimeStatistics[PerformanceMetrics.CompoundingAnnualReturn] = summary.TryGetValue(PerformanceMetrics.CompoundingAnnualReturn, out var cagr) ? cagr : "0%";
+            runtimeStatistics[PerformanceMetrics.AnnualStandardDeviation] = summary.TryGetValue(PerformanceMetrics.AnnualStandardDeviation, out var volatility) ? volatility : "0";
+            runtimeStatistics[PerformanceMetrics.SharpeRatio] = summary.TryGetValue(PerformanceMetrics.SharpeRatio, out var sharpe) ? sharpe : "0";
+            runtimeStatistics[PerformanceMetrics.Drawdown] = summary.TryGetValue(PerformanceMetrics.Drawdown, out var drawdown) ? drawdown : "0%";
+            runtimeStatistics[PerformanceMetrics.SortinoRatio] = summary.TryGetValue(PerformanceMetrics.SortinoRatio, out var sortino) ? sortino : "0";
+            runtimeStatistics[PerformanceMetrics.BenchmarkCorrelation] = summary.TryGetValue(PerformanceMetrics.BenchmarkCorrelation, out var benchmarkCorrelation) ? benchmarkCorrelation : "0";
+
+            return runtimeStatistics;
         }
 
         /// <summary>

@@ -20,7 +20,7 @@ using Newtonsoft.Json.Converters;
 namespace QuantConnect.Algorithm.Framework.Alphas
 {
     /// <summary>
-    /// Defines a specific type of score for a insight
+    /// Defines a specific type of score for an insight
     /// </summary>
     [JsonConverter(typeof(StringEnumConverter), true)]
     public enum InsightScoreType

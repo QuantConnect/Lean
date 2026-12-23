@@ -23,7 +23,7 @@ class BasicTemplateIndiaIndexAlgorithm(QCAlgorithm):
     '''Basic template framework algorithm uses framework components to define the algorithm.'''
 
     def initialize(self):
-        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_account_currency("INR") #Set Account Currency
         self.set_start_date(2019, 1, 1)  #Set Start Date

@@ -20,7 +20,7 @@ using QuantConnect.Orders;
 namespace QuantConnect.Securities
 {
     /// <summary>
-    /// Represents a type capable of fetching Order instances by its QC order id or by a brokerage id
+    /// Represents a type capable of fetching Order instances by their QC order id or by a brokerage id
     /// </summary>
     public interface IOrderProvider
     {
@@ -37,21 +37,21 @@ namespace QuantConnect.Securities
         Order GetOrderById(int orderId);
 
         /// <summary>
-        /// Gets the Lean orders by its brokerage id
+        /// Gets the Lean orders by their brokerage id
         /// </summary>
         /// <param name="brokerageId">The brokerage id to fetch</param>
         /// <returns>The orders matching the brokerage id, or null if no match is found</returns>
         List<Order> GetOrdersByBrokerageId(string brokerageId);
 
         /// <summary>
-        /// Gets and enumerable of <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
+        /// Gets an enumerable of <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
         /// </summary>
         /// <param name="filter">The filter predicate used to find the required order tickets. If null is specified then all tickets are returned</param>
         /// <returns>An enumerable of <see cref="OrderTicket"/> matching the specified <paramref name="filter"/></returns>
         IEnumerable<OrderTicket> GetOrderTickets(Func<OrderTicket, bool> filter = null);
 
         /// <summary>
-        /// Gets and enumerable of opened <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
+        /// Gets an enumerable of opened <see cref="OrderTicket"/> matching the specified <paramref name="filter"/>
         /// </summary>
         /// <param name="filter">The filter predicate used to find the required order tickets. If null is specified then all tickets are returned</param>
         /// <returns>An enumerable of opened <see cref="OrderTicket"/> matching the specified <paramref name="filter"/></returns>
@@ -86,7 +86,7 @@ namespace QuantConnect.Securities
         /// <param name="security">The security</param>
         /// <returns>
         /// The projected holdings for the specified security, which is the sum of the current holdings
-        /// plus the sum of the open orders quantity.
+        /// plus the sum of the open orders' quantity.
         /// </returns>
         ProjectedHoldings GetProjectedHoldings(Security security);
     }

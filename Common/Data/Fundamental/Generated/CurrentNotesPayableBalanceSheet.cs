@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Written promises to pay a stated sum at one or more specified dates in the future, within the accounting PeriodAsByte.
+    /// Written promises to pay a stated sum at one or more specified dates in the future, within the accounting period.
     /// </summary>
     public class CurrentNotesPayableBalanceSheet : MultiPeriodField
     {
@@ -118,7 +118,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_CurrentNotesPayable_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_CurrentNotesPayable", period);
 
         /// <summary>
         /// Creates a new empty instance

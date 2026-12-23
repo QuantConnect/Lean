@@ -40,7 +40,7 @@ namespace QuantConnect.Util
         }
 
         /// <summary>
-        /// Returns true if the item was added and didn't already exists
+        /// Returns true if the item was added and didn't already exist
         /// </summary>
         public bool Add(T item)
         {
@@ -87,7 +87,7 @@ namespace QuantConnect.Util
         /// Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
+        /// An <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
         /// </returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<T> GetEnumerator()

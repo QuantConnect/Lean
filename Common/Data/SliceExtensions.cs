@@ -89,14 +89,14 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="slices">The enumerable of slice</param>
         /// <param name="symbol">The symbol to retrieve</param>
-        /// <returns>An enumerable of TradeBar for the matching symbol, of no TradeBar found for symbol, empty enumerable is returned</returns>
+        /// <returns>An enumerable of TradeBar for the matching symbol, if no TradeBar is found for symbol, empty enumerable is returned</returns>
         public static IEnumerable<TradeBar> Get(this IEnumerable<Slice> slices, Symbol symbol)
         {
             return slices.TradeBars().Where(x => x.ContainsKey(symbol)).Select(x => x[symbol]);
         }
 
         /// <summary>
-        /// Gets an enumerable of T for the given symbol. This method does not vify
+        /// Gets an enumerable of T for the given symbol. This method does not verify
         /// that the specified symbol points to a T
         /// </summary>
         /// <typeparam name="T">The data type</typeparam>
@@ -181,7 +181,7 @@ namespace QuantConnect.Data
         /// </summary>
         /// <param name="slices">The enumerable of slice</param>
         /// <param name="symbol">The symbol to retrieve</param>
-        /// <param name="field">The field selector used to access the dats</param>
+        /// <param name="field">The field selector used to access the data</param>
         /// <returns>An enumerable of decimal</returns>
         public static IEnumerable<decimal> Get(this IEnumerable<Slice> slices, Symbol symbol, Func<BaseData, decimal> field)
         {
@@ -281,7 +281,7 @@ namespace QuantConnect.Data
         /// easily warm up indicators from a history call that returns slice objects.
         /// </summary>
         /// <param name="slices">The data to send into the consolidators, likely result of a history request</param>
-        /// <param name="handler">Delegate handles each data piece from the slice</param>
+        /// <param name="handler">Delegate that handles each data piece from the slice</param>
         /// <param name="dataType">Defines the type of the data that should be pushed</param>
         public static void PushThrough(this IEnumerable<Slice> slices, Action<BaseData> handler, Type dataType = null)
         {
@@ -326,7 +326,7 @@ namespace QuantConnect.Data
         /// Pushes the value of each symbol in the specified slice into the handler, the last data point when the value is a list
         /// </summary>
         /// <param name="slice">The data to send into the handler</param>
-        /// <param name="handler">Delegate handles each data piece from the slice</param>
+        /// <param name="handler">Delegate that handles each data piece from the slice</param>
         public static void PushThrough(this Slice slice, Action<BaseData> handler)
         {
             foreach (var symbol in slice.Keys)

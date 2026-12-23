@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Total obligations, net minority interest, incurred as part of normal operations that is expected to be repaid beyond the following twelve months or one business cycle; excludes minority interest.
+    /// Total obligations, net minority interest, incurred as part of normal operations that are expected to be repaid beyond the following twelve months or one business cycle; excludes minority interest.
     /// </summary>
     public class TotalNonCurrentLiabilitiesNetMinorityInterestBalanceSheet : MultiPeriodField
     {
@@ -118,7 +118,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_BalanceSheet_TotalNonCurrentLiabilitiesNetMinorityInterest_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_BalanceSheet_TotalNonCurrentLiabilitiesNetMinorityInterest", period);
 
         /// <summary>
         /// Creates a new empty instance

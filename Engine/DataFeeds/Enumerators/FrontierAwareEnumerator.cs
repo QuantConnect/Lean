@@ -101,7 +101,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
             }
 
             // technically we still need to return true since the iteration is not completed,
-            // however, Current may be null follow a true result here
+            // however, Current may be null following a true result here
             return true;
         }
 

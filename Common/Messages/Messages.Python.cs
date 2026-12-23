@@ -169,7 +169,7 @@ namespace QuantConnect
         public static class PythonWrapper
         {
             /// <summary>
-            /// String message saying: expected and interface type parameter
+            /// String message saying: expected an interface type parameter
             /// </summary>
             public static string ExpectedInterfaceTypeParameter = "expected an interface type parameter.";
 

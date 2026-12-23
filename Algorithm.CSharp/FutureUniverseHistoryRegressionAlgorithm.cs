@@ -23,7 +23,7 @@ using QuantConnect.Securities;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Regression algorithm testing history requests for <see cref="FutureUniverse"/> type work as expected
+    /// Regression algorithm testing that history requests for <see cref="FutureUniverse"/> type work as expected
     /// and return the same data as the futures chain provider.
     /// </summary>
     public class FutureUniverseHistoryRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

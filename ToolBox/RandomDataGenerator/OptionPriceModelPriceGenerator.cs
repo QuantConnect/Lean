@@ -53,7 +53,7 @@ namespace QuantConnect.ToolBox.RandomDataGenerator
         }
 
         /// <summary>
-        /// For Black-Scholes-Merton model price calculation relies <see cref="IOptionPriceModel"/> of the security
+        /// For Black-Scholes-Merton model price calculation relies on <see cref="IOptionPriceModel"/> of the security
         /// </summary>
         /// <param name="maximumPercentDeviation">The maximum percent deviation. This value is in percent space,
         ///     so a value of 1m is equal to 1%.</param>

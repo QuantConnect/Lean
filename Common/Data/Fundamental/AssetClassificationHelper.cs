@@ -156,7 +156,7 @@ namespace QuantConnect.Data.Fundamental
 
         /// <summary>
         /// This sector includes biotechnology, pharmaceuticals, research services, home healthcare,
-        /// hospitals, long-term-care facilities, and medical equipment and supplies. Also include
+        /// hospitals, long-term-care facilities, and medical equipment and supplies. Also includes
         /// pharmaceutical retailers and companies which provide health information services.
         /// </summary>
         public readonly static int Healthcare = 206;
@@ -169,7 +169,7 @@ namespace QuantConnect.Data.Fundamental
         /// <summary> Companies that provide communication services using fixed-line networks or
         /// those that provide wireless access and services. Also includes companies that provide
         /// advertising &amp; marketing services, entertainment content and services, as well as
-        /// interactive media and content provider over internet or through software. </summary>
+        /// interactive media and content providers over the internet or through software. </summary>
         public readonly static int CommunicationServices = 308;
 
         /// <summary>
@@ -658,7 +658,7 @@ namespace QuantConnect.Data.Fundamental
         /// Self-administered real estate investment trusts engaged in the acquisition, management,
         /// and disposition of mortgage-backed securities. Also includes companies that provide
         /// financing for income-producing real estate by purchasing or originating mortgages and
-        /// mortgage-backed securities; and earns income from the interest on these investments.
+        /// mortgage-backed securities; and earn income from the interest on these investments.
         /// </summary>
         public readonly static int REITMortgage = 10420070;
 
@@ -891,14 +891,14 @@ namespace QuantConnect.Data.Fundamental
         /// <summary>
         /// Companies primarily operating with diversified holdings in movies, television, and other
         /// media-based entertainment. Also includes companies that produce and distribute motion
-        /// pictures, television programmers, video, and the operation of movie theaters; and
+        /// pictures, television programs, video, and the operation of movie theaters; and
         /// provide cable television services.
         /// </summary>
         public readonly static int Entertainment = 30820040;
 
         /// <summary>
         /// Companies that provide content, Internet navigation services, and reference guide
-        /// information for the World Wide Web through its platforms, including social media, search
+        /// information for the World Wide Web through their platforms, including social media, search
         /// engines, and networking platform companies.
         /// </summary>
         public readonly static int InternetContentAndInformation = 30830010;
@@ -994,7 +994,7 @@ namespace QuantConnect.Data.Fundamental
 
         /// <summary>
         /// Companies that provide staffing and employment services, including temporary staffing
-        /// and permanent placement, outsources workforce and other employment-related services to
+        /// and permanent placement, outsourced workforce and other employment-related services to
         /// businesses and government. Also includes companies providing online staffing services.
         /// </summary>
         public readonly static int StaffingAndEmploymentServices = 31020050;
@@ -1159,21 +1159,21 @@ namespace QuantConnect.Data.Fundamental
 
         /// <summary>
         /// Companies that design, manufacture, and market computer systems, high mainframe servers,
-        /// supercomputer, and 3D printers and scanners. Also includes companies that manufacture
+        /// supercomputers, and 3D printers and scanners. Also includes companies that manufacture
         /// and market data storage products and other storage and backup devices for computers.
         /// </summary>
         public readonly static int ComputerHardware = 31120020;
 
         /// <summary>
         /// Companies that manufacture and market mobile communication products and household audio
-        /// and video equipment, including radios, stereos, televisions, DVD player and personal use
+        /// and video equipment, including radios, stereos, televisions, DVD players and personal use
         /// Drones. Excludes electric household appliances.
         /// </summary>
         public readonly static int ConsumerElectronics = 31120030;
 
         /// <summary>
         /// Companies that design, develop, manufacture, and market electronic devices, including
-        /// electron tubes; electronic capacitors; electronic resistors; electronic coil and
+        /// electron tubes; electronic capacitors; electronic resistors; electronic coils and
         /// transformers; sensors; LED, TFT, and LCD displays; electronic connectors; printed
         /// circuit boards; circuit assemblies; and other general-purpose electronics components and products.
         /// </summary>

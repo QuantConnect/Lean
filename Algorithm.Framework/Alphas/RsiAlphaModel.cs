@@ -89,7 +89,7 @@ namespace QuantConnect.Algorithm.Framework.Alphas
 
         /// <summary>
         /// Cleans out old security data and initializes the RSI for any newly added securities.
-        /// This functional also seeds any new indicators using a history request.
+        /// This function also seeds any new indicators using a history request.
         /// </summary>
         /// <param name="algorithm">The algorithm instance that experienced the change in securities</param>
         /// <param name="changes">The security additions and removals from the algorithm</param>

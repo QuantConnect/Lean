@@ -18,7 +18,7 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Indicators
 {
     /// <summary>
-    /// The InternalBarStrenght indicator is a measure of the relative position of a period's closing price 
+    /// The InternalBarStrength indicator is a measure of the relative position of a period's closing price 
     /// to the same period's high and low.
     /// The IBS can be interpreted to predict a bullish signal when displaying a low value and a bearish signal when presenting a high value.
     /// </summary>
@@ -36,7 +36,7 @@ namespace QuantConnect.Indicators
         public int WarmUpPeriod => 1;
 
         /// <summary>
-        /// Creates a new InternalBarStrenght indicator using the specified period and moving average type
+        /// Creates a new InternalBarStrength indicator using the specified period and moving average type
         /// </summary>
         /// <param name="name">The name of this indicator</param>
         public InternalBarStrength(string name)
@@ -45,7 +45,7 @@ namespace QuantConnect.Indicators
         }
 
         /// <summary>
-        /// Creates a new InternalBarStrenght indicator using the specified period and moving average type
+        /// Creates a new InternalBarStrength indicator using the specified period and moving average type
         /// </summary>
         public InternalBarStrength()
             : this($"IBS()")

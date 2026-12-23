@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Example demonstrating how to access to options history for a given underlying equity security.
+### Example demonstrating how to access options history for a given underlying equity security.
 ### </summary>
 ### <meta name="tag" content="using data" />
 ### <meta name="tag" content="options" />
@@ -24,7 +24,7 @@ class BasicTemplateOptionsHistoryAlgorithm(QCAlgorithm):
     ''' This example demonstrates how to get access to options history for a given underlying equity security.'''
 
     def initialize(self):
-        # this test opens position in the first day of trading, lives through stock split (7 for 1), and closes adjusted position on the second day
+        # this test opens position on the first day of trading, lives through stock split (7 for 1), and closes adjusted position on the second day
         self.set_start_date(2015, 12, 24)
         self.set_end_date(2015, 12, 24)
         self.set_cash(1000000)

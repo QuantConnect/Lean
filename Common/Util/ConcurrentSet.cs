@@ -23,14 +23,14 @@ namespace QuantConnect.Util
 {
     /// <summary>
     /// Provides a thread-safe set collection that mimics the behavior of <see cref="HashSet{T}"/>
-    /// and will be keep insertion order
+    /// and will keep insertion order
     /// </summary>
     /// <typeparam name="T">The item type</typeparam>
     public class ConcurrentSet<T> : ISet<T>
     {
         private readonly IEnumerator<T> _emptyEnumerator = Enumerable.Empty<T>().GetEnumerator();
         private readonly OrderedDictionary _set = new OrderedDictionary();
-        // for performance we will keep a enumerator list which we will refresh only if required
+        // for performance we will keep an enumerator list which we will refresh only if required
         private readonly List<T> _enumerator = new List<T>();
         private bool _refreshEnumerator;
 
@@ -96,7 +96,7 @@ namespace QuantConnect.Util
             lock (_set)
             {
                 // remove items in '_set' that are not in 'other'
-                // enumerating this and not '_set' so its safe to modify
+                // enumerating this and not '_set' so it's safe to modify
                 foreach (var item in this)
                 {
                     if (!otherSet.Contains(item))
@@ -360,7 +360,7 @@ namespace QuantConnect.Util
 
         /// <summary>Returns an enumerator that iterates through the collection.</summary>
         /// <remarks>For thread safety will return a snapshot of the collection</remarks>
-        /// <returns>A <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
+        /// <returns>An <see cref="T:System.Collections.Generic.IEnumerator`1" /> that can be used to iterate through the collection.</returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<T> GetEnumerator()
         {

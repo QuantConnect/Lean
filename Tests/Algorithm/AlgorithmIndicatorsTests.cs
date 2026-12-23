@@ -83,7 +83,7 @@ namespace QuantConnect.Tests.Algorithm
             // Update indicator
             sharpeRatio.Update(new IndicatorDataPoint(Symbols.SPY, reference, 300m));
 
-            // Our interest rate provider shouldn't have been called yet since it's hasn't been set to the algorithm
+            // Our interest rate provider shouldn't have been called yet since it hasn't been set to the algorithm
             interestRateProviderMock.Verify(x => x.GetInterestRate(reference), Times.Never);
 
             // Set the interest rate provider to the algorithm

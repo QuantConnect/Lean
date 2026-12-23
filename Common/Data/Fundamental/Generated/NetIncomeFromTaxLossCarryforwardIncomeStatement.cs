@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// Occurs if a company has had a net loss from operations on a previous year that can be carried forward to reduce net income for tax purposes.
+    /// Occurs if a company has had a net loss from operations in a previous year that can be carried forward to reduce net income for tax purposes.
     /// </summary>
     public class NetIncomeFromTaxLossCarryforwardIncomeStatement : MultiPeriodField
     {
@@ -97,7 +97,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"FinancialStatements_IncomeStatement_NetIncomeFromTaxLossCarryforward_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("FinancialStatements_IncomeStatement_NetIncomeFromTaxLossCarryforward", period);
 
         /// <summary>
         /// Creates a new empty instance

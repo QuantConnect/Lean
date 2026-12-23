@@ -790,7 +790,7 @@ def RunTest():
     mlf = MLForecast(
         models = [LinearRegression(), lgb.LGBMRegressor()],
         lags=[1, 12],
-        freq = 'M'
+        freq = 'MS'
     )
     mlf.fit(df)
     mlf.predict(12)");
@@ -861,11 +861,12 @@ def RunTest():
         {
             AssertCode(
                 @"
-from langchain.prompts import PromptTemplate
+import langchain
+from langchain_core.prompts import PromptTemplate
 
 def RunTest():
     prompt = PromptTemplate.from_template(""What is a good name for a company that makes {product}?"")
-    prompt.format(product=""colorful socks"")");
+    assert(prompt.format(product=""colorful socks"") == ""What is a good name for a company that makes colorful socks?"")");
         }
 
         [Test]
@@ -1400,7 +1401,35 @@ from google import genai
 from google.genai import types
 
 def RunTest():
-    assert(genai.__version__ == '1.56.0')"
+    assert(genai.__version__ == '3.6.1')"
+            );
+        }
+
+        [Test]
+        public void Openai()
+        {
+            AssertCode(
+                $@"
+import openai
+
+def RunTest():
+    assert(openai.__version__ == '3.61.0')
+    client = openai.OpenAI(api_key='not-a-real-key')
+    assert(client.chat.completions is not None)"
+            );
+        }
+
+        [Test]
+        public void Anthropic()
+        {
+            AssertCode(
+                $@"
+import anthropic
+
+def RunTest():
+    assert(anthropic.__version__ == '2.16.0')
+    client = anthropic.Anthropic(api_key='not-a-real-key')
+    assert(client.messages is not None)"
             );
         }
 
@@ -1412,7 +1441,7 @@ def RunTest():
 import ignite
 
 def RunTest():
-    assert(ignite.__version__ == '0.5.3')"
+    assert(ignite.__version__ == '0.5.5')"
             );
         }
 
@@ -2945,9 +2974,96 @@ def RunTest():
     report = sv.analyze(df, target_feat='target')");
         }
 
-        [TestCase("tf2onnx", "1.16.1", "__version__"), Explicit("These need to be run by themselves")]
-        [TestCase("skl2onnx", "1.19.1", "__version__")]
-        [TestCase("onnxmltools", "1.14.0", "__version__")]
+        [Test]
+        public void Highspy()
+        {
+            AssertCode(@"
+import highspy
+
+def RunTest():
+    # maximize x + y subject to x + 2y <= 4, with x in [0, 3] and y >= 0
+    model = highspy.Highs()
+    model.setOptionValue('output_flag', False)
+    x = model.addVariable(lb=0, ub=3)
+    y = model.addVariable(lb=0)
+    model.addConstr(x + 2 * y <= 4)
+    model.maximize(x + y)
+
+    assert(abs(model.getInfo().objective_function_value - 3.5) < 1e-6)
+    assert(abs(model.val(x) - 3) < 1e-6)");
+        }
+
+        [Test]
+        public void SocketIO()
+        {
+            AssertCode(@"
+import socketio
+from socketio import packet
+
+def RunTest():
+    server = socketio.Server()
+
+    @server.event
+    def message(session_id, data):
+        pass
+
+    assert('message' in server.handlers['/'])
+
+    encoded = packet.Packet(packet.EVENT, data=['message', {'price': 1.5}]).encode()
+    decoded = packet.Packet(encoded_packet=encoded)
+    assert(decoded.packet_type == packet.EVENT)
+    assert(decoded.data == ['message', {'price': 1.5}])");
+        }
+
+        [Test]
+        public void Hdbscan()
+        {
+            AssertCode(@"
+import hdbscan
+from sklearn.datasets import make_blobs
+
+def RunTest():
+    data, _ = make_blobs(n_samples=300, centers=[[-5, -5], [0, 5], [5, -5]], cluster_std=0.5, random_state=42)
+    labels = hdbscan.HDBSCAN(min_cluster_size=10).fit_predict(data)
+
+    assert(labels.max() + 1 == 3)");
+        }
+
+        [Test]
+        public void OpenSourceRiskEngine()
+        {
+            AssertCode(@"
+import math
+import ORE as ore
+
+def RunTest():
+    today = ore.Date(15, ore.January, 2026)
+    ore.Settings.instance().evaluationDate = today
+
+    curve = ore.FlatForward(today, 0.03, ore.Actual365Fixed())
+    discount = curve.discount(today + ore.Period(1, ore.Years))
+
+    assert(abs(discount - math.exp(-0.03)) < 1e-9)");
+        }
+
+        [Test]
+        public void Tabpfn()
+        {
+            AssertCode(@"
+from tabpfn import TabPFNClassifier, TabPFNRegressor
+
+def RunTest():
+    # the model weights are downloaded on the first fit, so only the estimators are created here
+    classifier = TabPFNClassifier(n_estimators=2)
+    regressor = TabPFNRegressor(n_estimators=2)
+
+    assert(classifier.get_params()['n_estimators'] == 2)
+    assert(regressor.get_params()['n_estimators'] == 2)");
+        }
+
+        [TestCase("tf2onnx", "1.17.0", "__version__"), Explicit("These need to be run by themselves")]
+        [TestCase("skl2onnx", "1.20.0", "__version__")]
+        [TestCase("onnxmltools", "1.16.0", "__version__")]
         public void ModuleVersionTestExplicit(string module, string value, string attribute)
         {
             RunModuleVersionTest(module, value, attribute);
@@ -2958,40 +3074,40 @@ def RunTest():
         /// </summary>
         /// <param name="module">The module we are testing</param>
         /// <param name="version">The module version</param>
-        [TestCase("pulp", "3.3.0", "VERSION")]
+        [TestCase("pulp", "3.3.2", "VERSION")]
         [TestCase("pymc", "5.25.1", "__version__")]
         [TestCase("pypfopt", "pypfopt", "__name__")]
         [TestCase("wrapt", "1.17.3", "__version__")]
-        [TestCase("tslearn", "0.7.0", "__version__")]
-        [TestCase("tweepy", "4.16.0", "__version__")]
+        [TestCase("tslearn", "0.10.0", "__version__")]
+        [TestCase("tweepy", "4.17.0", "__version__")]
         [TestCase("pywt", "1.8.0", "__version__")]
-        [TestCase("umap", "0.5.9.post2", "__version__")]
+        [TestCase("umap", "0.5.12", "__version__")]
         [TestCase("dtw", "1.5.3", "__version__")]
         [TestCase("mplfinance", "0.12.10b0", "__version__")]
         [TestCase("cufflinks", "0.17.3", "__version__")]
-        [TestCase("ipywidgets", "8.1.8", "__version__")]
-        [TestCase("astropy", "7.2.0", "__version__")]
-        [TestCase("gluonts", "0.16.2", "__version__")]
+        [TestCase("ipywidgets", "8.1.9", "__version__")]
+        [TestCase("astropy", "7.2.4", "__version__")]
+        [TestCase("gluonts", "0.17.0", "__version__")]
         [TestCase("featuretools", "1.31.0", "__version__")]
-        [TestCase("pennylane", "0.43.1", "version()")]
-        [TestCase("pyfolio", "0.9.9", "__version__")]
-        [TestCase("altair", "6.0.0", "__version__")]
+        [TestCase("pennylane", "0.44.1", "version()")]
+        [TestCase("pyfolio", "0.10.2", "__version__")]
+        [TestCase("altair", "6.3.0", "__version__")]
         [TestCase("modin", "0.37.1", "__version__")]
-        [TestCase("persim", "0.3.8", "__version__")]
+        [TestCase("persim", "persim", "__name__")]
         [TestCase("pydmd", "pydmd", "__name__")]
         [TestCase("pandas_ta", "0.3.14b0", "__version__")]
         [TestCase("tensortrade", "1.0.3", "__version__")]
-        [TestCase("quantstats", "0.0.77", "__version__")]
+        [TestCase("quantstats", "0.0.86", "__version__")]
         [TestCase("panel", "1.7.5", "__version__")]
         [TestCase("pyheat", "pyheat", "__name__")]
         [TestCase("tensorflow_decision_forests", "1.12.0", "__version__")]
         [TestCase("pomegranate", "1.1.2", "__version__")]
         [TestCase("cv2", "4.11.0", "__version__")]
-        [TestCase("ot", "0.9.6.post1", "__version__")]
-        [TestCase("datasets", "3.6.0", "__version__")]
-        [TestCase("ipympl", "0.9.8", "__version__")]
+        [TestCase("ot", "0.9.7.post1", "__version__")]
+        [TestCase("datasets", "4.0.0", "__version__")]
+        [TestCase("ipympl", "0.10.0", "__version__")]
         [TestCase("PyQt6", "PyQt6", "__name__")]
-        [TestCase("pytorch_forecasting", "1.5.0", "__version__")]
+        [TestCase("pytorch_forecasting", "1.8.0", "__version__")]
         [TestCase("sismic", "1.6.11", "__version__")]
         [TestCase("chronos", "chronos", "__name__")]
         public void ModuleVersionTest(string module, string value, string attribute)

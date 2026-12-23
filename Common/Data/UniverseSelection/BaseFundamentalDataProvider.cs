@@ -32,7 +32,7 @@ namespace QuantConnect.Data.UniverseSelection
         public bool LiveMode { get; set; }
 
         /// <summary>
-        /// THe data provider instance to use
+        /// The data provider instance to use
         /// </summary>
         protected IDataProvider DataProvider { get; set; }
 

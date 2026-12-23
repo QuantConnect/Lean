@@ -118,7 +118,7 @@ namespace QuantConnect.Indicators
             if (Samples == 1)
             {
                 _previousBar = input;
-                // Makes sense to return _sarInit when its non-zero
+                // Makes sense to return _sarInit when it's non-zero
                 if (_sarInit != 0)
                     return _sarInit; 
                 // Otherwise, return default

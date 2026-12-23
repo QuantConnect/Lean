@@ -14,7 +14,7 @@
 from AlgorithmImports import *
 
 ### <summary>
-### Regression algorithm for testing parameterized regression algorithms get valid parameters.
+### Regression algorithm for testing that parameterized regression algorithms get valid parameters.
 ### </summary>
 class GetParameterRegressionAlgorithm(QCAlgorithm):
 

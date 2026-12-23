@@ -53,7 +53,7 @@ namespace QuantConnect.Util.RateLimit
         /// </summary>
         /// <param name="capacity">The maximum number of tokens this bucket can hold</param>
         /// <param name="refillAmount">The number of tokens to add to the bucket each <paramref name="refillInterval"/></param>
-        /// <param name="refillInterval">The interval which after passing more tokens are added to the bucket</param>
+        /// <param name="refillInterval">The interval after which more tokens are added to the bucket</param>
         public LeakyBucket(long capacity, long refillAmount, TimeSpan refillInterval)
             : this(capacity, ThreadSleepStrategy.Sleeping(1),
                 new FixedIntervalRefillStrategy(RealTimeProvider.Instance, refillAmount, refillInterval)
@@ -86,7 +86,7 @@ namespace QuantConnect.Util.RateLimit
         /// </summary>
         /// <param name="tokens">The number of tokens to consume</param>
         /// <param name="timeout">The maximum amount of time, in milliseconds, to block. An exception is
-        /// throw in the event it takes longer than the stated timeout to consume the requested number
+        /// thrown in the event it takes longer than the stated timeout to consume the requested number
         /// of tokens</param>
         public void Consume(long tokens, long timeout = Timeout.Infinite)
         {

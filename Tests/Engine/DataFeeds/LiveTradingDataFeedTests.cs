@@ -455,7 +455,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 return x;
             });
 
-            // ES future time zone is Hong kong while ES is New York, we need to assert that both selection happen right away
+            // HSI future time zone is Hong kong while ES is New York, we need to assert that both selections happen right away
             var hsiSelectionTime = DateTime.MinValue;
             var hsiFuture = _algorithm.AddFuture("HSI", Resolution.Minute, extendedMarketHours: true);
             hsiFuture.SetFilter(x =>
@@ -1208,7 +1208,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 if (_algorithm.IsWarmingUp)
                 {
                     Assert.IsFalse(_dataQueueHandler.SubscriptionDataConfigs.Any(
-                        // the data queue handler shouldn't of seen the expired subscription at any point
+                        // the data queue handler shouldn't have seen the expired subscription at any point
                         x => !x.Symbol.IsCanonical() && x.Symbol.SecurityType == SecurityType.Future && x.Symbol.ID.Date < _algorithm.StartDate));
 
                     if (ts.Slice.HasData)
@@ -1224,7 +1224,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 else
                 {
                     Assert.IsTrue(_dataQueueHandler.SubscriptionDataConfigs.Any(
-                        // the data queue handler should of seen the Non expired subscription at any point
+                        // the data queue handler should have seen the Non expired subscription at some point
                         x => !x.Symbol.IsCanonical() && x.Symbol.SecurityType == SecurityType.Future && x.Symbol.ID.Date >= _algorithm.StartDate));
 
                     assertedSubscriptions = true;
@@ -1268,7 +1268,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             var emittedData = false;
             ConsumeBridge(feed, TimeSpan.FromSeconds(5), true, ts =>
             {
-                // the data queue handler shouldn't of seen the expired option subscription at any point
+                // the data queue handler shouldn't have seen the expired option subscription at any point
                 Assert.IsFalse(_dataQueueHandler.SubscriptionDataConfigs.Any(x => !x.Symbol.IsCanonical() && x.Symbol.SecurityType.IsOption()));
 
                 if (ts.Slice.HasData)
@@ -1605,7 +1605,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 {
                     if (_dataQueueHandler.Subscriptions.Count != 2)
                     {
-                        // SPY benchmark and AAPL, retry it might not being picked up yet
+                        // SPY benchmark and AAPL, retry it might not be picked up yet
                         Thread.Sleep(50);
                         return;
                     }
@@ -1666,7 +1666,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 }
                 else
                 {
-                    // should of remove trade and quote bar subscription for both (4)
+                    // should have removed trade and quote bar subscriptions for both (4)
                     Assert.AreEqual(currentSubscriptionCount - 2, _dataQueueHandler.SubscriptionDataConfigs.Count);
                     // internal subscription should still be there
                     Assert.AreEqual(0, _dataQueueHandler.SubscriptionDataConfigs
@@ -1714,7 +1714,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 }
                 else
                 {
-                    // should of remove trade and quote bar subscription for both (4)
+                    // should have removed trade and quote bar subscriptions for both (4)
                     Assert.AreEqual(currentSubscriptionCount - 2, _dataQueueHandler.SubscriptionDataConfigs.Count);
                     // internal subscription should still be there
                     Assert.AreEqual(0, _dataQueueHandler.SubscriptionDataConfigs
@@ -1736,7 +1736,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         [Test]
         public void BenchmarkTicksPerSecondWithTwentySymbols()
         {
-            // this ran at ~25k ticks/per symbol for 20 symbols
+            // this ran at ~25k ticks per symbol for 20 symbols
 
             var feed = RunDataFeed(Resolution.Tick, equities: Enumerable.Range(0, 20).Select(x => x.ToStringInvariant()).ToList());
             int ticks = 0;
@@ -2199,7 +2199,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                     var now = _manualTimeProvider.GetUtcNow();
                     Log.Trace($"Received BaseDataCollection {now}");
 
-                    // Assert data got hold until time was right
+                    // Assert data got held until time was right
                     Assert.IsTrue(now.Hour < 23 && now.Hour > 5, $"Unexpected now value: {now}");
                     receivedUniverseData = true;
 
@@ -2424,7 +2424,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             _algorithm.Settings.DailyPreciseEndTime = strictEndTimes;
             _algorithm.UniverseSettings.Resolution = Resolution.Daily;
             _algorithm.Transactions.SetOrderProcessor(new FakeOrderProcessor());
-            // this reproduces GH issue #5245 where time can not advance and will keep it's default value
+            // this reproduces GH issue #5245 where time can not advance and will keep its default value
             var feed = RunDataFeed(lookupSymbolsFunction: null, canPerformSelection: () => false);
 
             if (securityType == SecurityType.Future)
@@ -2697,7 +2697,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                     if (time == lastTime) return Enumerable.Empty<BaseData>();
                     lastTime = time;
                     var tickTime = lastTime.AddMinutes(-1).ConvertFromUtc(TimeZones.NewYork);
-                    return fdqh.Subscriptions.Where(symbol => !_algorithm.UniverseManager.ContainsKey(symbol)) // its not a universe
+                    return fdqh.Subscriptions.Where(symbol => !_algorithm.UniverseManager.ContainsKey(symbol)) // it's not a universe
                         .Select(symbol => new Tick(tickTime, symbol, 1, 2)
                         {
                             Quantity = 1,
@@ -2766,7 +2766,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         [TestCase(true)]
         public void LiveSplitHandling(bool warmup)
         {
-            // there's an split starting on the 7th
+            // there's a split starting on the 7th
             var symbol = Symbols.AAPL;
             if (warmup)
             {
@@ -3079,7 +3079,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 if (time == lastTime) return Enumerable.Empty<BaseData>();
                 lastTime = time;
                 var tickTimeUtc = lastTime.AddMinutes(-1);
-                return fdqh.SubscriptionDataConfigs.Where(config => !_algorithm.UniverseManager.ContainsKey(config.Symbol)) // its not a universe
+                return fdqh.SubscriptionDataConfigs.Where(config => !_algorithm.UniverseManager.ContainsKey(config.Symbol)) // it's not a universe
                     .SelectMany(config =>
                         {
                             if (_algorithm.IsWarmingUp)
@@ -4264,7 +4264,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             _algorithm.Settings.DailyPreciseEndTime = false;
 
             // Add a few milliseconds to the start date to mimic a real world live scenario, where the time provider
-            // will not always return an perfect rounded-down to second time
+            // will not always return a perfect rounded-down to second time
             _manualTimeProvider.SetCurrentTimeUtc(_startDate.AddMilliseconds(1).ConvertToUtc(TimeZones.NewYork));
 
             var symbol = Symbols.SPY;

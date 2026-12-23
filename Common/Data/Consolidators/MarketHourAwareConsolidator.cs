@@ -22,7 +22,7 @@ using QuantConnect.Data.Market;
 namespace QuantConnect.Data.Consolidators
 {
     /// <summary>
-    /// Consolidator for open markets bar only, extended hours bar are not consolidated.
+    /// Consolidator for open market bars only, extended hours bars are not consolidated.
     /// </summary>
     public class MarketHourAwareConsolidator : ConsolidatorBase
     {

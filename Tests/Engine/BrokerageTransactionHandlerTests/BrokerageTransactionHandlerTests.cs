@@ -1465,6 +1465,32 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             Assert.AreEqual(1, _algorithm.DebugMessages.Count(message => message.Contains("OnOrderEvent")));
         }
 
+        [TestCase(0)]
+        [TestCase(BrokerageTransactionHandler.MaxOrderEventMessageLength)]
+        [TestCase(BrokerageTransactionHandler.MaxOrderEventMessageLength + 1)]
+        public void LimitsOrderEventMessageLength(int length)
+        {
+            _transactionHandler = new TestBrokerageTransactionHandler();
+            using var brokerage = new NoSubmitTestBrokerage(_algorithm);
+            _transactionHandler.Initialize(_algorithm, brokerage, new BacktestingResultHandler());
+
+            var security = _algorithm.Securities[_symbol];
+            var price = 1.12m;
+            security.SetMarketPrice(new Tick(DateTime.Now, security.Symbol, price, price, price));
+            _algorithm.Transactions.SetOrderProcessor(_transactionHandler);
+            _transactionHandler.Process(new SubmitOrderRequest(OrderType.Limit, security.Type, security.Symbol, 1000, 0, 1.11m, DateTime.Now, ""));
+            _transactionHandler.PumpPendingRequests();
+
+            var order = _algorithm.Transactions.GetOpenOrders().Single();
+            var message = new string('a', length);
+            brokerage.PublishOrderEvent(new OrderEvent(order.Id, order.Symbol, _algorithm.UtcTime, OrderStatus.Submitted,
+                order.Direction, 0, 0, OrderFee.Zero, message));
+
+            var expected = message.Substring(0, Math.Min(length, BrokerageTransactionHandler.MaxOrderEventMessageLength));
+            Assert.AreEqual(expected, _algorithm.OrderEvents.Single(orderEvent => orderEvent.Status == OrderStatus.Submitted).Message);
+            Assert.AreEqual(expected, _transactionHandler.OrderEvents.Single(orderEvent => orderEvent.Status == OrderStatus.Submitted).Message);
+        }
+
         [Test]
         public void BrokerageOrderEventsCarryTheOrderTypeAndTag()
         {
@@ -2056,7 +2082,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             var transactionHandler = new BrokerageTransactionHandler();
             using var brokerage = new BacktestingBrokerage(_algorithm);
             transactionHandler.Initialize(algorithm, brokerage, new BacktestingResultHandler());
-            // lets wait until the transactionHandler starts running
+            // let's wait until the transactionHandler starts running
             Thread.Sleep(250);
 
             try
@@ -2655,7 +2681,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
 
             Assert.AreEqual(1, algorithm.Transactions.GetOrderTickets().Count());
 
-            // Fill the order, 1 second later, but ~10 minutes away form current time
+            // Fill the order, 1 second later, but ~10 minutes away from current time
             brokerage.PublishOrderEvent(new OrderEvent(orderTicket.OrderId, option.Symbol, orderTime.AddSeconds(1),
                 OrderStatus.Filled, OrderDirection.Buy, 10, orderRequest.Quantity, OrderFee.Zero));
 
@@ -3485,7 +3511,7 @@ namespace QuantConnect.Tests.Engine.BrokerageTransactionHandlerTests
             }
         }
 
-        // Implemented through an underlying BactestingBrokerage instead of directly inheriting from it for easy implementation
+        // Implemented through an underlying BacktestingBrokerage instead of directly inheriting from it for easy implementation
         // and for tests that require simulating using a live brokerage, not derived from BacktestingBrokerage.
         internal class NoSubmitTestBrokerage : Brokerage
         {

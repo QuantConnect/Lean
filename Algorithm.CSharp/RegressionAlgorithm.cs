@@ -21,7 +21,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Algorithm used for regression tests purposes
+    /// Algorithm used for regression test purposes
     /// </summary>
     /// <meta name="tag" content="regression test" />
     public class RegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition

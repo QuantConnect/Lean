@@ -50,7 +50,7 @@ namespace QuantConnect.Parameters
         }
 
         /// <summary>
-        /// Uses reflections to inspect the instance for any parameter attributes.
+        /// Uses reflection to inspect the instance for any parameter attributes.
         /// If a value is found in the parameters dictionary, it is set.
         /// </summary>
         /// <param name="parameters">The parameters dictionary</param>
@@ -68,7 +68,7 @@ namespace QuantConnect.Parameters
                 var fieldInfo = memberInfo as FieldInfo;
                 var propertyInfo = memberInfo as PropertyInfo;
 
-                // this line make static analysis a little happier, but should never actually throw
+                // this line makes static analysis a little happier, but should never actually throw
                 if (fieldInfo == null && propertyInfo == null)
                 {
                     throw new InvalidOperationException("Resolved member that is neither FieldInfo or PropertyInfo");

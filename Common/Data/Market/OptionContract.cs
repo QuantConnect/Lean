@@ -324,7 +324,7 @@ namespace QuantConnect.Data.Market
         }
 
         /// <summary>
-        /// Handles option data for a contract from a <see cref="OptionUniverse"/> instance
+        /// Handles option data for a contract from an <see cref="OptionUniverse"/> instance
         /// </summary>
         private class OptionUniverseData : IOptionData
         {
@@ -333,7 +333,7 @@ namespace QuantConnect.Data.Market
             public decimal LastPrice => _contractData.Close;
 
             // TODO: Null check required for FOPs: since OptionUniverse does not support FOPs,
-            // these instances will by "synthetic" and will not have underlying data.
+            // these instances will be "synthetic" and will not have underlying data.
             // Can be removed after FOPs are supported by OptionUniverse
             public decimal UnderlyingLastPrice => _contractData?.Underlying?.Price ?? decimal.Zero;
 

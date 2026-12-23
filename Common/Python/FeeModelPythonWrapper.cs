@@ -39,7 +39,7 @@ namespace QuantConnect.Python
         /// <summary>
         /// Get the fee for this order
         /// </summary>
-        /// <param name="parameters">A <see cref="OrderFeeParameters"/> object
+        /// <param name="parameters">An <see cref="OrderFeeParameters"/> object
         /// containing the security and order</param>
         /// <returns>The cost of the order in units of the account currency</returns>
         public override OrderFee GetOrderFee(OrderFeeParameters parameters)

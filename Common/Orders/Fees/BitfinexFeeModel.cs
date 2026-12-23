@@ -40,7 +40,7 @@ namespace QuantConnect.Orders.Fees
         /// <summary>
         /// Get the fee for this order in quote currency
         /// </summary>
-        /// <param name="parameters">A <see cref="OrderFeeParameters"/> object
+        /// <param name="parameters">An <see cref="OrderFeeParameters"/> object
         /// containing the security and order</param>
         /// <returns>The cost of the order in quote currency</returns>
         public override OrderFee GetOrderFee(OrderFeeParameters parameters)

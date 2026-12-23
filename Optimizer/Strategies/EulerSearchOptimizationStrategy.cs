@@ -57,7 +57,7 @@ namespace QuantConnect.Optimizer.Strategies
         }
 
         /// <summary>
-        /// Checks whether new lean compute job better than previous and run new iteration if necessary.
+        /// Checks whether new lean compute job is better than previous and runs new iteration if necessary.
         /// </summary>
         /// <param name="result">Lean compute job result and corresponding parameter set</param>
         public override void PushNewResults(OptimizationResult result)
@@ -89,7 +89,7 @@ namespace QuantConnect.Optimizer.Strategies
 
                 if (_runningParameterSet.Count > 0)
                 {
-                    // we wait till all backtest end during each euler step
+                    // we wait till all backtests end during each euler step
                     return;
                 }
 

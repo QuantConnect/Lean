@@ -22,7 +22,7 @@ namespace QuantConnect.ToolBox
     public class Bz2StreamProvider : IStreamProvider
     {
         /// <summary>
-        /// Opens the specified source as read to be consumed stream
+        /// Opens the specified source as a ready to be consumed stream
         /// </summary>
         /// <param name="source">The source file to be opened</param>
         /// <returns>The stream representing the specified source</returns>

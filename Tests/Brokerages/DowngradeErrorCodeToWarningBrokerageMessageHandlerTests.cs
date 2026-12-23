@@ -62,7 +62,7 @@ namespace QuantConnect.Tests.Brokerages
             var message = new BrokerageMessageEvent(BrokerageMessageType.Error, "code", "message");
             downgrader.HandleMessage(message);
 
-            // verify we converter the message to a warning message w/ the same message and code
+            // verify we convert the message to a warning message w/ the same message and code
             wrapped.Verify(
                 bmh => bmh.HandleMessage(
                     It.Is<BrokerageMessageEvent>(

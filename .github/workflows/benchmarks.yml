@@ -23,7 +23,7 @@ jobs:
         volumes:
           - /nas:/Data:ro
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
       - name: Build
         run: dotnet build --verbosity q /p:Configuration=Release /p:WarningLevel=1 QuantConnect.Lean.sln
@@ -34,7 +34,7 @@ jobs:
       # master's results are the reference the pull requests compare against, instead of running master again in each of them
       - name: Store Master Benchmarks
         if: github.event_name == 'push'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: benchmark-results
           path: benchmark_results.json
@@ -55,7 +55,7 @@ jobs:
         id: reference
         if: steps.reference-run.outcome == 'success'
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: benchmark-results
           path: reference
@@ -64,7 +64,7 @@ jobs:
 
       - name: Checkout Lean Master
         if: github.event_name == 'pull_request'
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           repository: QuantConnect/Lean
           path: LeanMaster

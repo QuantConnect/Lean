@@ -26,7 +26,7 @@ namespace QuantConnect.Orders
         Submit,
 
         /// <summary>
-        /// The request is a <see cref="UpdateOrderRequest"/> (1)
+        /// The request is an <see cref="UpdateOrderRequest"/> (1)
         /// </summary>
         Update,
 

@@ -78,7 +78,7 @@ namespace QuantConnect.Python
             _pythonData = pythonData;
             using (Py.GIL())
             {
-                // these methods rely on the Symbol so we can call them yet but we can get them
+                // these methods rely on the Symbol so we can't call them yet but we can get them
                 _requiresMapping = pythonData.GetMethod("RequiresMapping");
                 _isSparseData = pythonData.GetMethod("IsSparseData");
                 _defaultResolution = pythonData.GetMethod("DefaultResolution");

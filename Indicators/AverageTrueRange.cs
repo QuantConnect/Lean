@@ -21,7 +21,7 @@ namespace QuantConnect.Indicators
     /// <summary>
     /// The AverageTrueRange indicator is a measure of volatility introduced by Welles Wilder in his
     /// book: New Concepts in Technical Trading Systems. This indicator computes the TrueRange and then
-    /// smoothes the TrueRange over a given period.
+    /// smooths the TrueRange over a given period.
     ///
     /// TrueRange is defined as the maximum of the following:
     ///   High - Low
@@ -32,7 +32,7 @@ namespace QuantConnect.Indicators
     {
         /// <summary>This indicator is used to smooth the TrueRange computation</summary>
         /// <remarks>This is not exposed publicly since it is the same value as this indicator, meaning
-        /// that this '_smoother' computers the ATR directly, so exposing it publicly would be duplication</remarks>
+        /// that this '_smoother' computes the ATR directly, so exposing it publicly would be duplication</remarks>
         private readonly IndicatorBase<IndicatorDataPoint> _smoother;
 
         /// <summary>

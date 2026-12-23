@@ -21,7 +21,7 @@ from AlgorithmImports import *
 class ParameterizedAlgorithm(QCAlgorithm):
 
     def initialize(self):
-        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.'''
+        '''Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.'''
 
         self.set_start_date(2013, 10, 7)   #Set Start Date
         self.set_end_date(2013, 10, 11)    #Set End Date
@@ -40,7 +40,7 @@ class ParameterizedAlgorithm(QCAlgorithm):
     def on_data(self, data):
         '''OnData event is the primary entry point for your algorithm. Each new data point will be pumped in here.'''
 
-        # wait for our indicators to ready
+        # wait for our indicators to be ready
         if not self.fast.is_ready or not self.slow.is_ready:
             return
 

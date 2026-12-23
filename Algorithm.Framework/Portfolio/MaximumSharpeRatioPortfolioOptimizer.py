@@ -17,12 +17,12 @@ from scipy.optimize import minimize
 ### <summary>
 ### Provides an implementation of a portfolio optimizer that maximizes the portfolio Sharpe Ratio.
 ### The interval of weights in optimization method can be changed based on the long-short algorithm.
-### The default model uses flat risk free rate and weight for an individual security range from -1 to 1.'''
+### The default model uses flat risk free rate and weight for an individual security ranges from -1 to 1.'''
 ### </summary>
 class MaximumSharpeRatioPortfolioOptimizer:
     '''Provides an implementation of a portfolio optimizer that maximizes the portfolio Sharpe Ratio.
    The interval of weights in optimization method can be changed based on the long-short algorithm.
-   The default model uses flat risk free rate and weight for an individual security range from -1 to 1.'''
+   The default model uses flat risk free rate and weight for an individual security ranging from -1 to 1.'''
     def __init__(self,
                  minimum_weight = -1,
                  maximum_weight = 1,
@@ -78,7 +78,7 @@ class MaximumSharpeRatioPortfolioOptimizer:
     def portfolio_variance(self, weights, covariance):
         '''Computes the portfolio variance
         Args:
-            weighs: Portfolio weights
+            weights: Portfolio weights
             covariance: Covariance matrix of historical returns'''
         variance = np.dot(weights.T, np.dot(covariance, weights))
         if variance == 0 and np.any(weights):

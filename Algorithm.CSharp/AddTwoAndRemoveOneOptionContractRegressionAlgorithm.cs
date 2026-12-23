@@ -23,7 +23,7 @@ namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
     /// Regression algorithm reproducing issue where underlying option contract would be removed with the first call
-    /// too RemoveOptionContract
+    /// to RemoveOptionContract
     /// </summary>
     public class AddTwoAndRemoveOneOptionContractRegressionAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {
@@ -74,7 +74,7 @@ namespace QuantConnect.Algorithm.CSharp
 
                     if (!Portfolio.Invested &&
                         // This security will be liquidated due to impending split, let's not trade it again after the contract is removed.
-                        // Trying to trade it will make the security to be re-added
+                        // Trying to trade it will make the security be re-added
                         Securities[_contract2].IsTradable)
                     {
                         Buy(_contract2, 1);

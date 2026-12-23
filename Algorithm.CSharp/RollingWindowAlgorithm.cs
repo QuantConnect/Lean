@@ -20,7 +20,7 @@ using QuantConnect.Indicators;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Using rolling windows for efficient storage of historical data; which automatically clears after a period of time.
+    /// Using rolling windows for efficient storage of historical data; which automatically clear after a period of time.
     /// </summary>
     /// <meta name="tag" content="using data" />
     /// <meta name="tag" content="history and warm up" />
@@ -33,7 +33,7 @@ namespace QuantConnect.Algorithm.CSharp
         private RollingWindow<TradeBar> _window;
         private RollingWindow<IndicatorDataPoint> _smaWin;
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -44,7 +44,7 @@ namespace QuantConnect.Algorithm.CSharp
             // Find more symbols here: http://quantconnect.com/data
             AddEquity("SPY", Resolution.Daily);
 
-            // Creates a Rolling Window indicator to keep the 2 TradeBar
+            // Creates a Rolling Window indicator to keep the 2 TradeBars
             _window = new RollingWindow<TradeBar>(2);    // For other security types, use QuoteBar
 
             // Creates an indicator and adds to a rolling window when it is updated
@@ -65,11 +65,11 @@ namespace QuantConnect.Algorithm.CSharp
             // Wait for windows to be ready.
             if (!_window.IsReady || !_smaWin.IsReady) return;
 
-            var currBar = _window[0];                   // Current bar had index zero.
+            var currBar = _window[0];                   // Current bar has index zero.
             var pastBar = _window[1];                   // Past bar has index one.
             Log($"Price: {pastBar.Time} -> {pastBar.Close} ... {currBar.Time} -> {currBar.Close}");
 
-            var currSma = _smaWin[0];                   // Current SMA had index zero.
+            var currSma = _smaWin[0];                   // Current SMA has index zero.
             var pastSma = _smaWin[_smaWin.Count - 1];   // Oldest SMA has index of window count minus 1.
             Log($"SMA: {pastSma.Time} -> {pastSma.Value} ... {currSma.Time} -> {currSma.Value}");
 

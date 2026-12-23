@@ -21,7 +21,7 @@ namespace QuantConnect.Tests.Common.Securities.Options.StrategyMatcher
     /// <summary>
     /// Provides array-indexer calling conventions for easily creating option contract symbols.
     /// I suspect I'll update this later to fulfill the original vision of being a full option
-    /// chain, where indexing is successively applied, such as Puts[100m] would return a dictionary
+    /// chain, where indexing is successively applied, such that Puts[100m] would return a dictionary
     /// keyed by expiration of all puts@100. To pull a specific one, Puts[100m][expiration] or Puts[100m][1]
     /// using the weeks notation used in the indexers in this class.
     /// </summary>

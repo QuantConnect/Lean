@@ -24,7 +24,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Demonstration of filtering tick data so easier to use. Tick data has lots of glitchy, spikey data which should be filtered out before usagee.
+    /// Demonstration of filtering tick data so it's easier to use. Tick data has lots of glitchy, spikey data which should be filtered out before usage.
     /// </summary>
     /// <meta name="tag" content="filtering" />
     /// <meta name="tag" content="tick data" />

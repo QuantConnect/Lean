@@ -25,7 +25,7 @@ namespace QuantConnect.Securities
         /// </summary>
         /// <remarks>
         /// If manually set by a consumer, this value will be used instead of the
-        /// <see cref="SymbolProperties.ContractMultiplier"/> and also allows to make
+        /// <see cref="SymbolProperties.ContractMultiplier"/> and also allows making
         /// sure it is not overridden when the symbol properties database gets updated.
         /// </remarks>
         private decimal? _contractMultiplier;

@@ -30,7 +30,7 @@ class ClassicRenkoConsolidatorAlgorithm(QCAlgorithm):
         self.add_equity("SPY", Resolution.DAILY)
 
         # this is the simple constructor that will perform the
-        # renko logic to the Value property of the data it receives.
+        # renko logic on the Value property of the data it receives.
 
         # break SPY into $2.5 renko bricks and send that data to our 'OnRenkoBar' method
         renko_close = ClassicRenkoConsolidator(2.5)

@@ -24,7 +24,7 @@ using QuantConnect.Data.UniverseSelection;
 namespace QuantConnect.Data.Fundamental
 {
     /// <summary>
-    /// This ratio represents the value of a company's interest expense relative to the sum of it's Total Debt and Total Equity. This can be used to measure cost of borrowing in proportion to all capital invested in the company. This is calculated using Interest expenses divided by Invested Capital.
+    /// This ratio represents the value of a company's interest expense relative to the sum of its Total Debt and Total Equity. This can be used to measure cost of borrowing in proportion to all capital invested in the company. This is calculated using Interest expenses divided by Invested Capital.
     /// </summary>
     public class InterestAsAPercentOfInvestedCapitalRatio : MultiPeriodField
     {
@@ -82,7 +82,7 @@ namespace QuantConnect.Data.Fundamental
         /// </summary>
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
-        public override double GetPeriodValue(string period) => FundamentalService.Get<double>(TimeProvider.GetUtcNow(), SecurityIdentifier, Enum.Parse<FundamentalProperty>($"OperationRatios_InterestAsAPercentOfInvestedCapitalRatio_{ConvertPeriod(period)}"));
+        public override double GetPeriodValue(string period) => GetPropertyValue("OperationRatios_InterestAsAPercentOfInvestedCapitalRatio", period);
 
         /// <summary>
         /// Creates a new empty instance

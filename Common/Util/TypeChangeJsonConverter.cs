@@ -21,8 +21,8 @@ using Newtonsoft.Json.Linq;
 namespace QuantConnect.Util
 {
     /// <summary>
-    /// Provides a base class for a <see cref="JsonConverter"/> that serializes a
-    /// an input type as some other output type
+    /// Provides a base class for a <see cref="JsonConverter"/> that serializes an
+    /// input type as some other output type
     /// </summary>
     /// <typeparam name="T">The type to be serialized</typeparam>
     /// <typeparam name="TResult">The output serialized type</typeparam>

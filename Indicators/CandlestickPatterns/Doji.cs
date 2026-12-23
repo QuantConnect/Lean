@@ -23,7 +23,7 @@ namespace QuantConnect.Indicators.CandlestickPatterns
     /// <remarks>
     /// Must have:
     /// - open quite equal to close
-    /// How much can be the maximum distance between open and close is specified with SetCandleSettings
+    /// The maximum distance between open and close is specified with SetCandleSettings
     /// The returned value is always positive(+1) but this does not mean it is bullish: doji shows uncertainty and it is
     /// neither bullish nor bearish when considered alone
     /// </remarks>

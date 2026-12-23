@@ -21,7 +21,7 @@ namespace QuantConnect.Securities.Option.StrategyMatcher
     /// Enumerates an <see cref="OptionPositionCollection"/>. The intent is to evaluate positions that
     /// may be more important sooner. Positions appearing earlier in the enumeration are evaluated before
     /// positions showing later. This effectively prioritizes individual positions. This should not be
-    /// used filter filtering, but it could also be used to split a position, for example a position with
+    /// used for filtering, but it could also be used to split a position, for example a position with
     /// 10 could be changed to two 5s and they don't need to be enumerated back to-back either. In this
     /// way you could prioritize the first 5 and then delay matching of the final 5.
     /// </summary>

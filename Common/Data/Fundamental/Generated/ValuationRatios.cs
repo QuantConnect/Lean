@@ -236,7 +236,7 @@ namespace QuantConnect.Data.Fundamental
         public double PEGPayback => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_PEGPayback);
 
         /// <summary>
-        /// The company's total book value less the value of any intangible assets dividend by number of shares.
+        /// The company's total book value less the value of any intangible assets divided by number of shares.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14023
@@ -299,7 +299,7 @@ namespace QuantConnect.Data.Fundamental
         public double WorkingCapitalPerShare5YrAvg => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_WorkingCapitalPerShare5YrAvg);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of EBITDA generated.
+        /// Indicates what a company is being valued per each dollar of EBITDA generated.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14030
@@ -308,7 +308,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToEBITDA => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToEBITDA);
 
         /// <summary>
-        /// The net repurchase of shares outstanding over the market capital of the company. It is a measure of shareholder return.
+        /// The net repurchase of shares outstanding over the market capitalization of the company. It is a measure of shareholder return.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14031
@@ -465,7 +465,7 @@ namespace QuantConnect.Data.Fundamental
         public double ExpectedDividendGrowthRate => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_ExpectedDividendGrowthRate);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of revenue generated.
+        /// Indicates what a company is being valued per each dollar of revenue generated.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14048
@@ -474,7 +474,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToRevenue => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToRevenue);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of Pretax Income generated.
+        /// Indicates what a company is being valued per each dollar of Pretax Income generated.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14049
@@ -483,7 +483,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToPreTaxIncome => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToPreTaxIncome);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of asset value; should be the default EV multiple used in an asset driven business.
+        /// Indicates what a company is being valued per each dollar of asset value; should be the default EV multiple used in an asset driven business.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14050
@@ -492,7 +492,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToTotalAssets => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToTotalAssets);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of free cash flow generated.
+        /// Indicates what a company is being valued per each dollar of free cash flow generated.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14051
@@ -501,7 +501,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToFCF => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToFCF);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of EBIT generated.
+        /// Indicates what a company is being valued per each dollar of EBIT generated.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14052
@@ -528,7 +528,7 @@ namespace QuantConnect.Data.Fundamental
         public double PriceToCashRatio => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_PriceToCashRatio);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of estimated EBITDA.
+        /// Indicates what a company is being valued per each dollar of estimated EBITDA.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14055
@@ -537,7 +537,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToForwardEBITDA => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToForwardEBITDA);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of estimated revenue.
+        /// Indicates what a company is being valued per each dollar of estimated revenue.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14056
@@ -546,7 +546,7 @@ namespace QuantConnect.Data.Fundamental
         public double EVToForwardRevenue => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_EVToForwardRevenue);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of estimated EBIT.
+        /// Indicates what a company is being valued per each dollar of estimated EBIT.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14057
@@ -1104,7 +1104,7 @@ namespace QuantConnect.Data.Fundamental
         public double PSRatio10YearGrowth => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_PSRatio10YearGrowth);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of estimated EBIT in year 2.
+        /// Indicates what a company is being valued per each dollar of estimated EBIT in year 2.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14119
@@ -1113,7 +1113,7 @@ namespace QuantConnect.Data.Fundamental
         public double TwoYrsEVToForwardEBIT => FundamentalService.Get<double>(_timeProvider.GetUtcNow(), _securityIdentifier, FundamentalProperty.ValuationRatios_TwoYrsEVToForwardEBIT);
 
         /// <summary>
-        /// Indicates what is a company being valued per each dollar of estimated EBITDA in year 2.
+        /// Indicates what a company is being valued per each dollar of estimated EBITDA in year 2.
         /// </summary>
         /// <remarks>
         /// Morningstar DataId: 14120

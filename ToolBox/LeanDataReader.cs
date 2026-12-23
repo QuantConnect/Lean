@@ -54,7 +54,7 @@ namespace QuantConnect.ToolBox
         }
 
         /// <summary>
-        /// Initialize a instance of LeanDataReader from a path to a zipped data file.
+        /// Initialize an instance of LeanDataReader from a path to a zipped data file.
         /// It also supports declaring the zip entry CSV file for options and futures.
         /// </summary>
         /// <param name="filepath">Absolute or relative path to a zipped data file, optionally the zip entry file can be declared by using '#' as separator.</param>

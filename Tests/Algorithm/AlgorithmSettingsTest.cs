@@ -35,7 +35,7 @@ namespace QuantConnect.Tests.Algorithm
 
             algo.Liquidate();
 
-            // It should send a order to set us flat
+            // It should send an order to set us flat
             Assert.IsFalse(fakeOrderProcessor.ProcessedOrdersRequests.IsNullOrEmpty());
         }
 
@@ -48,7 +48,7 @@ namespace QuantConnect.Tests.Algorithm
 
             algo.Liquidate();
 
-            // It should NOT send a order to set us flat
+            // It should NOT send an order to set us flat
             Assert.IsTrue(fakeOrderProcessor.ProcessedOrdersRequests.IsNullOrEmpty());
         }
         

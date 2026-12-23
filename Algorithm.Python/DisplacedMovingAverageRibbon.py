@@ -26,7 +26,7 @@ from AlgorithmImports import *
 ### <meta name="tag" content="indicator classes" />
 class DisplacedMovingAverageRibbon(QCAlgorithm):
 
-    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+    # Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
     def initialize(self):
         self.set_start_date(2009, 1, 1)  #Set Start Date
         self.set_end_date(2015, 1, 1)    #Set End Date

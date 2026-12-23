@@ -21,7 +21,7 @@ using System.Collections.Generic;
 namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
 {
     /// <summary>
-    /// Enumerator that allow applying a filtering function
+    /// Enumerator that allows applying a filtering function
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public class FilterEnumerator<T> : IEnumerator<T>

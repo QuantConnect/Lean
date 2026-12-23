@@ -42,7 +42,7 @@ namespace QuantConnect.Algorithm.CSharp
         private readonly List<OrderTicket> _openTrailingStopOrders = new List<OrderTicket>();
 
         /// <summary>
-        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must initialized.
+        /// Initialise the data and resolution required, as well as the cash and start-end dates for your algorithm. All algorithms must be initialized.
         /// </summary>
         public override void Initialize()
         {
@@ -100,7 +100,7 @@ namespace QuantConnect.Algorithm.CSharp
                 Log("Submitting MarketOrder");
 
                 // submit a market order to buy 10 shares, this function returns an OrderTicket object
-                // we submit the order with asynchronous:false, so it block until it is filled
+                // we submit the order with asynchronous:false, so it blocks until it is filled
                 var newTicket = MarketOrder(symbol, 10, asynchronous: false);
                 if (newTicket.Status != OrderStatus.Filled)
                 {
@@ -156,7 +156,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // when we submitted new limit orders we placed them into this list,
-            // so while there's two entries they're still open and need processing
+            // so while there are two entries they're still open and need processing
             if (_openLimitOrders.Count == 2)
             {
                 var openOrders = _openLimitOrders;
@@ -227,7 +227,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // when we submitted new stop market orders we placed them into this list,
-            // so while there's two entries they're still open and need processing
+            // so while there are two entries they're still open and need processing
             if (_openStopMarketOrders.Count == 2)
             {
                 // check if either is filled and cancel the other
@@ -307,7 +307,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // when we submitted new stop limit orders we placed them into this list,
-            // so while there's two entries they're still open and need processing
+            // so while there are two entries they're still open and need processing
             if (_openStopLimitOrders.Count == 2)
             {
                 // check if either is filled and cancel the other
@@ -319,7 +319,7 @@ namespace QuantConnect.Algorithm.CSharp
                     return;
                 }
 
-                // if neither order has filled, bring in the stops/limits in by a penny
+                // if neither order has filled, bring the stops/limits in by a penny
 
                 var newLongStop = longOrder.Get(OrderField.StopPrice) - 0.01m;
                 var newLongLimit = longOrder.Get(OrderField.LimitPrice) + 0.01m;
@@ -349,7 +349,7 @@ namespace QuantConnect.Algorithm.CSharp
         /// TrailingStopOrders work the same way as StopMarketOrders, except
         /// their stop price is adjusted to a certain amount, keeping it a certain
         /// fixed distance from/to the market price, depending on the order direction,
-        /// which allows to preserve profits and protecting against losses.
+        /// which allows preserving profits and protecting against losses.
         /// The stop price can be accessed just as with StopMarketOrders, and
         /// the trailing amount can be accessed with the OrderTicket.Get(OrderField), for example:
         /// <code>
@@ -380,7 +380,7 @@ namespace QuantConnect.Algorithm.CSharp
             }
 
             // when we submitted new stop market orders we placed them into this list,
-            // so while there's two entries they're still open and need processing
+            // so while there are two entries they're still open and need processing
             else if (_openTrailingStopOrders.Count == 2)
             {
                 // check if either is filled and cancel the other
@@ -477,7 +477,7 @@ namespace QuantConnect.Algorithm.CSharp
             {
                 Log("Submitting MarketOnOpenOrder");
 
-                // its EOD, let's submit a market on open order to short even more!
+                // it's EOD, let's submit a market on open order to short even more!
                 var newTicket = MarketOnOpenOrder(symbol, 50);
                 _openMarketOnOpenOrders.Add(newTicket);
             }

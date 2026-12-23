@@ -138,7 +138,7 @@ namespace QuantConnect.Brokerages
         /// <summary>
         /// Gets the brokerage's leverage for the specified security
         /// </summary>
-        /// <param name="security">The security's whose leverage we seek</param>
+        /// <param name="security">The security whose leverage we seek</param>
         /// <returns>The leverage for the specified security</returns>
         public override decimal GetLeverage(Security security)
         {

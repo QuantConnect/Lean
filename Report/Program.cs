@@ -155,7 +155,7 @@ namespace QuantConnect.Report
                         process.BeginOutputReadLine();
                         process.BeginErrorReadLine();
 
-                        var processExited = process.WaitForExit(1*60*1000); // wait for up to 1 minutes
+                        var processExited = process.WaitForExit(1*60*1000); // wait for up to 1 minute
 
                         if (!processExited)
                         {

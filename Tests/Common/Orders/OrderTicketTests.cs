@@ -32,6 +32,30 @@ namespace QuantConnect.Tests.Common.Orders
             Messages.SetAlgorithmLanguage(Language.CSharp);
         }
 
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("Pepe")]
+        [TestCase(OrderRequest.MaxTagLength)]
+        [TestCase(OrderRequest.MaxTagLength + 1)]
+        public void LimitsTagLength(object tagOrLength)
+        {
+            var tag = tagOrLength is int length ? new string('a', length) : (string)tagOrLength;
+            var expectedTag = tag?.Length > OrderRequest.MaxTagLength ? tag.Substring(0, OrderRequest.MaxTagLength) : tag;
+
+            var submitRequest = new SubmitOrderRequest(OrderType.Market, SecurityType.Equity, Symbols.AAPL, 1000, 0, 0, _requestTime, tag);
+            var order = Order.CreateOrder(submitRequest);
+            Assert.AreEqual(expectedTag, submitRequest.Tag);
+            Assert.AreEqual(expectedTag, order.Tag);
+
+            order = Order.CreateOrder(new SubmitOrderRequest(OrderType.Market, SecurityType.Equity, Symbols.AAPL, 1000, 0, 0, _requestTime, "Original"));
+            var updateRequest = new UpdateOrderRequest(_requestTime, order.Id, new UpdateOrderFields { Tag = tag });
+            order.ApplyUpdateOrderRequest(updateRequest);
+            Assert.AreEqual(expectedTag, updateRequest.Tag);
+            Assert.AreEqual(expectedTag ?? "Original", order.Tag);
+
+            Assert.AreEqual(expectedTag, new CancelOrderRequest(_requestTime, order.Id, tag).Tag);
+        }
+
         [Test]
         public void TestInvalidUpdateOrderId()
         {

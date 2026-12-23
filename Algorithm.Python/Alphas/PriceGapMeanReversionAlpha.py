@@ -15,7 +15,7 @@ from AlgorithmImports import *
 
 class PriceGapMeanReversionAlpha(QCAlgorithm):
     '''The motivating idea for this Alpha Model is that a large price gap (here we use true outliers --
-    price gaps that whose absolutely values are greater than 3 * Volatility) is due to rebound
+    price gaps whose absolute values are greater than 3 * Volatility) is due to rebound
     back to an appropriate price or at least retreat from its brief extreme. Using a Coarse Universe selection
     function, the algorithm selects the top x-companies by Dollar Volume (x can be any number you choose)
     to trade with, and then uses the Standard Deviation of the 100 most-recent closing prices to determine
@@ -59,7 +59,7 @@ class PriceGapMeanReversionAlpha(QCAlgorithm):
             return Universe.UNCHANGED
         self.week = current_week
 
-        ## If its a new week, then re-filter stocks by Dollar Volume
+        ## If it's a new week, then re-filter stocks by Dollar Volume
         sorted_by_dollar_volume = sorted(coarse, key=lambda x: x.dollar_volume, reverse=True)
 
         return [ x.symbol for x in sorted_by_dollar_volume[:25] ]
@@ -83,7 +83,7 @@ class PriceGapMeanReversionAlphaModel(AlphaModel):
             if not symbol_data.is_trend(data):
                 continue
 
-            ## Emit insights accordingly to the price jump sign
+            ## Emit insights according to the price jump sign
             direction = InsightDirection.DOWN if symbol_data.price_jump > 0 else InsightDirection.UP
             insights.append(Insight.price(symbol, self.prediction_interval, direction, symbol_data.price_jump, None))
 

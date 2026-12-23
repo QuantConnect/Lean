@@ -15,6 +15,8 @@
 */
 
 using QuantConnect.Orders;
+using QuantConnect.Orders.Fees;
+using QuantConnect.Orders.TimeInForces;
 using QuantConnect.Securities;
 using System.Collections.Generic;
 
@@ -46,6 +48,16 @@ namespace QuantConnect.Brokerages
         }
 
         /// <summary>
+        /// Provides the Clear Street fee model
+        /// </summary>
+        /// <param name="security">Security</param>
+        /// <returns>Clear Street fee model</returns>
+        public override IFeeModel GetFeeModel(Security security)
+        {
+            return new ClearStreetFeeModel();
+        }
+
+        /// <summary>
         /// Returns true if the brokerage could accept this order. This takes into account order type, security type.
         /// </summary>
         /// <param name="security">The security of the order</param>
@@ -70,6 +82,13 @@ namespace QuantConnect.Brokerages
             {
                 message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
                     Messages.DefaultBrokerageModel.UnsupportedOrderType(this, order, supportOrderTypes));
+                return false;
+            }
+
+            if (order.TimeInForce is GoodTilDateTimeInForce)
+            {
+                message = new BrokerageMessageEvent(BrokerageMessageType.Warning, "NotSupported",
+                    Messages.DefaultBrokerageModel.UnsupportedTimeInForce(this, order));
                 return false;
             }
 

@@ -51,7 +51,7 @@ namespace QuantConnect.Securities.Positions
         }
 
         /// <summary>
-        /// Gets the position groups keys in this collection
+        /// Gets the position groups' keys in this collection
         /// </summary>
         public IReadOnlyCollection<PositionGroupKey> Keys => _groups.Keys;
 

@@ -15,6 +15,7 @@
 
 using Moq;
 using System;
+using System.Collections.Generic;
 using NUnit.Framework;
 using QuantConnect.Orders;
 using QuantConnect.Securities;
@@ -155,6 +156,82 @@ namespace QuantConnect.Tests.Common.Brokerages
             {
                 Assert.NotNull(message);
             }
+        }
+
+        private static IEnumerable<TestCaseData> TimeInForceTestCases
+        {
+            get
+            {
+                foreach (var orderType in new[] { OrderType.Market, OrderType.Limit, OrderType.StopLimit })
+                {
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilCanceled, true);
+                    yield return new TestCaseData(orderType, TimeInForce.Day, false);
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)), false);
+                }
+            }
+        }
+
+        [TestCaseSource(nameof(TimeInForceTestCases))]
+        public void CanSubmitOnlyGoodTilCanceledOrders(OrderType orderType, TimeInForce timeInForce, bool canSubmit)
+        {
+            var security = GetSecurity();
+            security.SetMarketPrice(new Tick(DateTime.UtcNow, _btceur, 49999m, 50001m));
+            var order = CreateOrder(orderType, _btceur, new OrderProperties { TimeInForce = timeInForce });
+
+            Assert.AreEqual(canSubmit, BinanceBrokerageModel.CanSubmitOrder(security, order, out var message));
+            if (canSubmit)
+            {
+                Assert.IsNull(message);
+            }
+            else
+            {
+                Assert.AreEqual(Messages.DefaultBrokerageModel.UnsupportedTimeInForce(BinanceBrokerageModel, order), message.Message);
+            }
+        }
+
+        private static IEnumerable<TestCaseData> FuturesTimeInForceTestCases
+        {
+            get
+            {
+                foreach (var orderType in new[] { OrderType.Market, OrderType.Limit, OrderType.StopMarket, OrderType.StopLimit })
+                {
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilCanceled, true);
+                    yield return new TestCaseData(orderType, TimeInForce.Day, false);
+                    yield return new TestCaseData(orderType, TimeInForce.GoodTilDate(new DateTime(2030, 1, 1)), false);
+                }
+            }
+        }
+
+        [TestCaseSource(nameof(FuturesTimeInForceTestCases))]
+        public void FuturesCanSubmitOnlyGoodTilCanceledOrders(OrderType orderType, TimeInForce timeInForce, bool canSubmit)
+        {
+            var ethusdt = Symbol.Create("ETHUSDT", SecurityType.CryptoFuture, Market.Binance);
+            var security = TestsHelpers.GetSecurity(securityType: ethusdt.SecurityType, symbol: ethusdt.Value, market: ethusdt.ID.Market, quoteCurrency: "USDT");
+            security.SetMarketPrice(new Tick(DateTime.UtcNow, ethusdt, 2999m, 3001m));
+            var model = new BinanceFuturesBrokerageModel(AccountType.Margin);
+            var order = CreateOrder(orderType, ethusdt, new OrderProperties { TimeInForce = timeInForce });
+
+            Assert.AreEqual(canSubmit, model.CanSubmitOrder(security, order, out var message));
+            if (canSubmit)
+            {
+                Assert.IsNull(message);
+            }
+            else
+            {
+                Assert.AreEqual(Messages.DefaultBrokerageModel.UnsupportedTimeInForce(model, order), message.Message);
+            }
+        }
+
+        private static Order CreateOrder(OrderType orderType, Symbol symbol, OrderProperties properties)
+        {
+            return orderType switch
+            {
+                OrderType.Market => new MarketOrder(symbol, 0.01m, DateTime.UtcNow, properties: properties),
+                OrderType.Limit => new LimitOrder(symbol, 0.01m, 5500m, DateTime.UtcNow, properties: properties),
+                OrderType.StopMarket => new StopMarketOrder(symbol, 0.01m, 5500m, DateTime.UtcNow, properties: properties),
+                OrderType.StopLimit => new StopLimitOrder(symbol, 0.01m, 5500m, 5500m, DateTime.UtcNow, properties: properties),
+                _ => throw new ArgumentException($"Unexpected order type: {orderType}")
+            };
         }
 
         [Test]

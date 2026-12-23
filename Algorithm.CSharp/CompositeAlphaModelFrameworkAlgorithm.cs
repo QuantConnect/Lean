@@ -24,7 +24,7 @@ using QuantConnect.Interfaces;
 namespace QuantConnect.Algorithm.CSharp
 {
     /// <summary>
-    /// Show cases how to use the <see cref="CompositeAlphaModel"/> to define
+    /// Showcases how to use the <see cref="CompositeAlphaModel"/> to define
     /// </summary>
     public class CompositeAlphaModelFrameworkAlgorithm : QCAlgorithm, IRegressionAlgorithmDefinition
     {

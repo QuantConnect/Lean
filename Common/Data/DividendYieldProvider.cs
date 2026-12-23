@@ -129,13 +129,13 @@ namespace QuantConnect.Data
         }
 
         /// <summary>
-        /// Helper method that will clear any cached dividend rate in a daily basis, this is useful for live trading
+        /// Helper method that will clear any cached dividend rate on a daily basis, this is useful for live trading
         /// </summary>
         private static void StartExpirationTask(TimeSpan cacheRefreshPeriod)
         {
             lock (_lock)
             {
-                // we clear the dividend yield rate cache so they are reloaded
+                // we clear the dividend yield rate cache so it is reloaded
                 _corporateEventsCache = new();
             }
             _cacheClearTask = Task.Delay(cacheRefreshPeriod).ContinueWith(_ => StartExpirationTask(cacheRefreshPeriod));
@@ -144,7 +144,7 @@ namespace QuantConnect.Data
         /// <summary>
         /// Get dividend yield by a given date of a given symbol.
         /// It will get the dividend yield at the time of the most recent dividend since no price is provided.
-        /// In order to get more accurate dividend yield, provide the security price at the given date to
+        /// In order to get a more accurate dividend yield, provide the security price at the given date to
         /// the <see cref="GetDividendYield(DateTime, decimal)"/> or <see cref="GetDividendYield(IBaseData)"/> methods.
         /// </summary>
         /// <param name="date">The date</param>
@@ -214,7 +214,7 @@ namespace QuantConnect.Data
                 return DefaultDividendYieldRate;
             }
 
-            // Now we get the most recent dividend in order to get the end of the trailing twelve months period for the dividend yield
+            // Now we get the most recent dividend in order to get the end of the trailing twelve month period for the dividend yield
             var mostRecentCorporateEvent = symbolCorporateEvents[mostRecentCorporateEventIndex];
             var mostRecentDividend = mostRecentCorporateEvent as Dividend;
             if (mostRecentDividend == null)
@@ -244,7 +244,7 @@ namespace QuantConnect.Data
             // The dividend yield is the sum of the dividends in the past year (ending in the most recent dividend date,
             // not on the price quote date) divided by the last close price:
 
-            // 15 days window from 1y to avoid overestimation from last year value
+            // 15 day window from 1y to avoid overestimation from last year's value
             var trailingYearStartDate = mostRecentDividend.EndTime.AddDays(-350);
 
             var yearlyDividend = 0m;

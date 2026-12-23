@@ -56,6 +56,12 @@ namespace QuantConnect
         public static string OrganizationID { get; set; }
 
         /// <summary>
+        /// The environment the running job was deployed from, as set in its job packet. Reported in the API requests
+        /// </summary>
+        /// <remarks>Not to be confused with the configuration environment, see <see cref="Config.GetEnvironment"/></remarks>
+        public static string Environment { get; set; }
+
+        /// <summary>
         /// The results destination folder
         /// </summary>
         public static string ResultsDestinationFolder { get; set; }
@@ -96,6 +102,7 @@ namespace QuantConnect
             ProjectId = Config.GetInt("project-id");
             UserToken = Config.Get("api-access-token");
             OrganizationID = Config.Get("job-organization-id");
+            Environment = Config.Get("job-environment");
             Api = Config.Get("api-url", "https://www.quantconnect.com/api/v2/");
             ResultsDestinationFolder = Config.Get("results-destination-folder", Directory.GetCurrentDirectory());
         }

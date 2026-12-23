@@ -103,7 +103,7 @@ namespace QuantConnect.Tests.Algorithm
                     break;
                 case Resolution.Daily:
                     // Warmup is 2 days. During warmup we expect the daily data point which goes from T-2 to T-1, once warmup finished,
-                    // we will get T-1 to T data point which is let through but the data feed since the algorithm starts at T
+                    // we will get T-1 to T data point which is let through by the data feed since the algorithm starts at T
                     estimateExpectedDataCount = 1;
                     break;
                 default:
@@ -238,12 +238,12 @@ namespace QuantConnect.Tests.Algorithm
             else
             {
                 algo.SetWarmUp(100);
-                // uses the assets resolution
+                // uses the asset's resolution
                 expected = new DateTime(2013, 9, 30, 14, 20, 0);
             }
             algo.PostInitialize();
 
-            // before than the case with no asset because takes into account 100 tradable dates of AAPL
+            // before the case with no asset because it takes into account 100 tradable dates of AAPL
             Assert.AreEqual(expected, algo.Time);
         }
 

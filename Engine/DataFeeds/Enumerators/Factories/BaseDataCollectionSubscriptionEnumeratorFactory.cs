@@ -70,7 +70,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators.Factories
                     var factory = SubscriptionDataSourceReader.ForSource(source, dataCacheProvider, configuration, date, false, sourceFactory,
                         dataProvider, _objectStore);
                     var coarseFundamentalForDate = factory.Read(source);
-                    //  shift all date of emitting the file forward one day to model emitting coarse midnight the next day.
+                    //  shift all dates of emitting the file forward one day to model emitting coarse midnight the next day.
                     yield return new BaseDataCollection(date.AddDays(1), configuration.Symbol, coarseFundamentalForDate);
                 }
             }

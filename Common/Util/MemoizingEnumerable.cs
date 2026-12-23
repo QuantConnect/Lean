@@ -31,7 +31,7 @@ namespace QuantConnect.Util
         private IEnumerator<T> _enumerator;
 
         /// <summary>
-        /// Allow disableing the buffering
+        /// Allow disabling the buffering
         /// </summary>
         /// <remarks>Should be called before the enumeration starts</remarks>
         public bool Enabled { get; set; }
@@ -89,7 +89,7 @@ namespace QuantConnect.Util
         /// Returns an enumerator that iterates through the collection.
         /// </summary>
         /// <returns>
-        /// A <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
+        /// An <see cref="T:System.Collections.Generic.IEnumerator`1"/> that can be used to iterate through the collection.
         /// </returns>
         /// <filterpriority>1</filterpriority>
         public IEnumerator<T> GetEnumerator()
@@ -119,7 +119,7 @@ namespace QuantConnect.Util
                 int i = 0;
                 while (i <= _buffer.Count)
                 {
-                    // sync for multiple threads access to _enumerator and _buffer
+                    // sync for multiple threads' access to _enumerator and _buffer
                     lock (_buffer)
                     {
                         // check to see if we need to move next

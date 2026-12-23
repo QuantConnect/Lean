@@ -169,7 +169,7 @@ namespace QuantConnect.Tests.Engine.DataFeeds
                 {
                     var result = _algorithm.SubscriptionManager.SubscriptionDataConfigService
                         .GetSubscriptionDataConfigs(Symbols.BTCUSD, includeInternalConfigs: true).Any(config => config.IsInternalFeed);
-                    // can take some extra loop till the base exchange thread picks up the data point that will trigger the universe selection
+                    // can take some extra loops till the base exchange thread picks up the data point that will trigger the universe selection
                     if (!result || count++ > 5)
                     {
                         Assert.IsFalse(result);

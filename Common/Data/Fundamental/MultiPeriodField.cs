@@ -13,9 +13,11 @@
  * limitations under the License.
 */
 
+using System;
 using System.Linq;
 using Python.Runtime;
 using System.Collections.Generic;
+using System.Collections.Concurrent;
 using QuantConnect.Data.UniverseSelection;
 
 namespace QuantConnect.Data.Fundamental
@@ -25,6 +27,8 @@ namespace QuantConnect.Data.Fundamental
     /// </summary>
     public abstract class MultiPeriodField<T> : ReusuableCLRObject
     {
+        private static readonly ConcurrentDictionary<(string Field, string Period), FundamentalProperty?> _properties = new();
+
         /// <summary>
         /// No Value
         /// </summary>
@@ -90,6 +94,23 @@ namespace QuantConnect.Data.Fundamental
         /// <param name="period">The requested period</param>
         /// <returns>The value for the period</returns>
         public abstract T GetPeriodValue(string period);
+
+        /// <summary>
+        /// Gets the value of the field's fundamental property for the requested period
+        /// </summary>
+        /// <param name="field">The field's fundamental property name without the period, such as OperationRatios_ROE</param>
+        /// <param name="period">The requested period</param>
+        /// <returns>The value for the period, or <see cref="NoValue"/> if the field has no such period</returns>
+        protected T GetPropertyValue(string field, string period)
+        {
+            var property = _properties.GetOrAdd((field, ConvertPeriod(period)),
+                static key => Enum.TryParse<FundamentalProperty>($"{key.Field}_{key.Period}", out var parsed) ? parsed : null);
+            if (property == null)
+            {
+                return NoValue;
+            }
+            return FundamentalService.Get<T>(TimeProvider.GetUtcNow(), SecurityIdentifier, property.Value);
+        }
 
         /// <summary>
         /// Gets the list of available period names for the field

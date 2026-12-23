@@ -39,7 +39,7 @@ namespace QuantConnect.Securities
         //Internal dictionary implementation:
         private readonly Dictionary<Symbol, Security> _securityManager;
         private readonly Dictionary<Symbol, Security> _completeSecuritiesCollection;
-        // let's keep ah thread safe enumerator created which we reset and recreate if required
+        // let's keep a thread safe enumerator created which we reset and recreate if required
         private List<Symbol> _enumeratorKeys;
         private List<Security> _enumeratorValues;
         private List<KeyValuePair<Symbol, Security>> _enumerator;

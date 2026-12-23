@@ -57,7 +57,7 @@ namespace QuantConnect.Data
         /// Fetch data from the cache
         /// </summary>
         /// <param name="key">A string representing the key of the cached data</param>
-        /// <returns>An <see cref="Stream"/> of the cached data</returns>
+        /// <returns>A <see cref="Stream"/> of the cached data</returns>
         public Stream Fetch(string key)
         {
             LeanData.ParseKey(key, out var filePath, out var entryName);

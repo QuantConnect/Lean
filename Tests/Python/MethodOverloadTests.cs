@@ -67,7 +67,7 @@ namespace QuantConnect.Tests.Python
                 Assert.That(() => _algorithm.call_plot_throw_managed_test(),
                     Throws.InstanceOf<ClrBubbledException>().With.InnerException.InstanceOf<ArgumentException>());
 
-                // self.Plot("ERROR", self.a), where self.a is an instance of a python object
+                // self.Plot("ERROR", self.a), where self.a is an instance of a Python object
                 Assert.That(() => _algorithm.call_plot_throw_pyobject_test(),
                     Throws.InstanceOf<ClrBubbledException>().With.InnerException.InstanceOf<ArgumentException>());
             }

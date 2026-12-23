@@ -232,7 +232,8 @@ def Test2(securityType: SecurityType) -> None:
             var result = PythonUtil.PythonExceptionStackParser(original);
 
             PythonUtil.ExceptionLineShift = originalShiftValue;
-            Assert.AreEqual(expected, result);
+            // the expected text has the line endings of this file, which depend on how the repository was checked out
+            Assert.AreEqual(expected.ReplaceLineEndings(), result.ReplaceLineEndings());
         }
 
         [TestCase(true)]

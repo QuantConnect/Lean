@@ -26,7 +26,7 @@ using QuantConnect.Util;
 namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 {
     /// <summary>
-    /// Class manager to send portfolio targets to different 3rd party API's
+    /// Class manager to send portfolio targets to different 3rd party APIs
     /// For example, it allows Collective2, CrunchDAO and Numerai signal export providers
     /// </summary>
     public class SignalExportManager
@@ -42,7 +42,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         private List<ISignalExportTarget> _signalExports;
 
         /// <summary>
-        /// Algorithm being ran
+        /// Algorithm being run
         /// </summary>
         private readonly IAlgorithm _algorithm;
 
@@ -94,7 +94,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// <summary>
         /// Adds one or more new signal exports providers
         /// </summary>
-        /// <param name="signalExports">One or more signal export provider</param>
+        /// <param name="signalExports">One or more signal export providers</param>
         public void AddSignalExportProviders(params ISignalExportTarget[] signalExports)
         {
             signalExports.DoForEach(AddSignalExportProvider);
@@ -103,7 +103,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         /// <summary>
         /// Adds one or more new signal exports providers
         /// </summary>
-        /// <param name="signalExports">One or more signal export provider</param>
+        /// <param name="signalExports">One or more signal export providers</param>
         public void AddSignalExportProviders(PyObject signalExports)
         {
             using var _ = Py.GIL();
@@ -116,8 +116,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
         }
 
         /// <summary>
-        /// Sets the portfolio targets from the algorihtm's Portfolio and sends them with the
-        /// algorithm being ran to the signal exports providers already set
+        /// Sets the portfolio targets from the algorithm's Portfolio and sends them with the
+        /// algorithm being run to the signal exports providers already set
         /// </summary>
         /// <returns>True if the target list could be obtained from the algorithm's Portfolio and they
         /// were successfully sent to the signal export providers</returns>
@@ -154,7 +154,7 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
 
         /// <summary>
         /// Sets the portfolio targets with the given entries and sends them with the algorithm
-        /// being ran to the signal exports providers set, as long as the algorithm is in live mode
+        /// being run to the signal exports providers set, as long as the algorithm is in live mode
         /// </summary>
         /// <param name="portfolioTargets">One or more portfolio targets to be sent to the defined signal export providers</param>
         /// <returns>True if the portfolio targets could be sent to the different signal export providers successfully, false otherwise</returns>
@@ -266,8 +266,8 @@ namespace QuantConnect.Algorithm.Framework.Portfolio.SignalExports
             }
             catch (Exception exception)
             {
-                // SetTargetPortfolioFromPortfolio logs all known error on LEAN side.
-                // Exceptions occurs in the ISignalExportTarget.Send method (user-defined).
+                // SetTargetPortfolioFromPortfolio logs all known errors on LEAN side.
+                // Exceptions occur in the ISignalExportTarget.Send method (user-defined).
                 _algorithm.Error($"Failed to send portfolio target(s). Reason: {exception.Message}.{Environment.NewLine}{exception.StackTrace}");
             }
             _initialOrderEventTimeUtc = new(Time.EndOfTime);
