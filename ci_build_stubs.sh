@@ -6,7 +6,6 @@ GENERATOR_REPO="https://github.com/QuantConnect/quantconnect-stubs-generator"
 GENERATOR_BRANCH="master"
 
 RUNTIME_REPO="https://github.com/dotnet/runtime"
-RUNTIME_BRANCH="main"
 
 LEAN_DIR="$(pwd)"
 LEAN_BIN_DIR="$LEAN_DIR/Launcher/bin/Release"
@@ -56,7 +55,7 @@ function install_twine {
 
 function generate_stubs {
     ensure_repo_up_to_date $GENERATOR_REPO $GENERATOR_BRANCH $GENERATOR_DIR
-    ensure_repo_up_to_date $RUNTIME_REPO $RUNTIME_BRANCH $RUNTIME_DIR
+    ensure_repo_up_to_date $RUNTIME_REPO $(cat "$GENERATOR_DIR/dotnet-runtime-commit.txt") $RUNTIME_DIR
 
     prepare_additional_repos
 
