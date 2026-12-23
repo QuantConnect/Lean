@@ -89,6 +89,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                         _referencePrice,
                         _priceFactorRatio.Value
                     );
+                    // let the config know about it for normalization
                     Config.SumOfDividends += baseData.Distribution * _splitFactor;
                     _priceFactorRatio = null;
                     _referencePrice = 0;
