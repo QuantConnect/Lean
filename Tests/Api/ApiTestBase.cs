@@ -143,13 +143,54 @@ namespace QuantConnect.Tests.API
         }
 
         /// <summary>
-        /// Creates a backtest, one at a time across the tests
+        /// Creates a backtest, one at a time across the tests, retrying while the api asks to slow down
         /// </summary>
         protected Backtest CreateBacktest(int projectId, string compileId, string backtestName, Dictionary<string, string> parameters = null)
         {
             lock (_backtestCreateLock)
             {
-                return ApiClient.CreateBacktest(projectId, compileId, backtestName, parameters);
+                try
+                {
+                    return ApiClient.CreateBacktest(projectId, compileId, backtestName, parameters);
+                }
+                catch (NullReferenceException)
+                {
+                    // the api refused the backtest, and the client doesn't expose why
+                    return RetryCreateBacktest(projectId, compileId, backtestName, parameters);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Requests the backtest until the api accepts it, failing the test with the api's error if it's not about too many requests.
+        /// The api limits the backtests an organization can create per minute
+        /// </summary>
+        private Backtest RetryCreateBacktest(int projectId, string compileId, string backtestName, Dictionary<string, string> parameters)
+        {
+            object payload = parameters == null
+                ? new { projectId, compileId, backtestName }
+                : new { projectId, compileId, backtestName, parameters };
+
+            using var connection = new ApiConnection(TestAccount, TestToken);
+            var finish = DateTime.UtcNow.AddMinutes(2);
+            while (true)
+            {
+                using var request = ApiUtils.CreateJsonPostRequest("backtests/create", payload);
+                connection.TryRequest(request, out BacktestResponseWrapper result);
+                if (result?.Backtest != null)
+                {
+                    result.Backtest.Success = result.Success;
+                    result.Backtest.Errors = result.Errors;
+                    return result.Backtest;
+                }
+
+                var errors = string.Join(", ", result?.Errors ?? new List<string> { "no response" });
+                if (!errors.Contains("slow down", StringComparison.InvariantCultureIgnoreCase) || DateTime.UtcNow > finish)
+                {
+                    Assert.Fail($"Could not create backtest '{backtestName}': {errors}");
+                }
+                Log.Trace($"ApiTestBase.CreateBacktest(): retrying '{backtestName}' in 5 seconds: {errors}");
+                Thread.Sleep(TimeSpan.FromSeconds(5));
             }
         }
 
