@@ -1015,6 +1015,35 @@ namespace QuantConnect.Tests.Common.Securities
             }
         }
 
+        [TestCase("2026-08-25T00:30:00Z", true)]
+        [TestCase("2026-08-25T20:30:00Z", true)]
+        [TestCase("2026-08-25T21:30:00Z", false)]
+        [TestCase("2026-08-25T22:30:00Z", true)]
+        [TestCase("2026-12-16T00:30:00Z", true)]
+        [TestCase("2026-12-16T21:30:00Z", true)]
+        [TestCase("2026-12-16T22:30:00Z", false)]
+        [TestCase("2026-12-16T23:30:00Z", true)]
+        public void OandaGoldAndSilverCfdsFollowNewYorkTime(string utcTime, bool isOpen)
+        {
+            var time = DateTime.Parse(utcTime, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+            var tickers = new[] { "USD", "AUD", "CAD", "CHF", "EUR", "GBP", "HKD", "JPY", "NZD", "SGD" }
+                .SelectMany(currency => new[] { $"XAU{currency}", $"XAG{currency}" }).Append("XAUXAG");
+
+            foreach (var fileName in new[] { MarketHoursDatabase.FileName, MarketHoursDatabase.FileNameV1 })
+            {
+                var database = GetMarketHoursDatabase(Path.Combine(Globals.GetDataFolderPath("market-hours"), fileName));
+                foreach (var ticker in tickers)
+                {
+                    var symbol = Symbol.Create(ticker, SecurityType.Cfd, Market.Oanda);
+                    var entry = database.GetEntry(Market.Oanda, symbol, SecurityType.Cfd);
+
+                    Assert.AreEqual(TimeZones.NewYork, entry.ExchangeHours.TimeZone, $"{fileName} {ticker}");
+                    Assert.AreEqual(TimeZones.Utc, entry.DataTimeZone, $"{fileName} {ticker}");
+                    Assert.AreEqual(isOpen, entry.ExchangeHours.IsOpen(time.ConvertFromUtc(TimeZones.NewYork), false), $"{fileName} {ticker}");
+                }
+            }
+        }
+
         private static MarketHoursDatabase GetMarketHoursDatabase(string file)
         {
             return MarketHoursDatabase.FromFile(file);
