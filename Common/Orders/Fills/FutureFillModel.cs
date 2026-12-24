@@ -72,6 +72,7 @@ namespace QuantConnect.Orders.Fills
 
             //Calculate the model slippage: e.g. 0.01c
             var slip = asset.SlippageModel.GetSlippageApproximation(asset, order);
+            slip = RoundSlippageToMinimumPriceVariation(asset, slip, fill.FillPrice);
 
             //Apply slippage
             switch (order.Direction)
@@ -135,6 +136,7 @@ namespace QuantConnect.Orders.Fills
 
             //Calculate the model slippage: e.g. 0.01c
             var slip = asset.SlippageModel.GetSlippageApproximation(asset, order);
+            slip = RoundSlippageToMinimumPriceVariation(asset, slip, prices.Current);
 
             //Check if the Stop Order was filled: opposite to a limit order
             switch (order.Direction)
@@ -165,6 +167,25 @@ namespace QuantConnect.Orders.Fills
             }
 
             return fill;
+        }
+
+        private static decimal RoundSlippageToMinimumPriceVariation(
+            Security asset, decimal slippage, decimal referencePrice)
+        {
+            if (slippage == 0)
+            {
+                return 0;
+            }
+
+            var minimumPriceVariation = asset.PriceVariationModel.GetMinimumPriceVariation(
+                new GetMinimumPriceVariationParameters(asset, referencePrice));
+            if (minimumPriceVariation <= 0)
+            {
+                return slippage;
+            }
+
+            var roundedSlippage = Math.Ceiling(Math.Abs(slippage) / minimumPriceVariation) * minimumPriceVariation;
+            return Math.Sign(slippage) * roundedSlippage;
         }
     }
 }

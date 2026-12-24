@@ -21,6 +21,7 @@ using QuantConnect.Data.Market;
 using QuantConnect.Indicators;
 using QuantConnect.Orders;
 using QuantConnect.Orders.Fills;
+using QuantConnect.Orders.Slippage;
 using QuantConnect.Securities;
 using QuantConnect.Tests.Common.Data;
 
@@ -62,6 +63,71 @@ namespace QuantConnect.Tests.Common.Orders.Fills
             Assert.AreEqual(order.Quantity, fill.FillQuantity);
             Assert.AreEqual(security.Price, fill.FillPrice);
             Assert.AreEqual(OrderStatus.Filled, fill.Status);
+        }
+
+        [TestCase(OrderDirection.Buy, false)]
+        [TestCase(OrderDirection.Sell, false)]
+        [TestCase(OrderDirection.Buy, true)]
+        [TestCase(OrderDirection.Sell, true)]
+        public void RoundsMarketSlippageUpToMinimumPriceVariation(
+            OrderDirection orderDirection, bool isWholeTickSlippage)
+        {
+            const decimal marketPrice = 4000.25m;
+            var symbol = Symbols.ES_Future_Chain;
+            var model = new FutureFillModel();
+            var quantity = orderDirection == OrderDirection.Buy ? 100 : -100;
+            var order = new MarketOrder(symbol, quantity, Noon);
+            var config = CreateTradeBarConfig(symbol);
+            var security = GetSecurity(config);
+            security.SetLocalTimeKeeper(TimeKeeper.GetLocalTimeKeeper(TimeZones.NewYork));
+            security.SetMarketPrice(new IndicatorDataPoint(symbol, Noon, marketPrice));
+
+            var minimumPriceVariation = security.PriceVariationModel.GetMinimumPriceVariation(
+                new GetMinimumPriceVariationParameters(security, marketPrice));
+            var slippage = isWholeTickSlippage
+                ? minimumPriceVariation
+                : minimumPriceVariation * 1.6m;
+            var slippagePercent = slippage / marketPrice;
+            security.SetSlippageModel(new ConstantSlippageModel(slippagePercent));
+            slippage = marketPrice * slippagePercent;
+            var expectedSlippage = Math.Ceiling(slippage / minimumPriceVariation) * minimumPriceVariation;
+            var expectedPrice = orderDirection == OrderDirection.Buy
+                ? marketPrice + expectedSlippage
+                : marketPrice - expectedSlippage;
+
+            var fill = model.Fill(new FillModelParameters(
+                security,
+                order,
+                new MockSubscriptionDataConfigProvider(config),
+                Time.OneHour,
+                null)).Single();
+
+            Assert.AreEqual(OrderStatus.Filled, fill.Status);
+            Assert.AreEqual(expectedPrice, fill.FillPrice);
+        }
+
+        [Test]
+        public void PreservesMarketFillWhenSlippageIsZero()
+        {
+            const decimal marketPrice = 4000.25m;
+            var symbol = Symbols.ES_Future_Chain;
+            var model = new FutureFillModel();
+            var order = new MarketOrder(symbol, 100, Noon);
+            var config = CreateTradeBarConfig(symbol);
+            var security = GetSecurity(config);
+            security.SetLocalTimeKeeper(TimeKeeper.GetLocalTimeKeeper(TimeZones.NewYork));
+            security.SetMarketPrice(new IndicatorDataPoint(symbol, Noon, marketPrice));
+            security.SetSlippageModel(new ConstantSlippageModel(0));
+
+            var fill = model.Fill(new FillModelParameters(
+                security,
+                order,
+                new MockSubscriptionDataConfigProvider(config),
+                Time.OneHour,
+                null)).Single();
+
+            Assert.AreEqual(OrderStatus.Filled, fill.Status);
+            Assert.AreEqual(marketPrice, fill.FillPrice);
         }
 
         [Test]
@@ -107,6 +173,45 @@ namespace QuantConnect.Tests.Common.Orders.Fills
                 Assert.IsFalse(exchangeHours.IsOpen(fill.UtcTime, extendedMarketHours));
             }
 
+        }
+
+        [TestCase(OrderDirection.Buy)]
+        [TestCase(OrderDirection.Sell)]
+        public void RoundsStopMarketSlippageForGapThroughStop(OrderDirection orderDirection)
+        {
+            const decimal marketPrice = 4000.25m;
+            const decimal slippagePercent = 0.0001m;
+            var symbol = Symbols.ES_Future_Chain;
+            var model = new FutureFillModel();
+            var quantity = orderDirection == OrderDirection.Buy ? 100 : -100;
+            var config = CreateTradeBarConfig(symbol);
+            var security = GetSecurity(config);
+            security.SetLocalTimeKeeper(TimeKeeper.GetLocalTimeKeeper(TimeZones.NewYork));
+            security.SetMarketPrice(new TradeBar(
+                Noon, symbol, 4000m, 4001m, 3999m, marketPrice, 100, Time.Minute));
+            security.SetSlippageModel(new ConstantSlippageModel(slippagePercent));
+
+            var minimumPriceVariation = security.PriceVariationModel.GetMinimumPriceVariation(
+                new GetMinimumPriceVariationParameters(security, marketPrice));
+            var stopPrice = orderDirection == OrderDirection.Buy
+                ? marketPrice - minimumPriceVariation
+                : marketPrice + minimumPriceVariation;
+            var order = new StopMarketOrder(symbol, quantity, stopPrice, Noon.AddMinutes(-1));
+            var slippage = marketPrice * slippagePercent;
+            var expectedSlippage = Math.Ceiling(slippage / minimumPriceVariation) * minimumPriceVariation;
+            var expectedPrice = orderDirection == OrderDirection.Buy
+                ? marketPrice + expectedSlippage
+                : marketPrice - expectedSlippage;
+
+            var fill = model.Fill(new FillModelParameters(
+                security,
+                order,
+                new MockSubscriptionDataConfigProvider(config),
+                Time.OneHour,
+                null)).Single();
+
+            Assert.AreEqual(OrderStatus.Filled, fill.Status);
+            Assert.AreEqual(expectedPrice, fill.FillPrice);
         }
 
         // A market order whose only available data is stale by more than one resolution bar must wait for fresh data
