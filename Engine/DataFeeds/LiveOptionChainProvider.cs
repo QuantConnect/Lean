@@ -109,9 +109,16 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                     }
 
                     // Source data from TheOCC if we're trading equity or index options
-                    foreach (var optionSymbol in GetEquityIndexOptionContractList(underlyingSymbol, expectedOptionTicker).Where(symbol => !IsContractExpired(symbol, date)))
+                    try
                     {
-                        result.Add(optionSymbol);
+                        foreach (var optionSymbol in GetEquityIndexOptionContractList(underlyingSymbol, expectedOptionTicker).Where(symbol => !IsContractExpired(symbol, date)))
+                        {
+                            result.Add(optionSymbol);
+                        }
+                    }
+                    catch (WebException exception) when (result.Count > 0)
+                    {
+                        Log.Error(exception, $"Using the {result.Count} contracts of the universe file for {expectedOptionTicker}");
                     }
                 }
                 else if (underlyingSymbol.SecurityType == SecurityType.Future)
@@ -284,7 +291,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <param name="symbol">The underlying symbol</param>
         /// <param name="expectedOptionTicker">The expected option ticker</param>
         /// <returns>The list of option contracts</returns>
-        private static IEnumerable<Symbol> GetEquityIndexOptionContractList(Symbol symbol, string expectedOptionTicker)
+        private IEnumerable<Symbol> GetEquityIndexOptionContractList(Symbol symbol, string expectedOptionTicker)
         {
             var attempt = 1;
             IEnumerable<Symbol> contracts;
@@ -317,7 +324,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         /// <summary>
         /// Retrieve the list of option contracts for an underlying symbol from the OCC website
         /// </summary>
-        private static IEnumerable<Symbol> FindOptionContracts(Symbol underlyingSymbol, string expectedOptionTicker)
+        private IEnumerable<Symbol> FindOptionContracts(Symbol underlyingSymbol, string expectedOptionTicker)
         {
             var symbols = new List<Symbol>();
 
@@ -325,7 +332,10 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             var url = "https://www.quantconnect.com/api/v2/theocc/series-search?symbolType=U&symbol=" + underlyingSymbol.Value;
 
             // download the text file
-            var fileContent = _client.DownloadData(url);
+            if (!TryDownload(url, out var fileContent, out var statusCode))
+            {
+                throw new WebException($"Failed to download the {expectedOptionTicker} option chain from the OCC. Status code: {statusCode?.ToString() ?? "none"}");
+            }
 
             // read the lines, skipping the headers
             var lines = fileContent.Split(new[] { "\r\n" }, StringSplitOptions.None).Skip(7);
@@ -381,6 +391,14 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             }
 
             return symbols;
+        }
+
+        /// <summary>
+        /// Tries to download the content of the given url, overridable for testing
+        /// </summary>
+        protected virtual bool TryDownload(string url, out string content, out HttpStatusCode? statusCode)
+        {
+            return _client.TryDownloadData<string>(url, out content, out statusCode);
         }
     }
 }
