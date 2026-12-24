@@ -93743,7 +93743,7 @@
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93751,11 +93751,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93763,11 +93763,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93775,11 +93775,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93787,11 +93787,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93799,21 +93799,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGCAD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93821,11 +93824,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93833,11 +93836,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93845,11 +93848,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93857,11 +93860,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93869,7 +93872,7 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
@@ -93881,7 +93884,7 @@
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93889,11 +93892,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93901,11 +93904,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93913,11 +93916,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93925,11 +93928,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93937,21 +93940,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGEUR": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93959,11 +93965,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93971,11 +93977,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93983,11 +93989,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -93995,11 +94001,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94007,21 +94013,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGGBP": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94029,11 +94038,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94041,11 +94050,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94053,11 +94062,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94065,11 +94074,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94077,21 +94086,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGHKD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94099,11 +94111,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94111,11 +94123,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94123,11 +94135,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94135,11 +94147,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94147,21 +94159,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGJPY": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94169,11 +94184,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94181,11 +94196,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94193,11 +94208,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94205,11 +94220,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94217,21 +94232,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGNZD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94244,11 +94262,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94261,11 +94279,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94278,11 +94296,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94295,11 +94313,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94312,21 +94330,24 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGSGD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94334,11 +94355,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94346,11 +94367,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94358,11 +94379,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94370,11 +94391,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94382,14 +94403,17 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAGUSD": {
       "dataTimeZone": "UTC",
@@ -94466,7 +94490,7 @@
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94474,11 +94498,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94486,11 +94510,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94498,11 +94522,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94510,11 +94534,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94522,21 +94546,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUCAD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94544,11 +94571,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94556,11 +94583,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94568,11 +94595,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94580,11 +94607,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94592,21 +94619,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUCHF": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94614,11 +94644,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94626,11 +94656,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94638,11 +94668,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94650,11 +94680,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94662,21 +94692,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUEUR": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94684,11 +94717,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94696,11 +94729,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94708,11 +94741,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94720,11 +94753,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94732,21 +94765,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUGBP": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94754,11 +94790,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94766,11 +94802,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94778,11 +94814,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94790,11 +94826,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94802,21 +94838,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUHKD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94824,11 +94863,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94836,11 +94875,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94848,11 +94887,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94860,11 +94899,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94872,21 +94911,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUJPY": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94894,11 +94936,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94906,11 +94948,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94918,11 +94960,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94930,11 +94972,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94942,21 +94984,24 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUNZD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94969,11 +95014,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -94986,11 +95031,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95003,11 +95048,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95020,11 +95065,11 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95037,21 +95082,24 @@
         },
         {
           "start": "13:03:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUSGD": {
       "dataTimeZone": "UTC",
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95059,11 +95107,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95071,11 +95119,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95083,11 +95131,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95095,11 +95143,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95107,14 +95155,17 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XAUUSD": {
       "dataTimeZone": "UTC",
@@ -95191,7 +95242,7 @@
       "exchangeTimeZone": "America/New_York",
       "sunday": [
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95199,11 +95250,11 @@
       "monday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95211,11 +95262,11 @@
       "tuesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95223,11 +95274,11 @@
       "wednesday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95235,11 +95286,11 @@
       "thursday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         },
         {
-          "start": "18:03:00",
+          "start": "18:05:00",
           "end": "1.00:00:00",
           "state": "market"
         }
@@ -95247,14 +95298,17 @@
       "friday": [
         {
           "start": "00:00:00",
-          "end": "16:58:00",
+          "end": "16:59:00",
           "state": "market"
         }
       ],
       "saturday": [],
       "holidays": [
         "4/14/2017"
-      ]
+      ],
+      "earlyCloses": {
+        "4/13/2017": "16:59:00"
+      }
     },
     "Cfd-oanda-XCUUSD": {
       "dataTimeZone": "UTC",
