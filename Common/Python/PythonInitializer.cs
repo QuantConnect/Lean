@@ -83,6 +83,7 @@ namespace QuantConnect.Python
                 try
                 {
                     var pyLock = Py.GIL();
+                    GC.SuppressFinalize(pyLock);
                     Log.Trace($"PythonInitializer.Shutdown(): calling engine shutdown...");
                     PythonEngine.Shutdown();
                 }
