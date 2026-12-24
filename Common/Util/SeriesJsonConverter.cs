@@ -114,8 +114,8 @@ namespace QuantConnect.Util
             var jObject = JObject.Load(reader);
 
             var name = (jObject["Name"] ?? jObject["name"]).Value<string>();
-            var unit = (jObject["Unit"] ?? jObject["unit"]).Value<string>();
-            var index = (jObject["Index"] ?? jObject["index"]).Value<int>();
+            var unit = (jObject["Unit"] ?? jObject["unit"] ?? "$").Value<string>();
+            var index = (jObject["Index"] ?? jObject["index"] ?? 0).Value<int>();
             var seriesType = (SeriesType)(jObject["SeriesType"] ?? jObject["seriesType"]).Value<int>();
             var values = (JArray)(jObject["Values"] ?? jObject["values"]);
 
