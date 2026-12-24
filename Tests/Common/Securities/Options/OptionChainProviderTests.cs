@@ -17,9 +17,13 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Net;
 using System.Threading;
+using Moq;
+using NodaTime;
 using NUnit.Framework;
 using QuantConnect.Data;
+using QuantConnect.Data.UniverseSelection;
 using QuantConnect.Interfaces;
 using QuantConnect.Lean.Engine.DataFeeds;
 using QuantConnect.Securities.Future;
@@ -222,6 +226,56 @@ namespace QuantConnect.Tests.Common.Securities.Options
         }
 
         [Test]
+        public void LiveOptionChainProviderRetriesFailedDownload()
+        {
+            var provider = new FailingLiveOptionChainProvider(failures: 1);
+            provider.Initialize(new(TestGlobals.MapFileProvider, TestGlobals.HistoryProvider));
+
+            var result = provider.GetOptionContractList(Symbols.SPY, DateTime.UtcNow.Date).ToList();
+
+            Assert.AreEqual(2, provider.Attempts);
+            Assert.AreEqual(2, result.Count);
+            Assert.IsTrue(result.All(x => x.ID.StrikePrice == 190m));
+        }
+
+        [Test]
+        public void LiveOptionChainProviderUsesUniverseFileWhenDownloadKeepsFailing()
+        {
+            var provider = new FailingLiveOptionChainProvider(failures: int.MaxValue);
+            var date = DateTime.UtcNow.Date;
+            var history = new Mock<IHistoryProvider>();
+            history.Setup(x => x.GetHistory(It.IsAny<IEnumerable<HistoryRequest>>(), It.IsAny<DateTimeZone>()))
+                .Returns((IEnumerable<HistoryRequest> requests, DateTimeZone timeZone) =>
+                {
+                    var contract = Symbol.CreateOption(Symbols.SPY, Market.USA, OptionStyle.American, OptionRight.Call, 100m, date.AddMonths(1));
+                    var canonical = requests.Single().Symbol;
+                    var universe = new OptionUniverse(date, canonical, null)
+                    {
+                        Data = [new OptionUniverse(date, contract, null)]
+                    };
+                    return [new Slice(date, [universe], date)];
+                });
+            provider.Initialize(new(TestGlobals.MapFileProvider, history.Object));
+
+            var result = provider.GetOptionContractList(Symbols.SPY, DateTime.UtcNow.Date).ToList();
+
+            Assert.AreEqual(5, provider.Attempts);
+            Assert.AreEqual(100m, result.Single().ID.StrikePrice);
+        }
+
+        [Test]
+        public void LiveOptionChainProviderThrowsWhenDownloadKeepsFailingWithoutUniverseFile()
+        {
+            var provider = new FailingLiveOptionChainProvider(failures: int.MaxValue);
+            provider.Initialize(new(TestGlobals.MapFileProvider, TestGlobals.HistoryProvider));
+
+            var exception = Assert.Throws<WebException>(() => provider.GetOptionContractList(Symbols.SPY, DateTime.UtcNow.Date).ToList());
+
+            Assert.AreEqual(5, provider.Attempts);
+            StringAssert.Contains("ServiceUnavailable", exception.Message);
+        }
+
+        [Test]
         public void LiveOptionChainProviderReturnsNoDataForInvalidSymbol()
         {
             var symbol = Symbol.Create("ABCDEF123", SecurityType.Equity, Market.USA);
@@ -303,6 +357,34 @@ namespace QuantConnect.Tests.Common.Securities.Options
             Assert.IsTrue(
                 contracts.Contains(expectedOption),
                 $"Failed to find contract {expectedOption} in: [{string.Join(", ", contracts.Select(s => s.ToString()))}");
+        }
+    }
+
+    internal class FailingLiveOptionChainProvider : LiveOptionChainProvider
+    {
+        private readonly int _failures;
+
+        public int Attempts { get; private set; }
+
+        public FailingLiveOptionChainProvider(int failures)
+        {
+            _failures = failures;
+        }
+
+        protected override bool TryDownload(string url, out string content, out HttpStatusCode? statusCode)
+        {
+            if (++Attempts <= _failures)
+            {
+                content = null;
+                statusCode = HttpStatusCode.ServiceUnavailable;
+                return false;
+            }
+
+            var expiry = DateTime.UtcNow.AddMonths(1);
+            // 7 header lines and a contract
+            content = string.Concat(Enumerable.Repeat("\r\n", 7)) + $"SPY\t\t{expiry:yyyy}\t{expiry:MM}\t{expiry:dd}\t190\t000\tC P \t0\t612\t360000000";
+            statusCode = HttpStatusCode.OK;
+            return true;
         }
     }
 
