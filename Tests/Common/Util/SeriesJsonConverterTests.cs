@@ -301,6 +301,22 @@ namespace QuantConnect.Tests.Common.Util
             Assert.IsEmpty(emptySeries.Values);
         }
 
+        [TestCase("", "$", 0)]
+        [TestCase("\"Unit\":\"%\",", "%", 0)]
+        [TestCase("\"Unit\":\"%\",\"Index\":2,", "%", 2)]
+        public void DeserializesOldSeriesWithoutUnitOrIndex(string properties, string expectedUnit, int expectedIndex)
+        {
+            var serializedSeries = $"{{\"Name\":\"Equity\",{properties}\"Values\":[{{\"x\":1420000000,\"y\":100000.0}}],\"SeriesType\":0}}";
+
+            var result = JsonConvert.DeserializeObject<Series>(serializedSeries);
+
+            Assert.AreEqual("Equity", result.Name);
+            Assert.AreEqual(expectedUnit, result.Unit);
+            Assert.AreEqual(expectedIndex, result.Index);
+            Assert.AreEqual(SeriesType.Line, result.SeriesType);
+            Assert.AreEqual(100000m, ((ChartPoint)result.Values.Single()).Y);
+        }
+
         [Test]
         public void HandlesAnyBaseSeries()
         {
