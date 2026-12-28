@@ -380,7 +380,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                     // a period or resolution
                     period = TimeSpan.Zero;
                 }
-                nextCalculatedEndTimeUtc = nextTimeUtc + period;
+                nextCalculatedEndTimeUtc = AddPeriod(nextTimeUtc, period);
             }
 
             // every bar emitted MUST be of the data resolution.
@@ -429,7 +429,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                 // potentialBarEndTime should be calculated in the same way as bar.EndTime, i.e. Time + resolution
                 // round down doesn't make sense for daily data using strict times
                 var startTime = (UseStrictEndTime && item.Period > Time.OneHour) ? item.Start : RoundDown(item.Start, item.Period);
-                var potentialBarEndTime = startTime.ConvertToUtc(Exchange.TimeZone) + item.Period;
+                var potentialBarEndTime = AddPeriod(startTime.ConvertToUtc(Exchange.TimeZone), item.Period);
 
                 // to avoid duality it's necessary to compare potentialBarEndTime with
                 // next.EndTime calculated as Time + resolution,
@@ -471,7 +471,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
                             var marketHours = Exchange.Hours.GetMarketHours(marketHoursDateTime);
                             expectedPeriod = marketHours.MarketDuration;
                         }
-                        fillForward.Time = (potentialBarEndTime - expectedPeriod).ConvertFromUtc(Exchange.TimeZone);
+                        fillForward.Time = AddPeriod(potentialBarEndTime, -expectedPeriod).ConvertFromUtc(Exchange.TimeZone);
                         fillForward.EndTime = potentialBarEndTimeInExchangeTZ;
                         return true;
                     }
@@ -626,6 +626,21 @@ namespace QuantConnect.Lean.Engine.DataFeeds.Enumerators
         private DateTime RoundDown(DateTime value, TimeSpan interval)
         {
             return value.RoundDownInTimeZone(interval, Exchange.TimeZone, _dataTimeZone);
+        }
+
+        /// <summary>
+        /// Adds a period, which can be negative, to a UTC time.
+        /// Days are added in the data time zone, where <see cref="RoundDown"/> rounds, because they last 23 or 25 hours when the clocks change.
+        /// GH issue 10432: 24 hours after the start of a 25 hour day is 11PM of the same day, which rounded down to its start again, forever.
+        /// </summary>
+        private DateTime AddPeriod(DateTime utcTime, TimeSpan period)
+        {
+            if (period.Duration() <= Time.OneHour)
+            {
+                // elapsed time, a local time would be ambiguous in the hour that repeats
+                return utcTime + period;
+            }
+            return (utcTime.ConvertFromUtc(_dataTimeZone) + period).ConvertToUtc(_dataTimeZone);
         }
 
         private CalendarInfo GetDailyCalendar(DateTime localReferenceTime)
