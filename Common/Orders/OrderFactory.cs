@@ -149,11 +149,6 @@ namespace QuantConnect.Orders
         public List<SubmitOrderRequest> ComboLimitOrder(List<Leg> legs, int quantity, decimal limitPrice, bool asynchronous = false, string tag = "",
             IOrderProperties orderProperties = null)
         {
-            if (limitPrice == 0)
-            {
-                throw new ArgumentException("ComboLimitOrder requires a limit price");
-            }
-
             if (legs.Any(leg => leg.OrderPrice != null && leg.OrderPrice != 0))
             {
                 throw new ArgumentException("ComboLimitOrder does not support limit prices for individual legs");
