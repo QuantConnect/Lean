@@ -258,8 +258,9 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                             }
 
                             // this is data used to update consolidators
-                            // do not add it if it is a Suspicious tick
-                            if (tick == null || !tick.Suspicious)
+                            // do not add it if it is a Suspicious tick, nor if it's a bar of a tick subscription, which could
+                            // happen when warming up with a higher resolution, since tick consolidators would throw
+                            if (tick != null ? !tick.Suspicious : packet.Configuration.Type != typeof(Tick))
                             {
                                 consolidatorUpdate.Add(baseData);
                             }

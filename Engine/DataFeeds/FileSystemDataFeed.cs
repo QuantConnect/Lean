@@ -89,6 +89,21 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         }
 
         /// <summary>
+        /// Gets the configuration to use to warmup the given subscription request, respecting the algorithm warmup resolution
+        /// </summary>
+        protected SubscriptionDataConfig GetWarmupConfiguration(SubscriptionRequest request, bool? fillForward = null)
+        {
+            var resolution = _algorithm.Settings.WarmupResolution;
+            Type dataType = null;
+            if (resolution.HasValue && !request.IsUniverseSubscription && request.Configuration.Type == typeof(Tick))
+            {
+                // tick subscriptions warming up with a higher resolution will get bars
+                dataType = LeanData.GetDataType(resolution.Value, request.Configuration.TickType);
+            }
+            return new SubscriptionDataConfig(request.Configuration, objectType: dataType, resolution: resolution, fillForward: fillForward);
+        }
+
+        /// <summary>
         /// Creates a file based data enumerator for the given subscription request
         /// </summary>
         /// <remarks>Protected so it can be used by the <see cref="LiveTradingDataFeed"/> to warmup requests</remarks>
@@ -122,7 +137,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                 var lastPointTracker = new LastPointTracker();
 
                 var warmupRequest = new SubscriptionRequest(request, endTimeUtc: pivotTimeUtc,
-                    configuration: new SubscriptionDataConfig(request.Configuration, resolution: _algorithm.Settings.WarmupResolution));
+                    configuration: GetWarmupConfiguration(request));
                 IEnumerator<BaseData> warmupEnumerator = null;
                 if (warmupRequest.TradableDaysInDataTimeZone.Any()
                     // since we change the resolution, let's validate it's still a valid configuration (example daily equity quotes are not!)

@@ -425,8 +425,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
             {
                 var warmupRequest = new SubscriptionRequest(request, endTimeUtc: _timeProvider.GetUtcNow(),
                     // we will not fill forward each warmup enumerator separately but concatenated below
-                    configuration: new SubscriptionDataConfig(request.Configuration, fillForward: false,
-                    resolution: _algorithm.Settings.WarmupResolution));
+                    configuration: GetWarmupConfiguration(request, fillForward: false));
                 if (warmupRequest.TradableDaysInDataTimeZone.Any()
                     // make sure there is at least room for a single bar of the requested resolution, else can cause issues with some history providers
                     // this could happen when we create some internal subscription whose start time is 'Now', which we don't really want to warmup
@@ -530,6 +529,7 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                         }
                     }
                     var historyRequest = new Data.HistoryRequest(warmup.Configuration, warmup.ExchangeHours, startTimeUtc, warmup.EndTimeUtc);
+                    var errorLogged = false;
                     try
                     {
                         return _algorithm.HistoryProvider.GetHistory(new[] { historyRequest }, _algorithm.TimeZone).Select(slice =>
@@ -541,10 +541,16 @@ namespace QuantConnect.Lean.Engine.DataFeeds
                             }
                             catch (Exception e)
                             {
-                                Log.Error(e, $"History warmup: {warmup.Configuration}");
+                                if (!errorLogged)
+                                {
+                                    // log once per subscription, all slices could be failing
+                                    errorLogged = true;
+                                    Log.Error(e, $"History warmup: {warmup.Configuration}");
+                                }
                             }
                             return null;
-                        });
+                        // skip the slices we failed to get data from, a null would end the warmup enumerator dropping the rest of the history
+                        }).Where(data => data != null);
                     }
                     catch
                     {

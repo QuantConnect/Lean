@@ -401,5 +401,63 @@ namespace QuantConnect.Tests.Engine.DataFeeds
             Assert.IsNotNull(lastQuoteBar);
             Assert.IsNotNull(lastTradeBar);
         }
+
+        [TestCase(Resolution.Minute)]
+        [TestCase(Resolution.Daily)]
+        public void TickSubscriptionIsWarmedUpWithBars(Resolution warmupResolution)
+        {
+            var feed = new FileSystemDataFeed();
+            var algorithm = new AlgorithmStub(feed);
+            algorithm.Transactions.SetOrderProcessor(new FakeOrderProcessor());
+            algorithm.Settings.DailyPreciseEndTime = false;
+            algorithm.SetStartDate(new DateTime(2013, 10, 9));
+            algorithm.SetEndDate(new DateTime(2013, 10, 9));
+
+            var dataPermissionManager = new DataPermissionManager();
+            using var synchronizer = new Synchronizer();
+            synchronizer.Initialize(algorithm, algorithm.DataManager, new());
+
+            feed.Initialize(algorithm, new BacktestNodePacket(), new BacktestingResultHandler(), TestGlobals.MapFileProvider, TestGlobals.FactorFileProvider, TestGlobals.DataProvider, algorithm.DataManager, synchronizer, dataPermissionManager.DataChannelProvider);
+            var symbol = algorithm.AddEquity("SPY", Resolution.Tick, dataNormalizationMode: DataNormalizationMode.Raw).Symbol;
+            algorithm.SetWarmup(TimeSpan.FromDays(2), warmupResolution);
+            algorithm.PostInitialize();
+
+            var warmupTradeBars = 0;
+            var warmupQuoteBars = 0;
+            var gotTicks = false;
+            using var cancellationTokenSource = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+            foreach (var timeSlice in synchronizer.StreamData(cancellationTokenSource.Token))
+            {
+                // consolidators throw if they get a type other than the one of their subscription
+                Assert.IsTrue(timeSlice.ConsolidatorUpdateData.All(update => update.Data.All(update.Target.Type.IsInstanceOfType)));
+
+                if (timeSlice.Slice.Time <= algorithm.StartDate)
+                {
+                    Assert.IsFalse(timeSlice.Slice.Ticks.ContainsKey(symbol));
+                    if (timeSlice.Slice.Bars.TryGetValue(symbol, out var tradeBar))
+                    {
+                        Assert.AreEqual(warmupResolution.ToTimeSpan(), tradeBar.Period);
+                        warmupTradeBars++;
+                    }
+                    if (timeSlice.Slice.QuoteBars.ContainsKey(symbol))
+                    {
+                        warmupQuoteBars++;
+                    }
+                }
+                else if (timeSlice.Slice.Ticks.ContainsKey(symbol))
+                {
+                    gotTicks = true;
+                    // we got what we wanted, shortcut the test
+                    break;
+                }
+            }
+            feed.Exit();
+            algorithm.DataManager.RemoveAllSubscriptions();
+
+            Assert.Greater(warmupTradeBars, 0);
+            // daily equity quotes aren't a valid configuration
+            Assert.AreEqual(warmupResolution != Resolution.Daily, warmupQuoteBars > 0);
+            Assert.IsTrue(gotTicks);
+        }
     }
 }
