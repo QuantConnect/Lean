@@ -83,5 +83,23 @@ namespace QuantConnect.Tests.Engine
 
             results.Exit();
         }
+
+        [Test]
+        public void ReconnectionCancelsThePendingCheckOfTheEarlierDisconnection()
+        {
+            var algorithm = new AlgorithmStub();
+            // without securities the next market open is an hour away, so the check is due in 200 milliseconds
+            var handler = new DefaultBrokerageMessageHandler(algorithm, openThreshold: TimeSpan.FromHours(1) - TimeSpan.FromMilliseconds(200));
+
+            handler.HandleMessage(BrokerageMessageEvent.Disconnected("First disconnection"));
+            handler.HandleMessage(BrokerageMessageEvent.Reconnected("Reconnected"));
+            handler.HandleMessage(BrokerageMessageEvent.Disconnected("Second disconnection"));
+
+            Assert.IsNull(algorithm.RunTimeError);
+
+            // returns as soon as the error is set, the check of the first disconnection would be the first one to set it
+            Assert.IsTrue(SpinWait.SpinUntil(() => algorithm.RunTimeError != null, TimeSpan.FromSeconds(10)));
+            StringAssert.Contains("Second disconnection", algorithm.RunTimeError.ToString());
+        }
     }
 }

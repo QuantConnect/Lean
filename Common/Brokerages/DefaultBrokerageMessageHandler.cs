@@ -189,19 +189,20 @@ namespace QuantConnect.Brokerages
 
         private void StartCheckReconnected(TimeSpan delay, BrokerageMessageEvent message)
         {
+            // a new disconnection replaces any pending check
+            _cancellationTokenSource?.Cancel();
             _cancellationTokenSource.DisposeSafely();
-            _cancellationTokenSource = new CancellationTokenSource(delay);
+            _cancellationTokenSource = new CancellationTokenSource();
 
-            Task.Run(() =>
+            // each check holds its own token, so once cancelled it can't act on a later disconnection
+            var token = _cancellationTokenSource.Token;
+            Task.Delay(delay, token).ContinueWith(_ =>
             {
-                while (!_cancellationTokenSource.IsCancellationRequested)
+                if (!token.IsCancellationRequested)
                 {
-                    Thread.Sleep(TimeSpan.FromMinutes(1));
+                    CheckReconnected(message);
                 }
-
-                CheckReconnected(message);
-
-            }, _cancellationTokenSource.Token);
+            }, CancellationToken.None, TaskContinuationOptions.OnlyOnRanToCompletion, TaskScheduler.Default);
         }
 
         private void CheckReconnected(BrokerageMessageEvent message)
