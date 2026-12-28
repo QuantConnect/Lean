@@ -14,6 +14,7 @@
 */
 
 using System;
+using System.Collections.Generic;
 using QuantConnect.Data;
 using QuantConnect.Orders.Fees;
 using QuantConnect.Orders.Fills;
@@ -246,8 +247,32 @@ namespace QuantConnect.Securities.Future
         /// <param name="universeFunc">new universe selection function</param>
         public void SetFilter(PyObject universeFunc)
         {
-            var pyUniverseFunc = PythonUtil.ToFunc<FutureFilterUniverse, FutureFilterUniverse>(universeFunc);
-            SetFilter(pyUniverseFunc);
+            SetFilter(universe =>
+            {
+                using (Py.GIL())
+                {
+                    PyObject result = (universeFunc as dynamic)(universe);
+
+                    if (result == null || result.IsNone())
+                    {
+                        return null;
+                    }
+
+                    // Try the filter universe first: a failed list conversion leaves the python error set
+                    if (result.TryConvert(out FutureFilterUniverse filter))
+                    {
+                        return filter;
+                    }
+
+                    if (result.TryConvert(out List<Symbol> symbols))
+                    {
+                        return universe.Where(contract => symbols.Contains(contract.Symbol));
+                    }
+
+                    throw new ArgumentException($"Future.SetFilter: result type {result.GetPythonType()} from " +
+                        "filter function is not valid, please return either a FutureFilterUniverse or a list of symbols");
+                }
+            });
         }
 
         private void SetFilterImp(Func<FutureFilterUniverse, FutureFilterUniverse> universeFunc)
@@ -255,7 +280,9 @@ namespace QuantConnect.Securities.Future
             Func<IDerivativeSecurityFilterUniverse<FutureUniverse>, IDerivativeSecurityFilterUniverse<FutureUniverse>> func = universe =>
             {
                 var futureUniverse = universe as FutureFilterUniverse;
-                var result = universeFunc(futureUniverse);
+                // A null result is allowed: filter methods modify the universe in place,
+                // returning it is only necessary for chaining
+                var result = universeFunc(futureUniverse) ?? futureUniverse;
                 return result.ApplyTypesFilter();
             };
             ContractFilter = new FuncSecurityDerivativeFilter<FutureUniverse>(func);
