@@ -44,6 +44,8 @@ namespace QuantConnect.Tests.Python
         [TestCase("lambda universe: None", 3)]
         [TestCase("lambda universe: []", 0)]
         [TestCase("lambda universe: [x.symbol for x in universe][:1]", 1)]
+        // The second symbol is not in the chain
+        [TestCase("lambda universe: [list(universe)[0].symbol, Symbol.create_future('ES', 'cme', datetime(2020, 3, 20))]", 1)]
         public void PythonFilterSelectsContracts(string filter, int expectedCount)
         {
             var future = AddFutureWithPythonFilter(filter);
@@ -78,6 +80,7 @@ namespace QuantConnect.Tests.Python
             using (Py.GIL())
             {
                 var module = PyModule.FromString(Guid.NewGuid().ToString(),
+                    "from AlgorithmImports import *\n" +
                     "def filter_in_place(universe):\n" +
                     "    universe.expiration(0, 182)\n" +
                     $"selected_filter = {filter}\n");

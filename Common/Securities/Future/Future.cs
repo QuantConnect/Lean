@@ -266,7 +266,7 @@ namespace QuantConnect.Securities.Future
 
                     if (result.TryConvert(out List<Symbol> symbols))
                     {
-                        return universe.Contracts(symbols);
+                        return universe.Where(contract => symbols.Contains(contract.Symbol));
                     }
 
                     throw new ArgumentException($"Future.SetFilter: result type {result.GetPythonType()} from " +
