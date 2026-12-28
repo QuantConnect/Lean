@@ -2929,6 +2929,110 @@ namespace QuantConnect.Tests.Engine.DataFeeds
         }
 
         [Test]
+        public void HistoryWarmupSkipsUnmatchedSlices()
+        {
+            var symbol = Symbols.SPY;
+            _startDate = new DateTime(2025, 06, 12);
+            var history = Enumerable.Range(0, 5).Select(index =>
+            {
+                // the 2nd and 4th slices don't have data for our symbol
+                var bar = new TradeBar(_startDate.AddHours(-12).AddMinutes(index), index % 2 == 1 ? Symbols.AAPL : symbol, 1, 1, 1, index + 1, 100, Time.OneMinute);
+                return new Slice(bar.EndTime, new List<BaseData> { bar }, bar.EndTime.ConvertToUtc(TimeZones.NewYork));
+            }).ToList();
+
+            var previousLogHandler = Log.LogHandler;
+            var logHandler = new QueueLogHandler();
+            List<BaseData> warmupData;
+            try
+            {
+                Log.LogHandler = logHandler;
+                warmupData = GetWarmupData(Resolution.Minute, Resolution.Minute, _ => history);
+            }
+            finally
+            {
+                Log.LogHandler = previousLogHandler;
+            }
+
+            CollectionAssert.AreEqual(new[] { 1m, 3m, 5m }, warmupData.Where(data => !data.IsFillForward).Select(data => data.Value));
+            // a single error for the trade subscription
+            Assert.AreEqual(1, logHandler.Logs.Count(entry => entry.MessageType == LogType.Error
+                && entry.Message.Contains("History warmup: SPY,#0,SPY,Minute,TradeBar", StringComparison.InvariantCulture)));
+        }
+
+        [TestCase(Resolution.Minute, true)]
+        [TestCase(Resolution.Daily, true)]
+        [TestCase(Resolution.Daily, false)]
+        public void TickSubscriptionIsWarmedUpWithBars(Resolution warmupResolution, bool fromHistoryProvider)
+        {
+            _startDate = fromHistoryProvider ? new DateTime(2025, 06, 12) : new DateTime(2013, 10, 12);
+            var requestedTypes = new HashSet<Type>();
+            var warmupData = GetWarmupData(Resolution.Tick, warmupResolution, request =>
+            {
+                requestedTypes.Add(request.DataType);
+                if (!fromHistoryProvider)
+                {
+                    return Enumerable.Empty<Slice>();
+                }
+                var time = warmupResolution == Resolution.Daily ? _startDate.AddDays(-2) : _startDate.AddHours(-12);
+                BaseData bar = request.TickType == TickType.Quote
+                    ? new QuoteBar(time, request.Symbol, new Bar(1, 1, 1, 1), 100, new Bar(3, 3, 3, 3), 100, warmupResolution.ToTimeSpan())
+                    : new TradeBar(time, request.Symbol, 1, 1, 1, 1, 100, warmupResolution.ToTimeSpan());
+                return new[] { new Slice(bar.EndTime, new List<BaseData> { bar }, bar.EndTime.ConvertToUtc(TimeZones.NewYork)) };
+            });
+
+            // daily equity quotes aren't a valid configuration
+            var expectedTypes = warmupResolution == Resolution.Daily ? new[] { typeof(TradeBar) } : new[] { typeof(TradeBar), typeof(QuoteBar) };
+            CollectionAssert.AreEquivalent(expectedTypes, requestedTypes);
+            CollectionAssert.AreEquivalent(expectedTypes, warmupData.Select(data => data.GetType()).Distinct());
+        }
+
+        private List<BaseData> GetWarmupData(Resolution resolution, Resolution warmupResolution, Func<Data.HistoryRequest, IEnumerable<Slice>> getHistory)
+        {
+            var historyProvider = new Mock<IHistoryProvider>();
+            historyProvider
+                .Setup(m => m.GetHistory(It.IsAny<IEnumerable<Data.HistoryRequest>>(), It.IsAny<DateTimeZone>()))
+                .Returns<IEnumerable<Data.HistoryRequest>, DateTimeZone>((requests, _) =>
+                {
+                    // subscriptions are warmed up concurrently
+                    lock (historyProvider)
+                    {
+                        return getHistory(requests.Single());
+                    }
+                });
+            _algorithm.SetHistoryProvider(historyProvider.Object);
+
+            _algorithm.Settings.DailyPreciseEndTime = false;
+            _algorithm.SetStartDate(_startDate);
+            _manualTimeProvider.SetCurrentTimeUtc(_algorithm.Time.ConvertToUtc(TimeZones.NewYork));
+            _algorithm.SetBenchmark(_ => 0);
+            _algorithm.SetWarmUp(warmupResolution == Resolution.Daily ? 5 : 60 * 8, warmupResolution);
+
+            var dataQueueHandler = new TestDataQueueHandler { DataPerSymbol = new() { { Symbols.SPY, new List<BaseData>() } } };
+            var feed = RunDataFeed(resolution, dataQueueHandler: dataQueueHandler, equities: new() { "SPY" });
+            _algorithm.OnEndOfTimeStep();
+
+            var result = new List<BaseData>();
+            ConsumeBridge(feed, TimeSpan.FromSeconds(5), true, timeSlice =>
+            {
+                // consolidators throw if they get a type other than the one of their subscription
+                Assert.IsTrue(timeSlice.ConsolidatorUpdateData.All(update => update.Data.All(update.Target.Type.IsInstanceOfType)));
+
+                if (_algorithm.IsWarmingUp)
+                {
+                    result.AddRange(timeSlice.Slice.AllData.Where(data => data.DataType != MarketDataType.Auxiliary));
+                }
+                else
+                {
+                    // short cut
+                    _manualTimeProvider.SetCurrentTimeUtc(Time.EndOfTime);
+                }
+            },
+            endDate: _startDate.AddDays(1),
+            secondsTimeStep: 60);
+            return result;
+        }
+
+        [Test]
         public void FillForwardsWarmUpDataToLiveFeed(
             [Values(Resolution.Minute, Resolution.Daily)] Resolution warmupResolution,
             [Values] bool fromHistoryProviderWarmUp,
