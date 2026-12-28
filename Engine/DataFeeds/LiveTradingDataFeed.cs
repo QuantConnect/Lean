@@ -17,7 +17,6 @@
 using System;
 using System.Linq;
 using QuantConnect.Data;
-using QuantConnect.Data.Market;
 using QuantConnect.Util;
 using QuantConnect.Logging;
 using QuantConnect.Packets;
@@ -424,17 +423,9 @@ namespace QuantConnect.Lean.Engine.DataFeeds
         {
             if (_algorithm.IsWarmingUp)
             {
-                var warmupResolution = _algorithm.Settings.WarmupResolution;
-                Type warmupDataType = null;
-                if (!request.IsUniverseSubscription && request.Configuration.Type == typeof(Tick) && warmupResolution.HasValue)
-                {
-                    // tick subscriptions warming up with a higher resolution will get bars
-                    warmupDataType = LeanData.GetDataType(warmupResolution.Value, request.Configuration.TickType);
-                }
                 var warmupRequest = new SubscriptionRequest(request, endTimeUtc: _timeProvider.GetUtcNow(),
                     // we will not fill forward each warmup enumerator separately but concatenated below
-                    configuration: new SubscriptionDataConfig(request.Configuration, objectType: warmupDataType, fillForward: false,
-                    resolution: warmupResolution));
+                    configuration: GetWarmupConfiguration(request, fillForward: false));
                 if (warmupRequest.TradableDaysInDataTimeZone.Any()
                     // make sure there is at least room for a single bar of the requested resolution, else can cause issues with some history providers
                     // this could happen when we create some internal subscription whose start time is 'Now', which we don't really want to warmup
