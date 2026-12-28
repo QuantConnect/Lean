@@ -63,6 +63,12 @@ namespace QuantConnect.Tests.Python
 
         [TestCase("SPY WhatEver")]
         [TestCase("Sharpe ratio")]
+        [TestCase("total 1")]
+        [TestCase("step 2")]
+        [TestCase("leg 8")]
+        [TestCase("window 30")]
+        [TestCase("window 32")]
+        [TestCase("total filings")]
         public void ContainsUserDefinedColumnsWithSpaces(string columnName)
         {
             using (Py.GIL())
