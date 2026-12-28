@@ -707,6 +707,38 @@ namespace QuantConnect.Tests.Common.Orders
             Assert.AreEqual(new DateTime(2010, 4, 4, 14, 31, 0), timeInForce.Expiry);
         }
 
+        [TestCase("'Duration':1,'Properties':null")]
+        [TestCase("'duration':1,'properties':null")]
+        [TestCase("'TimeInForce':1,'Properties':null")]
+        [TestCase("'timeInForce':1,'properties':null")]
+        public void DeserializesNullProperties(string timeInForceFields)
+        {
+            // Old results can have orders with null properties
+            var json = @"{'Type':0,
+'Id':1,
+'ContingentId':0,
+'BrokerId':['1'],
+'Symbol':{'Value':'SPY',
+'ID':'SPY R735QTJ8XC9X',
+'Permtick':'SPY'},
+'Price':100.0,
+'PriceCurrency':'USD',
+'Time':'2017-01-03T14:40:00Z',
+'Quantity':10.0,
+'Status':3,
+'DurationValue':'9999-12-31T23:59:59.9999999',
+'Tag':'',
+'SecurityType':1,
+'Direction':0," + timeInForceFields + "}";
+
+            var order = JsonConvert.DeserializeObject<Order>(json, new OrderJsonConverter());
+
+            Assert.IsInstanceOf<MarketOrder>(order);
+            Assert.AreEqual(Symbols.SPY, order.Symbol);
+            Assert.IsNotNull(order.Properties);
+            Assert.IsInstanceOf<DayTimeInForce>(order.TimeInForce);
+        }
+
         [Test]
         public void DeserializesDecimalizedQuantity()
         {
