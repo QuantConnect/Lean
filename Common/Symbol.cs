@@ -896,8 +896,8 @@ namespace QuantConnect
                 case SecurityType.FutureOption:
                 case SecurityType.Option:
                 case SecurityType.IndexOption:
-                    sym = underlying.Value;
-                    if (securityIdentifier.Symbol != underlying.ID.Symbol)
+                    sym = underlying?.Value;
+                    if (underlying is null || securityIdentifier.Symbol != underlying.ID.Symbol)
                     {
                         // If we have changed the SID and it does not match the underlying,
                         // we've mapped a future into another Symbol. We want to have a value

@@ -462,6 +462,9 @@ namespace QuantConnect.Tests.Common
         [TestCase("SPY R735QTJ8XC9X", "SPY", "SPY")] // Equity
         [TestCase("EURGBP 8G", "EURGBP", "EURGBP")] // Forex
         [TestCase("BTCUSD XJ", "BTCUSD", "BTCUSD")] // Crypto
+        [TestCase("step 2", "step", "?STEP")] // Option without underlying
+        [TestCase("leg 8", "leg", "?LEG")] // Future Option without underlying
+        [TestCase("window 32", "window", "?WINDOW")] // Index Option without underlying
         public void SymbolAlias(string identifier, string ticker, string expectedValue)
         {
             var symbol = new Symbol(SecurityIdentifier.Parse(identifier), ticker);
