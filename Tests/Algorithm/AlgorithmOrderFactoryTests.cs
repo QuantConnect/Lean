@@ -323,7 +323,18 @@ namespace QuantConnect.Tests.Algorithm
 
             Assert.Throws<ArgumentException>(() => _algorithm.ComboLegLimitOrder(new List<Leg> { Leg.Create(_spy, 1) }, 1));
             Assert.Throws<ArgumentException>(() => _algorithm.ComboLimitOrder(legs, 1, 10));
-            Assert.Throws<ArgumentException>(() => _algorithm.ComboLimitOrder(new List<Leg> { Leg.Create(_spy, 1) }, 1, 0));
+        }
+
+        [TestCase(-0.01)]
+        [TestCase(0)]
+        [TestCase(0.01)]
+        public void ComboLimitOrderAcceptsAnyNetLimitPrice(decimal limitPrice)
+        {
+            var tickets = _algorithm.ComboLimitOrder(new List<Leg> { Leg.Create(_spy, 1), Leg.Create(_aapl, -1) }, 1, limitPrice);
+
+            Assert.AreEqual(2, tickets.Count);
+            Assert.IsTrue(tickets.All(x => !x.SubmitRequest.Response.IsError && x.SubmitRequest.OrderType == OrderType.ComboLimit
+                && x.SubmitRequest.GroupOrderManager.LimitPrice == limitPrice));
         }
 
         [Test]
