@@ -31,6 +31,7 @@ using QuantConnect.Securities.Option;
 using QuantConnect.Util;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using QuantConnect.Securities.Future;
@@ -1260,6 +1261,72 @@ namespace QuantConnect.Tests.Engine.DataFeeds.Enumerators
             Assert.AreEqual(new DateTime(2019, 10, 7, 11, 0, 0), fillForwardBars[2].Time);
             Assert.AreEqual(new DateTime(2019, 10, 8, 11, 0, 0), fillForwardBars[3].Time);
             fillForwardEnumerator.Dispose();
+        }
+
+        [TestCase("2024-10-25", true)]
+        [TestCase("2024-10-25", false)]
+        [TestCase("2024-03-01", true)]
+        [TestCase("2024-03-01", false)]
+        public void FillsForwardDailyDataOncePerDayAroundDaylightSavingTimeChange(string startDate, bool hasPeriod)
+        {
+            // weekly points at midnight New York, the clocks change on a Sunday without data
+            var start = DateTime.Parse(startDate, CultureInfo.InvariantCulture);
+            var end = start.AddDays(21);
+            var symbol = Symbol.Create("X", SecurityType.Base, Market.USA);
+            var data = new List<BaseData>();
+            for (var time = start; time <= end; time = time.AddDays(7))
+            {
+                data.Add(hasPeriod
+                    ? new TradeBar { Symbol = symbol, Time = time.AddDays(-1), Period = Time.OneDay, Value = 1 }
+                    : new Tick { Symbol = symbol, Time = time, Value = 1 });
+            }
+
+            var exchange = new SecurityExchange(SecurityExchangeHours.AlwaysOpen(TimeZones.NewYork));
+            using var fillForwardEnumerator = new FillForwardEnumerator(data.GetEnumerator(), exchange, Ref.Create(Time.OneDay), true,
+                start.AddDays(-1), end, Time.OneDay, TimeZones.NewYork, false);
+
+            var expected = Enumerable.Range(0, 22).Select(i => start.AddDays(i)).ToList();
+            var points = new List<BaseData>();
+            // bounded so that an endless enumerator fails instead of hanging
+            while (points.Count <= expected.Count && fillForwardEnumerator.MoveNext())
+            {
+                points.Add(fillForwardEnumerator.Current);
+            }
+
+            CollectionAssert.AreEqual(expected, points.Select(point => point.EndTime));
+            CollectionAssert.AreEqual(expected.Select(time => hasPeriod ? time.AddDays(-1) : time), points.Select(point => point.Time));
+            CollectionAssert.AreEqual(expected.Select(time => time.DayOfWeek != start.DayOfWeek), points.Select(point => point.IsFillForward));
+        }
+
+        [TestCase("2024-03-07")]
+        [TestCase("2024-10-31")]
+        public void DoesNotFillForwardDailyBarOfDaylightSavingTimeChangeWhenThereIsData(string startDate)
+        {
+            // Thursday and Sunday bars, closed on Friday and Saturday so the next candidate is the Sunday bar itself
+            var start = DateTime.Parse(startDate, CultureInfo.InvariantCulture);
+            var symbol = Symbol.Create("X", SecurityType.Base, Market.USA);
+            var data = new List<BaseData>
+            {
+                new TradeBar { Symbol = symbol, Time = start, Period = Time.OneDay, Value = 1 },
+                new TradeBar { Symbol = symbol, Time = start.AddDays(3), Period = Time.OneDay, Value = 2 }
+            };
+
+            var marketHours = Enum.GetValues<DayOfWeek>().ToDictionary(day => day, day => day == DayOfWeek.Friday || day == DayOfWeek.Saturday
+                ? LocalMarketHours.ClosedAllDay(day)
+                : LocalMarketHours.OpenAllDay(day));
+            var exchange = new SecurityExchange(new SecurityExchangeHours(TimeZones.NewYork, Enumerable.Empty<DateTime>(), marketHours,
+                new Dictionary<DateTime, TimeSpan>(), new Dictionary<DateTime, TimeSpan>()));
+            using var fillForwardEnumerator = new FillForwardEnumerator(data.GetEnumerator(), exchange, Ref.Create(Time.OneDay), true,
+                start, start.AddDays(4), Time.OneDay, TimeZones.NewYork, false);
+
+            var points = new List<BaseData>();
+            while (points.Count < 10 && fillForwardEnumerator.MoveNext())
+            {
+                points.Add(fillForwardEnumerator.Current);
+            }
+
+            CollectionAssert.AreEqual(new[] { start, start.AddDays(3) }, points.Select(point => point.Time));
+            Assert.IsTrue(points.All(point => !point.IsFillForward));
         }
 
         [Test]
