@@ -16,6 +16,7 @@
 using QuantConnect.Logging;
 using QuantConnect.Util;
 using System;
+using System.Collections.Concurrent;
 using System.IO;
 using System.Net.WebSockets;
 using System.Runtime.CompilerServices;
@@ -33,7 +34,7 @@ namespace QuantConnect.Brokerages
         private const int ReceiveBufferSize = 8192;
 
         private string _url;
-        private string _sessionToken;
+        private readonly ConcurrentDictionary<string, Func<string>> _requestHeaders = new(StringComparer.OrdinalIgnoreCase);
         private CancellationTokenSource _cts;
         private ClientWebSocket _client;
         private Task _taskConnect;
@@ -53,7 +54,20 @@ namespace QuantConnect.Brokerages
         public void Initialize(string url, string sessionToken = null)
         {
             _url = url;
-            _sessionToken = sessionToken;
+            if (sessionToken != null)
+            {
+                SetRequestHeader("x-session-token", () => sessionToken);
+            }
+        }
+
+        /// <summary>
+        /// Sets a request header of the websocket handshake
+        /// </summary>
+        /// <param name="headerName">The header name</param>
+        /// <param name="getHeaderValue">Provides the header value, called before every connection attempt</param>
+        public void SetRequestHeader(string headerName, Func<string> getHeaderValue)
+        {
+            _requestHeaders[headerName] = getHeaderValue;
         }
 
         /// <summary>
@@ -247,9 +261,9 @@ namespace QuantConnect.Brokerages
                         {
                             _client.DisposeSafely();
                             _client = client = new ClientWebSocket();
-                            if (_sessionToken != null)
+                            foreach (var (headerName, getHeaderValue) in _requestHeaders)
                             {
-                                _client.Options.SetRequestHeader("x-session-token", _sessionToken);
+                                _client.Options.SetRequestHeader(headerName, getHeaderValue());
                             }
                             if (DeflateOptions != null)
                             {

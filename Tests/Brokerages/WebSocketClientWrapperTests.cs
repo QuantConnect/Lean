@@ -370,6 +370,113 @@ namespace QuantConnect.Tests.Brokerages
             }
         }
 
+        [Test]
+        public void ConnectWhenInitializedWithUrlOnlySendsNoSessionTokenHeader()
+        {
+            // Arrange
+            using var server = StartServer(out var url);
+            var webSocketClient = new WebSocketClientWrapper();
+            webSocketClient.Initialize(url);
+
+            // Act
+            var headerValues = ConnectAndGetRequestHeaderValues(webSocketClient, server, "x-session-token", connectionCount: 1);
+
+            // Assert
+            Assert.That(headerValues, Is.EqualTo(new string[] { null }));
+        }
+
+        [Test]
+        public void ConnectSendsSessionTokenAsRequestHeader()
+        {
+            // Arrange
+            using var server = StartServer(out var url);
+            var webSocketClient = new WebSocketClientWrapper();
+            webSocketClient.Initialize(url, "token");
+
+            // Act
+            var headerValues = ConnectAndGetRequestHeaderValues(webSocketClient, server, "x-session-token", connectionCount: 1);
+
+            // Assert
+            Assert.That(headerValues, Is.EqualTo(new[] { "token" }));
+        }
+
+        [Test]
+        public void ConnectSendsRequestHeadersOnEveryConnectionAttempt()
+        {
+            // Arrange
+            using var server = StartServer(out var url);
+            var accessTokenCount = 0;
+            var webSocketClient = new WebSocketClientWrapper();
+            webSocketClient.Initialize(url);
+            webSocketClient.SetRequestHeader("Authorization", () => $"Bearer {GetAccessToken()}");
+
+            // Act
+            var headerValues = ConnectAndGetRequestHeaderValues(webSocketClient, server, "Authorization", connectionCount: 2);
+
+            // Assert
+            Assert.That(headerValues, Is.EqualTo(new[] { "Bearer access-token-1", "Bearer access-token-2" }));
+
+            string GetAccessToken()
+            {
+                return $"access-token-{++accessTokenCount}";
+            }
+        }
+
+        [Test]
+        public void ConnectSendsRequestHeaderSetBeforeInitialize()
+        {
+            // Arrange
+            using var server = StartServer(out var url);
+            var webSocketClient = new WebSocketClientWrapper();
+            webSocketClient.SetRequestHeader("Authorization", () => "Bearer access-token");
+            webSocketClient.Initialize(url);
+
+            // Act
+            var headerValues = ConnectAndGetRequestHeaderValues(webSocketClient, server, "Authorization", connectionCount: 1);
+
+            // Assert
+            Assert.That(headerValues, Is.EqualTo(new[] { "Bearer access-token" }));
+        }
+
+        private static HttpListener StartServer(out string url)
+        {
+            var tcpListener = new TcpListener(IPAddress.Loopback, 0);
+            tcpListener.Start();
+            var port = ((IPEndPoint)tcpListener.LocalEndpoint).Port;
+            tcpListener.Stop();
+
+            var server = new HttpListener();
+            server.Prefixes.Add($"http://127.0.0.1:{port}/");
+            server.Start();
+            url = $"ws://127.0.0.1:{port}/";
+            return server;
+        }
+
+        private static string[] ConnectAndGetRequestHeaderValues(WebSocketClientWrapper webSocketClient, HttpListener server, string headerName, int connectionCount)
+        {
+            var headerValues = new ConcurrentQueue<string>();
+            using var connections = new CountdownEvent(connectionCount);
+            Task.Run(async () =>
+            {
+                for (var i = 0; i < connectionCount; i++)
+                {
+                    var context = await server.GetContextAsync();
+                    headerValues.Enqueue(context.Request.Headers[headerName]);
+                    var webSocket = (await context.AcceptWebSocketAsync(null)).WebSocket;
+                    // the server ends the connection, so the client connects again
+                    await webSocket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, string.Empty, CancellationToken.None);
+                    connections.Signal();
+                }
+            });
+
+            webSocketClient.Connect();
+            var connected = connections.Wait(TimeSpan.FromSeconds(10));
+            webSocketClient.Close();
+
+            Assert.That(connected, Is.True, $"The server did not get {connectionCount} connections");
+            return headerValues.ToArray();
+        }
+
         private class ConnectOnCloseWebSocketClientWrapper : WebSocketClientWrapper
         {
             private static readonly FieldInfo ClientField = typeof(WebSocketClientWrapper).GetField("_client", BindingFlags.Instance | BindingFlags.NonPublic);
