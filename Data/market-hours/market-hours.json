@@ -4643,6 +4643,25 @@
           ]
         }
       },
+      "cfd-oanda-gold-silver-crosses": {
+        "overrideLevel": 1,
+        "timeZone": "America/New_York",
+        "days": {
+          "closed": [
+            "20170414",
+            "20270326", "20271224"
+          ]
+        },
+        "hours": [
+          {
+            "close": "16:59:00",
+            "dates": [
+              "20170413",
+              "20270325", "20271223"
+            ]
+          }
+        ]
+      },
       "cfd-oanda-hk33hkd": {
         "overrideLevel": 1,
         "days": {
@@ -6800,25 +6819,25 @@
       ],
       "cfd-oanda-gold-silver-crosses": [
         {
-          "sunday": [ { "start": "23:10:00", "end": "1.00:00:00", "state": "market" } ],
+          "sunday": [ { "start": "18:05:00", "end": "1.00:00:00", "state": "market" } ],
           "monday-thursday": [
-            { "start": "00:00:00", "end": "21:58:00", "state": "market" },
-            { "start": "23:10:00", "end": "1.00:00:00", "state": "market" }
+            { "start": "00:00:00", "end": "16:59:00", "state": "market" },
+            { "start": "18:05:00", "end": "1.00:00:00", "state": "market" }
           ],
-          "friday": [ { "start": "00:00:00", "end": "21:58:00", "state": "market" } ]
+          "friday": [ { "start": "00:00:00", "end": "16:59:00", "state": "market" } ]
         }
       ],
       "cfd-oanda-gold-silver-nzd": [
         {
-          "sunday": [ { "start": "23:10:00", "end": "1.00:00:00", "state": "market" } ],
+          "sunday": [ { "start": "18:05:00", "end": "1.00:00:00", "state": "market" } ],
           "monday-thursday": [
-            { "start": "00:00:00", "end": "17:58:00", "state": "market" },
-            { "start": "18:03:00", "end": "21:58:00", "state": "market" },
-            { "start": "23:10:00", "end": "1.00:00:00", "state": "market" }
+            { "start": "00:00:00", "end": "12:58:00", "state": "market" },
+            { "start": "13:03:00", "end": "16:59:00", "state": "market" },
+            { "start": "18:05:00", "end": "1.00:00:00", "state": "market" }
           ],
           "friday": [
-            { "start": "00:00:00", "end": "17:58:00", "state": "market" },
-            { "start": "18:03:00", "end": "21:58:00", "state": "market" }
+            { "start": "00:00:00", "end": "12:58:00", "state": "market" },
+            { "start": "13:03:00", "end": "16:59:00", "state": "market" }
           ]
         }
       ],
@@ -8082,15 +8101,15 @@
             "xaueur", "xaugbp", "xauhkd", "xaujpy", "xausgd", "xauxag"
           ],
           "dataTimeZone": "UTC",
-          "exchangeTimeZone": "UTC",
-          "calendars": ["cfd-oanda", "cfd-fxcm-xauusd"],
+          "exchangeTimeZone": "America/New_York",
+          "calendars": ["cfd-oanda", "cfd-oanda-gold-silver-crosses"],
           "schedule": "cfd-oanda-gold-silver-crosses"
         },
         {
           "market": "oanda",
           "tickers": ["xagcad"],
           "dataTimeZone": "UTC",
-          "exchangeTimeZone": "UTC",
+          "exchangeTimeZone": "America/New_York",
           "calendars": ["cfd-oanda"],
           "schedule": "cfd-oanda-gold-silver-crosses"
         },
@@ -8098,8 +8117,8 @@
           "market": "oanda",
           "tickers": ["xagnzd", "xaunzd"],
           "dataTimeZone": "UTC",
-          "exchangeTimeZone": "UTC",
-          "calendars": ["cfd-oanda", "cfd-fxcm-xauusd"],
+          "exchangeTimeZone": "America/New_York",
+          "calendars": ["cfd-oanda", "cfd-oanda-gold-silver-crosses"],
           "schedule": "cfd-oanda-gold-silver-nzd"
         },
         {
